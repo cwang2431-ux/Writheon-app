@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Writheon temporary emblem</title><desc id="desc">A champagne-gold serif W above a blue open book, enclosed by a fine circular border.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dfa9"/><stop offset=".48" stop-color="#d5ad60"/><stop offset="1" stop-color="#a97b34"/></linearGradient><linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db6df"/><stop offset="1" stop-color="#376b9f"/></linearGradient></defs>
+<circle cx="256" cy="256" r="226" fill="none" stroke="url(#gold)" stroke-width="9"/>
+<circle cx="256" cy="256" r="211" fill="none" stroke="#d8b66b" stroke-opacity=".35" stroke-width="2"/>
+<text x="256" y="270" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="220" font-weight="bold" letter-spacing="-18" fill="url(#gold)">W</text>
+<path d="M116 316 Q184 296 250 330 L250 397 Q184 363 116 384 Z" fill="url(#page)" stroke="#d8b66b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M396 316 Q328 296 262 330 L262 397 Q328 363 396 384 Z" fill="url(#page)" stroke="#d8b66b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M256 328 L256 405" stroke="#f1d99f" stroke-width="5" stroke-linecap="round"/>
+<path d="M135 337 Q190 325 230 345 M135 354 Q190 342 230 362 M282 345 Q322 325 377 337 M282 362 Q322 342 377 354" fill="none" stroke="#dce9f7" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+</svg>
