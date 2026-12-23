@@ -1,0 +1,8 @@
+name = "writheon-groq-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+[vars]
+# Replace with the exact origin where Writheon is hosted, e.g. https://yourname.github.io
+ALLOWED_ORIGINS = "https://REPLACE-WITH-YOUR-WRITHEON-ORIGIN"
