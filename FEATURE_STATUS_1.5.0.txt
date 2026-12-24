@@ -1,0 +1,26 @@
+WRITHEON 1.5.0 — FEATURE STATUS
+
+IMPLEMENTED IN SOURCE
+- Additive 1.5.0 project-core migration; legacy local project storage key preserved.
+- System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
+- Offline publishing-profile save action and built-in Offline FAQ page.
+- Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
+- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
+- QAC report handoff and local Sheriff consistency audit.
+- Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
+- Header emblem placed to left of wordmark.
+- Updated service-worker cache includes 1.5.0 module.
+
+NOT IMPLEMENTED / NOT CERTIFIED
+- Full semantic/factual/originality/legal/math/science/accessibility QAC.
+- Full publisher-specific standards for every product variation and every supported platform.
+- Full layer-based professional Design Studio and AI artwork.
+- Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
+- Production-grade DOCX/EPUB exports and full interior typesetting.
+- Complete end-to-end automated/hybrid department handoffs.
+- OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
+- Real-device Android, browser, live API, live KDP/print-shop acceptance tests.
+
+TEST STATUS
+- Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
+- No live third-party or real-device validation is claimed by this status file.

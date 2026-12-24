@@ -1,0 +1,20 @@
+# Writheon 1.5.0 Changelog
+
+## Added
+- System & Progress workflow screen, stage validation, global Continue action and local workflow event records.
+- Offline publishing-profile save action, separate from AI generation.
+- Character Bible and Narrative Architecture screen for manual character profiles and POV/tense controls; saved data is included in writing prompts.
+- Built-in Offline FAQ page and updated offline User Guide answers.
+- Source-linked starter standards for KDP Kindle ebook, paperback and hardcover, selected IngramSpark print requirements and selected Lulu print requirements.
+- Local Sheriff consistency audit alongside the existing QAC structural baseline.
+- Manual Design Studio canvas with image import, portrait/landscape/square/custom dimensions, image fitting, cover text and approximate effective PPI estimate.
+- Offline app-shell caching for the new orchestration module.
+- Header emblem aligned to the left of the Writheon wordmark.
+
+## Changed
+- Workflow order now places front/back matter, editing, interior formatting and pagination before cover design.
+- Final publishing approval remains blocked until full platform-specific QAC is implemented and certified.
+- Existing 1.4.0 documentation and setup guide are preserved with explicit historical filenames.
+
+## Known limitations
+See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.0.md`. This is an architecture foundation, not completion of the full target product.

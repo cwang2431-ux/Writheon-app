@@ -1,6 +1,6 @@
-const CACHE_NAME = 'writheon-shell-1.4.0';
+const CACHE_NAME = 'writheon-shell-1.5.0';
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html', './manifest.webmanifest', './writheon-core-1.5.0.js',
   './writheon-logo.svg', './writheon-symbol.svg', './writheon-temporary-emblem.svg', './writheon-temporary-lockup.svg',
   './writheon-icon-192.png', './writheon-icon-512.png',
   './writheon-icon-maskable-512.png'

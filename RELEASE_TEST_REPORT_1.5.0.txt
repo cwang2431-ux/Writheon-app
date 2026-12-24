@@ -1,0 +1,26 @@
+WRITHEON 1.5.0 — RELEASE TEST REPORT
+Date: 2026-12-24
+
+PASSED
+- Inline application JavaScript syntax check passed (Node.js).
+- New 1.5.0 orchestration module syntax check passed (Node.js).
+- Service worker JavaScript syntax check passed.
+- Existing Cloudflare Groq Worker JavaScript syntax check passed.
+- Web app manifest JSON parse passed.
+- HTML static audit: 279 IDs found; no duplicate IDs.
+- Service-worker shell audit: all listed local app-shell files exist.
+- New architecture tests: 7 passed.
+- Existing unit tests: 10 passed.
+- Total automated Node tests: 21 passed, 0 failed.
+- ZIP integrity check to be run after packaging.
+
+NOT COMPLETED / NOT CERTIFIED
+- Chromium headless smoke test was attempted but the browser process timed out during startup with D-Bus/zygote errors. No browser visual or interactive pass is claimed.
+- No real Android Chrome/mobile test, accessibility test or Mac High Sierra compatibility test.
+- No deployed Cloudflare Worker, live Groq/OpenAI API, live CORS or production security test.
+- No complete KDP/IngramSpark/Lulu standards catalogue or production file preflight.
+- No EPUBCheck, PDF/X validation, PDF full-wrap, print-shop or publisher upload/acceptance test.
+- No full end-to-end department handoff, full offline user journey or cross-device storage test.
+
+INTERPRETATION
+The 17 passing tests cover static structure, source syntax, existing gateway/WQAC baseline unit tests and the new 1.5.0 architecture invariants. They do not establish full functionality, full publishing compliance, AI provider availability, print readiness, mobile compatibility or publisher acceptance. The current WQAC is still a structural baseline. The new version deliberately blocks final publishing approval until full platform-specific QAC is implemented and certified.

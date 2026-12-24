@@ -1,0 +1,40 @@
+# Writheon 1.5.0 — Frequently Asked Questions
+
+## Can I use Writheon without internet?
+Manual writing, editing, project management, the manual cover canvas, cached standards and local storage work without an AI connection. For service-worker offline use, open the hosted HTTPS app online once so its shell can be cached. AI writing, Prompt-to-Publishing automation, AI artwork, online assets and cloud services need internet. The full offline test matrix has not yet been completed on real devices.
+
+## Does 1.5.0 contain the complete Writheon blueprint?
+No. It is an additive architecture foundation. The full layer-based Design Studio, complete publishing standards catalogue, certified print/ebook production, full QAC, independent tamper-resistant Sheriff, complete automated workflow and all live integrations remain unfinished or uncertified. See `FEATURE_STATUS_1.5.0.txt`.
+
+## Does the KDP registry contain every KDP rule?
+No. It contains a source-linked starter set for Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. KDP rules vary by product and configuration and can change. Open the official links and verify current rules before submission. The registry must be expanded and tested before Writheon can claim complete KDP compliance.
+
+## Is the current QAC a full publishing approval?
+No. It is the existing deterministic structural baseline. It does not fully check factual accuracy, originality, plagiarism, legal compliance, math/science correctness, accessibility, final PDF internals or every publisher-specific rule. A baseline pass is not KDP acceptance.
+
+## What does the Sheriff do in 1.5.0?
+The local Sheriff consistency audit compares available QAC evidence and selected workflow claims. It is not tamper-proof against a device owner or browser developer tools, and it is not a separate external audit service.
+
+## Can I design a cover offline?
+Yes. The new Manual Design Studio allows image import, orientation and pixel dimensions, image fit, background, title, subtitle, author text, local saving and PNG export. It is a basic front-cover canvas, not the complete layer-based editor.
+
+## Is the exported PNG ready for KDP paperback or hardcover printing?
+No. It is a front-cover image only. KDP print books require a complete cover PDF with the back, spine and front, sized using the exact current template and book specifications. 1.5.0 does not yet create or certify that full-wrap file.
+
+## Why does the completion gate not approve a project after a baseline pass?
+Because the current QAC baseline is not the full platform-specific publishing validator. The release intentionally does not treat a structural baseline as final publishing clearance.
+
+## Does Continue save and move to the next stage?
+The new System & Progress workflow checks the available stage conditions, saves the project, records an event and navigates to the next stage. Some qualitative stages require an explicit user confirmation. Full integration of every legacy department is still in progress.
+
+## Are my previous projects preserved?
+The upgrade retains the existing `writheon_foundation_v01` browser storage key and adds fields to the shared project record. Export a JSON backup before upgrading. Projects remain local to the browser/device unless a separate sync system is implemented.
+
+## What should I do before using this release?
+Keep the full release folder together, open `index.html` or host the complete folder on HTTPS, export a project backup, and read `USER_GUIDE_1.5.0.md`, `ARCHITECTURE_1.5.0.md` and `FEATURE_STATUS_1.5.0.txt`.
+
+## How do I create a Character Bible?
+Open **Character & Narrative**. Add a profile for each major character and fill the psychological, behavioural, relational and backstory fields. Save the narrative POV, narrator, tense, scene assignments and knowledge scope. Fiction workflow progression requires at least one saved character profile and narrative plan in this foundation build.
+
+## Does Writheon automatically verify character consistency?
+Not yet. The saved Character Bible and narrative controls are supplied to the manuscript-writing prompt, but full independent scene-by-scene character psychology and continuity validation remains a required future QAC capability.
