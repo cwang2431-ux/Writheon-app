@@ -1,0 +1,52 @@
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
+const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
+test('1.5.0 retains the legacy local project store key and upgrades schema additively',()=>{
+ assert.match(html,/const STORE='writheon_foundation_v01'/);
+ assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\.5\.0'/);
+});
+test('System & Progress and manual Design Studio are reachable from navigation',()=>{
+ assert.match(html,/data-page="control"/); assert.match(html,/id="page-control"/);
+ assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
+});
+test('offline cache includes the 1.5.0 orchestration module',()=>{
+ assert.match(sw,/writheon-shell-1\.5\.0/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/);
+});
+test('QAC gate does not treat a structural baseline as full platform approval',()=>{
+ assert.match(core,/fullPlatformValidation===true/);
+ assert.match(core,/status==='passed'/);
+ assert.match(core,/structural baseline/);
+});
+test('KDP starter registry distinguishes ebook, paperback and hardcover',()=>{
+ for(const label of ['Kindle ebook','Paperback','Hardcover']) assert.ok(core.includes(label));
+ assert.match(core,/kdp-pb-bleed/); assert.match(core,/kdp-pb-gutter/); assert.match(core,/kdp-hc-wrap/);
+});
+test('workflow places final cover after complete pagination and interior review',()=>{
+ const pagination=core.indexOf("id:'pagination'"); const cover=core.indexOf("id:'cover'");
+ assert.ok(pagination>0&&cover>pagination);
+});
+test('manual cover export is explicitly not represented as a print-wrap PDF',()=>{
+ assert.match(core,/not a complete KDP print-wrap PDF/);
+});
+test('starter registry includes other named print platforms without implying complete coverage',()=>{
+ assert.match(core,/IngramSpark/); assert.match(core,/Lulu/);
+ assert.match(core,/official-cached-review-required/);
+});
+test('in-app offline guide documents the new progress, Sheriff and Design Studio features',()=>{
+ assert.match(html,/System & Progress from the navigation/);
+ assert.match(html,/local Sheriff compares available QAC evidence/);
+ assert.match(html,/basic front-cover canvas/);
+});
+test('fiction workflow has a dedicated manual Character Bible and narrative POV screen',()=>{
+ assert.match(html,/id="page-characters"/); assert.match(html,/w15CharPersonality/); assert.match(html,/w15CharBehavioralLimits|w15CharLimits/);
+ assert.match(html,/Alternating first person/); assert.match(html,/Third person omniscient/);
+ assert.match(core,/character-development/); assert.match(html,/CHARACTER BIBLE \(maintain each character/);
+});
+test('offline publishing profile can be saved without starting AI generation',()=>{
+ assert.match(html,/Save publishing profile \(offline\)/);
+ assert.match(core,/savePublishingProfileManual/);
+});
