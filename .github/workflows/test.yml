@@ -1,0 +1,30 @@
+name: Writheon 1.5.0 Tests
+
+on:
+  push:
+    branches:
+      - writheon-1.5.0-upload
+  pull_request:
+    branches:
+      - writheon-1.5.0-upload
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Writheon Test Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run all tests
+        run: node --test tests/*.test.mjs
