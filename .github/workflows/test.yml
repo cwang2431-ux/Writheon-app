@@ -1,3 +1,4 @@
+
 name: Writheon 1.5.0 Tests
 
 on:
@@ -20,6 +21,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: refs/heads/writheon-1.5.0-upload
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
