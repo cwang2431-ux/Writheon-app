@@ -1,26 +1,114 @@
 WRITHEON 1.5.0 — RELEASE TEST REPORT
+
+
 Date: 2026-12-24
 
-PASSED
-- Inline application JavaScript syntax check passed (Node.js).
-- New 1.5.0 orchestration module syntax check passed (Node.js).
-- Service worker JavaScript syntax check passed.
-- Existing Cloudflare Groq Worker JavaScript syntax check passed.
-- Web app manifest JSON parse passed.
-- HTML static audit: 279 IDs found; no duplicate IDs.
-- Service-worker shell audit: all listed local app-shell files exist.
-- New architecture tests: 7 passed.
-- Existing unit tests: 10 passed.
-- Total automated Node tests: 21 passed, 0 failed.
-- ZIP integrity check to be run after packaging.
+Working branch: writheon-1.5.0-upload
+
+Latest verified GitHub Actions run: #4
+
+Run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/51716412596
+
+Commit tested: af12f10e2ac7447cf57cd9115437b0381dcbcb3b8dbf4a49b4987136aecef55f
+
+
+CURRENT AUTOMATED WORKFLOW RESULT — VERIFIED
+
+
+
+
+Workflow: Writheon 1.5.0 Tests.
+
+
+Command: node --test tests/*.test.mjs
+
+
+Result: 9 tests passed, 0 failed.
+
+
+GitHub Actions job and all displayed workflow steps completed successfully.
+
+
+Coverage includes project migration, navigation, offline cache, QAC approval boundaries, publishing product distinctions, cover workflow order, cover-export labeling, platform registry boundaries and offline documentation.
+
+
+
+
+IMPORTANT TEST-COUNT CORRECTION
+
+
+
+
+An earlier report stated that 21 automated Node tests passed.
+
+
+That figure is not supported by the latest workflow output.
+
+
+The latest verified workflow executed 9 tests, not 21.
+
+
+Earlier reported syntax checks, manifest parsing, HTML ID audit, service-worker shell audit and archive integrity checks have not been established by this latest workflow run.
+
+
+These checks must be rerun and separately evidenced before being treated as current release checks.
+
+
+Historical and separately performed checks must not be combined with the current 9-test workflow result.
+
+
+
 
 NOT COMPLETED / NOT CERTIFIED
-- Chromium headless smoke test was attempted but the browser process timed out during startup with D-Bus/zygote errors. No browser visual or interactive pass is claimed.
-- No real Android Chrome/mobile test, accessibility test or Mac High Sierra compatibility test.
-- No deployed Cloudflare Worker, live Groq/OpenAI API, live CORS or production security test.
-- No complete KDP/IngramSpark/Lulu standards catalogue or production file preflight.
-- No EPUBCheck, PDF/X validation, PDF full-wrap, print-shop or publisher upload/acceptance test.
-- No full end-to-end department handoff, full offline user journey or cross-device storage test.
+
+
+
+
+Chromium headless smoke test previously timed out during browser startup. No browser visual or interactive pass is claimed.
+
+
+No real Android Chrome/mobile acceptance test, accessibility test or Mac High Sierra compatibility test.
+
+
+No deployed Cloudflare Worker, live Groq/OpenAI API, live CORS or production security test.
+
+
+No complete current KDP/IngramSpark/Lulu standards catalogue or production file preflight.
+
+
+No EPUBCheck, PDF/X validation, certified paperback/hardcover full-wrap PDF, print-shop or publisher upload/acceptance test.
+
+
+No full end-to-end department handoff, complete offline user journey or cross-device storage test.
+
+
+ZIP integrity check remains to be run on the final packaged release artifact.
+
+
+
 
 INTERPRETATION
-The 17 passing tests cover static structure, source syntax, existing gateway/WQAC baseline unit tests and the new 1.5.0 architecture invariants. They do not establish full functionality, full publishing compliance, AI provider availability, print readiness, mobile compatibility or publisher acceptance. The current WQAC is still a structural baseline. The new version deliberately blocks final publishing approval until full platform-specific QAC is implemented and certified.
+
+
+The current automated workflow confirms that its 9 focused tests pass. This is evidence for the tested architecture invariants only. It does not establish full application functionality, full publishing compliance, AI provider availability, print readiness, mobile compatibility or publisher acceptance.
+
+
+The current WQAC/QAC implementation remains a structural baseline, not complete independent quality certification. Final publishing approval must remain blocked until the required platform-specific validators and production checks are implemented and pass.
+
+
+RELEASE STATUS
+
+
+
+
+Automated focused test suite: PASS (9/9).
+
+
+Overall Writheon 1.5.0 release certification: NOT COMPLETE.
+
+
+Main branch merge: NOT AUTHORIZED.
+
+
+
+
