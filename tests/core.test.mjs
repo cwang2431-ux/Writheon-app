@@ -1,0 +1,54 @@
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+
+const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const js = source.match(/<script[^>]*>([\s\S]*?)<\/script>/i)?.[1] || '';
+
+function getFunction(name, extra={}) {
+  const line = js.split('\n').find(x => x.startsWith(`function ${name}(`));
+  assert.ok(line, `function ${name} exists in app source`);
+  const context = vm.createContext({ ...extra, Date, Object, String, Number, Math, Array });
+  return vm.runInContext(`${line}; ${name}`, context);
+}
+
+test('WQAC baseline blocks a project with no planned chapters', () => {
+  const check = getFunction('buildWQACReport');
+  const result = check({ title:'Test', author:'Author', audience:'Readers', chapters:[], sections:{}, sources:[] });
+  assert.equal(result.status, 'blocked');
+  assert.ok(result.findings.some(x => x.code === 'NO_CHAPTERS'));
+});
+
+test('WQAC baseline flags missing audience as a major review item', () => {
+  const check = getFunction('buildWQACReport');
+  const result = check({ title:'Test', author:'Author', audience:'', chapters:[{title:'Chapter 1',body:'A completed draft.'}], sections:{}, sources:[] });
+  assert.equal(result.status, 'needs-review');
+  assert.ok(result.findings.some(x => x.code === 'AUDIENCE'));
+});
+
+test('WQAC baseline only reports baseline-passed when no major/critical structural finding remains', () => {
+  const check = getFunction('buildWQACReport');
+  const result = check({ title:'Test', author:'Author', audience:'Readers', chapters:[{title:'Chapter 1',body:'Completed chapter text.'}], sections:{copyright:{body:'Copyright details supplied by author.'}}, sources:[] });
+  assert.equal(result.status, 'baseline-passed');
+  assert.ok(result.findings.every(x => x.severity === 'informational'));
+});
+
+test('secure AI routing maps Groq paths to the configured Worker and strips the provider secret', () => {
+  const state = { ai:{ key:'must-not-be-sent', model:'test-model' }, integrations:{ aiMode:'worker', gatewayUrl:'https://worker.example', gatewayToken:'personal-token' } };
+  const route = getFunction('aiEndpoint', { db:state });
+  const options = getFunction('aiRequestOptions', { db:state, Headers });
+  assert.equal(route('https://api.groq.com/openai/v1/chat/completions'), 'https://worker.example/api/groq/openai/v1/chat/completions');
+  const prepared = options({ headers:{ Authorization:'Bearer must-not-be-sent', 'Content-Type':'application/json' } });
+  const h = new Headers(prepared.headers);
+  assert.equal(h.has('Authorization'), false);
+  assert.equal(h.get('X-Writheon-Token'), 'personal-token');
+});
+
+test('direct AI mode retains the direct provider Authorization header', () => {
+  const state = { ai:{ key:'direct-test-key' }, integrations:{ aiMode:'direct' } };
+  const options = getFunction('aiRequestOptions', { db:state, Headers });
+  const prepared = options({ headers:{ Authorization:'Bearer direct-test-key' } });
+  assert.equal(new Headers(prepared.headers).get('Authorization'), 'Bearer direct-test-key');
+});
