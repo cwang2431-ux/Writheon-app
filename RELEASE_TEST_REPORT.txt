@@ -1,114 +1,207 @@
 WRITHEON 1.5.0 — RELEASE TEST REPORT
 
 
-Date: 2026-12-24
-
+Report date: 2026-12-24
+Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
-Latest verified GitHub Actions run: #4
 
-Run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/51716412596
-
-Commit tested: af12f10e2ac7447cf57cd9115437b0381dcbcb3b8dbf4a49b4987136aecef55f
+LATEST VERIFIED AUTOMATED TEST RESULT
 
 
-CURRENT AUTOMATED WORKFLOW RESULT — VERIFIED
+GitHub Actions workflow: Writheon 1.5.0 Tests
+Latest verified run: Run #5
+Run URL: https://github.com/cwang2431-ux/Writheon-app/actions/runs/51717798078
 
 
+Commit tested:
+e42839126458266df3af9bd12da497e5e5d0470ac6f84e061a41285903f9e16a
 
 
-Workflow: Writheon 1.5.0 Tests.
+Result:
+21 tests passed
+0 tests failed
 
 
-Command: node --test tests/*.test.mjs
+The GitHub Actions job completed successfully. Its test output explicitly reported:
 
 
-Result: 9 tests passed, 0 failed.
+1..21
 
 
-GitHub Actions job and all displayed workflow steps completed successfully.
+tests 21
 
 
-Coverage includes project migration, navigation, offline cache, QAC approval boundaries, publishing product distinctions, cover workflow order, cover-export labeling, platform registry boundaries and offline documentation.
+pass 21
 
 
+fail 0
 
 
-IMPORTANT TEST-COUNT CORRECTION
+AUTOMATED TEST COVERAGE VERIFIED IN RUN #5
 
 
-
-
-An earlier report stated that 21 automated Node tests passed.
-
-
-That figure is not supported by the latest workflow output.
-
-
-The latest verified workflow executed 9 tests, not 21.
-
-
-Earlier reported syntax checks, manifest parsing, HTML ID audit, service-worker shell audit and archive integrity checks have not been established by this latest workflow run.
-
-
-These checks must be rerun and separately evidenced before being treated as current release checks.
-
-
-Historical and separately performed checks must not be combined with the current 9-test workflow result.
+The 21 passing tests covered:
 
 
 
 
-NOT COMPLETED / NOT CERTIFIED
+Preservation of the legacy local project storage key and additive schema upgrade.
+
+
+Navigation access to System & Progress and the manual Design Studio.
+
+
+Inclusion of the 1.5.0 orchestration module in the offline cache.
+
+
+Quality-control gating that does not misrepresent the structural baseline as full platform approval.
+
+
+KDP starter rules distinguishing ebook, paperback and hardcover.
+
+
+Final-cover workflow ordering after pagination and interior review.
+
+
+Clear distinction between manual cover PNG export and a print-wrap PDF.
+
+
+Inclusion of selected additional print-platform starter profiles without claiming complete platform coverage.
+
+
+Offline guide documentation for the new progress, Sheriff and Design Studio features.
+
+
+A dedicated manual Character Bible and narrative point-of-view screen for fiction.
+
+
+Saving an offline publishing profile without starting AI generation.
+
+
+WQAC structural baseline detection of a project with no planned chapters.
+
+
+WQAC identification of missing audience information as a major review item.
+
+
+WQAC baseline-pass reporting only when no major or critical structural finding remains.
+
+
+Secure AI routing of Groq requests through the configured Worker without exposing the provider secret.
+
+
+Retention of the direct provider Authorization header in direct AI mode.
+
+
+Rejection of origins outside the configured allowlist.
+
+
+Rejection of missing or incorrect personal gateway tokens.
+
+
+Forwarding of permitted model-list requests using the server-side Groq key.
+
+
+Chat-payload validation and rejection of streaming requests.
+
+
+Rejection of routes outside the explicit gateway allowlist.
 
 
 
 
-Chromium headless smoke test previously timed out during browser startup. No browser visual or interactive pass is claimed.
+HISTORICAL TEST-COUNT CLARIFICATION
 
 
-No real Android Chrome/mobile acceptance test, accessibility test or Mac High Sierra compatibility test.
+Run #4 reported 9 passing tests and 0 failures.
 
 
-No deployed Cloudflare Worker, live Groq/OpenAI API, live CORS or production security test.
+Run #5 subsequently reported 21 passing tests and 0 failures.
 
 
-No complete current KDP/IngramSpark/Lulu standards catalogue or production file preflight.
+The 21-test result in this report is based on the actual Run #5 output, not an assumed or carried-forward test count. The two results refer to different workflow runs and must not be confused.
 
 
-No EPUBCheck, PDF/X validation, certified paperback/hardcover full-wrap PDF, print-shop or publisher upload/acceptance test.
+WHAT THIS RESULT DOES NOT CERTIFY
 
 
-No full end-to-end department handoff, complete offline user journey or cross-device storage test.
+A successful automated test run does not establish that the entire Writheon application is complete, production-ready or compliant with every publishing requirement.
 
 
-ZIP integrity check remains to be run on the final packaged release artifact.
+The following work remains unverified, incomplete or not certified:
 
 
 
 
-INTERPRETATION
+Real-device testing on Android and other mobile devices.
 
 
-The current automated workflow confirms that its 9 focused tests pass. This is evidence for the tested architecture invariants only. It does not establish full application functionality, full publishing compliance, AI provider availability, print readiness, mobile compatibility or publisher acceptance.
+Browser compatibility, accessibility and testing on the user's Mac environment.
 
 
-The current WQAC/QAC implementation remains a structural baseline, not complete independent quality certification. Final publishing approval must remain blocked until the required platform-specific validators and production checks are implemented and pass.
+Live Cloudflare Worker deployment, live Groq/OpenAI connections, production CORS behaviour and real-world gateway security.
+
+
+Complete publisher standards coverage for every product, format and platform.
+
+
+Independent verification that cached publishing rules are current against official platform specifications.
+
+
+Complete EPUB, DOCX and print-PDF production quality.
+
+
+Full paperback and hardcover wrap-PDF production, spine calculations and print-PDF preflight.
+
+
+EPUBCheck, PDF/X and other applicable production validation.
+
+
+Acceptance testing by KDP, other publishing platforms or local print shops.
+
+
+Complete end-to-end Prompt-to-Publishing workflow testing.
+
+
+Full offline operation, recovery, backup and cross-device behaviour testing.
+
+
+ZIP/archive integrity verification as a separate release check.
+
+
+Full semantic, factual, originality, legal, mathematical, scientific and accessibility quality assurance.
+
+
+Complete multi-provider orchestration, provider failover, usage monitoring and persistent cloud task handling.
+
+
+
+
+QUALITY-CONTROL STATUS
+
+
+The current WQAC/QAC checks must be treated as a structural baseline, not as complete independent quality certification.
+
+
+A passing structural check does not prove factual accuracy, originality, legal compliance, publishing-platform acceptance or print-production readiness.
+
+
+The Sheriff consistency audit and other implemented checks must not be represented as substitutes for the complete independent Quality Control system required by the Writheon architecture.
 
 
 RELEASE STATUS
 
 
+Automated test result: 21/21 passed.
+Automated test failures: 0.
+Full release certification: NOT COMPLETE.
+Production readiness: NOT CERTIFIED.
+Merge into main: NOT AUTHORIZED.
 
 
-Automated focused test suite: PASS (9/9).
+The working branch remains writheon-1.5.0-upload.
 
 
-Overall Writheon 1.5.0 release certification: NOT COMPLETE.
-
-
-Main branch merge: NOT AUTHORIZED.
-
-
-
+Further validation must be completed and its evidence reviewed before Writheon 1.5.0 can be considered for release. No successful automated test run alone authorizes a release or merge into main.
 
