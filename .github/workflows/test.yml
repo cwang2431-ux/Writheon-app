@@ -5,9 +5,6 @@ on:
   push:
     branches:
       - writheon-1.5.0-upload
-  pull_request:
-    branches:
-      - writheon-1.5.0-upload
   workflow_dispatch:
 
 permissions:
@@ -19,11 +16,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: refs/heads/writheon-1.5.0-upload
-          fetch-depth: 0
+      - name: Download repository source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$REPOSITORY/tarball/$COMMIT_SHA" \
+            -o "$RUNNER_TEMP/writheon-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/writheon-source.tar.gz" \
+            --strip-components=1 -C "$GITHUB_WORKSPACE"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
