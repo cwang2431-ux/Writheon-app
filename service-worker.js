@@ -1,25 +1,95 @@
 const CACHE_NAME = 'writheon-shell-1.5.0';
+const CACHE_PREFIX = 'writheon-shell-';
+
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest', './writheon-core-1.5.0.js',
-  './writheon-logo.svg', './writheon-symbol.svg', './writheon-temporary-emblem.svg', './writheon-temporary-lockup.svg',
-  './writheon-icon-192.png', './writheon-icon-512.png',
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './writheon-core-1.5.0.js',
+  './writheon-logo.svg',
+  './writheon-symbol.svg',
+  './writheon-temporary-emblem.svg',
+  './writheon-temporary-lockup.svg',
+  './writheon-icon-192.png',
+  './writheon-icon-512.png',
   './writheon-icon-maskable-512.png'
 ];
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys
+          .filter(key =>
+            key.startsWith(CACHE_PREFIX) &&
+            key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', event => {
   const request = event.request;
+
   if (request.method !== 'GET') return;
+
   const url = new URL(request.url);
+
   if (url.origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response && response.ok && (request.destination === 'document' || request.destination === 'script' || request.destination === 'style' || request.destination === 'image' || url.pathname.endsWith('.webmanifest'))) {
-      const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-    }
-    return response;
-  }).catch(() => caches.match('./index.html'))));
+
+  const isNavigation = request.mode === 'navigate';
+
+  const isCacheable =
+    isNavigation ||
+    request.destination === 'document' ||
+    request.destination === 'script' ||
+    request.destination === 'style' ||
+    request.destination === 'image' ||
+    url.pathname.endsWith('.webmanifest');
+
+  if (!isCacheable) return;
+
+  event.respondWith(
+    caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(request);
+
+      if (cached) return cached;
+
+      try {
+        const response = await fetch(request);
+
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
+        }
+
+        return response;
+      } catch (error) {
+        if (isNavigation) {
+          const fallback = await cache.match('./index.html');
+
+          if (fallback) return fallback;
+        }
+
+        return new Response(
+          'This resource is unavailable while Writheon is offline.',
+          {
+            status: 503,
+            headers: {
+              'Content-Type': 'text/plain; charset=utf-8'
+            }
+          }
+        );
+      }
+    })
+  );
 });
