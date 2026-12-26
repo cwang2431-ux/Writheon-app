@@ -118,6 +118,35 @@ departmentHandlers['workflow-engine']=function(event,pj){
  return {status:'completed',message:issues.length?'Workflow reconciled; one or more completed stages require review.':'Workflow evaluated; next required action is recorded.',details:{nextStage:core.workflow15.current,invalidatedStages:issues.length,blockedStages:ready.filter(item=>item.status==='blocked').length,needsUserConfirmation:ready.filter(item=>item.status==='needs-user-confirmation').length,allStagesMarkedComplete:!next}};
 };
 departmentHandlers['project-memory']=function(event,pj){let core=ensure(pj)?.core;if(!core)return {status:'blocked',message:'Project memory is unavailable.'};core.metadata.departmentInbox=Array.isArray(core.metadata.departmentInbox)?core.metadata.departmentInbox:[];if(!core.metadata.departmentInbox.some(item=>item.eventId===event.id&&item.consumer==='project-memory'))core.metadata.departmentInbox.unshift({eventId:event.id,sequence:event.sequence,type:event.type,source:event.source,message:event.message,details:event.details||{},receivedAt:now(),consumer:'project-memory'});core.metadata.departmentInbox=core.metadata.departmentInbox.slice(0,300);return {status:'completed',message:'Event stored in shared project memory.',details:{inboxEntries:core.metadata.departmentInbox.length}};};
+departmentHandlers['publishing-standards']=function(event,pj){
+ let core=ensure(pj)?.core;
+ if(!core)return {status:'blocked',message:'Publishing standards registry is unavailable.'};
+ let profile=pj.publishingProfile||{},destination=String(profile.destination||''),format=String(profile.selectedOutputFormat||'');
+ if(!destination||!format||destination==='undecided')return {status:'blocked',message:'Select a publishing destination and product format before standards review.',details:{requiresUserInput:true,destination,format}};
+ let platform='',products=[];
+ if(destination==='amazon-kdp'){
+  platform='Amazon KDP';
+  if(/Kindle ebook|ebook/i.test(format))products.push('Kindle ebook');
+  if(/paperback/i.test(format))products.push('Paperback');
+  if(/hardcover/i.test(format))products.push('Hardcover');
+ }else if(destination==='other-platform'){
+  let requested=String(profile.platformName||'').trim().toLowerCase();
+  platform=RULES.map(rule=>rule.platform).find(name=>name.toLowerCase()===requested)||'';
+  if(platform==='IngramSpark'||platform==='Lulu')products.push('Print books');
+  if(platform==='Lulu'&&/retail|distribution/i.test(format))products.push('Retail distribution');
+ }else if(destination==='local-print'){
+  return {status:'blocked',message:'No verified local-printer profile is configured. Add a supported printer standards profile before review.',details:{requiresUserInput:true,destination,format,coverage:'not-configured'}};
+ }
+ products=[...new Set(products)];
+ if(!platform||!products.length)return {status:'blocked',message:'The selected destination or product format has no matching cached standards profile.',details:{destination,platformName:profile.platformName||null,format,coverage:'not-found'}};
+ let applicable=RULES.filter(rule=>rule.platform===platform&&products.some(product=>rule.product===product||(rule.product==='Print'&&['Paperback','Hardcover'].includes(product))));
+ if(!applicable.length)return {status:'blocked',message:'The standards registry contains no rules for this platform/product combination.',details:{platform,products,coverage:'no-matching-rules'}};
+ let checkedAt=now(),staleDays=90;
+ let rules=applicable.map(rule=>({id:rule.id,platform:rule.platform,product:rule.product,area:rule.area,requirement:rule.requirement,source:rule.source,registryStatus:rule.status,verified:rule.verified,stale:!rule.verified||((Date.now()-Date.parse(rule.verified+'T00:00:00Z'))>staleDays*86400000),reviewRequired:rule.status==='official-cached-review-required'}));
+ let report={status:'review-required',checkedAt,sourceEventId:event.id,registryVersion:core.registry.standards?.version||null,destination,platform,selectedOutputFormat:format,products,rules,ruleCount:rules.length,staleRuleCount:rules.filter(rule=>rule.stale).length,additionalReviewCount:rules.filter(rule=>rule.reviewRequired).length,scope:'Cached reference checklist only. No file inspection, live publisher-rule verification, technical preflight or publication certification was performed.',decision:'No compliance pass or publisher approval is implied.'};
+ core.registry.publishingStandardsReview=report;
+ return {status:'completed',message:'Publishing standards checklist prepared. Review each requirement and verify current publisher guidance; this is not a compliance certification.',details:{platform,products,ruleCount:rules.length,staleRuleCount:report.staleRuleCount,additionalReviewCount:report.additionalReviewCount,reviewStatus:report.status,sourceEventId:event.id}};
+};
 departmentHandlers['quality-control']=function(event,pj){
  if(typeof buildWQACReport!=='function')return {status:'blocked',message:'Structural QAC engine is unavailable in this application session.',details:{requiresImplementation:true}};
  let report=buildWQACReport(pj);
