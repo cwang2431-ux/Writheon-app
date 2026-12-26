@@ -161,9 +161,9 @@ test('department handoffs create an independent delivery for every routed consum
 });
 
 test('department queue supports expiring worker leases and ownership-safe heartbeats',()=>{
- assert.match(core,/window\.w15HeartbeatDepartmentEvent=function\(eventId,workerId\)/);
+ assert.match(core,/window\.w15HeartbeatDepartmentEvent=function\(eventId,consumer,workerId\)/);
  assert.match(core,/leaseUntil=new Date\(Date\.now\(\)\+5\*60\*1000\)/);
- assert.match(core,/e\.status==='running'&&e\.leaseUntil&&Date\.parse\(e\.leaseUntil\)<=Date\.now\(\)/);
+ assert.match(core,/d\.status==='running'&&d\.leaseUntil&&Date\.parse\(d\.leaseUntil\)<=Date\.now\(\)/);
 });
 
 test('department handoffs create an independent delivery for every routed consumer',()=>{
