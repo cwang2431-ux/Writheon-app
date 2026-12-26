@@ -177,7 +177,8 @@
   root.WritheonExport = {
     docx(project,filename){const blob=docx(project);if(filename)download(blob,filename);return blob;},
     epub(project,filename){const blob=epub(project);if(filename)download(blob,filename);return blob;},
-    _zipStore:zipStore,\n    verifyPackage,
+    _zipStore:zipStore,
+    verifyPackage,
     _partsFor:partsFor
   };
 })(typeof globalThis!=='undefined'?globalThis:window);
