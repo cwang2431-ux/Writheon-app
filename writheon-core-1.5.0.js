@@ -81,6 +81,29 @@ window.w15EmitDepartmentEvent=function(type,source,message,details={}){let pj=p(
 window.w15GetDepartmentEvents=function(limit=50){let pj=p();if(!pj)return [];ensure(pj);return pj.core.departmentNetwork.events.slice(0,Math.max(1,Math.min(500,Number(limit)||50)));};
 const departmentHandlers=Object.create(null);
 departmentHandlers['project-memory']=function(event,pj){let core=ensure(pj)?.core;if(!core)return {status:'blocked',message:'Project memory is unavailable.'};core.metadata.departmentInbox=Array.isArray(core.metadata.departmentInbox)?core.metadata.departmentInbox:[];if(!core.metadata.departmentInbox.some(item=>item.eventId===event.id&&item.consumer==='project-memory'))core.metadata.departmentInbox.unshift({eventId:event.id,sequence:event.sequence,type:event.type,source:event.source,message:event.message,details:event.details||{},receivedAt:now(),consumer:'project-memory'});core.metadata.departmentInbox=core.metadata.departmentInbox.slice(0,300);return {status:'completed',message:'Event stored in shared project memory.',details:{inboxEntries:core.metadata.departmentInbox.length}};};
+departmentHandlers['quality-control']=function(event,pj){
+ if(typeof buildWQACReport!=='function')return {status:'blocked',message:'Structural QAC engine is unavailable in this application session.',details:{requiresImplementation:true}};
+ let report=buildWQACReport(pj);
+ report.projectFingerprint=typeof wqacFingerprint==='function'?wqacFingerprint(pj):null;
+ report.stale=false;
+ pj.core.quality=pj.core.quality||{};
+ pj.core.quality.lastRun=report;
+ pj.core.quality.releaseStatus=report.status;
+ pj.core.auditMeta=pj.core.auditMeta||{};
+ pj.core.auditMeta.qacLastRun={status:report.status,checkedAt:report.checkedAt,checks:report.checks,findings:report.findings?.length||0,sourceEventId:event.id};
+ return {status:'completed',message:'Structural quality inspection executed; review the findings before approving the book.',details:{reportStatus:report.status,checks:report.checks,findings:report.findings?.length||0,sourceEventId:event.id}};
+};
+departmentHandlers['sheriff']=function(event,pj){
+ let q=pj.core.quality?.lastRun,issues=[];
+ if(!q)issues.push('No QAC evidence exists.');
+ if(q&&q.status!=='passed')issues.push('Available QAC result has findings or is not passed; specialist and publisher checks remain outside this local audit.');
+ if(q&&q.status==='passed'&&(q.findings||[]).some(f=>f.severity==='critical'||f.severity==='major'))issues.push('QAC reports passed despite critical or major findings.');
+ let required=['brief','plan','manuscript','frontback','editing','interior','pagination','cover','quality'];
+ for(let id of required){let stage=activeStages(pj).find(x=>x.id===id);if(stage&&stage.status==='completed'){let check=stageCheck(pj,stage);if(check.ok===false)issues.push('Stage '+id+' is marked complete although its current evidence fails: '+check.msg);}}
+ let result={status:issues.length?'intervention-required':'audit-clear',at:now(),issues,checkedQacAt:q?.checkedAt||null,sourceEventId:event.id,scope:'Local independent consistency audit; not tamper-proof and not an external auditor.'};
+ pj.core.auditMeta=pj.core.auditMeta||{};pj.core.auditMeta.sheriffLastRun=result;
+ return {status:'completed',message:'Independent local consistency audit executed; inspect the audit outcome.',details:result};
+};
 window.w15RegisterDepartmentHandler=function(consumer,handler){consumer=String(consumer||'').trim();if(!consumer||typeof handler!=='function')return {ok:false,reason:'invalid-handler'};departmentHandlers[consumer]=handler;return {ok:true,consumer};};
 window.w15HasDepartmentHandler=function(consumer){return typeof departmentHandlers[String(consumer||'').trim()]==='function';};
 window.w15ClaimDepartmentEvent=function(consumer,workerId,eventId){
