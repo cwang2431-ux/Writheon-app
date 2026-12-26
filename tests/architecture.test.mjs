@@ -137,7 +137,7 @@ test('ordinary saves preserve the last explicit WQAC report and mark it stale af
 });
 
 test('department event ledger supports consumer-scoped claims, acknowledgements, failures and explicit retries',()=>{
- for(const fragment of ['window.w15ClaimDepartmentEvent=function(consumer,workerId)','window.w15ResolveDepartmentEvent=function(eventId,workerId,outcome,message,details={})','event.claimedBy!==String(workerId||\'\')','window.w15RetryDepartmentEvent=function(eventId)','event.status===\'queued\'','status:\'queued\',attempts:0']) assert.ok(core.includes(fragment), 'missing queue lifecycle fragment: '+fragment);
+ for(const fragment of ['window.w15ClaimDepartmentEvent=function(consumer,workerId)','window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,message,details={})','event.claimedBy!==String(workerId||\'\')','window.w15RetryDepartmentEvent=function(eventId,consumer)','event.status===\'queued\'','status:\'queued\',attempts:0']) assert.ok(core.includes(fragment), 'missing queue lifecycle fragment: '+fragment);
  assert.ok(core.includes("['completed','blocked','failed'].includes(outcome)"));
 });
 
@@ -152,4 +152,10 @@ test('department queue supports expiring worker leases and ownership-safe heartb
  assert.match(core,/window\.w15HeartbeatDepartmentEvent=function\(eventId,workerId\)/);
  assert.match(core,/leaseUntil=new Date\(Date\.now\(\)\+5\*60\*1000\)/);
  assert.match(core,/e\.status==='running'&&e\.leaseUntil&&Date\.parse\(e\.leaseUntil\)<=Date\.now\(\)/);
+});
+
+test('department handoffs create an independent delivery for every routed consumer',()=>{
+ assert.match(core,/deliveries:consumers\.map\(consumer=>\(\{consumer,status:'queued'/);
+ assert.match(core,/syncDepartmentEventStatus\(event\)/);
+ assert.match(core,/event\.deliveries\?\.find\(d=>d\.consumer===String\(consumer\|\|'\'\)\)/);
 });
