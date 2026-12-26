@@ -55,6 +55,17 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
     assert.match(workerSource,/writheon-shell-1.6.1/,'service-worker cache version is bumped for the new update experience');
+    await page.evaluate(() => showPage('designStudio'));
+    await page.waitForFunction(() => document.querySelectorAll('#w15LayerList button').length === 3);
+    await page.evaluate(() => w15AddTextLayer());
+    assert.equal(await page.locator('#w15LayerList button').count(),4,'Design Studio adds a custom editable text layer');
+    await page.locator('#w15LayerText').fill('Custom subtitle layer');
+    await page.evaluate(() => w15SaveDesign());
+    const layeredDesign = await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('writheon_foundation_v01'));
+      return state.projects.find(p => p.id === state.active)?.core?.designStudio?.layers || [];
+    });
+    assert.ok(layeredDesign.some(layer => layer.text === 'Custom subtitle layer'),'custom layer text is saved in the project');
     await page.evaluate(() => showPage('dashboard'));
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
