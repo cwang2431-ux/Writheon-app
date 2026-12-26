@@ -137,7 +137,7 @@ test('ordinary saves preserve the last explicit WQAC report and mark it stale af
 });
 
 test('department event ledger supports independent consumer claims, acknowledgements, failures and retries',()=>{
- for(const fragment of ["window.w15ClaimDepartmentEvent=function(consumer,workerId)","window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,message,details={})","delivery.claimedBy!==String(workerId||'')","window.w15RetryDepartmentEvent=function(eventId,consumer)","deliveries:consumers.map(consumer=>({consumer,status:'queued'","syncDepartmentEventStatus(event)"]) assert.ok(core.includes(fragment), 'missing queue lifecycle fragment: '+fragment);
+ for(const fragment of ["window.w15ClaimDepartmentEvent=function(consumer,workerId,eventId)","window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,message,details={})","delivery.claimedBy!==String(workerId||'')","window.w15RetryDepartmentEvent=function(eventId,consumer)","deliveries:consumers.map(consumer=>({consumer,status:'queued'","syncDepartmentEventStatus(event)"]) assert.ok(core.includes(fragment), 'missing queue lifecycle fragment: '+fragment);
  assert.ok(core.includes("['completed','blocked','failed'].includes(outcome)"));
 });
 
