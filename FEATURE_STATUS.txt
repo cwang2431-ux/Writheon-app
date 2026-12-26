@@ -63,3 +63,10 @@ Character Development and Narrative Architecture — completion-branch addition
 - Character Development checks profile-field completeness, missing core fields and duplicate profile names; Narrative Architecture checks required control fields and chapter assignment references.
 - Fiction stage completion now requires current reports whose fingerprints match the saved Character Bible, narrative controls and chapter titles, with no blocking structural findings.
 - Character deletion and profile/narrative saves route new review tasks. System & Progress displays both report states. These are deterministic structure checks with explicit human-review limitations, not psychological, semantic or prose-continuity certification.
+
+
+Book Sections department — completion-branch addition
+- Registered Book Sections handler reports recommended front/back section coverage, saved section word count, empty recommended sections, briefs without drafts and unresolved author placeholders.
+- Section saves and clears now publish department events and invalidate the front/back stage plus downstream editing, interior, pagination, quality and export reviews.
+- The front/back stage requires a current Book Sections fingerprint, zero blocking placeholders and explicit author confirmation. Any subsequent section change revokes that confirmation.
+- The review is structural only; it does not verify copyright ownership, legal wording, ISBNs, factual claims, citations, permissions, pagination or publisher compliance.
