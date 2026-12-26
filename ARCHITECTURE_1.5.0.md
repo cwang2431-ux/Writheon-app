@@ -195,3 +195,10 @@ The full-manuscript editor snapshots chapter content, front/back sections, title
 The `character-development` handler evaluates required Character Bible field coverage, missing core profile fields and duplicate profile names. The `narrative-architecture` handler checks presence of POV, tense, narrator assignment and narrator knowledge scope; it also requires explicit scene assignments for alternating/hybrid POV and flags chapter references outside the saved plan. Both handlers save `review-required` reports and human checklists. Their completed queue deliveries mean only that structural reports were generated.
 
 The fiction Character stage gate now requires both reports to match current fingerprints of the Character Bible and narrative controls/chapter titles, and requires zero blocking structural findings. Character save/delete and narrative-plan save events route to the relevant handlers. The next-department router points the Character stage to the registered handler, and System & Progress shows both reports. These checks do not assess psychological realism, diagnose people, read prose for accidental POV/tense shifts, establish semantic continuity or verify chronology; human review remains necessary.
+
+
+## Book Sections department — completion-branch addition
+
+The registered `book-sections` handler fingerprints project identity and normalized saved section briefs, facts and bodies. It evaluates recommended front/back matter coverage, counts saved words, flags recommended sections without content and briefs without drafts, and blocks unresolved `[AUTHOR TO COMPLETE]`, TODO, TBD, TK and INSERT placeholders. It saves a `review-required` report with an author checklist and explicit scope limitations.
+
+Book section saves and clears publish department events and mark the `frontback` dependency. This invalidates the front/back attestation and downstream editing, interior, pagination, QAC and export stages. The front/back stage requires a fresh report matching the current fingerprint, zero blocking placeholders and explicit author confirmation. This is not legal, factual, ISBN, citation, permissions or publisher-rule certification.
