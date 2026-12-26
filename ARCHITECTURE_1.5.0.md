@@ -159,3 +159,8 @@ The Workflow Engine now has a registered local handler that evaluates active wor
 ## Queue lease authority — correction
 
 Heartbeat and acknowledgement operations now reject a worker whose lease has expired, even if no replacement worker has reclaimed the delivery yet. Expired leases can be recovered by a new claim; after recovery, the former worker also fails the worker-identity check. This prevents a delayed worker from extending or acknowledging work after its authority has elapsed. Browser tests exercise targeted claims, expired heartbeat/acknowledgement rejection, recovery and stale-worker rejection.
+
+
+## Publishing Standards handler — completion-branch addition
+
+The Publishing Standards department now has a local execution handler. It resolves the saved publishing destination and selected output format against the cached source-linked rule registry, stores a project-level checklist with the matching platform/product rules, and flags stale entries or rules requiring additional review. It blocks an undecided destination, a missing format, an unconfigured local printer, or a platform/product combination with no registry coverage. The report explicitly records that no file inspection, live publisher-rule verification, technical preflight or certification occurred. A completed queue delivery means only that the checklist was generated. This handler is browser-local and manually invoked.
