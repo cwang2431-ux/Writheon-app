@@ -131,6 +131,30 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     });
     const unsupportedStandardsResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'publishing-standards','standards-smoke-worker'),unsupportedStandardsTask.id);
     assert.equal(unsupportedStandardsResult.status,'blocked','standards handler blocks an undecided destination rather than guessing');
+    const unsupportedExport = await page.evaluate(async () => await w15RequestExport('pdf'));
+    assert.equal(unsupportedExport.status,'blocked','export handler refuses formats it cannot generate');
+    await page.evaluate(() => { project().title='Export Test Book';project().author='Test Author';project().chapters=[{title:'Chapter One',body:'This is a complete sample chapter for export verification.'}]; });
+    const [docxDownload,docxResult] = await Promise.all([
+      page.waitForEvent('download'),
+      page.evaluate(async () => await w15RequestExport('docx'))
+    ]);
+    assert.equal(docxResult.status,'completed','DOCX export handler completes after package verification');
+    assert.match(docxDownload.suggestedFilename(),/Export-Test-Book\.docx/,'DOCX download uses a safe project filename');
+    const docxEvidence = await page.evaluate(() => project().core.integrity.lastExport);
+    assert.equal(docxEvidence.format,'docx','DOCX export format is recorded');
+    assert.equal(docxEvidence.packageVerified,true,'DOCX ZIP signature is verified before the download request');
+    assert.equal(docxEvidence.status,'download-requested','export record distinguishes a browser request from a confirmed save');
+    assert.equal(docxEvidence.downloadStatus,'requested-not-confirmed','Writheon does not falsely claim that the file was saved');
+    const [epubDownload,epubResult] = await Promise.all([
+      page.waitForEvent('download'),
+      page.evaluate(async () => await w15RequestExport('epub'))
+    ]);
+    assert.equal(epubResult.status,'completed','EPUB export handler completes after package verification');
+    assert.match(epubDownload.suggestedFilename(),/Export-Test-Book\.epub/,'EPUB download uses a safe project filename');
+    const epubEvidence = await page.evaluate(() => project().core.integrity.lastExport);
+    assert.equal(epubEvidence.format,'epub','latest EPUB export replaces the previous export evidence');
+    assert.equal(epubEvidence.packageVerified,true,'EPUB ZIP signature is verified before the download request');
+
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',id),qacTask.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),qacTask.id);
