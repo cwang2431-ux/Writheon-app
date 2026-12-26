@@ -184,4 +184,8 @@ assert.match(core,/departmentHandlers\['quality-control'\]/);
 assert.match(core,/departmentHandlers\['sheriff'\]/);
 assert.match(core,/departmentHandlers\['workflow-engine'\]/);
 assert.match(core,/workflow15\.lastEvaluation/);
+assert.match(core,/departmentHandlers\['dependency-manager'\]/);
+assert.match(core,/const DEPENDENCY_GRAPH=/);
+assert.match(core,/window\.w15GetDependencyLedger/);
+
 
