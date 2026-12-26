@@ -147,3 +147,9 @@ test('System & Progress exposes an honest department task queue with explicit re
  assert.match(core,/Task returned to queue\. A department worker must still claim and execute it\./);
  assert.match(core,/counts\.queued/);
 });
+
+test('department queue supports expiring worker leases and ownership-safe heartbeats',()=>{
+ assert.match(core,/window\.w15HeartbeatDepartmentEvent=function\(eventId,workerId\)/);
+ assert.match(core,/leaseUntil=new Date\(Date\.now\(\)\+5\*60\*1000\)/);
+ assert.match(core,/e\.status==='running'&&e\.leaseUntil&&Date\.parse\(e\.leaseUntil\)<=Date\.now\(\)/);
+});
