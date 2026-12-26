@@ -70,7 +70,7 @@ window.w15ClaimDepartmentEvent=function(consumer,workerId){
  consumer=String(consumer||'').trim();workerId=String(workerId||'').trim();
  if(!consumer||!workerId)return null;
  let events=pj.core.departmentNetwork.events;
- let event=events.find(e=>Array.isArray(e.consumers)&&e.consumers.includes(consumer)&&(e.status==='queued'||(e.status==='failed'&&e.retryable===true)));
+ let event=events.find(e=>Array.isArray(e.consumers)&&e.consumers.includes(consumer)&&e.status==='queued');
  if(!event)return null;
  event.status='running';event.claimedBy=workerId;event.claimedAt=now();event.attempts=(event.attempts||0)+1;event.updatedAt=now();
  persist15();render();return JSON.parse(JSON.stringify(event));
