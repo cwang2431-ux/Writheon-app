@@ -30,3 +30,10 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 
 - Corrected fiction/nonfiction classification in outline planning, front/back matter recommendations and workflow stages; added regression coverage for both book types.
 - Corrected nested workflow-stage access during new project creation and manual stage confirmation.
+
+
+### Editing and Continuity department (completion branch)
+- Added a registered local handler that produces revision-fingerprinted structural editing evidence and an eight-point human continuity checklist.
+- Added a freshness gate and reset of prior editing attestation when manuscript or narrative content changes.
+- Added report visibility in System & Progress and browser smoke coverage for handler execution and stale-attestation invalidation.
+- No semantic editing, automatic rewriting or factual/originality certification is claimed.
