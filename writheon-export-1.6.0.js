@@ -97,7 +97,9 @@
     return zipStore(files);
   }
 
-  function normalizeLanguage(value) { const raw=String(value||'en').trim(); const common={'US English':'en-US','UK English':'en-GB','British English':'en-GB','English':'en','Spanish':'es','French':'fr','German':'de'}; return common[raw] || (/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(raw)?raw:'en'); }\n\n  function xhtml(title,body,language='en') {
+  function normalizeLanguage(value) { const raw=String(value||'en').trim(); const common={'US English':'en-US','UK English':'en-GB','British English':'en-GB','English':'en','Spanish':'es','French':'fr','German':'de'}; return common[raw] || (/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(raw)?raw:'en'); }
+
+  function xhtml(title,body,language='en') {
     const paragraphs=String(body||'').split(/\n\s*\n/).filter(x=>x.trim()).map(p=>'<p>'+xml(p).replace(/\r?\n/g,'<br/>')+'</p>').join('');
     return '<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="'+xml(language)+'"><head><title>'+xml(title)+'</title><link rel="stylesheet" type="text/css" href="../styles/book.css"/></head><body><h1>'+xml(title)+'</h1>'+paragraphs+'</body></html>';
   }
