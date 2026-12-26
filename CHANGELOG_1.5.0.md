@@ -37,3 +37,8 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a freshness gate and reset of prior editing attestation when manuscript or narrative content changes.
 - Added report visibility in System & Progress and browser smoke coverage for handler execution and stale-attestation invalidation.
 - No semantic editing, automatic rewriting or factual/originality certification is claimed.
+
+
+### Manuscript revision propagation
+- Added shared revision registration for chapter autosave/title edits, full-manuscript editor changes, AI writing, sequential AI editing and revision restores.
+- Added targeted invalidation for front/back matter, title and author changes, and included book sections in the Editing report freshness fingerprint.
