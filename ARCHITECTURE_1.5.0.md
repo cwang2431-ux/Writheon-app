@@ -15,6 +15,9 @@ This is an additive upgrade from 1.4.0. It preserves the original local project 
 - New manual front-cover composition canvas with image import, portrait/landscape/square/custom pixel dimensions, image fit, background, title/subtitle/author text, local editable settings, PNG export.
 - Header emblem moved to the left of the Writheon wordmark.
 - Service worker cache updated to include the new offline orchestration module.
+- Per-consumer department delivery ledger with independent claims, worker ownership, five-minute renewable leases, stale-lease recovery, explicit acknowledgements, failure/retry states and targeted delivery execution.
+- Audit activity and department handoffs share one event record; each routed consumer gets its own delivery, and the delivery carries the linked audit entry ID.
+- Registered department-handler API with a built-in project-memory handler that stores routed events in a bounded shared-project inbox. Missing handlers are blocked explicitly; handler exceptions become failed deliveries. This is local, manually invoked execution—not an autonomous background scheduler.
 
 ## Not implemented / not certified
 - Full independent semantic, factual, plagiarism/originality, legal, mathematical, scientific, accessibility and specialist validation.
