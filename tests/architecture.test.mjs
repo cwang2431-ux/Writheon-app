@@ -135,3 +135,13 @@ test('ordinary saves preserve the last explicit WQAC report and mark it stale af
  assert.ok(runLine.includes('report.projectFingerprint=wqacFingerprint(p)'));
  assert.ok(html.includes('q.stale||!q.projectFingerprint'));
 });
+
+test('department event ledger supports consumer-scoped claims, acknowledgements, failures and explicit retries',()=>{
+ assert.match(core,/window\\.w15ClaimDepartmentEvent=function\\(consumer,workerId\\)/);
+ assert.match(core,/window\\.w15ResolveDepartmentEvent=function\\(eventId,workerId,outcome,message,details=\\{\\}\\)/);
+ assert.match(core,/event\\.claimedBy!==String\\(workerId\\|\\|''\\)/);
+ assert.match(core,/\['completed','blocked','failed'\]\\.includes\\(outcome\\)/);
+ assert.match(core,/window\\.w15RetryDepartmentEvent=function\\(eventId\\)/);
+ assert.match(core,/event\\.status==='queued'/);
+ assert.match(core,/status:'queued',attempts:0/);
+});
