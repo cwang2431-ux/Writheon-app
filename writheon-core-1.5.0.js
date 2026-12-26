@@ -43,7 +43,7 @@ const RULES=[
 const $=id=>document.getElementById(id); const now=()=>new Date().toISOString();
 function p(){return typeof project==='function'?project():null}
 function persist15(){try{if(typeof persist==='function')persist();else localStorage.setItem('writheon_foundation_v01',JSON.stringify(window.db));}catch(e){console.error(e)}}
-function ensure(pj){if(!pj)return null;pj.core=pj.core||{};let c=pj.core;c.schemaVersion=VERSION;c.registry=c.registry||{};c.registry.standards=c.registry.standards||{version:'2026-12-24.1',rules:RULES,profiles:['Amazon KDP Kindle ebook','Amazon KDP Paperback','Amazon KDP Hardcover','IngramSpark Print books','Lulu Print books','Lulu Retail distribution'],lastVerifiedAt:'2026-12-24',updatePolicy:'manual-verified'};c.registry.audit=c.registry.audit||[];c.registry.dependencies=c.registry.dependencies||[];c.metadata=c.metadata&&typeof c.metadata==='object'?c.metadata:{};c.departmentNetwork=c.departmentNetwork&&typeof c.departmentNetwork==='object'?c.departmentNetwork:{sequence:0,events:[]};c.departmentNetwork.events=Array.isArray(c.departmentNetwork.events)?c.departmentNetwork.events:[];c.workflow15=c.workflow15&&typeof c.workflow15==='object'?c.workflow15:{stages:[],current:'brief',lastUpdated:now(),completionNotified:false,exportNotified:false};c.workflow15.stages=Array.isArray(c.workflow15.stages)?c.workflow15.stages:[];c.workflow15.stages=STAGES.map(s=>{let old=c.workflow15.stages.find(x=>x.id===s.id);return {...s,...(old||{}),status:old?.status||'pending'};});c.integrity=c.integrity&&typeof c.integrity==='object'?c.integrity:{};c.designStudio=c.designStudio||{orientation:'portrait',width:1600,height:2560,bg:'#17233b',textColor:'#ffffff',title:'',subtitle:'',author:'',titleSize:90,imageData:null,fit:'cover'};c.auditMeta=c.auditMeta||{qacLastRun:null,sheriffLastRun:null,chainNote:'Local append-only evidence log; not tamper-proof against device owner or browser developer tools.'};return pj}
+function ensure(pj){if(!pj)return null;pj.core=pj.core||{};let c=pj.core;c.schemaVersion=VERSION;c.registry=c.registry||{};c.registry.standards=c.registry.standards||{version:'2026-12-24.1',rules:RULES,profiles:['Amazon KDP Kindle ebook','Amazon KDP Paperback','Amazon KDP Hardcover','IngramSpark Print books','Lulu Print books','Lulu Retail distribution'],lastVerifiedAt:'2026-12-24',updatePolicy:'manual-verified'};c.registry.audit=c.registry.audit||[];c.registry.dependencies=c.registry.dependencies||[];c.metadata=c.metadata&&typeof c.metadata==='object'?c.metadata:{};c.departmentNetwork=c.departmentNetwork&&typeof c.departmentNetwork==='object'?c.departmentNetwork:{sequence:0,events:[]};c.departmentNetwork.events=Array.isArray(c.departmentNetwork.events)?c.departmentNetwork.events:[];c.departmentNetwork.events.forEach(e=>{if(!Array.isArray(e.deliveries)){let legacyStatus=e.status==='recorded'?'recorded':'queued';e.deliveries=(Array.isArray(e.consumers)?e.consumers:[]).map(consumer=>({consumer,status:legacyStatus,attempts:0,claimedBy:null,leaseUntil:null,retryable:false,legacyMigration:true}));}syncDepartmentEventStatus(e);});c.workflow15=c.workflow15&&typeof c.workflow15==='object'?c.workflow15:{stages:[],current:'brief',lastUpdated:now(),completionNotified:false,exportNotified:false};c.workflow15.stages=Array.isArray(c.workflow15.stages)?c.workflow15.stages:[];c.workflow15.stages=STAGES.map(s=>{let old=c.workflow15.stages.find(x=>x.id===s.id);return {...s,...(old||{}),status:old?.status||'pending'};});c.integrity=c.integrity&&typeof c.integrity==='object'?c.integrity:{};c.designStudio=c.designStudio||{orientation:'portrait',width:1600,height:2560,bg:'#17233b',textColor:'#ffffff',title:'',subtitle:'',author:'',titleSize:90,imageData:null,fit:'cover'};c.auditMeta=c.auditMeta||{qacLastRun:null,sheriffLastRun:null,chainNote:'Local append-only evidence log; not tamper-proof against device owner or browser developer tools.'};return pj}
 function log(pj,type,actor,message,details={}){let c=ensure(pj)?.core;if(!c)return;let prev=c.registry.audit[0]?.id||'GENESIS';let entry={id:'evt-'+Date.now()+'-'+Math.random().toString(16).slice(2),at:now(),type,actor,message,details,previous:prev};c.registry.audit.unshift(entry);c.registry.audit=c.registry.audit.slice(0,300);let network=c.departmentNetwork;network.sequence=(network.sequence||0)+1;let consumers=departmentConsumers(type,actor);network.events.unshift({id:'dept-'+network.sequence+'-'+entry.id,sequence:network.sequence,at:entry.at,type,source:actor,consumers,status:'queued',attempts:0,message,details});network.events=network.events.slice(0,500);c.activity=c.activity||[];c.activity.unshift(entry);c.activity=c.activity.slice(0,300);c.changeSequence=(c.changeSequence||0)+1;}
 function route(stage){return stage.page}
 function activeStages(pj){ensure(pj);return pj.core.workflow15.stages.filter(s=>!(s.id==='characters'&&!/(^|[^a-z])fiction([^a-z]|$)|novel|short stor|drama|screenplay/i.test(pj.type||'')))}
@@ -63,45 +63,60 @@ window.w15RunSheriff=function(){let pj=p();if(!pj)return;let q=pj.core.quality?.
 
 window.savePublishingProfileManual=function(){let pj=p();if(!pj)return alert('Create or open a project first.');if(typeof collectPromptPublishingProfile!=='function')return alert('Publishing profile form is unavailable.');let profile=collectPromptPublishingProfile();if(!profile.destination||!profile.selectedOutputFormat){alert('Select both a publishing destination and output format.');return}if(profile.destination==='other-platform'&&!profile.platformName){alert('Enter the name of the other platform.');return}if(profile.destination==='amazon-kdp'&&!profile.selectedOutputFormat.startsWith('Amazon KDP')){alert('The selected output does not match Amazon KDP.');return}if(profile.destination==='local-print'&&profile.selectedOutputFormat.startsWith('Amazon KDP')){alert('Choose a non-KDP print format for a local printer.');return}let old=JSON.stringify(pj.publishingProfile||{});pj.publishingProfile=profile;pj.production=pj.production||{};pj.production.outputFormat=profile.selectedOutputFormat;pj.core.metadata.destination=profile.destination;pj.core.metadata.formats=profile.formats;log(pj,'publishing-profile-saved','publishing-standards','Publishing destination and product format saved',{destination:profile.destination,format:profile.selectedOutputFormat});if(old!==JSON.stringify(profile))window.w15MarkDependency('platform',profile);persist15();notify('Publishing profile saved','Destination and product format are stored locally.');};
 function departmentConsumers(type,actor){let map={'stage-completed':['workflow-engine','project-memory','next-department'],'character-saved':['character-development','narrative-architecture','manuscript'],'narrative-plan-saved':['narrative-architecture','manuscript','continuity-review'],'design-saved':['design-studio','quality-control','publishing'],'publishing-profile-saved':['publishing-standards','interior-design','cover-design','quality-control','export'],'dependency-invalidated':['project-memory','workflow-engine','quality-control','publishing'],'qac-run':['quality-control','sheriff','workflow-engine'],'sheriff-audit':['sheriff','project-memory','workflow-engine'],'export-requested':['export','project-memory']};return map[type]||[String(actor||'project-memory'),'project-memory'];}
-function publishDepartmentEvent(pj,type,source,message,details={}){let c=ensure(pj)?.core;if(!c)return null;let n=c.departmentNetwork;n.sequence=(n.sequence||0)+1;let event={id:'dept-'+n.sequence+'-'+Date.now(),sequence:n.sequence,at:now(),type,source,consumers:departmentConsumers(type,source),status:'queued',attempts:0,message,details};n.events.unshift(event);n.events=n.events.slice(0,500);return event;}
+function syncDepartmentEventStatus(event){
+ let deliveries=Array.isArray(event.deliveries)?event.deliveries:[];
+ if(!deliveries.length)return event.status||'recorded';
+ let states=deliveries.map(d=>d.status);
+ event.attempts=deliveries.reduce((n,d)=>n+(Number(d.attempts)||0),0);
+ if(states.every(s=>s==='completed'))event.status='completed';
+ else if(states.some(s=>s==='failed'))event.status='failed';
+ else if(states.some(s=>s==='running'))event.status='running';
+ else if(states.some(s=>s==='blocked'))event.status='blocked';
+ else if(states.some(s=>s==='queued'))event.status='queued';
+ else event.status='recorded';
+ return event.status;
+}
+function publishDepartmentEvent(pj,type,source,message,details={}){
+ let c=ensure(pj)?.core;if(!c)return null;let n=c.departmentNetwork;n.sequence=(n.sequence||0)+1;
+ let consumers=departmentConsumers(type,source);
+ let event={id:'dept-'+n.sequence+'-'+Date.now(),sequence:n.sequence,at:now(),type,source,consumers,deliveries:consumers.map(consumer=>({consumer,status:'queued',attempts:0,claimedBy:null,leaseUntil:null,retryable:false})),status:'queued',attempts:0,message,details};
+ n.events.unshift(event);n.events=n.events.slice(0,500);return event;
+}
 window.w15EmitDepartmentEvent=function(type,source,message,details={}){let pj=p();if(!pj)return null;let event=publishDepartmentEvent(pj,String(type||'project-event'),String(source||'user'),String(message||'Project event recorded'),details);persist15();render();return event;};
 window.w15GetDepartmentEvents=function(limit=50){let pj=p();if(!pj)return [];ensure(pj);return pj.core.departmentNetwork.events.slice(0,Math.max(1,Math.min(500,Number(limit)||50)));};
 window.w15ClaimDepartmentEvent=function(consumer,workerId){
- let pj=p();if(!pj)return null;ensure(pj);
- consumer=String(consumer||'').trim();workerId=String(workerId||'').trim();
- if(!consumer||!workerId)return null;
- let events=pj.core.departmentNetwork.events;
- let event=events.find(e=>Array.isArray(e.consumers)&&e.consumers.includes(consumer)&&(e.status==='queued'||(e.status==='running'&&e.leaseUntil&&Date.parse(e.leaseUntil)<=Date.now())));
+ let pj=p();if(!pj)return null;ensure(pj);consumer=String(consumer||'').trim();workerId=String(workerId||'').trim();if(!consumer||!workerId)return null;
+ let event=pj.core.departmentNetwork.events.find(e=>Array.isArray(e.deliveries)&&e.deliveries.some(d=>d.consumer===consumer&&(d.status==='queued'||(d.status==='running'&&d.leaseUntil&&Date.parse(d.leaseUntil)<=Date.now()))));
  if(!event)return null;
- event.status='running';event.claimedBy=workerId;event.claimedAt=now();event.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();event.attempts=(event.attempts||0)+1;event.updatedAt=now();
- persist15();render();return JSON.parse(JSON.stringify(event));
+ let delivery=event.deliveries.find(d=>d.consumer===consumer&&(d.status==='queued'||(d.status==='running'&&d.leaseUntil&&Date.parse(d.leaseUntil)<=Date.now())));
+ if(!delivery)return null;
+ delivery.status='running';delivery.claimedBy=workerId;delivery.claimedAt=now();delivery.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();delivery.attempts=(delivery.attempts||0)+1;delivery.updatedAt=now();delivery.retryable=false;
+ syncDepartmentEventStatus(event);event.updatedAt=now();persist15();render();return {...JSON.parse(JSON.stringify(event)),claimedDelivery:JSON.parse(JSON.stringify(delivery))};
 };
-window.w15HeartbeatDepartmentEvent=function(eventId,workerId){
+window.w15HeartbeatDepartmentEvent=function(eventId,consumer,workerId){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
- let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);
- if(!event)return {ok:false,reason:'event-not-found'};
- if(event.status!=='running'||event.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
- event.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();event.heartbeatAt=now();event.updatedAt=event.heartbeatAt;
- persist15();return {ok:true,leaseUntil:event.leaseUntil};
+ let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);if(!event)return {ok:false,reason:'event-not-found'};
+ let delivery=event.deliveries?.find(d=>d.consumer===String(consumer||''));if(!delivery)return {ok:false,reason:'delivery-not-found'};
+ if(delivery.status!=='running'||delivery.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
+ delivery.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();delivery.heartbeatAt=now();delivery.updatedAt=delivery.heartbeatAt;event.updatedAt=delivery.updatedAt;
+ persist15();return {ok:true,leaseUntil:delivery.leaseUntil};
 };
-window.w15ResolveDepartmentEvent=function(eventId,workerId,outcome,message,details={}){
+window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,message,details={}){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
- let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);
- if(!event)return {ok:false,reason:'event-not-found'};
- if(event.status!=='running'||event.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
+ let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);if(!event)return {ok:false,reason:'event-not-found'};
+ let delivery=event.deliveries?.find(d=>d.consumer===String(consumer||''));if(!delivery)return {ok:false,reason:'delivery-not-found'};
+ if(delivery.status!=='running'||delivery.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
  if(!['completed','blocked','failed'].includes(outcome))return {ok:false,reason:'invalid-outcome'};
- event.status=outcome;event.resolvedAt=now();event.updatedAt=event.resolvedAt;event.resultMessage=String(message||'');
- event.resultDetails=details&&typeof details==='object'?details:{};
- event.retryable=outcome==='failed';event.claimedBy=null;
- persist15();render();return {ok:true,status:event.status};
+ delivery.status=outcome;delivery.resolvedAt=now();delivery.updatedAt=delivery.resolvedAt;delivery.resultMessage=String(message||'');delivery.resultDetails=details&&typeof details==='object'?details:{};delivery.retryable=outcome==='failed';delivery.claimedBy=null;delivery.leaseUntil=null;
+ syncDepartmentEventStatus(event);event.updatedAt=delivery.updatedAt;persist15();render();return {ok:true,status:delivery.status,eventStatus:event.status};
 };
-window.w15RetryDepartmentEvent=function(eventId){
+window.w15RetryDepartmentEvent=function(eventId,consumer){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
- let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);
- if(!event)return {ok:false,reason:'event-not-found'};
- if(event.status!=='failed'||event.retryable!==true)return {ok:false,reason:'not-retryable'};
- event.status='queued';event.retryable=false;event.claimedBy=null;event.updatedAt=now();event.retryRequestedAt=event.updatedAt;
- persist15();render();return {ok:true,status:'queued'};
+ let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);if(!event)return {ok:false,reason:'event-not-found'};
+ let delivery=event.deliveries?.find(d=>d.consumer===String(consumer||''));if(!delivery)return {ok:false,reason:'delivery-not-found'};
+ if(delivery.status!=='failed'||delivery.retryable!==true)return {ok:false,reason:'not-retryable'};
+ delivery.status='queued';delivery.retryable=false;delivery.claimedBy=null;delivery.leaseUntil=null;delivery.updatedAt=now();delivery.retryRequestedAt=delivery.updatedAt;
+ syncDepartmentEventStatus(event);event.updatedAt=delivery.updatedAt;persist15();render();return {ok:true,status:delivery.status,eventStatus:event.status};
 };
 window.w15RenderSystem=render;
 // Character Bible and narrative architecture — locally editable and saved with the shared project.
