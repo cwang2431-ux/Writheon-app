@@ -122,6 +122,8 @@ test('legacy direct-mode API credentials are preserved when switching to the sec
 });
 
 
+test('the System QAC action stamps the same project fingerprint before its save handoff',()=>{assert.match(core,/report\.projectFingerprint=typeof wqacFingerprint==='function'\?wqacFingerprint\(pj\):null/);});
+
 test('ordinary saves preserve the last explicit WQAC report and mark it stale after project changes',()=>{
  assert.ok(html.includes('function wqacFingerprint(p)'));
  const lines=html.split(String.fromCharCode(10));
