@@ -157,6 +157,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#w15KnowledgeScope').fill('The narration may reveal only what Mara perceives, remembers or reasonably infers.');
     await page.locator('#page-characters button').filter({hasText:'Save narrative architecture'}).click();
     const narrativeTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='narrative-plan-saved'));
+    await page.evaluate(() => showPage('control'));
     await page.locator('#w15QueueSummary .item').filter({hasText:characterTask.message}).locator('button').filter({hasText:'Run character-development'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='character-development')?.status==='completed',characterTask.id);
     await page.locator('#w15QueueSummary .item').filter({hasText:narrativeTask.message}).locator('button').filter({hasText:'Run narrative-architecture'}).click();
