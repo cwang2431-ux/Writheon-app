@@ -76,6 +76,26 @@ test('workflow ensure safely repairs a project with a missing stages array', () 
   assert.deepEqual(Object.keys(project.core.metadata), [], 'metadata is initialized for offline publishing-profile saves');
 });
 
+
+test('department event routing records cross-team consumers for manuscript and publishing changes',()=>{
+ const route=getCoreFunction('departmentConsumers');
+ assert.ok(route('stage-completed','workflow-engine').includes('next-department'));
+ assert.ok(route('character-saved','character-development').includes('manuscript'));
+ assert.ok(route('publishing-profile-saved','publishing-standards').includes('export'));
+ assert.ok(route('qac-run','QAC').includes('sheriff'));
+});
+test('department event publication creates a sequenced, bounded handoff record in project memory',()=>{
+ const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'}];
+ const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
+ const publish=getCoreFunction('publishDepartmentEvent',{ensure,now:()=> '2026-12-26T00:00:00.000Z',departmentConsumers: getCoreFunction('departmentConsumers')});
+ const project={};
+ const event=publish(project,'manuscript.chapter.saved','manuscript','Chapter saved',{chapterId:'c1'});
+ assert.equal(event.sequence,1);
+ assert.equal(event.status,'recorded');
+ assert.ok(event.consumers.includes('project-memory'));
+ assert.equal(project.core.departmentNetwork.events[0].id,event.id);
+});
+
 test('activeStages reads the nested workflow record and initializes a new project safely',()=>{
  const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'},{id:'characters',label:'Characters',page:'characters',kind:'characters'}];
  const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
