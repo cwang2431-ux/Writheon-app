@@ -91,7 +91,9 @@ test('department event publication creates a sequenced, bounded handoff record i
  const project={};
  const event=publish(project,'manuscript.chapter.saved','manuscript','Chapter saved',{chapterId:'c1'});
  assert.equal(event.sequence,1);
- assert.equal(event.status,'recorded');
+ assert.equal(event.status,'queued');
+ assert.ok(event.deliveries.length>0);
+ assert.ok(event.deliveries.every(delivery=>delivery.status==='queued'));
  assert.ok(event.consumers.includes('project-memory'));
  assert.equal(project.core.departmentNetwork.events[0].id,event.id);
 });
