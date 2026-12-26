@@ -63,3 +63,18 @@ test('front-cover PNG request is not recorded as a completed export',()=>{
  assert.match(core,/lastExportAttempt=\{kind:'front-cover-png',status:'download-requested'/);
  assert.doesNotMatch(core,/lastExport=\{kind:'front-cover-png'/);
 });
+
+test('final Writheon identity is an integrated W-and-open-book mark, not the temporary emblem',()=>{
+ assert.match(html,/writheon-symbol\.svg/);
+ assert.match(html,/writheon-app-icon\.svg/);
+ assert.doesNotMatch(html,/writheon-temporary-emblem\.svg/);
+ assert.match(html,/FINAL_HOME_ICON_APPROVED=true/);
+ assert.match(html,/Write · Create · Publish/);
+});
+test('PWA manifest uses the final scalable app icon and standalone display',()=>{
+ const manifest=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ assert.equal(manifest.display,'standalone');
+ assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-app-icon.svg'&&icon.type==='image/svg+xml'));
+ assert.match(sw,/writheon-shell-1\.5\.1/);
+ assert.match(sw,/\.\/writheon-app-icon\.svg/);
+});
