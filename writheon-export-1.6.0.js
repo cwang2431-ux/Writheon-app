@@ -19,7 +19,7 @@
     });
     back.forEach(key => { const item=project.sections?.[key]; if(item?.body?.trim()) result.push({id:key,kind:'section',title:labels[key],body:item.body}); });
     if(project.sources?.length) result.push({id:'sources',kind:'section',title:'Sources and References',body:project.sources.map(s=>[s.author,s.title,s.publisher,s.date,s.url].filter(Boolean).join('. ')).join('\n')});
-    if(result.length===1 && !result[0].body.trim()) throw new Error('Add manuscript text before exporting.');
+    if(!result.slice(1).some(part=>String(part.body||'').trim())) throw new Error('Add manuscript text before exporting.');
     return result;
   }
 
