@@ -8,7 +8,10 @@ const APP_SHELL = [
   './writheon-core-1.5.0.js',
   './writheon-logo.svg',
   './writheon-symbol.svg',
-  './writheon-app-icon.svg'
+  './writheon-app-icon.svg',
+  './writheon-icon-192.png',
+  './writheon-icon-512.png',
+  './writheon-icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {
