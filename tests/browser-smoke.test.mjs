@@ -331,6 +331,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#partBrief').fill('Prepare a clean title page.');
     await page.locator('#partFacts').fill('Use the saved project title and author.');
     await page.locator('#partBody').fill('A TEST BOOK\\nBy Test Author\\n[AUTHOR TO COMPLETE]');
+    await page.waitForTimeout(900);
     await page.locator('#page-parts button').filter({hasText:'Save section'}).click();
     let sectionTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='book-section-saved'&&event.details?.section==='titlePage'));
     assert.ok(sectionTask,'saving a book section publishes a department event');
@@ -381,6 +382,10 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     });
     assert.equal(invalidatedSectionStage.status,'needs-review','editing a saved section invalidates a completed front/back matter stage');
     assert.equal(invalidatedSectionStage.userAttested,false,'section changes revoke the previous author confirmation');
+    await page.evaluate(() => {window.confirm=()=>true;deleteBookPart();});
+    const deletedSectionEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='book-section-deleted'&&event.details?.section==='titlePage'));
+    assert.ok(deletedSectionEvent,'clearing a saved section publishes a deletion handoff');
+    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='frontback').userAttested),false,'deleting a section cannot preserve an earlier author confirmation');
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
