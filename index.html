@@ -489,7 +489,7 @@ function saveManuscript(){
  p.manuscriptStyle={font:document.getElementById('msFont').value,size:document.getElementById('msFontSize').value,line:document.getElementById('msLine').value};
  p.manuscriptHTML=safeManuscriptHTML(root.innerHTML);p.manuscriptSnapshot=manuscriptSnapshot(p);p.updated=new Date().toISOString();persist();
  if(chaptersChanged)registerManuscriptRevision(p,'full-manuscript-editor-save',{source:'full-manuscript-editor'});
- if(sectionsChanged&&typeof w15MarkDependency==='function')w15MarkDependency('frontback',{change:'full-manuscript-editor-save'});
+ if(sectionsChanged){if(typeof w15MarkDependency==='function')w15MarkDependency('frontback',{change:'full-manuscript-editor-save'});if(typeof w15EmitDepartmentEvent==='function')w15EmitDepartmentEvent('book-section-saved','book-sections','Updated book sections in full manuscript editor',{source:'full-manuscript-editor'});}
  if(titleChanged&&typeof w15MarkDependency==='function')w15MarkDependency('title',{change:'full-manuscript-editor-save',title:p.title});
  if(authorChanged&&typeof w15MarkDependency==='function')w15MarkDependency('author',{change:'full-manuscript-editor-save',author:p.author});
  document.getElementById('msSaveStatus').textContent='Saved locally · '+new Date().toLocaleTimeString();
