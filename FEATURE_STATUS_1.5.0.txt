@@ -8,7 +8,8 @@ IMPLEMENTED IN SOURCE
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
-- Header emblem placed to left of wordmark.
+- Final brand system: integrated W/open-book emblem, deep-blue book, champagne-gold W, Writheon wordmark and gold tagline; separate scalable app icon.
+- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.1.
 - Updated service-worker cache includes 1.5.0 module.
 
 NOT IMPLEMENTED / NOT CERTIFIED
