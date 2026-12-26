@@ -51,6 +51,19 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(resolvedEvent.ok,true,'claim owner can acknowledge completion');
     const persistedEvent = await page.evaluate(id => w15GetDepartmentEvents(100).find(event => event.id === id),queuedEvent.id);
     assert.equal(persistedEvent.status,'completed','event lifecycle survives persistence');
+    const failedEvent = await page.evaluate(() => w15EmitDepartmentEvent('design-saved','design-studio','Retry lifecycle smoke test'));
+    const failedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('design-studio','smoke-worker'),failedEvent.id);
+    assert.equal(failedClaim.status,'running','consumer claims the second queued event');
+    const failedResult = await page.evaluate(id => w15ResolveDepartmentEvent(id,'smoke-worker','failed','simulated transient failure'),failedEvent.id);
+    assert.equal(failedResult.status,'failed','worker can report failure');
+    const beforeRetryClaim = await page.evaluate(() => w15ClaimDepartmentEvent('design-studio','smoke-worker-2'));
+    assert.notEqual(beforeRetryClaim?.id,failedEvent.id,'failed event is not silently retried');
+    const retryResult = await page.evaluate(id => w15RetryDepartmentEvent(id),failedEvent.id);
+    assert.equal(retryResult.status,'queued','retry must be explicit');
+    const retriedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('design-studio','smoke-worker-2'),failedEvent.id);
+    assert.equal(retriedClaim.id,failedEvent.id,'explicitly retried event can be claimed again');
+    assert.equal(retriedClaim.attempts,2,'retry increments attempt count');
+
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
