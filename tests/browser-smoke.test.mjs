@@ -76,6 +76,18 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const rejectedResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'async-failed-department','async-worker'),rejectedEvent.id);
     assert.equal(rejectedResult.status,'failed','async handler exceptions become failed retryable deliveries');
     assert.equal(rejectedResult.reason,'handler-exception','async exception is reported as a handler failure');
+    const qacTask = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Run structural QAC from the department queue'));
+    await page.locator('#w15QueueSummary button').filter({hasText:'Run quality-control'}).first().click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='quality-control')?.status==='completed',qacTask.id);
+    const qacState = await page.evaluate(() => ({report:project().core.quality?.lastRun,delivery:w15GetDepartmentEvents(100).find(event=>event.type==='qac-run'&&event.message==='Run structural QAC from the department queue')?.deliveries.find(d=>d.consumer==='quality-control')}));
+    assert.ok(qacState.report,'quality-control handler stores a QAC report in project state');
+    assert.equal(qacState.delivery.status,'completed','quality-control delivery acknowledges execution after saving its report');
+    assert.equal(typeof qacState.report.checks,'number','QAC report includes the executed check count');
+    const sheriffTask = await page.evaluate(() => w15EmitDepartmentEvent('sheriff-audit','sheriff','Run independent local audit from queue'));
+    await page.locator('#w15QueueSummary button').filter({hasText:'Run sheriff'}).first().click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='sheriff')?.status==='completed',sheriffTask.id);
+    const sheriffState = await page.evaluate(() => project().core.auditMeta?.sheriffLastRun);
+    assert.ok(sheriffState && ['audit-clear','intervention-required'].includes(sheriffState.status),'Sheriff handler stores an explicit independent audit outcome');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),queuedEvent.id);
