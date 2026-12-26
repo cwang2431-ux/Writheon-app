@@ -50,3 +50,9 @@ Editing and Continuity department — completion-branch addition
 - Reports are tied to a manuscript/narrative fingerprint and saved manuscript revision. A changed source invalidates the previous editing attestation; a fresh report is required before the editing stage can be confirmed.
 - System & Progress displays the report status, structural findings and checklist scope.
 - The handler does not rewrite prose or claim grammar correctness, semantic continuity, factual accuracy, originality/plagiarism review, legal compliance or specialist validation. Its queue delivery being completed means only that the local report was generated.
+
+
+Manuscript revision propagation — completion-branch addition
+- Full-manuscript editor saves now compare chapter/title/section content and register manuscript, front/back matter, title and author dependency changes only when those values actually change.
+- Chapter autosave, chapter-title edits, AI writing-assistant replacements, sequential AI manuscript edits and revision restores advance the shared manuscript revision and publish dependency invalidation events.
+- Editing report fingerprints now include saved front/back matter sections as well as chapters, narrative controls and Character Bible data, so relevant source changes invalidate stale review evidence.
