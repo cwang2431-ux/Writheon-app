@@ -52,6 +52,29 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(memoryDelivery.status,'completed','registered local project-memory handler executes its delivery');
     const inboxEntry = await page.evaluate(id => { const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const project=state.projects.find(item=>item.id===state.active);return project.core.metadata.departmentInbox.find(item=>item.eventId===id); },queuedEvent.id);
     assert.ok(inboxEntry,'department event is written into shared project memory');
+    const asyncEvent = await page.evaluate(() => {
+      w15RegisterDepartmentHandler('async-success-department', async event => {
+        await Promise.resolve();
+        return {status:'completed',message:'Async handler completed.',details:{eventId:event.id,async:true}};
+      });
+      return w15EmitDepartmentEvent('async-handler-test','async-success-department','Async handler smoke test');
+    });
+    const asyncResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'async-success-department','async-worker'),asyncEvent.id);
+    assert.equal(asyncResult.status,'completed','async department handler is awaited before acknowledgement');
+    assert.equal(asyncResult.details.async,true,'async handler result details are retained');
+    const blockedEvent = await page.evaluate(() => {
+      w15RegisterDepartmentHandler('async-blocked-department', async () => ({status:'blocked',message:'Needs human approval.'}));
+      return w15EmitDepartmentEvent('async-handler-test','async-blocked-department','Blocked handler smoke test');
+    });
+    const blockedResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'async-blocked-department','async-worker'),blockedEvent.id);
+    assert.equal(blockedResult.status,'blocked','async handler can explicitly return a blocked outcome');
+    const rejectedEvent = await page.evaluate(() => {
+      w15RegisterDepartmentHandler('async-failed-department', async () => { throw new Error('Async worker failed.'); });
+      return w15EmitDepartmentEvent('async-handler-test','async-failed-department','Rejected async handler smoke test');
+    });
+    const rejectedResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'async-failed-department','async-worker'),rejectedEvent.id);
+    assert.equal(rejectedResult.status,'failed','async handler exceptions become failed retryable deliveries');
+    assert.equal(rejectedResult.reason,'handler-exception','async exception is reported as a handler failure');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),queuedEvent.id);
