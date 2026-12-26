@@ -48,3 +48,9 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added registered structural review handlers for Character Bible completeness and narrative POV/narrator/tense/knowledge controls.
 - Added fresh-report fingerprint gates for the fiction Character stage and route tasks from character saves/deletions and narrative-plan saves.
 - Added System & Progress report summaries and browser coverage for handler execution and stale evidence blocking.
+
+
+### Book Sections department
+- Added a registered structural review handler for recommended section coverage, saved-word counts, empty sections and unresolved author placeholders.
+- Connected section saves and clears to department events and downstream dependency invalidation.
+- Added current-report and explicit author-confirmation gates for front/back matter, with browser coverage for blocked placeholders and revoked confirmation after edits.
