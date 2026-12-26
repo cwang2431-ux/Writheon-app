@@ -164,7 +164,7 @@
     }else if(format==='epub'){
       const mimetype=entries[0],container=textOf('META-INF/container.xml'),opf=textOf('OEBPS/package.opf'),nav=textOf('OEBPS/nav.xhtml');
       checks.push(['mimetype-first',mimetype.name==='mimetype'&&decoder.decode(mimetype.data)==='application/epub+zip'],['container-rootfile',container.includes('OEBPS/package.opf')],['epub3-package',opf.includes('version="3.0"')&&opf.includes('<manifest>')&&opf.includes('<spine>')],['navigation-document',nav.includes('epub:type="toc"')]);
-      const hrefs=[...opf.matchAll(/<item\\b[^>]*\\bhref="([^"]+)"/g)].map(match=>match[1]);
+      const hrefs=[...opf.matchAll(/<item\b[^>]*\bhref="([^"]+)"/g)].map(match=>match[1]);
       const missingResources=hrefs.filter(href=>!seen.has('OEBPS/'+href));
       checks.push(['manifest-resources-present',missingResources.length===0]);
       if(missingResources.length)return {ok:false,reason:'epub-manifest-resource-missing',missing:missingResources,entryCount};
