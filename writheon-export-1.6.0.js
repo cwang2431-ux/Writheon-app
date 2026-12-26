@@ -10,9 +10,9 @@
 
   function partsFor(project) {
     const result = [{id:'title-page',kind:'title',title:project.title || 'Untitled book',body:'By ' + (project.author || '')}];
-    const front = ['copyright','dedication','acknowledgements','foreword','preface','introduction'];
+    const front = ['titlePage','copyright','dedication','acknowledgements','foreword','preface','introduction','toc'];
     const back = ['conclusion','epilogue','appendix','glossary','answerKey','references','aboutAuthor'];
-    const labels = {copyright:'Copyright',dedication:'Dedication',acknowledgements:'Acknowledgements',foreword:'Foreword',preface:'Preface',introduction:'Introduction',conclusion:'Conclusion',epilogue:'Epilogue',appendix:'Appendix',glossary:'Glossary',answerKey:'Answer Key',references:'References',aboutAuthor:'About the Author'};
+    const labels = {titlePage:'Additional Title Page Text',toc:'Table of Contents',copyright:'Copyright',dedication:'Dedication',acknowledgements:'Acknowledgements',foreword:'Foreword',preface:'Preface',introduction:'Introduction',conclusion:'Conclusion',epilogue:'Epilogue',appendix:'Appendix',glossary:'Glossary',answerKey:'Answer Key',references:'References',aboutAuthor:'About the Author'};
     front.forEach(key => { const item=project.sections?.[key]; if(item?.body?.trim()) result.push({id:key,kind:'section',title:labels[key],body:item.body}); });
     (project.chapters || []).forEach((chapter,index) => {
       if (chapter?.title || chapter?.body) result.push({id:'chapter-'+(index+1),kind:'chapter',title:chapter.title || 'Chapter '+(index+1),body:chapter.body || ''});
@@ -97,26 +97,26 @@
     return zipStore(files);
   }
 
-  function xhtml(title,body) {
+  function xhtml(title,body,language='en') {
     const paragraphs=String(body||'').split(/\n\s*\n/).filter(x=>x.trim()).map(p=>'<p>'+xml(p).replace(/\r?\n/g,'<br/>')+'</p>').join('');
-    return '<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><title>'+xml(title)+'</title><link rel="stylesheet" type="text/css" href="../styles/book.css"/></head><body><h1>'+xml(title)+'</h1>'+paragraphs+'</body></html>';
+    return '<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="'+xml(language)+'"><head><title>'+xml(title)+'</title><link rel="stylesheet" type="text/css" href="../styles/book.css"/></head><body><h1>'+xml(title)+'</h1>'+paragraphs+'</body></html>';
   }
 
   function epub(project) {
-    const parts=partsFor(project),stamp=new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),uid='urn:writheon:'+Date.now();
+    const parts=partsFor(project),stamp=new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),uid='urn:writheon:'+Date.now(),language=project.language||'en';
     const manifest=[],spine=[],files=[{name:'mimetype',data:'application/epub+zip'}];
     files.push({name:'META-INF/container.xml',data:'<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'});
     parts.forEach((part,index)=>{
       const id='part-'+index,href='text/'+part.id+'.xhtml';
       manifest.push('<item id="'+id+'" href="'+href+'" media-type="application/xhtml+xml"/>');
       spine.push('<itemref idref="'+id+'"/>');
-      files.push({name:'OEBPS/'+href,data:xhtml(part.title,part.body)});
+      files.push({name:'OEBPS/'+href,data:xhtml(part.title,part.body,language)});
     });
     manifest.push('<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles/book.css" media-type="text/css"/>');
     const nav='<ol>'+parts.map((part,index)=>'<li><a href="text/'+part.id+'.xhtml">'+xml(part.title)+'</a></li>').join('')+'</ol>';
     files.push({name:'OEBPS/nav.xhtml',data:'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1>'+nav+'</nav></body></html>'});
     files.push({name:'OEBPS/styles/book.css',data:'body{font-family:serif;line-height:1.5;margin:5%;}h1{text-align:center;page-break-before:always;font-size:1.5em;}p{margin:0 0 1em;text-indent:1.2em;}nav ol{list-style:none;} '});
-    files.push({name:'OEBPS/package.opf',data:'<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+xml(uid)+'</dc:identifier><dc:title>'+xml(project.title||'Untitled book')+'</dc:title><dc:creator>'+xml(project.author||'')+'</dc:creator><dc:language>en</dc:language><meta property="dcterms:modified">'+stamp+'</meta></metadata><manifest>'+manifest.join('')+'</manifest><spine>'+spine.join('')+'</spine></package>'});
+    files.push({name:'OEBPS/package.opf',data:'<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+xml(uid)+'</dc:identifier><dc:title>'+xml(project.title||'Untitled book')+'</dc:title><dc:creator>'+xml(project.author||'')+'</dc:creator><dc:language>'+xml(language)+'</dc:language><meta property="dcterms:modified">'+stamp+'</meta></metadata><manifest>'+manifest.join('')+'</manifest><spine>'+spine.join('')+'</spine></package>'});
     return zipStore(files);
   }
 
