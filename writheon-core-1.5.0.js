@@ -62,7 +62,7 @@ window.w15RunQAC=function(){let pj=p();if(!pj)return;let report=typeof buildWQAC
 window.w15RunSheriff=function(){let pj=p();if(!pj)return;let q=pj.core.quality?.lastRun,issues=[];if(!q)issues.push('No QAC evidence exists.');if(q&&q.status!=='passed')issues.push('Available QAC result is only a structural baseline; full platform-specific validation is not certified.');if(q&&q.status==='passed'&&(q.findings||[]).some(f=>f.severity==='critical'||f.severity==='major'))issues.push('QAC reports passed despite critical/major findings.');let required=['brief','plan','manuscript','frontback','editing','interior','pagination','cover','quality'];for(let id of required){let s=activeStages(pj).find(x=>x.id===id);if(s&&s.status==='completed'){let ck=stageCheck(pj,s);if(ck.ok===false)issues.push('Stage '+id+' marked complete although current evidence fails: '+ck.msg)}}let result={status:issues.length?'intervention-required':'audit-clear',at:now(),issues,checkedQacAt:q?.checkedAt||null,scope:'Local independent consistency audit; not tamper-proof and not an external auditor.'};pj.core.auditMeta.sheriffLastRun=result;log(pj,'sheriff-audit','Sheriff',`Sheriff audit: ${result.status}`,result);persist15();render();$('w15SheriffStatus').textContent=result.status==='audit-clear'?'Sheriff audit clear. No discrepancy detected in available local evidence.':'Sheriff intervention required: '+issues.join(' ');notify('Sheriff audit',result.status==='audit-clear'?'No discrepancy detected.':issues.join(' '));}
 
 window.savePublishingProfileManual=function(){let pj=p();if(!pj)return alert('Create or open a project first.');if(typeof collectPromptPublishingProfile!=='function')return alert('Publishing profile form is unavailable.');let profile=collectPromptPublishingProfile();if(!profile.destination||!profile.selectedOutputFormat){alert('Select both a publishing destination and output format.');return}if(profile.destination==='other-platform'&&!profile.platformName){alert('Enter the name of the other platform.');return}if(profile.destination==='amazon-kdp'&&!profile.selectedOutputFormat.startsWith('Amazon KDP')){alert('The selected output does not match Amazon KDP.');return}if(profile.destination==='local-print'&&profile.selectedOutputFormat.startsWith('Amazon KDP')){alert('Choose a non-KDP print format for a local printer.');return}let old=JSON.stringify(pj.publishingProfile||{});pj.publishingProfile=profile;pj.production=pj.production||{};pj.production.outputFormat=profile.selectedOutputFormat;pj.core.metadata.destination=profile.destination;pj.core.metadata.formats=profile.formats;log(pj,'publishing-profile-saved','publishing-standards','Publishing destination and product format saved',{destination:profile.destination,format:profile.selectedOutputFormat});if(old!==JSON.stringify(profile))window.w15MarkDependency('platform',profile);persist15();notify('Publishing profile saved','Destination and product format are stored locally.');};
-function departmentConsumers(type,actor){let map={'stage-completed':['workflow-engine','project-memory','next-department'],'character-saved':['character-development','narrative-architecture','manuscript'],'narrative-plan-saved':['narrative-architecture','manuscript','continuity-review'],'design-saved':['design-studio','quality-control','publishing'],'publishing-profile-saved':['publishing-standards','interior-design','cover-design','quality-control','export'],'dependency-invalidated':['project-memory','workflow-engine','quality-control','publishing'],'qac-run':['quality-control','sheriff','workflow-engine','project-memory'],'sheriff-audit':['sheriff','project-memory','workflow-engine'],'export-requested':['export','project-memory']};return map[type]||[String(actor||'project-memory'),'project-memory'];}
+function departmentConsumers(type,actor){let map={'stage-completed':['workflow-engine','dependency-manager','project-memory','next-department'],'character-saved':['character-development','narrative-architecture','manuscript'],'narrative-plan-saved':['narrative-architecture','manuscript','continuity-review'],'design-saved':['design-studio','quality-control','publishing'],'publishing-profile-saved':['publishing-standards','interior-design','cover-design','quality-control','export'],'dependency-invalidated':['dependency-manager','project-memory','workflow-engine','quality-control','publishing'],'qac-run':['quality-control','sheriff','workflow-engine','project-memory'],'sheriff-audit':['sheriff','project-memory','workflow-engine'],'export-requested':['export','project-memory']};return map[type]||[String(actor||'project-memory'),'project-memory'];}
 function syncDepartmentEventStatus(event){
  let deliveries=Array.isArray(event.deliveries)?event.deliveries:[];
  if(!deliveries.length)return event.status||'recorded';
@@ -80,6 +80,16 @@ function publishDepartmentEvent(pj,type,source,message,details={}){let c=ensure(
 window.w15EmitDepartmentEvent=function(type,source,message,details={}){let pj=p();if(!pj)return null;let event=publishDepartmentEvent(pj,String(type||'project-event'),String(source||'user'),String(message||'Project event recorded'),details);persist15();render();return event;};
 window.w15GetDepartmentEvents=function(limit=50){let pj=p();if(!pj)return [];ensure(pj);return pj.core.departmentNetwork.events.slice(0,Math.max(1,Math.min(500,Number(limit)||50)));};
 const departmentHandlers=Object.create(null);
+departmentHandlers['dependency-manager']=function(event,pj){
+ let core=ensure(pj)?.core;
+ if(!core)return {status:'blocked',message:'Shared dependency registry is unavailable.'};
+ let ledger=Array.isArray(core.registry.dependencies)?core.registry.dependencies:[];
+ let pending=ledger.filter(item=>item.status==='review-required');
+ let stageReviews=activeStages(pj).filter(stage=>stage.status==='needs-review').map(stage=>({stage:stage.id,label:stage.label,reason:stage.invalidatedReason||'An upstream project dependency changed.'}));
+ let report={at:now(),sourceEventId:event.id,sourceEventType:event.type,pendingChanges:pending.length,stageReviews,changes:pending.slice(0,50).map(item=>({id:item.id,kind:item.kind,at:item.at,affected:item.affected||[]})),note:'Dependency evaluation only. It identifies affected work; it does not approve, rewrite, or complete any stage.'};
+ core.registry.dependencyEvaluation=report;
+ return {status:'completed',message:stageReviews.length?'Dependency evaluation found stages requiring review.':'Dependency evaluation completed; no completed stages currently require review.',details:{pendingChanges:pending.length,stagesRequiringReview:stageReviews.length,sourceEventId:event.id}};
+};
 departmentHandlers['workflow-engine']=function(event,pj){
  let core=ensure(pj)?.core;
  if(!core)return {status:'blocked',message:'Shared workflow state is unavailable.'};
@@ -192,8 +202,45 @@ window.w15LoadCoverImage=function(input){let f=input.files?.[0];if(!f)return;if(
 window.w15SaveDesign=function(){let pj=p();if(!pj)return alert('Open a project first.');let c=canvas();let d=pj.core.designStudio;Object.assign(d,{orientation:$('w15Orientation').value,width:c.width,height:c.height,bg:$('w15Bg').value,textColor:$('w15TextColor').value,title:$('w15Title').value,subtitle:$('w15Subtitle').value,author:$('w15Author').value,titleSize:Number($('w15TitleSize').value),fit:$('w15ImageFit').value,imageData:c.toDataURL('image/png'),updated:now()});pj.cover=pj.cover||{};pj.cover.imageData=d.imageData;pj.cover.imageName='Writheon Design Studio manual composition';log(pj,'design-saved','design-studio','Saved editable manual cover composition',{width:c.width,height:c.height,orientation:d.orientation});persist15();$('w15DesignStatus').textContent='Design and composition settings saved locally with this project.';notify('Design saved','Your editable composition has been saved locally.')};
 window.w15ExportCover=function(){let pj=p();if(!pj)return alert('Open a project first.');ensure(pj);window.w15DrawCover();let coverCanvas=canvas();if(!coverCanvas||typeof coverCanvas.toBlob!=='function'){notify('PNG unavailable','The cover canvas is not ready for image export.');return}coverCanvas.toBlob(blob=>{if(!blob){notify('PNG unavailable','The browser could not create the cover image. No export was recorded.');return}let url='',a=null,filename=(pj.title||'writheon-cover').replace(/[^a-z0-9-_]+/gi,'-')+'-front-cover.png';try{url=URL.createObjectURL(blob);a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();pj.core.integrity.lastExportAttempt={kind:'front-cover-png',status:'download-requested',at:now(),filename,notPrintWrap:true};log(pj,'export-requested','export-engine','Requested front-cover PNG download',{filename});persist15();notify('Download requested','Check your browser downloads for the front-cover PNG. Writheon cannot confirm that the browser saved the file. This is not a complete KDP print-wrap PDF.');}catch(error){pj.core.integrity.lastExportAttempt={kind:'front-cover-png',status:'request-failed',at:now(),filename,error:String(error?.message||error),notPrintWrap:true};persist15();notify('Download could not be requested',String(error?.message||error));}finally{if(a)a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),1500)}},'image/png')};
 function loadDesign(){let pj=p();if(!pj)return;ensure(pj);let d=pj.core.designStudio;$('w15Orientation').value=d.orientation||'portrait';$('w15CanvasW').value=d.width||1600;$('w15CanvasH').value=d.height||2560;$('w15Bg').value=d.bg||'#17233b';$('w15TextColor').value=d.textColor||'#fff';$('w15Title').value=d.title||pj.title||'';$('w15Subtitle').value=d.subtitle||'';$('w15Author').value=d.author||pj.author||'';$('w15TitleSize').value=d.titleSize||90;$('w15ImageFit').value=d.fit||'cover';d.layers=Array.isArray(d.layers)&&d.layers.length?d.layers:[{id:'title',name:'Title',type:'text',text:$('w15Title').value,x:50,y:28,fontSize:Number(d.titleSize)||90,color:d.textColor||'#ffffff',align:'center',weight:'bold'},{id:'subtitle',name:'Subtitle',type:'text',text:$('w15Subtitle').value,x:50,y:62,fontSize:31,color:d.textColor||'#ffffff',align:'center',weight:'normal'},{id:'author',name:'Author',type:'text',text:$('w15Author').value,x:50,y:91,fontSize:32,color:d.textColor||'#ffffff',align:'center',weight:'normal'}];selectedCoverLayerId='title';renderCoverLayers();window.w15SelectLayer(selectedCoverLayerId);coverImg=null;let source=d.sourceImageData||(!d.updated?pj.cover?.imageData:null);if(source){let img=new Image();img.onload=()=>{coverImg=img;window.w15DrawCover()};img.src=source}else{coverImg=null;window.w15DrawCover()}}
-// Project metadata changes invalidate downstream outputs that depend on them.
-window.w15MarkDependency=function(kind,detail){let pj=p();if(!pj)return;ensure(pj);let affected=kind==='page-count'?['interior','cover','quality','export']:kind==='manuscript'?['editing','interior','pagination','cover','quality','export']:kind==='title'||kind==='author'?['cover','quality','export']:kind==='platform'?['interior','cover','quality','export']:[ ];affected.forEach(id=>{let s=pj.core.workflow15.stages.find(x=>x.id===id);if(s&&s.status==='completed'){s.status='needs-review';s.invalidatedAt=now()}});log(pj,'dependency-invalidated','dependency-manager',`Change to ${kind} requires downstream review`,{detail,affected});persist15();render()};
+// Explicit dependency graph: source changes invalidate only downstream production stages.
+const DEPENDENCY_GRAPH={
+ 'page-count':['interior','pagination','cover','quality','export'],
+ manuscript:['editing','interior','pagination','cover','quality','export'],
+ title:['cover','quality','export'],
+ author:['cover','quality','export'],
+ platform:['interior','cover','quality','export'],
+ design:['quality','export'],
+ frontback:['editing','interior','pagination','quality','export']
+};
+window.w15MarkDependency=function(kind,detail){
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
+ kind=String(kind||'').trim().toLowerCase();
+ let affected=DEPENDENCY_GRAPH[kind];
+ if(!affected)return {ok:false,reason:'unknown-dependency',kind};
+ let revision=(Number(pj.core.registry.dependencySequence)||0)+1;
+ pj.core.registry.dependencySequence=revision;
+ let changed=[];
+ affected.forEach(id=>{
+  let stage=pj.core.workflow15.stages.find(x=>x.id===id);
+  if(!stage)return;
+  if(stage.status==='completed'){
+   stage.status='needs-review';stage.invalidatedAt=now();stage.invalidatedReason='Upstream dependency changed: '+kind;changed.push(id);
+  }else if(stage.status==='needs-review'){
+   stage.invalidatedAt=now();stage.invalidatedReason='Upstream dependency changed: '+kind;changed.push(id);
+  }
+ });
+ let entry={id:'dep-'+revision+'-'+Date.now(),sequence:revision,kind,detail:detail||{},at:now(),affected:changed,status:'review-required'};
+ pj.core.registry.dependencies=pj.core.registry.dependencies||[];
+ pj.core.registry.dependencies.unshift(entry);
+ pj.core.registry.dependencies=pj.core.registry.dependencies.slice(0,300);
+ log(pj,'dependency-invalidated','dependency-manager','Change to '+kind+' requires downstream review',{dependencyId:entry.id,detail,affected:changed});
+ persist15();render();
+ return {ok:true,entry,affected:changed};
+};
+window.w15GetDependencyLedger=function(limit=50){
+ let pj=p();if(!pj)return [];ensure(pj);
+ return pj.core.registry.dependencies.slice(0,Math.max(1,Math.min(300,Number(limit)||50)));
+};
 // Stage-specific explicit confirmation for qualitative manual steps.
 window.w15ConfirmStage=function(id){let pj=p();if(!pj)return;ensure(pj);let s=pj.core.workflow15.stages.find(x=>x.id===id);if(!s)return;s.userAttested=true;persist15();render()};
 function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render()}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}}
