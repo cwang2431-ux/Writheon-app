@@ -57,3 +57,8 @@ Writheon now records manuscript revision changes from the chapter autosave, chap
 ### Character Development and Narrative Architecture reviews
 
 For fiction projects, save each major character's core personality, flaws, motivations, boundaries and realistic behavioural limits. Save the narrative POV, narrator, tense and knowledge scope; add chapter/scene assignments when using alternating or hybrid POV. Run the Character Development and Narrative Architecture tasks from System & Progress. The reports identify missing structural information and provide human review prompts. The fiction Character stage requires both reports to match the current saved profiles and narrative controls, with no blocking gaps. If you edit a profile or narrative plan, rerun the affected review. These checks do not prove psychological realism or detect every prose-level continuity error.
+
+
+### Book Sections structural review
+
+Open Book sections, edit or draft the recommended pages, and save each section. Use **Run review** to queue a structural review, then run the Book Sections task from System & Progress. The report shows recommended-section coverage, empty sections, briefs without drafts and unresolved author placeholders. Resolve blocking placeholders, review the checklist, and use the workflow's stage confirmation to confirm the front/back matter stage. Editing or clearing a saved section invalidates the old report and confirmation, so rerun the review. The report does not verify copyright law, ISBN validity, facts, citations, permissions or publisher compliance.
