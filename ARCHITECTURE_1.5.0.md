@@ -108,3 +108,16 @@ The following changes are implemented on the separate `writheon-complete-build` 
 - Regression tests cover credential migration, export archive structure, empty-manuscript rejection, EPUB language metadata, and the additional WQAC findings.
 
 These additions do not complete the full blueprint. DOCX/EPUB are not publisher-certified interiors; PDF production/preflight, full-wrap cover production, exhaustive standards, semantic/factual/originality/legal/specialist validation, full Design Studio, complete department orchestration, cloud task persistence/sync, OpenAI support, live provider deployment and physical-device acceptance remain separate release gates.
+
+
+## 1.6.1 completion-branch additions
+
+The following incremental changes are present on `writheon-complete-build`; they are not deployed to the live site and are not a full-blueprint completion claim:
+
+- A bounded, sequenced project-local department event ledger records audit activity, source department, intended consumer departments, timestamps and event details. It provides a durable coordination record; it is not yet a durable background job queue or proof that every consumer department completed work.
+- Manuscript chapter saves and chapter additions increment the manuscript revision and invalidate dependent editing, interior, pagination, cover, QAC and export stages for review.
+- The manual cover composer now supports multiple editable text layers with individual text, position, size, colour and alignment. Title, subtitle and author layers are protected. Image/background layers, arbitrary vector objects, layer grouping, professional typography, templates and print-wrap composition are not yet implemented.
+- The service-worker cache is advanced to 1.6.1 so cache-first installations discard the previous shell cache and request the updated application assets.
+- Regression and phone-sized browser tests now exercise event routing, nested audit persistence, manuscript dependency invalidation, and creation/saving of a custom cover text layer.
+
+The latest full CI result must be checked against the current branch head before release. No physical Android device acceptance, secure Worker deployment, live provider test, print-PDF preflight or publisher certification is claimed.
