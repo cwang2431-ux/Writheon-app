@@ -25,3 +25,5 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a scalable square Writheon app icon and a horizontal logo lockup with the gold “Write • Create • Publish” tagline.
 - Updated the PWA manifest, favicon, dashboard emblem and service-worker shell cache to use the final artwork.
 - Enabled the home-screen installation path; real Android Chrome installation still requires hosted HTTPS delivery and device acceptance testing.
+
+- Bumped the offline shell cache to 1.5.2 so already-installed phones refresh the full-bleed maskable app icon on the next service-worker update.
