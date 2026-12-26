@@ -38,3 +38,12 @@ Open **Offline FAQ** from the navigation for built-in answers about offline oper
 Open **Export & publish** with the intended project selected. Choose **Download editable Word document (.docx)** for an editable Word-compatible manuscript, or **Download reflowable ebook (.epub)** for an EPUB 3 reading file. Both exports include the saved title, author, available front/back matter, chapter text and source list. Save the downloaded file outside the browser.
 
 These exports are not final publisher-certified production files. They do not yet provide complete interior typesetting, full font/image embedding, platform-specific PDF preflight or validated full-wrap print covers. Use the target publisher's current previewer and specifications before submission. **Print / Save as PDF** opens the browser print workflow and is not a substitute for automated print-PDF preflight.
+
+
+## Editing and Continuity review
+
+When a manuscript or narrative dependency changes, the System & Progress queue can route a task to Editing and Continuity. Run the `editing` task to create a report. The report shows chapter counts and structural flags, including empty/short drafts, duplicate titles and Character Bible names not found in the manuscript. These are review prompts, not automatic corrections.
+
+Use the human checklist to review point of view, tense, character voice and knowledge, chronology, relationships, setting details, plot threads and author voice. The Editing stage cannot be confirmed until a current report matches the manuscript and narrative data. After reviewing the checklist, use the stage confirmation control. Later changes require a fresh report and confirmation.
+
+The local report does not rewrite prose and does not certify grammar, semantic continuity, facts, originality, legal compliance or specialist accuracy. Use a qualified human/editor and appropriate specialist checks where required.
