@@ -42,6 +42,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
     const queuedEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Browser queue lifecycle smoke test'));
+    assert.equal(await page.locator('#w15QueueSummary').count(),1,'System & Progress contains a department task queue panel');
     assert.equal(queuedEvent.status,'queued','new department work starts queued');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(claimedEvent.status,'running','eligible consumer can claim queued work');
@@ -58,8 +59,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(failedResult.status,'failed','worker can report failure');
     const beforeRetryClaim = await page.evaluate(() => w15ClaimDepartmentEvent('design-studio','smoke-worker-2'));
     assert.notEqual(beforeRetryClaim?.id,failedEvent.id,'failed event is not silently retried');
-    const retryResult = await page.evaluate(id => w15RetryDepartmentEvent(id),failedEvent.id);
-    assert.equal(retryResult.status,'queued','retry must be explicit');
+    await page.locator('#w15QueueSummary button').filter({hasText:'Retry'}).click();
+    const retryResult = await page.evaluate(id => w15GetDepartmentEvents(100).find(event => event.id === id),failedEvent.id);
+    assert.equal(retryResult.status,'queued','visible retry control must explicitly re-queue failed work');
     const retriedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('design-studio','smoke-worker-2'),failedEvent.id);
     assert.equal(retriedClaim.id,failedEvent.id,'explicitly retried event can be claimed again');
     assert.equal(retriedClaim.attempts,2,'retry increments attempt count');
