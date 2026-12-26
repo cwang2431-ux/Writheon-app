@@ -247,3 +247,17 @@ test('Character Development and Narrative Architecture handlers gate fiction set
  assert.match(core,/character-deleted/);
  assert.match(core,/characters:\{department:'Character Development',consumer:'character-development',mode:'registered-handler'\}/);
 });
+
+test('Book Sections department checks recommended coverage, unresolved placeholders and fresh author confirmation',()=>{
+ assert.match(core,/departmentHandlers\['book-sections'\]=function\(event,pj\)/);
+ assert.match(core,/function bookSectionsFingerprint\(pj\)/);
+ assert.match(core,/RECOMMENDED_SECTION_EMPTY/);
+ assert.match(core,/UNRESOLVED_SECTION_PLACEHOLDER/);
+ assert.match(core,/report\.fingerprint!==fp/);
+ assert.match(core,/frontback:\{department:'Book Sections',consumer:'book-sections',mode:'registered-handler'\}/);
+ assert.match(core,/book-sections-review-requested/);
+ assert.match(core,/stage\.userAttested=false/);
+ assert.match(html,/w15EmitDepartmentEvent\('book-section-saved'/);
+ assert.match(html,/w15EmitDepartmentEvent\('book-section-deleted'/);
+ assert.match(html,/requestBookSectionsReview/);
+});
