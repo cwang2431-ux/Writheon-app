@@ -52,3 +52,25 @@ test('direct AI mode retains the direct provider Authorization header', () => {
   const prepared = options({ headers:{ Authorization:'Bearer direct-test-key' } });
   assert.equal(new Headers(prepared.headers).get('Authorization'), 'Bearer direct-test-key');
 });
+
+const coreSource = await readFile(new URL('../writheon-core-1.5.0.js', import.meta.url), 'utf8');
+function getCoreFunction(name, extra={}) {
+  const line = coreSource.split('\\n').find(x => x.startsWith(`function ${name}(`));
+  assert.ok(line, `function ${name} exists in core source`);
+  const context = vm.createContext({ ...extra, Date, Object, String, Number, Math, Array });
+  return vm.runInContext(`${line}; ${name}`, context);
+}
+
+test('workflow ensure safely repairs a project with a missing stages array', () => {
+  const ensure = getCoreFunction('ensure', {
+    VERSION:'1.5.0',
+    STAGES:[{id:'brief',label:'Brief',page:'brief',kind:'brief'}],
+    RULES:[],
+    now:()=> '2026-12-26T00:00:00.000Z'
+  });
+  const project = { core:{ workflow15:{ current:'brief' } } };
+  ensure(project);
+  assert.equal(project.core.workflow15.stages.length, 1);
+  assert.equal(project.core.workflow15.stages[0].id, 'brief');
+  assert.deepEqual(Object.keys(project.core.integrity), []);
+});
