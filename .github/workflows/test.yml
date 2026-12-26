@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - writheon-1.5.0-upload
+      - writheon-complete-build
   pull_request:
     branches:
       - main
