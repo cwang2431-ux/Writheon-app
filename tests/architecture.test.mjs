@@ -182,3 +182,6 @@ test('department execution requires a registered handler and includes a bounded 
 
 assert.match(core,/departmentHandlers\['quality-control'\]/);
 assert.match(core,/departmentHandlers\['sheriff'\]/);
+assert.match(core,/departmentHandlers\['workflow-engine'\]/);
+assert.match(core,/workflow15\.lastEvaluation/);
+
