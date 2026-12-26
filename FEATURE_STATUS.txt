@@ -42,3 +42,11 @@ TEST STATUS
 - Export Department has a registered local DOCX/EPUB handler. Export requests are queued and executed through the department delivery runner. The handler generates a package, validates the ZIP end record and central directory, verifies local/central headers, required DOCX/EPUB package parts, EPUB manifest resources and each stored entry CRC, then requests the browser download, and records format, filename, byte size, project revision and verification evidence. The record explicitly says the browser save is not confirmed. Unsupported formats and empty manuscripts are blocked; this is not print-PDF generation or publisher preflight.
 
 - Next-department router now records the next incomplete workflow stage, target department, prerequisites, handler availability and whether execution is manual or handler-backed. It does not execute an unregistered department or mark a stage complete; readiness and implementation gaps remain explicit.
+
+
+Editing and Continuity department — completion-branch addition
+- The registered Editing handler creates a deterministic review report from saved chapter structure, chapter word counts, title duplication, empty/short draft checks and Character Bible name presence.
+- The report includes an eight-item human checklist covering POV, tense, character voice/knowledge, chronology, relationships, setting, plot threads and author voice.
+- Reports are tied to a manuscript/narrative fingerprint and saved manuscript revision. A changed source invalidates the previous editing attestation; a fresh report is required before the editing stage can be confirmed.
+- System & Progress displays the report status, structural findings and checklist scope.
+- The handler does not rewrite prose or claim grammar correctness, semantic continuity, factual accuracy, originality/plagiarism review, legal compliance or specialist validation. Its queue delivery being completed means only that the local report was generated.
