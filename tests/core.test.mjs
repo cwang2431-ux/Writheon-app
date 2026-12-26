@@ -74,3 +74,14 @@ test('workflow ensure safely repairs a project with a missing stages array', () 
   assert.equal(project.core.workflow15.stages[0].id, 'brief');
   assert.deepEqual(Object.keys(project.core.integrity), []);
 });
+
+test('activeStages reads the nested workflow record and initializes a new project safely',()=>{
+ const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'},{id:'characters',label:'Characters',page:'characters',kind:'characters'}];
+ const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
+ const activeStages=getCoreFunction('activeStages',{ensure,STAGES:stages});
+ const project={type:'Nonfiction book',idea:''};
+ const active=activeStages(project);
+ assert.equal(active.length,1);
+ assert.equal(active[0].id,'brief');
+ assert.equal(project.core.workflow15.stages.length,2);
+});
