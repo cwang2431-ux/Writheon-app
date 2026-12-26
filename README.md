@@ -13,7 +13,7 @@ Writheon is an offline-first writing and publishing workspace. This repository c
 
 Updates are checked when the hosted app is opened or revisited online. An update cannot be downloaded while the device is offline, and the user may need to reopen the app to receive it.
 
-The final visual identity is the integrated W/open-book emblem: deep royal-blue book pages, a champagne-gold W, the Writheon wordmark and the gold **Write • Create • Publish** tagline. The same mark is used in the app icon and application interface.
+The final visual identity is the integrated W/open-book emblem: deep royal-blue book pages, a champagne-gold W, the Writheon wordmark and the gold **Write • Create • Publish** tagline. The same mark is used in the app icon and application interface. The PWA manifest includes 192px and 512px PNG install icons, a dedicated maskable 512px icon, and a scalable SVG fallback.
 
 ## Data preservation
 
