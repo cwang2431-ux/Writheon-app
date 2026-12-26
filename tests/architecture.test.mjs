@@ -254,6 +254,7 @@ test('Book Sections department checks recommended coverage, unresolved placehold
  assert.match(core,/RECOMMENDED_SECTION_EMPTY/);
  assert.match(core,/UNRESOLVED_SECTION_PLACEHOLDER/);
  assert.match(core,/report\.fingerprint!==fp/);
+ assert.match(core,/case'attest':if\(s\.id==='frontback'\)/);
  assert.match(core,/frontback:\{department:'Book Sections',consumer:'book-sections',mode:'registered-handler'\}/);
  assert.match(core,/book-sections-review-requested/);
  assert.match(core,/stage\.userAttested=false/);
