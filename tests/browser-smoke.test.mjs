@@ -326,6 +326,61 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(restoredManuscript.revision,2,'revision restore advances the shared manuscript revision');
     assert.ok(restoredManuscript.dependency,'revision restore invalidates downstream manuscript dependencies');
 
+    await page.evaluate(() => showPage('parts'));
+    await page.locator('#partSelect').selectOption('titlePage');
+    await page.locator('#partBrief').fill('Prepare a clean title page.');
+    await page.locator('#partFacts').fill('Use the saved project title and author.');
+    await page.locator('#partBody').fill('A TEST BOOK\\nBy Test Author\\n[AUTHOR TO COMPLETE]');
+    await page.locator('#page-parts button').filter({hasText:'Save section'}).click();
+    let sectionTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='book-section-saved'&&event.details?.section==='titlePage'));
+    assert.ok(sectionTask,'saving a book section publishes a department event');
+    assert.ok(sectionTask.deliveries.some(delivery=>delivery.consumer==='book-sections'),'Book Sections receives the saved-section task');
+    await page.evaluate(() => {
+      const p=project();
+      ['brief','plan','characters','manuscript'].forEach(id=>{let stage=p.core.workflow15.stages.find(item=>item.id===id);if(stage)stage.status='completed';});
+      const stage=p.core.workflow15.stages.find(item=>item.id==='frontback');
+      stage.status='pending';stage.userAttested=false;
+      showPage('control');
+    });
+    await page.locator('#w15QueueSummary .item').filter({hasText:sectionTask.message}).locator('button').filter({hasText:'Run book-sections'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='book-sections')?.status==='completed',sectionTask.id);
+    const initialSectionReport = await page.evaluate(() => project().core.bookSections.lastReview);
+    assert.equal(initialSectionReport.status,'review-required','Book Sections produces review evidence, not a certification');
+    assert.equal(initialSectionReport.blockingFindingCount,1,'unresolved author placeholders block section-stage approval');
+    assert.ok(initialSectionReport.findings.some(item=>item.code==='UNRESOLVED_SECTION_PLACEHOLDER'),'report identifies the unresolved author placeholder');
+    const blockedSectionRoute = await page.evaluate(() => w15EmitDepartmentEvent('stage-completed','workflow-engine','Check Book Sections readiness'));
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Check Book Sections readiness'}).locator('button').filter({hasText:'Run next-department'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',blockedSectionRoute.id);
+    assert.equal(await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff.readiness),'blocked-by-prerequisite','unresolved section placeholders block the Book Sections workflow handoff');
+
+    await page.evaluate(() => showPage('parts'));
+    await page.locator('#partSelect').selectOption('titlePage');
+    await page.locator('#partBody').fill('A TEST BOOK\\nBy Test Author\\nApproved title page.');
+    await page.locator('#page-parts button').filter({hasText:'Save section'}).click();
+    sectionTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='book-section-saved'&&event.details?.section==='titlePage'));
+    await page.evaluate(() => showPage('control'));
+    await page.locator('#w15QueueSummary .item').filter({hasText:sectionTask.message}).locator('button').filter({hasText:'Run book-sections'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='book-sections')?.status==='completed',sectionTask.id);
+    const clearedSectionReport = await page.evaluate(() => project().core.bookSections.lastReview);
+    assert.equal(clearedSectionReport.blockingFindingCount,0,'removing the placeholder clears the blocking structural finding');
+    assert.ok(clearedSectionReport.fingerprint,'Book Sections stores a fingerprint for freshness checks');
+    await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
+    const attestedSectionStage = await page.evaluate(() => {
+      const stage=project().core.workflow15.stages.find(item=>item.id==='frontback');
+      return {status:stage.status,userAttested:stage.userAttested};
+    });
+    assert.equal(attestedSectionStage.status,'completed','the front/back matter stage can be completed after a current report and author confirmation');
+    assert.equal(attestedSectionStage.userAttested,true,'stage completion records explicit author confirmation');
+    await page.evaluate(() => showPage('parts'));
+    await page.locator('#partSelect').selectOption('titlePage');
+    await page.locator('#partBody').fill('A TEST BOOK\\nBy Test Author\\nA revised title page.');
+    await page.locator('#page-parts button').filter({hasText:'Save section'}).click();
+    const invalidatedSectionStage = await page.evaluate(() => {
+      const stage=project().core.workflow15.stages.find(item=>item.id==='frontback');
+      return {status:stage.status,userAttested:stage.userAttested};
+    });
+    assert.equal(invalidatedSectionStage.status,'needs-review','editing a saved section invalidates a completed front/back matter stage');
+    assert.equal(invalidatedSectionStage.userAttested,false,'section changes revoke the previous author confirmation');
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
