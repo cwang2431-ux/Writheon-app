@@ -56,3 +56,10 @@ Manuscript revision propagation — completion-branch addition
 - Full-manuscript editor saves now compare chapter/title/section content and register manuscript, front/back matter, title and author dependency changes only when those values actually change.
 - Chapter autosave, chapter-title edits, AI writing-assistant replacements, sequential AI manuscript edits and revision restores advance the shared manuscript revision and publish dependency invalidation events.
 - Editing report fingerprints now include saved front/back matter sections as well as chapters, narrative controls and Character Bible data, so relevant source changes invalidate stale review evidence.
+
+
+Character Development and Narrative Architecture — completion-branch addition
+- Registered Character Development and Narrative Architecture handlers now generate local review reports from the Character Bible, POV, narrator, tense, scene assignments and narrator knowledge scope.
+- Character Development checks profile-field completeness, missing core fields and duplicate profile names; Narrative Architecture checks required control fields and chapter assignment references.
+- Fiction stage completion now requires current reports whose fingerprints match the saved Character Bible, narrative controls and chapter titles, with no blocking structural findings.
+- Character deletion and profile/narrative saves route new review tasks. System & Progress displays both report states. These are deterministic structure checks with explicit human-review limitations, not psychological, semantic or prose-continuity certification.
