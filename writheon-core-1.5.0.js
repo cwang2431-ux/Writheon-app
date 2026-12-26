@@ -76,12 +76,7 @@ function syncDepartmentEventStatus(event){
  else event.status='recorded';
  return event.status;
 }
-function publishDepartmentEvent(pj,type,source,message,details={}){
- let c=ensure(pj)?.core;if(!c)return null;let n=c.departmentNetwork;n.sequence=(n.sequence||0)+1;
- let consumers=departmentConsumers(type,source);
- let event={id:'dept-'+n.sequence+'-'+Date.now(),sequence:n.sequence,at:now(),type,source,consumers,deliveries:consumers.map(consumer=>({consumer,status:'queued',attempts:0,claimedBy:null,leaseUntil:null,retryable:false})),status:'queued',attempts:0,message,details};
- n.events.unshift(event);n.events=n.events.slice(0,500);return event;
-}
+function publishDepartmentEvent(pj,type,source,message,details={}){let c=ensure(pj)?.core;if(!c)return null;let n=c.departmentNetwork;n.sequence=(n.sequence||0)+1;let consumers=departmentConsumers(type,source);let event={id:'dept-'+n.sequence+'-'+Date.now(),sequence:n.sequence,at:now(),type,source,consumers,deliveries:consumers.map(consumer=>({consumer,status:'queued',attempts:0,claimedBy:null,leaseUntil:null,retryable:false})),status:'queued',attempts:0,message,details};n.events.unshift(event);n.events=n.events.slice(0,500);return event;}
 window.w15EmitDepartmentEvent=function(type,source,message,details={}){let pj=p();if(!pj)return null;let event=publishDepartmentEvent(pj,String(type||'project-event'),String(source||'user'),String(message||'Project event recorded'),details);persist15();render();return event;};
 window.w15GetDepartmentEvents=function(limit=50){let pj=p();if(!pj)return [];ensure(pj);return pj.core.departmentNetwork.events.slice(0,Math.max(1,Math.min(500,Number(limit)||50)));};
 window.w15ClaimDepartmentEvent=function(consumer,workerId){
