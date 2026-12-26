@@ -104,6 +104,37 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(nextRoute.consumer,'book-director','next-department selects the appropriate manual department');
     assert.equal(nextRoute.readiness,'blocked-by-prerequisite','routing exposes missing prerequisites instead of claiming readiness');
     assert.equal(nextRoute.automaticExecution,false,'routing recommendation does not falsely claim that the next department executed');
+    const editingTask = await page.evaluate(() => {
+      const p=project();
+      p.title='Editing Review Sample';
+      p.chapters=[{title:'Chapter One',body:'Mara Venn entered the old station before sunrise. She carried the letter that her brother had left behind. The platform was empty, and the clocks had stopped. She wondered whether the message would change what she knew about the family.'}];
+      p.characterBible={characters:[{name:'Mara Venn'},{name:'Missing Character'}]};
+      p.narrativePlan={pov:'Third person limited',tense:'Past tense',narrator:'Mara',sceneAssignments:'Mara only',knowledgeScope:'Mara knows only what she observes'};
+      return w15EmitDepartmentEvent('dependency-invalidated','dependency-manager','Prepare Editing and Continuity review');
+    });
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Prepare Editing and Continuity review'}).locator('button').filter({hasText:'Run editing'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='editing')?.status==='completed',editingTask.id);
+    const editingReport = await page.evaluate(() => project().core.editing?.lastReview);
+    assert.equal(editingReport.status,'review-required','editing handler records a review-required result, never a pass');
+    assert.equal(editingReport.chapterCount,1,'editing report counts the saved chapters');
+    assert.ok(editingReport.totalWords>0,'editing report calculates manuscript word count');
+    assert.equal(editingReport.manualReviewItems.length,8,'editing report supplies the human continuity checklist');
+    assert.ok(editingReport.findings.some(item=>item.code==='CHARACTER_NAME_NOT_FOUND'),'editing report flags a Character Bible name absent from the manuscript for human review');
+    assert.match(editingReport.scope,/does not rewrite text/,'editing report discloses that it does not perform semantic editing');
+    await page.evaluate(() => {
+      const stage=project().core.workflow15.stages.find(item=>item.id==='editing');
+      stage.status='completed';
+      stage.userAttested=true;
+      project().chapters[0].body+=' The next morning she returned to the station.';
+      return w15MarkDependency('manuscript',{chapterIndex:0,revision:3});
+    });
+    const editingRefreshTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='dependency-invalidated'&&event.source==='dependency-manager'&&event.details?.dependencyId));
+    await page.locator('#w15QueueSummary .item').filter({hasText:editingRefreshTask.message}).locator('button').filter({hasText:'Run editing'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='editing')?.status==='completed',editingRefreshTask.id);
+    const refreshedEditing = await page.evaluate(() => ({report:project().core.editing.lastReview,stage:project().core.workflow15.stages.find(item=>item.id==='editing')}));
+    assert.notEqual(refreshedEditing.report.fingerprint,editingReport.fingerprint,'manuscript changes produce a new editing evidence fingerprint');
+    assert.equal(refreshedEditing.stage.userAttested,false,'a changed manuscript invalidates the previous editing attestation');
+    assert.equal(refreshedEditing.stage.status,'needs-review','a changed manuscript cannot remain marked as editing-complete');
 
     const dependencyResult = await page.evaluate(() => {
       const p=project();
