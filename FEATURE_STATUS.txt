@@ -1,4 +1,4 @@
-WRITHEON 1.6.0 COMPLETION BRANCH — FEATURE STATUS
+WRITHEON COMPLETION BRANCH — FEATURE STATUS
 
 IMPLEMENTED IN SOURCE
 - Additive 1.5.0 project-core migration; legacy local project storage key preserved.
@@ -7,12 +7,12 @@ IMPLEMENTED IN SOURCE
 - Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
-- Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
+- Manual cover composer: image import, orientation/dimensions, fit, background, editable text layers with individual text/position/size/colour/alignment, protected title/subtitle/author layers, save composition and PNG export. This is not yet a full professional design system.
 - Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.5.4 includes the app icon and 1.5.0 orchestration module.
+- Service-worker cache version 1.6.1 includes the app shell, orchestration and export modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
-- Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.
+- Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval, offline-shell reload and editable cover-layer save/reopen checks.
 - Dependency-free editable DOCX export with title page, saved front/back matter, chapters, source list, paragraph styles and selected trim page dimensions.
 - Dependency-free reflowable EPUB 3 export with mimetype, package metadata, navigation, spine, XHTML content and stylesheet.
 - DOCX/EPUB exports are manuscript interchange files; not publisher-certified print interiors.
@@ -24,11 +24,11 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB typesetting, embedded licensed fonts/images, pagination and full interior typesetting.
-- Complete end-to-end automated/hybrid department handoffs.
+- Durable sequenced department event ledger, consumer routing and initial manuscript-change invalidation are implemented; full end-to-end automated/hybrid department handoffs, task execution and background orchestration remain incomplete.
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 30 automated tests passed in the latest verified GitHub Actions run, including the Chromium mobile-sized/offline smoke test.
+- The latest completed run exposed a defect in nested audit/event persistence; the write-path fix and regression test are committed. Verification of the latest commit is currently pending.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
