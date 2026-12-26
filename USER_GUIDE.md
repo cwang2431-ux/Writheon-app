@@ -47,3 +47,8 @@ When a manuscript or narrative dependency changes, the System & Progress queue c
 Use the human checklist to review point of view, tense, character voice and knowledge, chronology, relationships, setting details, plot threads and author voice. The Editing stage cannot be confirmed until a current report matches the manuscript and narrative data. After reviewing the checklist, use the stage confirmation control. Later changes require a fresh report and confirmation.
 
 The local report does not rewrite prose and does not certify grammar, semantic continuity, facts, originality, legal compliance or specialist accuracy. Use a qualified human/editor and appropriate specialist checks where required.
+
+
+### Revision tracking across editing surfaces
+
+Writheon now records manuscript revision changes from the chapter autosave, chapter-title editor, full-manuscript editor, AI writing assistant, sequential AI editing and revision-restore paths. These changes mark affected downstream stages for review. Changes to book sections, title and author also invalidate their relevant production dependencies. If the source content changes, rerun the Editing and Continuity review before confirming that stage.
