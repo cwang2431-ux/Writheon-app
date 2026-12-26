@@ -46,9 +46,15 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(queuedEvent.status,'queued','new department work starts queued');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(claimedEvent.status,'running','eligible consumer can claim queued work');
-    const rejectedClaim = await page.evaluate(id => w15ResolveDepartmentEvent(id,'different-worker','completed','should not resolve'),queuedEvent.id);
-    assert.equal(rejectedClaim.reason,'claim-mismatch','a different worker cannot acknowledge the claim');
-    const resolvedEvent = await page.evaluate(id => w15ResolveDepartmentEvent(id,'smoke-worker','completed','smoke test complete'),queuedEvent.id);
+    const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'smoke-worker'),queuedEvent.id);
+    assert.equal(heartbeat.ok,true,'active worker can renew its lease');
+    await page.evaluate(id => { const event=w15GetDepartmentEvents(100).find(item=>item.id===id);event.leaseUntil=new Date(Date.now()-1000).toISOString(); },queuedEvent.id);
+    const reclaimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','replacement-worker'),queuedEvent.id);
+    assert.equal(reclaimedEvent.claimedBy,'replacement-worker','expired work lease can be reclaimed by another worker');
+    assert.equal(reclaimedEvent.attempts,2,'lease recovery increments the attempt count');
+    const rejectedClaim = await page.evaluate(id => w15ResolveDepartmentEvent(id,'smoke-worker','completed','stale worker should not resolve'),queuedEvent.id);
+    assert.equal(rejectedClaim.reason,'claim-mismatch','a worker whose lease was reclaimed cannot acknowledge the task');
+    const resolvedEvent = await page.evaluate(id => w15ResolveDepartmentEvent(id,'replacement-worker','completed','smoke test complete'),queuedEvent.id);
     assert.equal(resolvedEvent.ok,true,'claim owner can acknowledge completion');
     const persistedEvent = await page.evaluate(id => w15GetDepartmentEvents(100).find(event => event.id === id),queuedEvent.id);
     assert.equal(persistedEvent.status,'completed','event lifecycle survives persistence');
