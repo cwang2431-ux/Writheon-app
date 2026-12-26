@@ -27,3 +27,6 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Enabled the home-screen installation path; real Android Chrome installation still requires hosted HTTPS delivery and device acceptance testing.
 
 - Bumped the offline shell cache to 1.5.2 so already-installed phones refresh the full-bleed maskable app icon on the next service-worker update.
+
+- Corrected fiction/nonfiction classification in outline planning, front/back matter recommendations and workflow stages; added regression coverage for both book types.
+- Corrected nested workflow-stage access during new project creation and manual stage confirmation.
