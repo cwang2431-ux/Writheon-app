@@ -37,7 +37,7 @@ test('saved manuscript changes increment revision and invalidate downstream prod
  const save=html.match(/function saveChapter\(\)\{[\s\S]*?\nfunction addChapter\(/)?.[0]||'';
  assert.match(save,/manuscriptRevision/);
  assert.match(save,/w15MarkDependency\('manuscript'/);
- assert.match(core,/kind==='manuscript'\?\['editing','interior','pagination','cover','quality','export'\]/);
+ assert.match(core,/manuscript:\['editing','interior','pagination','cover','quality','export'\]/);
 });
 test('cross-department event network is persisted with sequenced events and consumer routing',()=>{
  assert.match(core,/departmentNetwork/);
