@@ -30,7 +30,8 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- Latest verified CI run for the current department-handler branch: 53 tests passed, 0 failed. The mobile browser test exercises independent consumer deliveries, worker ownership, lease renewal/recovery, the project-memory handler, completion, failure, explicit retry and visible UI controls.
+- Earlier verified CI run for the Workflow Engine handler: 53 tests passed, 0 failed. Subsequent Dependency Manager and queue-test changes are undergoing a fresh full run; do not treat the earlier result as validation of the latest branch head.
+- Queue lease guards now reject heartbeat and acknowledgement attempts from an expired lease holder, even before another worker reclaims the task. The browser test also targets the exact consumer delivery instead of relying on the first matching queue button.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
 
