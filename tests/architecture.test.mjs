@@ -225,3 +225,14 @@ test('Editing and Continuity handler records deterministic review evidence and r
  assert.match(core,/Editing and Continuity/);
  assert.match(core,/editing:\{department:'Editing and Continuity',consumer:'editing',mode:'registered-handler'\}/);
 });
+
+test('all manuscript editing surfaces advance revision evidence and invalidate downstream work',()=>{
+ assert.match(html,/function registerManuscriptRevision\(p,reason,details=\{\}\)/);
+ assert.match(html,/registerManuscriptRevision\(p,'full-manuscript-editor-save'/);
+ assert.match(html,/registerManuscriptRevision\(p,'chapter-autosave'/);
+ assert.match(html,/registerManuscriptRevision\(p,'ai-writing-assistant'/);
+ assert.match(html,/registerManuscriptRevision\(p,'ai-assisted-manuscript-edit'/);
+ assert.match(html,/registerManuscriptRevision\(p,'revision-restore'/);
+ assert.match(html,/registerManuscriptRevision\(p,'chapter-title-edit'/);
+ assert.match(core,/sections:pj\.sections\|\|\{\}/);
+});
