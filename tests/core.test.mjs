@@ -96,6 +96,19 @@ test('department event publication creates a sequenced, bounded handoff record i
  assert.equal(project.core.departmentNetwork.events[0].id,event.id);
 });
 
+
+test('audit logging writes to the nested project core and records a department event',()=>{
+ const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'}];
+ const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
+ const consumers=getCoreFunction('departmentConsumers');
+ const log=getCoreFunction('log',{ensure,now:()=> '2026-12-26T00:00:00.000Z',departmentConsumers:consumers});
+ const project={};
+ log(project,'stage-completed','workflow-engine','Brief completed');
+ assert.equal(project.core.registry.audit.length,1);
+ assert.equal(project.core.departmentNetwork.events.length,1);
+ assert.equal(project.core.departmentNetwork.events[0].message,'Brief completed');
+});
+
 test('activeStages reads the nested workflow record and initializes a new project safely',()=>{
  const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'},{id:'characters',label:'Characters',page:'characters',kind:'characters'}];
  const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
