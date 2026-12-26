@@ -36,3 +36,5 @@ TEST STATUS
 - The application is not yet certified for production publishing or full blueprint completion.
 
 - Quality Control and Sheriff now have registered local handlers: Quality Control executes and stores the existing deterministic structural QAC report; Sheriff stores a separate local consistency-audit outcome. A completed delivery means the inspection ran, not that the manuscript passed or is publisher-certified. Both remain browser-local and require a user-triggered Run action.
+
+- Publishing Standards now has a registered local handler. It matches a saved destination and product format to cached KDP/IngramSpark/Lulu rules, records a source-linked review checklist, flags old or review-required entries, and blocks undecided or unsupported profiles. A completed handler delivery means the checklist was prepared, not that the files passed publisher compliance or were certified.
