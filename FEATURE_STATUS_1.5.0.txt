@@ -9,7 +9,7 @@ IMPLEMENTED IN SOURCE
 - QAC report handoff and local Sheriff consistency audit.
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
 - Final brand system: integrated W/open-book emblem, deep-blue book, champagne-gold W, Writheon wordmark and gold tagline; separate scalable app icon.
-- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.1.
+- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.2.
 - Updated service-worker cache includes 1.5.0 module.
 
 NOT IMPLEMENTED / NOT CERTIFIED
