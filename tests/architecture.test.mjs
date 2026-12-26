@@ -50,3 +50,16 @@ test('offline publishing profile can be saved without starting AI generation',()
  assert.match(html,/Save publishing profile \(offline\)/);
  assert.match(core,/savePublishingProfileManual/);
 });
+
+test('runAI delegates authorization to aiRequestOptions instead of using an undefined key',()=>{
+ const start=html.indexOf('async function runAI()');
+ const end=html.indexOf('function queueChapterAutosave',start);
+ assert.ok(start>=0&&end>start,'runAI function is present');
+ const runAI=html.slice(start,end);
+ assert.match(runAI,/headers:\{'Content-Type':'application\\/json'\}/);
+ assert.doesNotMatch(runAI,/Bearer['"]?\s*\+\s*key/);
+});
+test('front-cover PNG request is not recorded as a completed export',()=>{
+ assert.match(core,/lastExportAttempt=\{kind:'front-cover-png',status:'download-requested'/);
+ assert.doesNotMatch(core,/lastExport=\{kind:'front-cover-png'/);
+});
