@@ -80,6 +80,33 @@ function publishDepartmentEvent(pj,type,source,message,details={}){let c=ensure(
 window.w15EmitDepartmentEvent=function(type,source,message,details={}){let pj=p();if(!pj)return null;let event=publishDepartmentEvent(pj,String(type||'project-event'),String(source||'user'),String(message||'Project event recorded'),details);persist15();render();return event;};
 window.w15GetDepartmentEvents=function(limit=50){let pj=p();if(!pj)return [];ensure(pj);return pj.core.departmentNetwork.events.slice(0,Math.max(1,Math.min(500,Number(limit)||50)));};
 const departmentHandlers=Object.create(null);
+departmentHandlers['workflow-engine']=function(event,pj){
+ let core=ensure(pj)?.core;
+ if(!core)return {status:'blocked',message:'Shared workflow state is unavailable.'};
+ let stages=activeStages(pj),issues=[],ready=[];
+ for(let stage of stages){
+  let check=stageCheck(pj,stage);
+  if(stage.status==='completed'&&check.ok===false){
+   stage.status='needs-review';stage.invalidatedAt=now();issues.push({stage:stage.id,message:check.msg});
+  }else if(stage.status!=='completed'&&check.ok===false){
+   ready.push({stage:stage.id,status:'blocked',message:check.msg});
+  }else if(stage.status!=='completed'&&check.ok===null&&!stage.userAttested){
+   ready.push({stage:stage.id,status:'needs-user-confirmation',message:check.msg});
+  }else if(stage.status!=='completed'){
+   ready.push({stage:stage.id,status:'ready',message:check.msg});
+  }
+ }
+ let next=stages.find(stage=>stage.status!=='completed')||null;
+ core.workflow15.current=next?.id||'complete';
+ core.workflow15.lastEvaluation={
+  at:now(),sourceEventId:event.id,sourceEventType:event.type,
+  nextStage:next?.id||null,completedStages:stages.filter(stage=>stage.status==='completed').map(stage=>stage.id),
+  readiness:ready,invalidatedStages:issues,allStagesMarkedComplete:!next,
+  note:'Workflow evaluation only. It does not write manuscript content, approve user attestations, pass QAC, or submit files.'
+ };
+ core.workflow15.lastUpdated=core.workflow15.lastEvaluation.at;
+ return {status:'completed',message:issues.length?'Workflow reconciled; one or more completed stages require review.':'Workflow evaluated; next required action is recorded.',details:{nextStage:core.workflow15.current,invalidatedStages:issues.length,blockedStages:ready.filter(item=>item.status==='blocked').length,needsUserConfirmation:ready.filter(item=>item.status==='needs-user-confirmation').length,allStagesMarkedComplete:!next}};
+};
 departmentHandlers['project-memory']=function(event,pj){let core=ensure(pj)?.core;if(!core)return {status:'blocked',message:'Project memory is unavailable.'};core.metadata.departmentInbox=Array.isArray(core.metadata.departmentInbox)?core.metadata.departmentInbox:[];if(!core.metadata.departmentInbox.some(item=>item.eventId===event.id&&item.consumer==='project-memory'))core.metadata.departmentInbox.unshift({eventId:event.id,sequence:event.sequence,type:event.type,source:event.source,message:event.message,details:event.details||{},receivedAt:now(),consumer:'project-memory'});core.metadata.departmentInbox=core.metadata.departmentInbox.slice(0,300);return {status:'completed',message:'Event stored in shared project memory.',details:{inboxEntries:core.metadata.departmentInbox.length}};};
 departmentHandlers['quality-control']=function(event,pj){
  if(typeof buildWQACReport!=='function')return {status:'blocked',message:'Structural QAC engine is unavailable in this application session.',details:{requiresImplementation:true}};
