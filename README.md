@@ -23,7 +23,11 @@ Projects are stored in the browser on the device where they were created. They d
 
 AI generation requires internet access and a separately configured provider. Groq is the current provider foundation. The Cloudflare Worker in `cloudflare-groq-gateway/` is a personal-use gateway starter, not a complete multi-user backend. Follow `THIRD_PARTY_SETUP.md` and the historical 1.4.0 setup guide. Never commit API keys or gateway secrets to this public repository. ChatGPT subscriptions do not include OpenAI API credits; an OpenAI API connection is not implemented in this build.
 
-## Manuscript export formats\n\nThe completion branch adds editable DOCX and reflowable EPUB 3 manuscript exports. Both include the saved title, author, front/back matter, chapter text and source list. These are manuscript interchange files: they are not publisher-certified print interiors, do not embed licensed fonts or image assets, and do not replace platform-specific preflight. The browser Print / Save as PDF action is a manual print workflow, not a certified print-PDF production engine.\n\n## What this build does not certify
+## Manuscript export formats
+
+The completion branch adds editable DOCX and reflowable EPUB 3 manuscript exports. Both include the saved title, author, front/back matter, chapter text and source list. These are manuscript interchange files: they are not publisher-certified print interiors, do not embed licensed fonts or image assets, and do not replace platform-specific preflight. The browser Print / Save as PDF action is a manual print workflow, not a certified print-PDF production engine.
+
+## What this build does not certify
 
 This is an incremental 1.5.0 application foundation with a phone-installable PWA shell, not completion of the full Writheon blueprint. The current QAC is a structural baseline, not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG, not a print-wrap PDF. Production-grade typesetting and publisher preflight, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, durable cloud tasks/sync and real-device/publisher acceptance tests remain unfinished.
 
