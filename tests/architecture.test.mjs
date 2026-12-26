@@ -123,12 +123,13 @@ test('legacy direct-mode API credentials are preserved when switching to the sec
 
 
 test('ordinary saves preserve the last explicit WQAC report and mark it stale after project changes',()=>{
- assert.match(html,/function wqacFingerprint\\(p\\)/);
- const persistLine=html.split('\\n').find(x=>x.startsWith('function persist()'));
+ assert.ok(html.includes('function wqacFingerprint(p)'));
+ const lines=html.split(String.fromCharCode(10));
+ const persistLine=lines.find(x=>x.startsWith('function persist()'));
  assert.ok(persistLine);
- assert.doesNotMatch(persistLine,/lastRun=buildWQACReport/,'saving must not impersonate an explicit quality inspection');
- assert.match(persistLine,/prior\\.stale=true/);
- const runLine=html.split('\\n').find(x=>x.startsWith('function runWQAC\\('));
- assert.match(runLine,/report\\.projectFingerprint=wqacFingerprint\\(p\\)/);
- assert.match(html,/q\\.stale\\|\\|!q\\.projectFingerprint/);
+ assert.ok(!persistLine.includes('lastRun=buildWQACReport'),'saving must not impersonate an explicit quality inspection');
+ assert.ok(persistLine.includes('prior.stale=true'));
+ const runLine=lines.find(x=>x.startsWith('function runWQAC('));
+ assert.ok(runLine.includes('report.projectFingerprint=wqacFingerprint(p)'));
+ assert.ok(html.includes('q.stale||!q.projectFingerprint'));
 });
