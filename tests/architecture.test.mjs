@@ -179,3 +179,6 @@ test('department execution requires a registered handler and includes a bounded 
  assert.match(core,/requiresImplementation:true/);
  assert.match(core,/departmentInbox/);
 });
+
+assert.match(core,/departmentHandlers\['quality-control'\]/);
+assert.match(core,/departmentHandlers\['sheriff'\]/);
