@@ -121,3 +121,8 @@ The following incremental changes are present on `writheon-complete-build`; they
 - Regression and phone-sized browser tests now exercise event routing, nested audit persistence, manuscript dependency invalidation, and creation/saving of a custom cover text layer.
 
 The latest full CI result must be checked against the current branch head before release. No physical Android device acceptance, secure Worker deployment, live provider test, print-PDF preflight or publisher certification is claimed.
+
+
+## Quality evidence integrity correction (completion branch)
+
+Ordinary project saves must not silently execute or overwrite the WQAC report. The completion branch now records a deterministic fingerprint of the inputs reviewed by an explicit WQAC run. Subsequent changes to the manuscript, sections, sources, publishing profile, interior design or cover mark that report stale; the workflow requires a fresh inspection before export handover. This prevents a save operation from being misrepresented as a new quality inspection. The WQAC engine remains a structural baseline and is not full specialist or publisher certification.
