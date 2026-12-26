@@ -88,6 +88,14 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='sheriff')?.status==='completed',sheriffTask.id);
     const sheriffState = await page.evaluate(() => project().core.auditMeta?.sheriffLastRun);
     assert.ok(sheriffState && ['audit-clear','intervention-required'].includes(sheriffState.status),'Sheriff handler stores an explicit independent audit outcome');
+    const workflowTask = await page.evaluate(() => w15EmitDepartmentEvent('stage-completed','workflow-engine','Reconcile the next workflow action'));
+    await page.locator('#w15QueueSummary button').filter({hasText:'Run workflow-engine'}).first().click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='workflow-engine')?.status==='completed',workflowTask.id);
+    const workflowState = await page.evaluate(() => ({evaluation:project().core.workflow15.lastEvaluation,current:project().core.workflow15.current,first:project().core.workflow15.stages.find(stage=>stage.id==='brief')}));
+    assert.ok(workflowState.evaluation,'Workflow Engine stores a persisted reconciliation report');
+    assert.equal(workflowState.evaluation.nextStage,'brief','Workflow Engine identifies the first incomplete stage');
+    assert.equal(workflowState.evaluation.readiness[0].status,'blocked','Workflow Engine explains why an incomplete stage is not ready');
+    assert.equal(workflowState.first.status,'pending','Workflow Engine does not falsely complete a stage on behalf of the user');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),queuedEvent.id);
