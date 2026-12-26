@@ -143,9 +143,21 @@ test('department event ledger supports independent consumer claims, acknowledgem
 
 test('System & Progress exposes an honest department task queue with explicit retry control',()=>{
  assert.match(html,/id="w15QueueSummary"/);
- assert.match(core,/window\.w15RetryDepartmentEvent=function\(eventId\)/);
- assert.match(core,/Task returned to queue\. A department worker must still claim and execute it\./);
- assert.match(core,/counts\.queued/);
+ assert.ok(core.includes("window.w15RetryDepartmentEvent=function(eventId,consumer)"));
+ assert.ok(core.includes("Task returned to queue. A department worker must still claim and execute it."));
+ assert.ok(core.includes("counts.queued"));
+});
+
+test('department queue supports expiring worker leases and ownership-safe heartbeats',()=>{
+ assert.ok(core.includes("window.w15HeartbeatDepartmentEvent=function(eventId,consumer,workerId)"));
+ assert.ok(core.includes("leaseUntil=new Date(Date.now()+5*60*1000)"));
+ assert.ok(core.includes("d.status==='running'&&d.leaseUntil&&Date.parse(d.leaseUntil)<=Date.now()"));
+});
+
+test('department handoffs create an independent delivery for every routed consumer',()=>{
+ assert.ok(core.includes("deliveries:consumers.map(consumer=>({consumer,status:'queued'"));
+ assert.ok(core.includes("syncDepartmentEventStatus(event)"));
+ assert.ok(core.includes("event.deliveries?.find(d=>d.consumer===String(consumer||''))"));
 });
 
 test('department queue supports expiring worker leases and ownership-safe heartbeats',()=>{
