@@ -174,3 +174,12 @@ DOCX and EPUB export buttons now route through the Export Department. Each reque
 ## Next-department routing handler
 
 The `next-department` consumer evaluates the first incomplete active workflow stage, resolves its intended department/workspace, checks the stage's current prerequisite result, and persists `core.workflow15.nextDepartmentHandoff`. The record includes stage, department, consumer, readiness, prerequisite explanation, handler availability and execution mode. Its `automaticExecution:false` marker is deliberate: a completed routing delivery means the recommendation was recorded, not that the target department ran or the stage was completed. Unregistered departments remain manual-workspace routes; quality and export point to their registered handlers but are not automatically invoked by this router. When all configured stages are complete, the router still distinguishes full platform-QAC approval from a workflow that is merely marked complete.
+
+
+## Editing and Continuity department — completion-branch addition
+
+The registered `editing` handler prepares a local review report from the current manuscript, Character Bible and narrative controls. It checks saved chapter structure, missing/duplicate titles, empty chapters, unusually short drafts and Character Bible names not found in the manuscript. Findings are review prompts, not proof of an authoring error. The report includes an eight-item human checklist for point of view, tense, character voice/knowledge, chronology, relationships, setting continuity, plot threads and author voice.
+
+The report stores a deterministic fingerprint of chapter titles/bodies, narrative controls and Character Bible data, alongside the saved manuscript revision. The Editing stage gate requires a report matching the current fingerprint and a separate user attestation. A new report after a source change resets the prior attestation. The System & Progress audit summary exposes the report status and its findings.
+
+This is a deterministic structural review aid, not an AI copyeditor or semantic continuity engine. It does not rewrite text or establish grammar correctness, semantic consistency, factual accuracy, originality/plagiarism, legal compliance or specialist validity. A completed handler delivery means only that the report was prepared; the human checklist and stage attestation remain required.
