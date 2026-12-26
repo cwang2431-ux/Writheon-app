@@ -31,6 +31,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
   try {
     await page.goto(`http://localhost:${address.port}/`,{waitUntil:'networkidle'});
     await page.waitForFunction(() => document.readyState === 'complete');
+    await page.evaluate(() => closeGuide());
     assert.match(await page.title(),/Writheon/);
     assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
     assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
