@@ -135,6 +135,63 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(refreshedEditing.stage.userAttested,false,'a changed manuscript invalidates the previous editing attestation');
     assert.equal(refreshedEditing.stage.status,'needs-review','a changed manuscript cannot remain marked as editing-complete');
 
+    await page.evaluate(() => {
+      const p=project();
+      p.type='Fiction';
+      p.characterBible={characters:[]};
+      p.narrativePlan={};
+      showPage('characters');
+    });
+    await page.locator('#w15CharName').fill('Mara Venn');
+    await page.locator('#w15CharPersonality').fill('Observant, restrained and decisive under pressure.');
+    await page.locator('#w15CharFlaws').fill('She withholds information when afraid of losing control.');
+    await page.locator('#w15CharMotivations').fill('She wants to uncover why her brother disappeared.');
+    await page.locator('#w15CharBoundaries').fill('She will not knowingly endanger a child.');
+    await page.locator('#w15CharLimits').fill('She has no specialist training and cannot infer facts without evidence.');
+    await page.locator('#page-characters button').filter({hasText:'Save character to Character Bible'}).click();
+    const characterTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='character-saved'&&event.message.includes('Mara Venn')));
+    await page.locator('#w15Narrator').fill('Close third-person narrator following Mara Venn.');
+    await page.locator('#w15POV').selectOption({label:'Third person limited'});
+    await page.locator('#w15Tense').selectOption({label:'Past tense'});
+    await page.locator('#w15ScenePOV').fill('Chapter 1 — Mara Venn, third person limited.');
+    await page.locator('#w15KnowledgeScope').fill('The narration may reveal only what Mara perceives, remembers or reasonably infers.');
+    await page.locator('#page-characters button').filter({hasText:'Save narrative architecture'}).click();
+    const narrativeTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='narrative-plan-saved'));
+    await page.locator('#w15QueueSummary .item').filter({hasText:characterTask.message}).locator('button').filter({hasText:'Run character-development'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='character-development')?.status==='completed',characterTask.id);
+    await page.locator('#w15QueueSummary .item').filter({hasText:narrativeTask.message}).locator('button').filter({hasText:'Run narrative-architecture'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='narrative-architecture')?.status==='completed',narrativeTask.id);
+    const characterNarrativeReports = await page.evaluate(() => ({
+      character:project().core.characterDevelopment.lastReview,
+      narrative:project().core.narrativeArchitecture.lastReview
+    }));
+    assert.equal(characterNarrativeReports.character.status,'review-required','Character Development records a review state, not a psychological-quality pass');
+    assert.equal(characterNarrativeReports.character.blockingFindingCount,0,'the supplied core character fields satisfy the structural gate');
+    assert.ok(characterNarrativeReports.character.findingCount>0,'optional profile gaps remain visible for human review');
+    assert.equal(characterNarrativeReports.narrative.status,'review-required','Narrative Architecture records a review state, not a semantic continuity pass');
+    assert.equal(characterNarrativeReports.narrative.blockingFindingCount,0,'the saved POV, narrator, tense and knowledge scope satisfy the structural gate');
+    const characterRouteTask = await page.evaluate(() => {
+      const p=project();
+      p.core.workflow15.stages.find(stage=>stage.id==='brief').status='completed';
+      p.core.workflow15.stages.find(stage=>stage.id==='plan').status='completed';
+      p.core.workflow15.stages.find(stage=>stage.id==='characters').status='pending';
+      return w15EmitDepartmentEvent('stage-completed','workflow-engine','Route to Character Development');
+    });
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Route to Character Development'}).locator('button').filter({hasText:'Run next-department'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',characterRouteTask.id);
+    const readyCharacterHandoff = await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff);
+    assert.equal(readyCharacterHandoff.stageId,'characters','router selects the fiction Character stage after the saved plan');
+    assert.equal(readyCharacterHandoff.department,'Character Development','router points to the registered Character Development department');
+    assert.equal(readyCharacterHandoff.readiness,'ready','fresh character and narrative reports satisfy the structural stage gate');
+    const staleCharacterRouteTask = await page.evaluate(() => {
+      project().characterBible.characters[0].personality='Changed after the last Character Development review.';
+      return w15EmitDepartmentEvent('stage-completed','workflow-engine','Recheck stale Character Development evidence');
+    });
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Recheck stale Character Development evidence'}).locator('button').filter({hasText:'Run next-department'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',staleCharacterRouteTask.id);
+    const staleCharacterHandoff = await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff);
+    assert.equal(staleCharacterHandoff.readiness,'blocked-by-prerequisite','changed Character Bible data invalidates the previous structural review evidence');
+
     const dependencyResult = await page.evaluate(() => {
       const p=project();
       ['editing','interior','pagination','cover','quality','export'].forEach(id=>{const stage=p.core.workflow15.stages.find(item=>item.id===id);stage.status='completed';});
