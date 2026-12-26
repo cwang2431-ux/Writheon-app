@@ -1,4 +1,4 @@
-# Writheon 1.5.0 User Guide
+# Writheon User Guide — 1.6.0 completion branch
 
 ## Install Writheon on Android
 Open the hosted HTTPS Writheon site in Chrome on your Android phone. Wait for the app shell to load, then use the in-app **Install Writheon** control if Chrome offers it. If no install prompt appears, open Chrome's three-dot menu and choose **Install app** or **Add to Home screen**. The app uses the integrated W/open-book identity in deep blue and champagne gold. First online opening is required to install the service worker and cache the app shell. AI features still require internet and a configured provider connection.
@@ -32,3 +32,4 @@ For fiction projects, open **Character & Narrative** before drafting. Save each 
 
 ## Offline FAQ
 Open **Offline FAQ** from the navigation for built-in answers about offline operation, publishing profile setup, Continue, completion gates, cover image quality, standards freshness and project backups.
+\n\n## Export an editable manuscript\nOpen **Export & publish** with the intended project selected. Choose **Download editable Word document (.docx)** for an editable Word-compatible manuscript, or **Download reflowable ebook (.epub)** for an EPUB 3 reading file. Both exports include the saved title, author, available front/back matter, chapter text and source list. Save the downloaded file outside the browser.\n\nThese exports are not final publisher-certified production files. They do not yet provide complete interior typesetting, full font/image embedding, platform-specific PDF preflight or validated full-wrap print covers. Use the target publisher's current previewer and specifications before submission. **Print / Save as PDF** opens the browser print workflow and is not a substitute for automated print-PDF preflight.\n
