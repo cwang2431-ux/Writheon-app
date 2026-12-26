@@ -207,3 +207,10 @@ test('Export department verifies DOCX/EPUB packages and records download request
  assert.match(core,/window\.w15RequestExport=async function\(format\)/);
  assert.match(core,/case'export':return pj\.core\?\.integrity\?\.lastExport\?\.status==='download-requested'/);
 });
+
+test('Next-department handler records a readiness-aware route without claiming downstream execution',()=>{
+ assert.match(core,/departmentHandlers\['next-department'\]=function\(event,pj\)/);
+ assert.match(core,/nextDepartmentHandoff=record/);
+ assert.match(core,/automaticExecution:false/);
+ assert.match(core,/blocked-by-prerequisite/);
+});
