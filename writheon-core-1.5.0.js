@@ -157,6 +157,7 @@ window.w15HeartbeatDepartmentEvent=function(eventId,consumer,workerId){
  let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);if(!event)return {ok:false,reason:'event-not-found'};
  let delivery=event.deliveries?.find(d=>d.consumer===String(consumer||''));if(!delivery)return {ok:false,reason:'delivery-not-found'};
  if(delivery.status!=='running'||delivery.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
+ if(delivery.leaseUntil&&Date.parse(delivery.leaseUntil)<=Date.now())return {ok:false,reason:'lease-expired'};
  delivery.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();delivery.heartbeatAt=now();delivery.updatedAt=delivery.heartbeatAt;event.updatedAt=delivery.updatedAt;
  persist15();return {ok:true,leaseUntil:delivery.leaseUntil};
 };
@@ -165,6 +166,7 @@ window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,mess
  let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);if(!event)return {ok:false,reason:'event-not-found'};
  let delivery=event.deliveries?.find(d=>d.consumer===String(consumer||''));if(!delivery)return {ok:false,reason:'delivery-not-found'};
  if(delivery.status!=='running'||delivery.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
+ if(delivery.leaseUntil&&Date.parse(delivery.leaseUntil)<=Date.now())return {ok:false,reason:'lease-expired'};
  if(!['completed','blocked','failed'].includes(outcome))return {ok:false,reason:'invalid-outcome'};
  delivery.status=outcome;delivery.resolvedAt=now();delivery.updatedAt=delivery.resolvedAt;delivery.resultMessage=String(message||'');delivery.resultDetails=details&&typeof details==='object'?details:{};delivery.retryable=outcome==='failed';delivery.claimedBy=null;delivery.leaseUntil=null;
  syncDepartmentEventStatus(event);event.updatedAt=delivery.updatedAt;persist15();render();return {ok:true,status:delivery.status,eventStatus:event.status};
