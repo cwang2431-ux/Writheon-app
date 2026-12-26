@@ -233,6 +233,41 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(retriedClaim.id,failedEvent.id,'explicitly retried delivery can be claimed again');
     assert.equal(retriedClaim.claimedDelivery.attempts,2,'retry increments the consumer delivery attempt count');
 
+    await page.evaluate(() => {
+      const p=project();
+      p.chapters=[{title:'Editor Save Test',body:'Original chapter text for the full manuscript editor.'}];
+      p.sections={};
+      p.revisions=[];
+      p.core.content=p.core.content||{};
+      p.core.content.manuscriptRevision=0;
+      showPage('manuscript');
+      openManuscript();
+    });
+    await page.locator('#msEditor [data-chapter="0"]').fill('Updated chapter text saved through the full manuscript editor.');
+    await page.evaluate(() => saveManuscript());
+    const fullEditorSave = await page.evaluate(() => ({
+      body:project().chapters[0].body,
+      revision:project().core.content.manuscriptRevision,
+      dependency:w15GetDependencyLedger(20).find(item=>item.kind==='manuscript'&&item.detail?.change==='full-manuscript-editor-save')
+    }));
+    assert.match(fullEditorSave.body,/Updated chapter text/,'full manuscript editor persists the changed chapter');
+    assert.equal(fullEditorSave.revision,1,'full manuscript editor advances the shared manuscript revision');
+    assert.ok(fullEditorSave.dependency,'full manuscript editor save invalidates downstream manuscript dependencies');
+    await page.evaluate(() => {
+      window.confirm=()=>true;
+      const p=project();
+      p.revisions=[{id:'restore-smoke',chapterIndex:0,chapterTitle:'Editor Save Test',before:'Restored original chapter text.',after:p.chapters[0].body,created:new Date().toISOString()}];
+      restoreManuscriptRevision(0);
+    });
+    const restoredManuscript = await page.evaluate(() => ({
+      body:project().chapters[0].body,
+      revision:project().core.content.manuscriptRevision,
+      dependency:w15GetDependencyLedger(20).find(item=>item.kind==='manuscript'&&item.detail?.change==='revision-restore')
+    }));
+    assert.equal(restoredManuscript.body,'Restored original chapter text.','revision restore replaces the chapter with the selected original');
+    assert.equal(restoredManuscript.revision,2,'revision restore advances the shared manuscript revision');
+    assert.ok(restoredManuscript.dependency,'revision restore invalidates downstream manuscript dependencies');
+
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
