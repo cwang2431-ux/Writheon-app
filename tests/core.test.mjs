@@ -54,6 +54,10 @@ test('direct AI mode retains the direct provider Authorization header', () => {
 });
 
 const coreSource = await readFile(new URL('../writheon-core-1.5.0.js', import.meta.url), 'utf8');
+
+test('orchestration module parses as valid JavaScript before browser execution',()=>{
+ assert.doesNotThrow(()=>new vm.Script(coreSource));
+});
 function getCoreFunction(name, extra={}) {
   const line = coreSource.split('\n').find(x => x.startsWith(`function ${name}(`));
   assert.ok(line, `function ${name} exists in core source`);
