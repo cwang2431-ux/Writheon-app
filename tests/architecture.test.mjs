@@ -189,3 +189,11 @@ assert.match(core,/const DEPENDENCY_GRAPH=/);
 assert.match(core,/window\.w15GetDependencyLedger/);
 
 
+
+test('Publishing Standards handler matches cached platform/product rules and never certifies compliance',()=>{
+ assert.match(core,/departmentHandlers\['publishing-standards'\]/);
+ assert.match(core,/status:'review-required'/);
+ assert.match(core,/No file inspection, live publisher-rule verification/);
+ assert.match(core,/requiresUserInput:true/);
+ assert.match(core,/ruleCount:rules\.length/);
+});
