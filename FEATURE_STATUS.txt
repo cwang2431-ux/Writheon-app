@@ -24,11 +24,12 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB typesetting, embedded licensed fonts/images, pagination and full interior typesetting.
-- Durable sequenced department event queue creates an independent delivery for every routed consumer, with consumer-specific worker ownership, renewable five-minute leases, stale-worker recovery, explicit completed/blocked/failed acknowledgements, retryable failures and manual retry. System & Progress displays per-consumer queue counts, delivery states, worker ownership and retry controls. These are queue and visibility primitives only: registered department handlers, autonomous scheduling, background execution and full end-to-end automated/hybrid handoffs remain incomplete.
+- Durable sequenced department event queue creates an independent delivery for every routed consumer, with consumer-specific worker ownership, renewable five-minute leases, stale-worker recovery, explicit completed/blocked/failed acknowledgements and explicit retry. Audit events use the same delivery ledger and link back to their audit records. System & Progress displays per-consumer queue counts, delivery states, worker ownership and retry controls.
+- Registered department-handler API and targeted delivery runner; a built-in project-memory handler records routed events in a bounded shared-project inbox. QAC events are routed to project memory. Handler exceptions become failed/retryable deliveries; missing handlers are explicitly blocked rather than silently marked complete. This is a local execution primitive, not an autonomous scheduler or background service.
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- Latest verified CI run before the queue-lifecycle and task-queue UI additions: 44 tests passed, 0 failed. The current branch adds mobile-browser coverage for independent consumer deliveries, worker ownership, lease renewal/recovery, completion, failure, explicit retry and visible UI controls; verification is pending.
+- Latest verified CI run for the current department-handler branch: 53 tests passed, 0 failed. The mobile browser test exercises independent consumer deliveries, worker ownership, lease renewal/recovery, the project-memory handler, completion, failure, explicit retry and visible UI controls.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
