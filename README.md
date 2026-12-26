@@ -1,2 +1,31 @@
-# Writheon-app
-Writheon – AI-assisted writing, editing, educational content and publishing preparation platform. 
+# Writheon — Write, Create, Publish
+
+Writheon is an offline-first writing and publishing workspace. This repository contains the browser application, its local project engine, the Writheon integrated W/open-book identity, a Progressive Web App (PWA) manifest and service worker, a Groq gateway starter, documentation and automated tests.
+
+## Run the app
+
+1. Host the complete release folder on an HTTPS static host. Do not open only `index.html` as a local file: service workers and phone installation require an HTTPS origin (localhost is allowed for development).
+2. Open the hosted address in Android Chrome while online.
+3. Wait for the app shell to load and the service worker to install.
+4. Use the in-app **Install Writheon** control if Chrome presents the install prompt. Otherwise use Chrome's ⋮ menu and choose **Install app** or **Add to Home screen**.
+5. Open Writheon from the home-screen icon.
+
+The final visual identity is the integrated W/open-book emblem: deep royal-blue book pages, a champagne-gold W, the Writheon wordmark and the gold **Write • Create • Publish** tagline. The same mark is used in the app icon and application interface.
+
+## Data preservation
+
+Projects are stored in the browser on the device where they were created. They do not automatically sync to another phone or computer. Export project backups regularly and keep a copy outside the browser. The 1.5.0 upgrade preserves the legacy local project key `writheon_foundation_v01`; still export a backup before changing versions or browsers.
+
+## AI connection
+
+AI generation requires internet access and a separately configured provider. Groq is the current provider foundation. The Cloudflare Worker in `cloudflare-groq-gateway/` is a personal-use gateway starter, not a complete multi-user backend. Follow `THIRD_PARTY_SETUP.md` and the historical 1.4.0 setup guide. Never commit API keys or gateway secrets to this public repository. ChatGPT subscriptions do not include OpenAI API credits; an OpenAI API connection is not implemented in this build.
+
+## What this build does not certify
+
+This is an incremental 1.5.0 application foundation with a phone-installable PWA shell, not completion of the full Writheon blueprint. The current QAC is a structural baseline, not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG, not a print-wrap PDF. Production DOCX/EPUB/PDF typesetting, full publisher preflight, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, durable cloud tasks/sync and real-device/publisher acceptance tests remain unfinished.
+
+See `ARCHITECTURE_1.5.0.md`, `FEATURE_STATUS.txt`, `USER_GUIDE.md`, `THIRD_PARTY_SETUP.md` and `RELEASE_TEST_REPORT.txt` before relying on production outputs.
+
+## Development checks
+
+The GitHub Actions workflow installs Chromium and runs the Node test suite plus a 390×844 mobile-viewport browser smoke test. It verifies application boot, the brand assets, dashboard navigation, manifest loading and reopening from the cached offline app shell. This emulates a phone-sized browser; it does not replace acceptance testing on Karl's physical Android device.
