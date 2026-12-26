@@ -24,11 +24,11 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB typesetting, embedded licensed fonts/images, pagination and full interior typesetting.
-- Durable sequenced department event ledger, consumer routing and initial manuscript-change invalidation are implemented; full end-to-end automated/hybrid department handoffs, task execution and background orchestration remain incomplete.
+- Durable sequenced department event ledger now supports consumer-scoped claims, worker ownership, explicit completed/blocked/failed acknowledgements, retryable failures and manual retry. These are queue primitives only: actual department workers, autonomous scheduling, background execution and full end-to-end automated/hybrid handoffs remain incomplete.
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- Latest verified CI run: 44 tests passed, 0 failed; Chromium mobile-viewport smoke test and phone-package artifact upload succeeded (commit e8211ce7).
+- Latest verified CI run before the current queue-lifecycle change: 44 tests passed, 0 failed; Chromium mobile-viewport smoke test and phone-package artifact upload succeeded (commit cf3383cc). The queue-lifecycle change is awaiting CI.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
