@@ -9,6 +9,9 @@ Writheon is an offline-first writing and publishing workspace. This repository c
 3. Wait for the app shell to load and the service worker to install.
 4. Use the in-app **Install Writheon** control if Chrome presents the install prompt. Otherwise use Chrome's ⋮ menu and choose **Install app** or **Add to Home screen**.
 5. Open Writheon from the home-screen icon.
+6. When a new service-worker version is installed, Writheon shows an **Update ready** notice. Select **Refresh app** to load the new version. Normal updates do not require uninstalling the PWA.
+
+Updates are checked when the hosted app is opened or revisited online. An update cannot be downloaded while the device is offline, and the user may need to reopen the app to receive it.
 
 The final visual identity is the integrated W/open-book emblem: deep royal-blue book pages, a champagne-gold W, the Writheon wordmark and the gold **Write • Create • Publish** tagline. The same mark is used in the app icon and application interface.
 
