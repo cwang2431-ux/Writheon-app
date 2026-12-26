@@ -48,6 +48,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#w15QueueSummary').count(),1,'System & Progress contains a department task queue panel');
     assert.equal(queuedEvent.status,'queued','new department work starts queued');
     await page.locator('#w15QueueSummary button').filter({hasText:'Run project-memory'}).first().click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='project-memory')?.status==='completed',queuedEvent.id);
     const memoryDelivery = await page.evaluate(id => w15GetDepartmentEvents(100).find(event=>event.id===id).deliveries.find(delivery=>delivery.consumer==='project-memory'),queuedEvent.id);
     assert.equal(memoryDelivery.status,'completed','System & Progress Run control executes the registered project-memory handler');
     const inboxEntry = await page.evaluate(id => { const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const project=state.projects.find(item=>item.id===state.active);return project.core.metadata.departmentInbox.find(item=>item.eventId===id); },queuedEvent.id);
