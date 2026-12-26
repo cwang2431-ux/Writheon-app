@@ -352,7 +352,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const blockedSectionRoute = await page.evaluate(() => w15EmitDepartmentEvent('stage-completed','workflow-engine','Check Book Sections readiness'));
     await page.locator('#w15QueueSummary .item').filter({hasText:'Check Book Sections readiness'}).locator('button').filter({hasText:'Run next-department'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',blockedSectionRoute.id);
-    assert.equal(await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff.readiness),'blocked-by-prerequisite','unresolved section placeholders block the Book Sections workflow handoff');
+    const blockedBookSectionsHandoff = await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff);
+    assert.equal(blockedBookSectionsHandoff.stageId,'frontback','the router is evaluating the front/back matter stage');
+    assert.equal(blockedBookSectionsHandoff.readiness,'blocked-by-prerequisite','unresolved section placeholders block the Book Sections workflow handoff');
 
     await page.evaluate(() => showPage('parts'));
     await page.locator('#partSelect').selectOption('titlePage');
