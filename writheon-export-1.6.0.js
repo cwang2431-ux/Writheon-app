@@ -122,10 +122,62 @@
     return zipStore(files);
   }
 
+  async function verifyPackage(blob, format) {
+    if (!(blob instanceof Blob) || blob.size < 22) return {ok:false,reason:'not-a-zip-blob'};
+    const bytes = new Uint8Array(await blob.arrayBuffer()), view = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    const u16=(offset)=>view.getUint16(offset,true),u32=(offset)=>view.getUint32(offset,true);
+    const decoder=new TextDecoder('utf-8',{fatal:true});
+    let eocd=-1;
+    for(let i=Math.max(0,bytes.length-65557);i<=bytes.length-22;i++)if(u32(i)===0x06054b50)eocd=i;
+    if(eocd<0)return {ok:false,reason:'zip-end-record-missing'};
+    const commentLength=u16(eocd+20),entryCount=u16(eocd+10),diskEntries=u16(eocd+8),centralSize=u32(eocd+12),centralOffset=u32(eocd+16);
+    if(eocd+22+commentLength!==bytes.length||u16(eocd+4)!==0||u16(eocd+6)!==0||entryCount!==diskEntries||entryCount===0||centralOffset+centralSize!==eocd)return {ok:false,reason:'zip-directory-invalid'};
+    let cursor=centralOffset,entries=[],seen=new Set();
+    try{
+      for(let index=0;index<entryCount;index++){
+        if(cursor+46>eocd||u32(cursor)!==0x02014b50)return {ok:false,reason:'central-directory-entry-invalid'};
+        const flags=u16(cursor+8),method=u16(cursor+10),crc=u32(cursor+16),compressed=u32(cursor+20),uncompressed=u32(cursor+24),nameLength=u16(cursor+28),extraLength=u16(cursor+30),entryComment=u16(cursor+32),localOffset=u32(cursor+42);
+        if((flags&1)!==0||method!==0||compressed!==uncompressed||cursor+46+nameLength+extraLength+entryComment>eocd)return {ok:false,reason:'unsupported-or-corrupt-zip-entry'};
+        const name=decoder.decode(bytes.subarray(cursor+46,cursor+46+nameLength));
+        if(!name||name.startsWith('/')||name.split('/').includes('..')||seen.has(name))return {ok:false,reason:'unsafe-or-duplicate-entry-name'};
+        seen.add(name);
+        if(localOffset+30>centralOffset||u32(localOffset)!==0x04034b50)return {ok:false,reason:'local-file-header-missing'};
+        const localFlags=u16(localOffset+6),localMethod=u16(localOffset+8),localCrc=u32(localOffset+14),localCompressed=u32(localOffset+18),localUncompressed=u32(localOffset+22),localNameLength=u16(localOffset+26),localExtraLength=u16(localOffset+28);
+        const localName=decoder.decode(bytes.subarray(localOffset+30,localOffset+30+localNameLength));
+        const dataStart=localOffset+30+localNameLength+localExtraLength,dataEnd=dataStart+uncompressed;
+        if(localName!==name||localFlags!==flags||localMethod!==method||localCrc!==crc||localCompressed!==compressed||localUncompressed!==uncompressed||dataEnd>centralOffset)return {ok:false,reason:'local-central-entry-mismatch',entry:name};
+        const data=bytes.subarray(dataStart,dataEnd);
+        if(crc32(data)!==crc)return {ok:false,reason:'entry-crc-mismatch',entry:name};
+        entries.push({name,data});
+        cursor+=46+nameLength+extraLength+entryComment;
+      }
+    }catch(error){return {ok:false,reason:'zip-directory-decode-failed',message:String(error?.message||error)};}
+    if(cursor!==eocd)return {ok:false,reason:'central-directory-size-mismatch'};
+    const names=entries.map(entry=>entry.name),required=format==='docx'?['[Content_Types].xml','_rels/.rels','word/document.xml','word/styles.xml','docProps/core.xml']:['mimetype','META-INF/container.xml','OEBPS/package.opf','OEBPS/nav.xhtml','OEBPS/styles/book.css'];
+    const missing=required.filter(name=>!seen.has(name));
+    if(missing.length)return {ok:false,reason:'required-package-parts-missing',missing,entryCount};
+    const textOf=name=>{const item=entries.find(entry=>entry.name===name);return item?decoder.decode(item.data):'';};
+    const checks=[];
+    if(format==='docx'){
+      const types=textOf('[Content_Types].xml'),document=textOf('word/document.xml'),styles=textOf('word/styles.xml'),rels=textOf('_rels/.rels');
+      checks.push(['content-types',types.includes('wordprocessingml.document.main+xml')],['document-body',document.includes('<w:body>')&&document.includes('<w:document')],['styles-part',styles.includes('<w:styles')],['office-document-relationship',rels.includes('word/document.xml')]);
+    }else if(format==='epub'){
+      const mimetype=entries[0],container=textOf('META-INF/container.xml'),opf=textOf('OEBPS/package.opf'),nav=textOf('OEBPS/nav.xhtml');
+      checks.push(['mimetype-first',mimetype.name==='mimetype'&&decoder.decode(mimetype.data)==='application/epub+zip'],['container-rootfile',container.includes('OEBPS/package.opf')],['epub3-package',opf.includes('version="3.0"')&&opf.includes('<manifest>')&&opf.includes('<spine>')],['navigation-document',nav.includes('epub:type="toc"')]);
+      const hrefs=[...opf.matchAll(/<item\\b[^>]*\\bhref="([^"]+)"/g)].map(match=>match[1]);
+      const missingResources=hrefs.filter(href=>!seen.has('OEBPS/'+href));
+      checks.push(['manifest-resources-present',missingResources.length===0]);
+      if(missingResources.length)return {ok:false,reason:'epub-manifest-resource-missing',missing:missingResources,entryCount};
+    }else return {ok:false,reason:'unsupported-format',format};
+    const failed=checks.filter(([,ok])=>!ok).map(([name])=>name);
+    if(failed.length)return {ok:false,reason:'package-structure-check-failed',failed,entryCount};
+    return {ok:true,format,entryCount,entries:names,checks:checks.map(([name])=>name)};
+  }
+
   root.WritheonExport = {
     docx(project,filename){const blob=docx(project);if(filename)download(blob,filename);return blob;},
     epub(project,filename){const blob=epub(project);if(filename)download(blob,filename);return blob;},
-    _zipStore:zipStore,
+    _zipStore:zipStore,\n    verifyPackage,
     _partsFor:partsFor
   };
 })(typeof globalThis!=='undefined'?globalThis:window);
