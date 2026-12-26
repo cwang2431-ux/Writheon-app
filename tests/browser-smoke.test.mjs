@@ -35,6 +35,12 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
     assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
     assert.equal(await page.locator('#page-home').isVisible(),true);
+    const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
+    assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
+    await page.evaluate(() => newProject());
+    const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
+    assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
+    assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
@@ -50,6 +56,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.reload({waitUntil:'domcontentloaded'});
     assert.match(await page.title(),/Writheon/);
     assert.equal(await page.locator('#page-home').isVisible(),true);
+    const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
+    assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
     assert.deepEqual(pageErrors,[]);
   } finally {
     await context.close();
