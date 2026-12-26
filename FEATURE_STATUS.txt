@@ -33,3 +33,5 @@ TEST STATUS
 - Latest verified CI run for the current department-handler branch: 53 tests passed, 0 failed. The mobile browser test exercises independent consumer deliveries, worker ownership, lease renewal/recovery, the project-memory handler, completion, failure, explicit retry and visible UI controls.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
+
+- Quality Control and Sheriff now have registered local handlers: Quality Control executes and stores the existing deterministic structural QAC report; Sheriff stores a separate local consistency-audit outcome. A completed delivery means the inspection ran, not that the manuscript passed or is publisher-certified. Both remain browser-local and require a user-triggered Run action.
