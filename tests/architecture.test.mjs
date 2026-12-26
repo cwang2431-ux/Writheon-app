@@ -92,3 +92,10 @@ test('Nonfiction is not misclassified as fiction in outline or front/back matter
  assert.match(html,/fiction=isFictionProject\(p\)/);
  assert.doesNotMatch(html,/fiction=\/fiction\|novel/);
 });
+
+
+test('legacy direct-mode API credentials are preserved when switching to the secure gateway',()=>{
+ assert.match(html,/function resolveAIMode\(integrations,ai\)/);
+ assert.match(html,/resolveAIMode\(db\.integrations,db\.ai\)/);
+ assert.match(html,/Preserve any previously saved direct-mode key for rollback\/provider switching/);
+});
