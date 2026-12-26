@@ -12,7 +12,7 @@ const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset
 test('Writheon loads, renders its approved identity and reopens from the offline shell on a phone-sized viewport', async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) && file !== path.join(root, 'index.html')) { res.writeHead(403); res.end('Forbidden'); return; }
     fs.readFile(file, (error, data) => {
@@ -32,7 +32,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.goto(`http://localhost:${address.port}/`,{waitUntil:'networkidle'});
     await page.waitForFunction(() => document.readyState === 'complete');
     assert.match(await page.title(),/Writheon/);
-    assert.equal((await page.locator('.brand-word').innerText()).split('\\n')[0],'Writheon');
+    assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
     assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
     assert.equal(await page.locator('#page-home').isVisible(),true);
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
