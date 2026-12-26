@@ -103,12 +103,16 @@ test('audit logging writes to the nested project core and records a department e
  const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'}];
  const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
  const consumers=getCoreFunction('departmentConsumers');
- const log=getCoreFunction('log',{ensure,now:()=> '2026-12-26T00:00:00.000Z',departmentConsumers:consumers});
+ const publish=getCoreFunction('publishDepartmentEvent',{ensure,now:()=> '2026-12-26T00:00:00.000Z',departmentConsumers:consumers});
+ const log=getCoreFunction('log',{ensure,now:()=> '2026-12-26T00:00:00.000Z',departmentConsumers:consumers,publishDepartmentEvent:publish});
  const project={};
  log(project,'stage-completed','workflow-engine','Brief completed');
  assert.equal(project.core.registry.audit.length,1);
  assert.equal(project.core.departmentNetwork.events.length,1);
  assert.equal(project.core.departmentNetwork.events[0].message,'Brief completed');
+ assert.ok(project.core.departmentNetwork.events[0].deliveries.length>0);
+ assert.ok(project.core.departmentNetwork.events[0].deliveries.every(delivery=>delivery.status==='queued'));
+ assert.equal(project.core.departmentNetwork.events[0].details.auditEntryId,project.core.registry.audit[0].id);
 });
 
 test('activeStages reads the nested workflow record and initializes a new project safely',()=>{
