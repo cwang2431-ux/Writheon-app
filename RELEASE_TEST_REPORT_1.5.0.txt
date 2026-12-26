@@ -4,9 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52008715963
-Commit: 32385a08e0fc7541363eaa4ba31c104a70a5ec0fb023139f580d059518fa7918
-Result: 27 tests passed, 0 failed. The release ZIP was also packaged and uploaded as a GitHub Actions artifact.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52009229465
+Commit: 01c2f8ccef8199a70166220ad879d43a3fb8c2dcace1a71cf7b5b49dadc09273
+Result: 30 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
+Artifact ID: 17935706724 (expires 2027-01-25). SHA-256: 68f2a268d4a12d125cd93ad2329a6cb9eeed5cd0565b657e70bf2986142adf6a.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -25,6 +26,8 @@ COVERAGE
   * Dashboard navigation works.
   * Manifest and scalable app icon are retrievable.
   * Service worker installs and the app shell reopens after the browser is put offline.
+- A new project is created, stored locally, and survives an offline reload.
+- Mobile layout is checked for horizontal overflow at the phone-sized viewport.
 
 NOT COMPLETED / NOT CERTIFIED
 - Physical Android installation and real-device acceptance.
