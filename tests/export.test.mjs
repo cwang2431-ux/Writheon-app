@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../writheon-export-1.6.0.js', import.meta.url), 'utf8');
-const context = vm.createContext({ TextEncoder, Uint8Array, DataView, Blob, setTimeout, URL });
+const context = vm.createContext({ TextEncoder, TextDecoder, Uint8Array, DataView, Blob, setTimeout, URL });
 vm.runInContext(source, context);
 const engine = context.WritheonExport;
 const sample = {
@@ -36,4 +36,40 @@ test('EPUB export creates an EPUB 3 package with required mimetype, navigation, 
 test('document export rejects an empty manuscript instead of producing a misleading file', () => {
   assert.throws(() => engine.docx({ title: 'Empty', author: 'Author', chapters: [], sections: {} }), /Add manuscript text/);
   assert.throws(() => engine.epub({ title: 'Empty', author: 'Author', chapters: [], sections: {} }), /Add manuscript text/);
+});
+
+test('DOCX and EPUB packages pass full directory, required-part and CRC verification', async () => {
+  const docx = await engine.verifyPackage(engine.docx(sample), 'docx');
+  const epub = await engine.verifyPackage(engine.epub(sample), 'epub');
+  assert.equal(docx.ok, true, JSON.stringify(docx));
+  assert.equal(docx.format, 'docx');
+  assert.ok(docx.entryCount >= 6);
+  assert.ok(docx.checks.includes('document-body'));
+  assert.equal(epub.ok, true, JSON.stringify(epub));
+  assert.equal(epub.format, 'epub');
+  assert.ok(epub.entryCount >= 7);
+  assert.ok(epub.checks.includes('mimetype-first'));
+  assert.ok(epub.checks.includes('manifest-resources-present'));
+});
+
+test('package verifier detects modified document data using CRC integrity checks', async () => {
+  const original = engine.docx(sample);
+  const bytes = new Uint8Array(await original.arrayBuffer());
+  const marker = new TextEncoder().encode('Chapter One');
+  let offset = -1;
+  outer: for (let i = 0; i <= bytes.length - marker.length; i++) {
+    for (let j = 0; j < marker.length; j++) if (bytes[i + j] !== marker[j]) continue outer;
+    offset = i; break;
+  }
+  assert.ok(offset >= 0, 'sample chapter title exists in the DOCX archive');
+  bytes[offset] ^= 1;
+  const result = await engine.verifyPackage(new Blob([bytes]), 'docx');
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'entry-crc-mismatch');
+});
+
+test('package verifier rejects unsupported formats and malformed archives', async () => {
+  const valid = engine.docx(sample);
+  assert.equal((await engine.verifyPackage(valid, 'pdf')).reason, 'unsupported-format');
+  assert.equal((await engine.verifyPackage(new Blob(['not a zip']), 'docx')).ok, false);
 });
