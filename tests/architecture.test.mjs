@@ -140,3 +140,10 @@ test('department event ledger supports consumer-scoped claims, acknowledgements,
  for(const fragment of ['window.w15ClaimDepartmentEvent=function(consumer,workerId)','window.w15ResolveDepartmentEvent=function(eventId,workerId,outcome,message,details={})','event.claimedBy!==String(workerId||\'\')','window.w15RetryDepartmentEvent=function(eventId)','event.status===\'queued\'','status:\'queued\',attempts:0']) assert.ok(core.includes(fragment), 'missing queue lifecycle fragment: '+fragment);
  assert.ok(core.includes("['completed','blocked','failed'].includes(outcome)"));
 });
+
+test('System & Progress exposes an honest department task queue with explicit retry control',()=>{
+ assert.match(html,/id="w15QueueSummary"/);
+ assert.match(core,/window\.w15RetryDepartmentEvent=function\(eventId\)/);
+ assert.match(core,/Task returned to queue\. A department worker must still claim and execute it\./);
+ assert.match(core,/counts\.queued/);
+});
