@@ -236,3 +236,14 @@ test('all manuscript editing surfaces advance revision evidence and invalidate d
  assert.match(html,/registerManuscriptRevision\(p,'chapter-title-edit'/);
  assert.match(core,/sections:pj\.sections\|\|\{\}/);
 });
+
+test('Character Development and Narrative Architecture handlers gate fiction setup on fresh structural reviews',()=>{
+ assert.match(core,/departmentHandlers\['character-development'\]=function\(event,pj\)/);
+ assert.match(core,/departmentHandlers\['narrative-architecture'\]=function\(event,pj\)/);
+ assert.match(core,/MISSING_CHARACTER_FIELD/);
+ assert.match(core,/MISSING_NARRATIVE_CONTROL/);
+ assert.match(core,/characterReport\.fingerprint!==fingerprintValue\(chars\)/);
+ assert.match(core,/narrativeReport\.fingerprint!==narrativeFingerprint/);
+ assert.match(core,/character-deleted/);
+ assert.match(core,/characters:\{department:'Character Development',consumer:'character-development',mode:'registered-handler'\}/);
+});
