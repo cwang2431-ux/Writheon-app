@@ -47,9 +47,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const queuedEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Browser queue lifecycle smoke test'));
     assert.equal(await page.locator('#w15QueueSummary').count(),1,'System & Progress contains a department task queue panel');
     assert.equal(queuedEvent.status,'queued','new department work starts queued');
-    const memoryDelivery = await page.evaluate(id => w15RunDepartmentDelivery(id,'project-memory','memory-worker'),queuedEvent.id);
-    assert.equal(memoryDelivery.ok,true,'registered local project-memory handler resolves its delivery: '+JSON.stringify(memoryDelivery));
-    assert.equal(memoryDelivery.status,'completed','registered local project-memory handler executes its delivery');
+    await page.locator('#w15QueueSummary button').filter({hasText:'Run project-memory'}).first().click();
+    const memoryDelivery = await page.evaluate(id => w15GetDepartmentEvents(100).find(event=>event.id===id).deliveries.find(delivery=>delivery.consumer==='project-memory'),queuedEvent.id);
+    assert.equal(memoryDelivery.status,'completed','System & Progress Run control executes the registered project-memory handler');
     const inboxEntry = await page.evaluate(id => { const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const project=state.projects.find(item=>item.id===state.active);return project.core.metadata.departmentInbox.find(item=>item.eventId===id); },queuedEvent.id);
     assert.ok(inboxEntry,'department event is written into shared project memory');
     const asyncEvent = await page.evaluate(() => {
