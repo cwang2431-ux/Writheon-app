@@ -183,3 +183,8 @@ The registered `editing` handler prepares a local review report from the current
 The report stores a deterministic fingerprint of chapter titles/bodies, narrative controls and Character Bible data, alongside the saved manuscript revision. The Editing stage gate requires a report matching the current fingerprint and a separate user attestation. A new report after a source change resets the prior attestation. The System & Progress audit summary exposes the report status and its findings.
 
 This is a deterministic structural review aid, not an AI copyeditor or semantic continuity engine. It does not rewrite text or establish grammar correctness, semantic consistency, factual accuracy, originality/plagiarism, legal compliance or specialist validity. A completed handler delivery means only that the report was prepared; the human checklist and stage attestation remain required.
+
+
+## Manuscript revision propagation — completion-branch addition
+
+The full-manuscript editor snapshots chapter content, front/back sections, title and author before applying DOM edits. It compares the resulting saved content and emits the corresponding dependency invalidations only when relevant values changed. Chapter autosave, chapter-title edits, AI writing-assistant replacements, sequential AI manuscript edits and revision restores use a shared `registerManuscriptRevision` helper that increments `core.content.manuscriptRevision` and marks downstream manuscript consumers for review. The Editing fingerprint includes front/back sections as well as chapter titles/bodies, narrative controls and the Character Bible.
