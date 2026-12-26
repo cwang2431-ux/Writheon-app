@@ -1,5 +1,3 @@
-WRITHEON 1.5.0 — OFFLINE-FIRST ORCHESTRATION FOUNDATION
+WRITHEON — WRITE • CREATE • PUBLISH
 
-Based on 1.4.0, preserving the legacy project store and existing feature set. Adds a connected project workflow screen, stage save-and-continue, progress/completion notifications, initial source-linked KDP, IngramSpark and Lulu rules, local QAC/Sheriff evidence checks, and a manual offline front-cover canvas.
-
-This is an incremental architecture foundation, not a claim that every requested department is fully implemented. Read ARCHITECTURE_1.5.0.md, USER_GUIDE_1.5.0.md and FEATURE_STATUS_1.5.0.txt before use.
+Read README.md for current setup, Android PWA installation, project backup and AI connection instructions. Read ARCHITECTURE_1.5.0.md and FEATURE_STATUS.txt for implemented features and unfinished release requirements. The app must be hosted on HTTPS for service-worker caching and Android installation. Projects are local to each browser/device; export backups regularly.
