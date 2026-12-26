@@ -4,7 +4,11 @@ name: Writheon 1.5.0 Tests
 on:
   push:
     branches:
+      - main
       - writheon-1.5.0-upload
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
