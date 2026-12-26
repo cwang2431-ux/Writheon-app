@@ -55,7 +55,7 @@ test('direct AI mode retains the direct provider Authorization header', () => {
 
 const coreSource = await readFile(new URL('../writheon-core-1.5.0.js', import.meta.url), 'utf8');
 function getCoreFunction(name, extra={}) {
-  const line = coreSource.split('\\n').find(x => x.startsWith(`function ${name}(`));
+  const line = coreSource.split('\n').find(x => x.startsWith(`function ${name}(`));
   assert.ok(line, `function ${name} exists in core source`);
   const context = vm.createContext({ ...extra, Date, Object, String, Number, Math, Array });
   return vm.runInContext(`${line}; ${name}`, context);
