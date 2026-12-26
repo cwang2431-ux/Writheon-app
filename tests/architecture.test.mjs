@@ -120,3 +120,15 @@ test('legacy direct-mode API credentials are preserved when switching to the sec
  assert.match(html,/resolveAIMode\(db\.integrations,db\.ai\)/);
  assert.match(html,/Preserve any previously saved direct-mode key for rollback\/provider switching/);
 });
+
+
+test('ordinary saves preserve the last explicit WQAC report and mark it stale after project changes',()=>{
+ assert.match(html,/function wqacFingerprint\\(p\\)/);
+ const persistLine=html.split('\\n').find(x=>x.startsWith('function persist()'));
+ assert.ok(persistLine);
+ assert.doesNotMatch(persistLine,/lastRun=buildWQACReport/,'saving must not impersonate an explicit quality inspection');
+ assert.match(persistLine,/prior\\.stale=true/);
+ const runLine=html.split('\\n').find(x=>x.startsWith('function runWQAC\\('));
+ assert.match(runLine,/report\\.projectFingerprint=wqacFingerprint\\(p\\)/);
+ assert.match(html,/q\\.stale\\|\\|!q\\.projectFingerprint/);
+});
