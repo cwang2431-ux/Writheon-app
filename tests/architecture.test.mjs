@@ -214,3 +214,14 @@ test('Next-department handler records a readiness-aware route without claiming d
  assert.match(core,/automaticExecution:false/);
  assert.match(core,/blocked-by-prerequisite/);
 });
+
+test('Editing and Continuity handler records deterministic review evidence and requires fresh human confirmation',()=>{
+ assert.match(core,/departmentHandlers\['editing'\]=function\(event,pj\)/);
+ assert.match(core,/function editingFingerprint\(pj\)/);
+ assert.match(core,/manualReviewItems/);
+ assert.match(core,/CHARACTER_NAME_NOT_FOUND/);
+ assert.match(core,/review\.fingerprint!==editingFingerprint\(pj\)/);
+ assert.match(core,/No editing pass or continuity approval is implied/);
+ assert.match(core,/Editing and Continuity/);
+ assert.match(core,/editing:\{department:'Editing and Continuity',consumer:'editing',mode:'registered-handler'\}/);
+});
