@@ -188,3 +188,10 @@ This is a deterministic structural review aid, not an AI copyeditor or semantic 
 ## Manuscript revision propagation — completion-branch addition
 
 The full-manuscript editor snapshots chapter content, front/back sections, title and author before applying DOM edits. It compares the resulting saved content and emits the corresponding dependency invalidations only when relevant values changed. Chapter autosave, chapter-title edits, AI writing-assistant replacements, sequential AI manuscript edits and revision restores use a shared `registerManuscriptRevision` helper that increments `core.content.manuscriptRevision` and marks downstream manuscript consumers for review. The Editing fingerprint includes front/back sections as well as chapter titles/bodies, narrative controls and the Character Bible.
+
+
+## Character Development and Narrative Architecture — completion-branch addition
+
+The `character-development` handler evaluates required Character Bible field coverage, missing core profile fields and duplicate profile names. The `narrative-architecture` handler checks presence of POV, tense, narrator assignment and narrator knowledge scope; it also requires explicit scene assignments for alternating/hybrid POV and flags chapter references outside the saved plan. Both handlers save `review-required` reports and human checklists. Their completed queue deliveries mean only that structural reports were generated.
+
+The fiction Character stage gate now requires both reports to match current fingerprints of the Character Bible and narrative controls/chapter titles, and requires zero blocking structural findings. Character save/delete and narrative-plan save events route to the relevant handlers. The next-department router points the Character stage to the registered handler, and System & Progress shows both reports. These checks do not assess psychological realism, diagnose people, read prose for accidental POV/tense shifts, establish semantic continuity or verify chronology; human review remains necessary.
