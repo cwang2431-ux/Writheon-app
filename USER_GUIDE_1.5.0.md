@@ -1,5 +1,8 @@
 # Writheon 1.5.0 User Guide
 
+## Install Writheon on Android
+Open the hosted HTTPS Writheon site in Chrome on your Android phone. Wait for the app shell to load, then use the in-app **Install Writheon** control if Chrome offers it. If no install prompt appears, open Chrome's three-dot menu and choose **Install app** or **Add to Home screen**. The app uses the Writheon integrated W-and-open-book symbol in deep blue and champagne gold. First online opening is required to install the service worker and cache the app shell. After installation, open Writheon from its home-screen icon. AI features still require internet and a configured provider connection.
+
 ## Start and preserve projects
 Open the supplied `index.html` from the complete release folder or host the entire folder on an HTTPS static host. Keep all accompanying JavaScript, images, manifest and service-worker files together. The 1.5.0 upgrade uses the existing local project store key and adds fields without intentionally replacing earlier projects. Export a project backup before upgrading.
 
