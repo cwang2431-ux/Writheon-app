@@ -12,7 +12,7 @@ const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset
 test('Writheon loads, renders its approved identity and reopens from the offline shell on a phone-sized viewport', async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) && file !== path.join(root, 'index.html')) { res.writeHead(403); res.end('Forbidden'); return; }
     fs.readFile(file, (error, data) => {
