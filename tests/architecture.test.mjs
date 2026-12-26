@@ -14,7 +14,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.5\.3/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/);
+ assert.match(sw,/writheon-shell-1\.5\.4/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -75,7 +75,10 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  const manifest=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
  assert.equal(manifest.display,'standalone');
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-app-icon.svg'&&icon.type==='image/svg+xml'));
- assert.match(sw,/writheon-shell-1\.5\.3/);
+ assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
+ assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
+ assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
+ assert.match(sw,/writheon-shell-1\.5\.4/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
