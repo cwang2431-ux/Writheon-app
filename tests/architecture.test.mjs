@@ -25,6 +25,19 @@ test('KDP starter registry distinguishes ebook, paperback and hardcover',()=>{
  for(const label of ['Kindle ebook','Paperback','Hardcover']) assert.ok(core.includes(label));
  assert.match(core,/kdp-pb-bleed/); assert.match(core,/kdp-pb-gutter/); assert.match(core,/kdp-hc-wrap/);
 });
+test('saved manuscript changes increment revision and invalidate downstream production stages',()=>{
+ const save=html.match(/function saveChapter\(\)\{[\s\S]*?\nfunction addChapter\(/)?.[0]||'';
+ assert.match(save,/manuscriptRevision/);
+ assert.match(save,/w15MarkDependency\('manuscript'/);
+ assert.match(core,/kind==='manuscript'\?\['editing','interior','pagination','cover','quality','export'\]/);
+});
+test('cross-department event network is persisted with sequenced events and consumer routing',()=>{
+ assert.match(core,/departmentNetwork/);
+ assert.match(core,/function departmentConsumers\(/);
+ assert.match(core,/window\.w15EmitDepartmentEvent/);
+ assert.match(core,/window\.w15GetDepartmentEvents/);
+});
+
 test('workflow places final cover after complete pagination and interior review',()=>{
  const pagination=core.indexOf("id:'pagination'"); const cover=core.indexOf("id:'cover'");
  assert.ok(pagination>0&&cover>pagination);
