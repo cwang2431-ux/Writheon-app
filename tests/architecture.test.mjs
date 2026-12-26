@@ -262,5 +262,7 @@ test('Book Sections department checks recommended coverage, unresolved placehold
  assert.match(html,/w15EmitDepartmentEvent\('book-section-deleted'/);
  assert.match(html,/Updated book sections in full manuscript editor/);
  assert.match(html,/saveBookPart\(true,targetPart,snapshot\)/);
+ assert.match(html,/if\(!autosave\)clearTimeout\(partSaveTimer\)/);
+ assert.match(html,/clearTimeout\(partSaveTimer\);let p=project\(\),existed=/);
  assert.match(html,/requestBookSectionsReview/);
 });
