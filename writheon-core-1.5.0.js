@@ -71,10 +71,18 @@ window.w15ClaimDepartmentEvent=function(consumer,workerId){
  consumer=String(consumer||'').trim();workerId=String(workerId||'').trim();
  if(!consumer||!workerId)return null;
  let events=pj.core.departmentNetwork.events;
- let event=events.find(e=>Array.isArray(e.consumers)&&e.consumers.includes(consumer)&&e.status==='queued');
+ let event=events.find(e=>Array.isArray(e.consumers)&&e.consumers.includes(consumer)&&(e.status==='queued'||(e.status==='running'&&e.leaseUntil&&Date.parse(e.leaseUntil)<=Date.now())));
  if(!event)return null;
- event.status='running';event.claimedBy=workerId;event.claimedAt=now();event.attempts=(event.attempts||0)+1;event.updatedAt=now();
+ event.status='running';event.claimedBy=workerId;event.claimedAt=now();event.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();event.attempts=(event.attempts||0)+1;event.updatedAt=now();
  persist15();render();return JSON.parse(JSON.stringify(event));
+};
+window.w15HeartbeatDepartmentEvent=function(eventId,workerId){
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
+ let event=pj.core.departmentNetwork.events.find(e=>e.id===eventId);
+ if(!event)return {ok:false,reason:'event-not-found'};
+ if(event.status!=='running'||event.claimedBy!==String(workerId||''))return {ok:false,reason:'claim-mismatch'};
+ event.leaseUntil=new Date(Date.now()+5*60*1000).toISOString();event.heartbeatAt=now();event.updatedAt=event.heartbeatAt;
+ persist15();return {ok:true,leaseUntil:event.leaseUntil};
 };
 window.w15ResolveDepartmentEvent=function(eventId,workerId,outcome,message,details={}){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
