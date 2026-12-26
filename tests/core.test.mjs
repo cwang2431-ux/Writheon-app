@@ -87,3 +87,16 @@ test('activeStages reads the nested workflow record and initializes a new projec
  const fictionProject={type:'Fiction book',idea:''};
  assert.equal(activeStages(fictionProject).length,2,'fiction projects retain the character stage');
 });
+
+
+test('legacy saved Groq key selects direct mode when no connection mode was previously saved',()=>{
+ const resolve=getFunction('resolveAIMode');
+ assert.equal(resolve({}, {key:'legacy-groq-key'}),'direct');
+ assert.equal(resolve({}, {key:''}),'worker');
+});
+
+test('an explicitly saved gateway or direct mode is respected during migration',()=>{
+ const resolve=getFunction('resolveAIMode');
+ assert.equal(resolve({aiMode:'worker'}, {key:'legacy-groq-key'}),'worker');
+ assert.equal(resolve({aiMode:'direct'}, {key:''}),'direct');
+});
