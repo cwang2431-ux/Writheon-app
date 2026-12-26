@@ -142,7 +142,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.match(docxDownload.suggestedFilename(),/Export-Test-Book\.docx/,'DOCX download uses a safe project filename');
     const docxEvidence = await page.evaluate(() => project().core.integrity.lastExport);
     assert.equal(docxEvidence.format,'docx','DOCX export format is recorded');
-    assert.equal(docxEvidence.packageVerified,true,'DOCX ZIP signature is verified before the download request');
+    assert.equal(docxEvidence.packageVerified,true,'DOCX archive structure and CRC integrity are verified before the download request');
+    assert.ok(docxEvidence.archiveEntryCount>=6,'DOCX evidence records the verified archive entry count');
+    assert.ok(docxEvidence.verificationChecks.includes('document-body'),'DOCX evidence records required document structure checks');
     assert.equal(docxEvidence.status,'download-requested','export record distinguishes a browser request from a confirmed save');
     assert.equal(docxEvidence.downloadStatus,'requested-not-confirmed','Writheon does not falsely claim that the file was saved');
     const [epubDownload,epubResult] = await Promise.all([
@@ -153,7 +155,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.match(epubDownload.suggestedFilename(),/Export-Test-Book\.epub/,'EPUB download uses a safe project filename');
     const epubEvidence = await page.evaluate(() => project().core.integrity.lastExport);
     assert.equal(epubEvidence.format,'epub','latest EPUB export replaces the previous export evidence');
-    assert.equal(epubEvidence.packageVerified,true,'EPUB ZIP signature is verified before the download request');
+    assert.equal(epubEvidence.packageVerified,true,'EPUB archive structure and CRC integrity are verified before the download request');
+    assert.ok(epubEvidence.archiveEntryCount>=7,'EPUB evidence records the verified archive entry count');
+    assert.ok(epubEvidence.verificationChecks.includes('manifest-resources-present'),'EPUB evidence records manifest resource checks');
 
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',id),qacTask.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
