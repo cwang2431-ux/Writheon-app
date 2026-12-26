@@ -105,7 +105,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.deepEqual(dependencyResult.affected,['editing','interior','pagination','cover','quality','export'],'manuscript change invalidates every configured downstream completed stage');
     const dependencyEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='dependency-invalidated'&&event.details?.dependencyId));
     assert.ok(dependencyEvent,'dependency invalidation publishes a department event');
-    await page.locator('#w15QueueSummary button').filter({hasText:'Run dependency-manager'}).first().click();
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Change to manuscript requires downstream review'}).locator('button').filter({hasText:'Run dependency-manager'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='dependency-manager')?.status==='completed',dependencyEvent.id);
     const dependencyState = await page.evaluate(() => ({report:project().core.registry.dependencyEvaluation,stages:project().core.workflow15.stages.filter(stage=>['editing','interior','pagination','cover','quality','export'].includes(stage.id))}));
     assert.equal(dependencyState.report.pendingChanges,1,'Dependency Manager records the unresolved upstream change');
