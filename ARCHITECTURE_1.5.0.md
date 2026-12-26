@@ -145,3 +145,8 @@ This remains a local browser-persisted queue. It does not yet provide a cross-de
 
 ## Independent consumer deliveries — queue model correction
 A single department event can route work to multiple consumers. The event therefore stores one delivery record per consumer rather than sharing one claim/status across the entire event. Each delivery has its own queued/running/completed/blocked/failed state, worker ID, renewable five-minute lease, attempt count, result and retry flag. The aggregate event status is derived from its deliveries; completing one consumer does not acknowledge or hide work for the others. Retry is scoped to the failed consumer delivery. Legacy records are migrated additively; historical "recorded" events remain historical and are not silently enqueued.
+
+
+## Async department handler execution — completion-branch addition
+
+The local delivery runner now awaits registered handler promises before acknowledging a delivery. Handlers can return explicit completed, blocked or failed outcomes; thrown synchronous or asynchronous exceptions are recorded as failed and retryable. The System & Progress queue exposes a Run control only for consumer departments with a registered handler, and displays the resulting delivery state. This remains a manually invoked browser-local execution primitive: it is not an autonomous scheduler, durable server worker, or background task service.
