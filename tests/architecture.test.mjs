@@ -201,7 +201,7 @@ test('Publishing Standards handler matches cached platform/product rules and nev
 test('Export department verifies DOCX/EPUB packages and records download requests without claiming saved files',()=>{
  assert.match(core,/departmentHandlers\['export'\]=async function\(event,pj\)/);
  assert.match(core,/\['docx','epub'\]\.includes\(format\)/);
- assert.match(core,/signature\[0\]!==0x50\|\|signature\[1\]!==0x4b/);
+ assert.match(core,/WritheonExport\.verifyPackage\(blob,format\)/);
  assert.match(core,/downloadStatus:'requested-not-confirmed'/);
  assert.match(core,/packageVerified:true/);
  assert.match(core,/window\.w15RequestExport=async function\(format\)/);
