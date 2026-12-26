@@ -123,6 +123,7 @@
   }
 
   async function verifyPackage(blob, format) {
+    if(format!=='docx'&&format!=='epub')return {ok:false,reason:'unsupported-format',format};
     if (!(blob instanceof Blob) || blob.size < 22) return {ok:false,reason:'not-a-zip-blob'};
     const bytes = new Uint8Array(await blob.arrayBuffer()), view = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
     const u16=(offset)=>view.getUint16(offset,true),u32=(offset)=>view.getUint32(offset,true);
