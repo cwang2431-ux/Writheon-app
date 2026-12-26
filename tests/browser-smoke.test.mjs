@@ -47,6 +47,10 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const iconResponse = await page.request.get(`http://localhost:${address.port}/writheon-app-icon.svg`);
     assert.equal(iconResponse.status(),200);
     assert.match(await iconResponse.text(),/Writheon app icon/);
+    assert.equal(await page.locator('#updateBanner').count(),1,'update notice is present for service-worker upgrades');
+    assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
+    const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
+    assert.match(workerSource,/writheon-shell-1\.5\.3/,'service-worker cache version is bumped for the new update experience');
     await page.evaluate(() => showPage('dashboard'));
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
