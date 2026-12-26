@@ -28,4 +28,4 @@ See `ARCHITECTURE_1.5.0.md`, `FEATURE_STATUS.txt`, `USER_GUIDE.md`, `THIRD_PARTY
 
 ## Development checks
 
-The GitHub Actions workflow installs Chromium and runs the Node test suite plus a 390×844 mobile-viewport browser smoke test. It verifies application boot, the brand assets, dashboard navigation, manifest loading and reopening from the cached offline app shell. This emulates a phone-sized browser; it does not replace acceptance testing on Karl's physical Android device.
+The GitHub Actions workflow installs Chromium and runs 30 automated checks plus a 390×844 mobile-viewport browser smoke test. It verifies application boot, the brand assets, dashboard navigation, manifest loading and reopening from the cached offline app shell. This emulates a phone-sized browser; it does not replace acceptance testing on Karl's physical Android device.
