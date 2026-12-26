@@ -150,3 +150,12 @@ A single department event can route work to multiple consumers. The event theref
 ## Async department handler execution — completion-branch addition
 
 The local delivery runner now awaits registered handler promises before acknowledging a delivery. Handlers can return explicit completed, blocked or failed outcomes; thrown synchronous or asynchronous exceptions are recorded as failed and retryable. The System & Progress queue exposes a Run control only for consumer departments with a registered handler, and displays the resulting delivery state. This remains a manually invoked browser-local execution primitive: it is not an autonomous scheduler, durable server worker, or background task service.
+
+
+## Workflow and dependency evaluation — completion-branch addition
+
+The Workflow Engine now has a registered local handler that evaluates active workflow stages, checks the current stage evidence, identifies the next incomplete stage, and records readiness or blockers without writing manuscript content or marking user work complete. The Dependency Manager has a registered handler and a named upstream-to-downstream dependency graph. Manuscript, title, author, platform, design, front/back matter and page-count changes can create sequenced dependency-ledger entries and mark affected completed stages for review. The manager records outstanding changes and review scope; it does not approve, rewrite or complete affected stages. These handlers run only when their queued delivery is explicitly invoked in the browser.
+
+## Queue lease authority — correction
+
+Heartbeat and acknowledgement operations now reject a worker whose lease has expired, even if no replacement worker has reclaimed the delivery yet. Expired leases can be recovered by a new claim; after recovery, the former worker also fails the worker-identity check. This prevents a delayed worker from extending or acknowledging work after its authority has elapsed. Browser tests exercise targeted claims, expired heartbeat/acknowledgement rejection, recovery and stale-worker rejection.
