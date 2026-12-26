@@ -42,3 +42,9 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 ### Manuscript revision propagation
 - Added shared revision registration for chapter autosave/title edits, full-manuscript editor changes, AI writing, sequential AI editing and revision restores.
 - Added targeted invalidation for front/back matter, title and author changes, and included book sections in the Editing report freshness fingerprint.
+
+
+### Character Development and Narrative Architecture departments
+- Added registered structural review handlers for Character Bible completeness and narrative POV/narrator/tense/knowledge controls.
+- Added fresh-report fingerprint gates for the fiction Character stage and route tasks from character saves/deletions and narrative-plan saves.
+- Added System & Progress report summaries and browser coverage for handler execution and stale evidence blocking.
