@@ -5,4 +5,4 @@ workers_dev = true
 
 [vars]
 # Replace with the exact origin where Writheon is hosted, e.g. https://yourname.github.io
-ALLOWED_ORIGINS = "https://REPLACE-WITH-YOUR-WRITHEON-ORIGIN"
+ALLOWED_ORIGINS = "https://cwang2431-ux.github.io"
