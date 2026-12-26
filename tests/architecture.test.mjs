@@ -171,3 +171,11 @@ test('department handoffs create an independent delivery for every routed consum
  assert.match(core,/syncDepartmentEventStatus\(event\)/);
  assert.match(core,/event\.deliveries\?\.find\(d=>d\.consumer===String\(consumer\|\|'\'\)\)/);
 });
+
+test('department execution requires a registered handler and includes a bounded project-memory handler',()=>{
+ assert.match(core,/window\.w15RegisterDepartmentHandler=function\(consumer,handler\)/);
+ assert.match(core,/window\.w15RunDepartmentDelivery=function\(eventId,consumer,workerId=/);
+ assert.match(core,/departmentHandlers\['project-memory'\]=function\(event,pj\)/);
+ assert.match(core,/requiresImplementation:true/);
+ assert.match(core,/departmentInbox/);
+});
