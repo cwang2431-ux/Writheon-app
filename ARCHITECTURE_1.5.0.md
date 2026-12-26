@@ -83,7 +83,7 @@ The following are binding design requirements for the full target architecture. 
 - Every department offers automated and manual modes where relevant, with visible status, saved work, issue handling and next-step guidance.
 - The User Guide and FAQ are mandatory release artifacts. Every upgrade updates and verifies workflows, controls, settings, integrations, limitations, warnings, troubleshooting and offline behavior.
 - Voice features: independent User Guide voice and book narration voice, device voice selection, playback/pause/resume/stop, speed/volume where supported, spoken department announcements, written fallback, and dictation where browser permissions/support allow.
-- Branding: Writheon emblem on the left, wordmark immediately to its right, aligned as one lockup and clear of Undo/Redo; responsive on mobile. The temporary app emblem is not an approved final install icon.
+- Branding: Writheon emblem on the left, wordmark immediately to its right, aligned as one lockup and clear of Undo/Redo; responsive on mobile. The phone-ready patch replaces the provisional artwork with the approved integrated W/open-book mark, deep-blue book pages, champagne-gold W, horizontal wordmark lockup and scalable app icon.
 
 ### Provider, storage and deployment
 - Initial AI providers: Groq and OpenAI; additional provider/model slots remain extensible. Groq is primary manuscript author. Central Provider Control Centre stores each provider credential once in secure backend secrets, not public frontend/browser code.
