@@ -96,6 +96,22 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(workflowState.evaluation.nextStage,'brief','Workflow Engine identifies the first incomplete stage');
     assert.equal(workflowState.evaluation.readiness[0].status,'blocked','Workflow Engine explains why an incomplete stage is not ready');
     assert.equal(workflowState.first.status,'pending','Workflow Engine does not falsely complete a stage on behalf of the user');
+    const dependencyResult = await page.evaluate(() => {
+      const p=project();
+      ['editing','interior','pagination','cover','quality','export'].forEach(id=>{const stage=p.core.workflow15.stages.find(item=>item.id===id);stage.status='completed';});
+      return w15MarkDependency('manuscript',{chapterIndex:0,revision:2});
+    });
+    assert.equal(dependencyResult.ok,true,'known source dependency creates a durable ledger entry');
+    assert.deepEqual(dependencyResult.affected,['editing','interior','pagination','cover','quality','export'],'manuscript change invalidates every configured downstream completed stage');
+    const dependencyEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='dependency-invalidated'&&event.details?.dependencyId));
+    assert.ok(dependencyEvent,'dependency invalidation publishes a department event');
+    await page.locator('#w15QueueSummary button').filter({hasText:'Run dependency-manager'}).first().click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='dependency-manager')?.status==='completed',dependencyEvent.id);
+    const dependencyState = await page.evaluate(() => ({report:project().core.registry.dependencyEvaluation,stages:project().core.workflow15.stages.filter(stage=>['editing','interior','pagination','cover','quality','export'].includes(stage.id))}));
+    assert.equal(dependencyState.report.pendingChanges,1,'Dependency Manager records the unresolved upstream change');
+    assert.equal(dependencyState.report.stageReviews.length,6,'Dependency Manager reports all invalidated stages for review');
+    assert.ok(dependencyState.stages.every(stage=>stage.status==='needs-review'),'dependency changes never leave stale completed stages marked complete');
+    assert.equal((await page.evaluate(() => w15MarkDependency('unknown-source',{}))).reason,'unknown-dependency','unknown dependency types are rejected rather than silently ignored');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),queuedEvent.id);
