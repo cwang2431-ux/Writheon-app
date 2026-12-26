@@ -52,3 +52,8 @@ The local report does not rewrite prose and does not certify grammar, semantic c
 ### Revision tracking across editing surfaces
 
 Writheon now records manuscript revision changes from the chapter autosave, chapter-title editor, full-manuscript editor, AI writing assistant, sequential AI editing and revision-restore paths. These changes mark affected downstream stages for review. Changes to book sections, title and author also invalidate their relevant production dependencies. If the source content changes, rerun the Editing and Continuity review before confirming that stage.
+
+
+### Character Development and Narrative Architecture reviews
+
+For fiction projects, save each major character's core personality, flaws, motivations, boundaries and realistic behavioural limits. Save the narrative POV, narrator, tense and knowledge scope; add chapter/scene assignments when using alternating or hybrid POV. Run the Character Development and Narrative Architecture tasks from System & Progress. The reports identify missing structural information and provide human review prompts. The fiction Character stage requires both reports to match the current saved profiles and narrative controls, with no blocking gaps. If you edit a profile or narrative plan, rerun the affected review. These checks do not prove psychological realism or detect every prose-level continuity error.
