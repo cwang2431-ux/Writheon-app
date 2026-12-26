@@ -118,6 +118,38 @@ departmentHandlers['workflow-engine']=function(event,pj){
  return {status:'completed',message:issues.length?'Workflow reconciled; one or more completed stages require review.':'Workflow evaluated; next required action is recorded.',details:{nextStage:core.workflow15.current,invalidatedStages:issues.length,blockedStages:ready.filter(item=>item.status==='blocked').length,needsUserConfirmation:ready.filter(item=>item.status==='needs-user-confirmation').length,allStagesMarkedComplete:!next}};
 };
 departmentHandlers['project-memory']=function(event,pj){let core=ensure(pj)?.core;if(!core)return {status:'blocked',message:'Project memory is unavailable.'};core.metadata.departmentInbox=Array.isArray(core.metadata.departmentInbox)?core.metadata.departmentInbox:[];if(!core.metadata.departmentInbox.some(item=>item.eventId===event.id&&item.consumer==='project-memory'))core.metadata.departmentInbox.unshift({eventId:event.id,sequence:event.sequence,type:event.type,source:event.source,message:event.message,details:event.details||{},receivedAt:now(),consumer:'project-memory'});core.metadata.departmentInbox=core.metadata.departmentInbox.slice(0,300);return {status:'completed',message:'Event stored in shared project memory.',details:{inboxEntries:core.metadata.departmentInbox.length}};};
+departmentHandlers['export']=async function(event,pj){
+ let core=ensure(pj)?.core,format=String(event.details?.format||'').toLowerCase();
+ if(!core)return {status:'blocked',message:'Project export registry is unavailable.'};
+ if(!['docx','epub'].includes(format))return {status:'blocked',message:'This export handler currently supports DOCX and EPUB only.',details:{requestedFormat:format,supportedFormats:['docx','epub']}};
+ if(!window.WritheonExport||typeof window.WritheonExport[format]!=='function')return {status:'blocked',message:'The document export module is unavailable. Refresh Writheon and try again.'};
+ let blob;
+ try{blob=window.WritheonExport[format](pj);}catch(error){return {status:'blocked',message:String(error?.message||error||'The manuscript could not be packaged.'),details:{format,packageGenerated:false}};}
+ if(!(blob instanceof Blob)||blob.size<4)return {status:'failed',message:'The export engine did not return a valid non-empty file.',details:{format,packageGenerated:false}};
+ let signature=new Uint8Array(await blob.slice(0,4).arrayBuffer());
+ if(signature[0]!==0x50||signature[1]!==0x4b||signature[2]!==0x03||signature[3]!==0x04)return {status:'failed',message:'The generated file failed ZIP package signature verification. No download was requested.',details:{format,packageGenerated:true,packageVerified:false}};
+ let filename=(String(pj.title||'Writheon-manuscript').normalize('NFKD').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'Writheon-manuscript')+'.'+format;
+ let mime=format==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/epub+zip';
+ let url='',anchor=null;
+ try{
+  url=URL.createObjectURL(blob);anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.style.display='none';document.body.appendChild(anchor);anchor.click();
+ }catch(error){core.integrity.lastExportAttempt={format,filename,status:'download-request-failed',at:now(),packageVerified:true,byteSize:blob.size,error:String(error?.message||error)};return {status:'failed',message:'The file package was verified, but the browser download could not be requested.',details:{format,filename,byteSize:blob.size,packageVerified:true}};}
+ finally{if(anchor)anchor.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),1500);}
+ let record={format,filename,mime,byteSize:blob.size,generatedAt:now(),status:'download-requested',downloadStatus:'requested-not-confirmed',packageVerified:true,projectRevision:core.changeSequence||0,chapterCount:(pj.chapters||[]).length,scope:'Package signature verified and browser download requested. Writheon cannot confirm the file was saved, opened successfully, or accepted by a publisher.'};
+ core.integrity.lastExportAttempt={...record};
+ core.integrity.lastExport={...record};
+ persist15();
+ notify('Export prepared',filename+' was generated and the browser download was requested. Check Downloads; the save itself cannot be confirmed here.');
+ return {status:'completed',message:'Export package generated and verified; browser download requested, not confirmed saved.',details:{...record}};
+};
+window.w15RequestExport=async function(format){
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};
+ let normalized=String(format||'').toLowerCase();
+ let event=publishDepartmentEvent(pj,'export-requested','export-engine','Generate '+normalized.toUpperCase()+' manuscript export',{format:normalized});
+ if(!event)return {ok:false,reason:'event-not-created'};
+ persist15();render();
+ return await window.w15RunDepartmentDelivery(event.id,'export','writheon-export-ui-worker');
+};
 departmentHandlers['publishing-standards']=function(event,pj){
  let core=ensure(pj)?.core;
  if(!core)return {status:'blocked',message:'Publishing standards registry is unavailable.'};
