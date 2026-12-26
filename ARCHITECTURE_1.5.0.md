@@ -126,3 +126,9 @@ The latest full CI result must be checked against the current branch head before
 ## Quality evidence integrity correction (completion branch)
 
 Ordinary project saves must not silently execute or overwrite the WQAC report. The completion branch now records a deterministic fingerprint of the inputs reviewed by an explicit WQAC run. Subsequent changes to the manuscript, sections, sources, publishing profile, interior design or cover mark that report stale; the workflow requires a fresh inspection before export handover. This prevents a save operation from being misrepresented as a new quality inspection. The WQAC engine remains a structural baseline and is not full specialist or publisher certification.
+
+
+## Department event queue lifecycle — completion-branch addition
+The local event ledger now has explicit queue primitives. Events are enqueued with a sequence number and a consumer list. A consumer must claim an eligible event using its own worker identifier; the claim is persisted and attempts are counted. Only the same worker can acknowledge that claim as completed, blocked or failed. Failed work is marked retryable and must be explicitly re-queued. A mismatched worker cannot resolve another worker's claim. This prevents a mere event record from being misrepresented as completed work.
+
+This is not yet an autonomous execution engine. No full department worker fleet, scheduler, background task runner, lease expiry/recovery, cloud queue, cross-device synchronization or complete department-specific handlers are claimed. Until those exist, the event queue records and governs handoffs but cannot independently perform every department's work.
