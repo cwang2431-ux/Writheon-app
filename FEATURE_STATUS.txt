@@ -12,7 +12,11 @@ IMPLEMENTED IN SOURCE
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
 - Service-worker cache version 1.5.4 includes the app icon and 1.5.0 orchestration module.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
-- Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.\n- Dependency-free editable DOCX export with title page, saved front/back matter, chapters, source list, paragraph styles and selected trim page dimensions.\n- Dependency-free reflowable EPUB 3 export with mimetype, package metadata, navigation, spine, XHTML content and stylesheet.\n- DOCX/EPUB exports are manuscript interchange files; not publisher-certified print interiors.\n- WQAC structural baseline expanded to flag unresolved drafting placeholders, repeated long paragraphs, duplicate chapter titles and incomplete source records; these findings still require human review and do not constitute semantic or plagiarism validation.
+- Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.
+- Dependency-free editable DOCX export with title page, saved front/back matter, chapters, source list, paragraph styles and selected trim page dimensions.
+- Dependency-free reflowable EPUB 3 export with mimetype, package metadata, navigation, spine, XHTML content and stylesheet.
+- DOCX/EPUB exports are manuscript interchange files; not publisher-certified print interiors.
+- WQAC structural baseline expanded to flag unresolved drafting placeholders, repeated long paragraphs, duplicate chapter titles and incomplete source records; these findings still require human review and do not constitute semantic or plagiarism validation.
 
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
