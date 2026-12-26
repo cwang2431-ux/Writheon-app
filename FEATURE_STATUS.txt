@@ -29,6 +29,6 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- The latest completed run exposed a defect in nested audit/event persistence; the write-path fix and regression test are committed. Verification of the latest commit is currently pending.
+- Latest verified CI run: 44 tests passed, 0 failed; Chromium mobile-viewport smoke test and phone-package artifact upload succeeded (commit e8211ce7).
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
