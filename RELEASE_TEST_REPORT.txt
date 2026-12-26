@@ -1,207 +1,41 @@
 WRITHEON 1.5.0 — RELEASE TEST REPORT
-
-
-Report date: 2026-12-24
+Report date: 2026-12-26
 Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
-
-LATEST VERIFIED AUTOMATED TEST RESULT
-
-
-GitHub Actions workflow: Writheon 1.5.0 Tests
-Latest verified run: Run #5
-Run URL: https://github.com/cwang2431-ux/Writheon-app/actions/runs/51717798078
-
-
-Commit tested:
-e42839126458266df3af9bd12da497e5e5d0470ac6f84e061a41285903f9e16a
-
-
-Result:
-21 tests passed
-0 tests failed
-
-
-The GitHub Actions job completed successfully. Its test output explicitly reported:
-
-
-1..21
-
-
-tests 21
-
-
-pass 21
-
-
-fail 0
-
-
-AUTOMATED TEST COVERAGE VERIFIED IN RUN #5
-
-
-The 21 passing tests covered:
-
-
-
-
-Preservation of the legacy local project storage key and additive schema upgrade.
-
-
-Navigation access to System & Progress and the manual Design Studio.
-
-
-Inclusion of the 1.5.0 orchestration module in the offline cache.
-
-
-Quality-control gating that does not misrepresent the structural baseline as full platform approval.
-
-
-KDP starter rules distinguishing ebook, paperback and hardcover.
-
-
-Final-cover workflow ordering after pagination and interior review.
-
-
-Clear distinction between manual cover PNG export and a print-wrap PDF.
-
-
-Inclusion of selected additional print-platform starter profiles without claiming complete platform coverage.
-
-
-Offline guide documentation for the new progress, Sheriff and Design Studio features.
-
-
-A dedicated manual Character Bible and narrative point-of-view screen for fiction.
-
-
-Saving an offline publishing profile without starting AI generation.
-
-
-WQAC structural baseline detection of a project with no planned chapters.
-
-
-WQAC identification of missing audience information as a major review item.
-
-
-WQAC baseline-pass reporting only when no major or critical structural finding remains.
-
-
-Secure AI routing of Groq requests through the configured Worker without exposing the provider secret.
-
-
-Retention of the direct provider Authorization header in direct AI mode.
-
-
-Rejection of origins outside the configured allowlist.
-
-
-Rejection of missing or incorrect personal gateway tokens.
-
-
-Forwarding of permitted model-list requests using the server-side Groq key.
-
-
-Chat-payload validation and rejection of streaming requests.
-
-
-Rejection of routes outside the explicit gateway allowlist.
-
-
-
-
-HISTORICAL TEST-COUNT CLARIFICATION
-
-
-Run #4 reported 9 passing tests and 0 failures.
-
-
-Run #5 subsequently reported 21 passing tests and 0 failures.
-
-
-The 21-test result in this report is based on the actual Run #5 output, not an assumed or carried-forward test count. The two results refer to different workflow runs and must not be confused.
-
-
-WHAT THIS RESULT DOES NOT CERTIFY
-
-
-A successful automated test run does not establish that the entire Writheon application is complete, production-ready or compliant with every publishing requirement.
-
-
-The following work remains unverified, incomplete or not certified:
-
-
-
-
-Real-device testing on Android and other mobile devices.
-
-
-Browser compatibility, accessibility and testing on the user's Mac environment.
-
-
-Live Cloudflare Worker deployment, live Groq/OpenAI connections, production CORS behaviour and real-world gateway security.
-
-
-Complete publisher standards coverage for every product, format and platform.
-
-
-Independent verification that cached publishing rules are current against official platform specifications.
-
-
-Complete EPUB, DOCX and print-PDF production quality.
-
-
-Full paperback and hardcover wrap-PDF production, spine calculations and print-PDF preflight.
-
-
-EPUBCheck, PDF/X and other applicable production validation.
-
-
-Acceptance testing by KDP, other publishing platforms or local print shops.
-
-
-Complete end-to-end Prompt-to-Publishing workflow testing.
-
-
-Full offline operation, recovery, backup and cross-device behaviour testing.
-
-
-ZIP/archive integrity verification as a separate release check.
-
-
-Full semantic, factual, originality, legal, mathematical, scientific and accessibility quality assurance.
-
-
-Complete multi-provider orchestration, provider failover, usage monitoring and persistent cloud task handling.
-
-
-
-
-QUALITY-CONTROL STATUS
-
-
-The current WQAC/QAC checks must be treated as a structural baseline, not as complete independent quality certification.
-
-
-A passing structural check does not prove factual accuracy, originality, legal compliance, publishing-platform acceptance or print-production readiness.
-
-
-The Sheriff consistency audit and other implemented checks must not be represented as substitutes for the complete independent Quality Control system required by the Writheon architecture.
-
-
-RELEASE STATUS
-
-
-Automated test result: 21/21 passed.
-Automated test failures: 0.
-Full release certification: NOT COMPLETE.
-Production readiness: NOT CERTIFIED.
-Merge into main: NOT AUTHORIZED.
-
-
-The working branch remains writheon-1.5.0-upload.
-
-
-Further validation must be completed and its evidence reviewed before Writheon 1.5.0 can be considered for release. No successful automated test run alone authorizes a release or merge into main.
-
+LATEST VERIFIED AUTOMATED RESULT
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52008486019
+Commit: b928fbe7f9902b5ac12dd1870bdc28eb85f2b1d7c32132bb23dbccd02d5f30b3
+Result: 27 tests passed, 0 failed.
+
+COVERAGE
+- Legacy local project store key and additive schema migration.
+- Navigation access to System & Progress and Design Studio.
+- Offline cache version and orchestration module.
+- Structural QAC gating and KDP/other publisher starter-rule distinctions.
+- Workflow ordering and honest cover-export semantics.
+- Fiction Character Bible and narrative POV screen.
+- AI request authorization regression check.
+- Recovery from incomplete saved workflow state.
+- Secure Groq gateway route, origin, token and request validation.
+- Final Writheon W/open-book logo, PWA manifest and app icon.
+- Chromium browser smoke test at a 390×844 viewport:
+  * App loads and boots without uncaught page errors.
+  * Writheon header and dashboard show the approved symbol.
+  * Dashboard navigation works.
+  * Manifest and scalable app icon are retrievable.
+  * Service worker installs and the app shell reopens after the browser is put offline.
+
+NOT COMPLETED / NOT CERTIFIED
+- Physical Android installation and real-device acceptance.
+- Live GitHub Pages deployment of this branch; existing main deployment remains untouched.
+- Cloudflare Worker deployment, live Groq API, CORS and production security test.
+- OpenAI provider integration.
+- Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
+- Complete and current publisher standards catalogue.
+- Production DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculation and PDF preflight.
+- Complete automated/hybrid department handoffs, durable cloud task queue and cross-device sync.
+- KDP upload/previewer, print-shop and publisher acceptance.
+
+INTERPRETATION
+The 27 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
