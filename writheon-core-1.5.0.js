@@ -264,7 +264,7 @@ departmentHandlers['narrative-architecture']=function(event,pj){
  core.narrativeArchitecture=core.narrativeArchitecture||{};core.narrativeArchitecture.lastReview=report;
  return {status:'completed',message:'Narrative Architecture review report prepared. Resolve blocking control gaps and review the human checklist.',details:{findingCount:findings.length,blockingFindingCount,chapterCount:chapters.length,sourceEventId:event.id}};
 };
-function bookSectionsFingerprint(pj){let sections=pj.sections||{},normalized={};Object.keys(sections).sort().forEach(key=>{let value=sections[key]||{};normalized[key]={brief:String(value.brief||''),facts:String(value.facts||''),body:String(value.body||'')}});return fingerprintValue({title:String(pj.title||''),author:String(pj.author||''),type:String(pj.type||''),audience:String(pj.audience||''),sections:normalized});}
+function bookSectionsFingerprint(pj){let sections=pj.sections||{},normalized={};Object.keys(sections).sort().forEach(key=>{let value=sections[key]||{};normalized[key]={brief:String(value.brief||''),facts:String(value.facts||''),body:String(value.body||'')}});return fingerprintValue({title:String(pj.title||''),author:String(pj.author||''),type:String(pj.type||''),audience:String(pj.audience||''),dedication:String(pj.dedication||''),sections:normalized});}
 function recommendedBookSectionKeys(pj){let type=String(pj.type||'').toLowerCase(),educ=/educat|workbook|guide|math|textbook|school|study/.test(type),fiction=/(^|[^a-z])fiction([^a-z]|$)|novel|short stor|story/i.test(type);let keys=['titlePage','copyright','toc'];if(pj.dedication)keys.push('dedication');if(educ)keys.push('introduction','conclusion','glossary','appendix','answerKey','references','aboutAuthor');else if(fiction)keys.push('dedication','acknowledgements','foreword','epilogue','aboutAuthor');else keys.push('dedication','acknowledgements','preface','introduction','conclusion','references','appendix','aboutAuthor');return [...new Set(keys)];}
 departmentHandlers['book-sections']=function(event,pj){
  let core=ensure(pj)?.core;if(!core)return {status:'blocked',message:'Shared Book Sections project record is unavailable.'};
@@ -274,12 +274,8 @@ departmentHandlers['book-sections']=function(event,pj){
  recommended.forEach(key=>{
   let section=sections[key]||{},body=String(section.body||'').trim();
   if(body){completedRecommended++;wordCount+=(body.match(/\S+/g)||[]).length;}else add('RECOMMENDED_SECTION_EMPTY','review',(labels[key]||key)+' is recommended for this project but has no saved body.',{section:key});
-  if(body){
-   let placeholders=[...body.matchAll(/\[(?:AUTHOR TO COMPLETE|TODO|TBD|TK|INSERT [^\]]+)\]/gi)];
-   placeholders.forEach(match=>add('UNRESOLVED_SECTION_PLACEHOLDER','blocking','Unresolved author placeholder in '+(labels[key]||key)+': '+match[0]+'.',{section:key,placeholder:match[0]}));
-  }
  });
- Object.keys(sections).forEach(key=>{if(!recommended.includes(key)&&String(sections[key]?.body||'').trim()){completedOptional++;wordCount+=(String(sections[key].body).match(/\S+/g)||[]).length;}});
+ Object.keys(sections).forEach(key=>{let body=String(sections[key]?.body||'').trim();if(!recommended.includes(key)&&body){completedOptional++;wordCount+=(body.match(/\S+/g)||[]).length;}if(body){let placeholders=[...body.matchAll(/\[(?:AUTHOR TO COMPLETE|TODO|TBD|TK|INSERT [^\]]+)\]|\b(?:TODO|TBD|TK)\b/gi)];placeholders.forEach(match=>add('UNRESOLVED_SECTION_PLACEHOLDER','blocking','Unresolved author placeholder in '+(labels[key]||key)+': '+match[0]+'.',{section:key,placeholder:match[0]}));}});
  let emptySavedBriefs=Object.entries(sections).filter(([key,value])=>String(value?.brief||'').trim()&&!String(value?.body||'').trim()).map(([key])=>key);
  emptySavedBriefs.forEach(key=>add('SECTION_BRIEF_WITHOUT_DRAFT','review',(labels[key]||key)+' has a saved brief but no section draft.',{section:key}));
  let report={status:'review-required',checkedAt:now(),sourceEventId:event.id,fingerprint:bookSectionsFingerprint(pj),recommendedSections:recommended,sectionCount:Object.keys(sections).length,completedRecommendedSections:completedRecommended,recommendedSectionCount:recommended.length,optionalSectionsWithContent:completedOptional,wordCount,blockingFindingCount,findingCount:findings.length,findings,manualReviewItems:[
