@@ -1,0 +1,36 @@
+WRITHEON 1.4.0 — IMPLEMENTATION AND VERIFICATION STATUS
+
+IMPLEMENTED IN SOURCE
+- Versioned 1.4.0 Shared Project Core extension and synchronization of selected legacy project fields.
+- Workflow tracker based on saved project outputs.
+- Deterministic WQAC structural baseline with critical/major/informational classifications and saved report.
+- Secure Groq Worker gateway source with origin allowlist, server secret plus a separate personal gateway token, route restrictions, request-size guard, and upstream rate-limit header forwarding.
+- Writheon secure-gateway configuration and dual-stage connection test.
+- Updated offline User Guide guidance for the gateway and WQAC.
+- Third-party setup, security, deployment and troubleshooting documentation.
+
+NOT IMPLEMENTED OR NOT CERTIFIED
+- Full independent WQAC coverage of prose meaning, factual claims, continuity, originality/plagiarism, legal compliance, citations, mathematics, scientific correctness, accessible layout, DOCX/EPUB/PDF and printer-specific preflight.
+- Fully connected automated/manual/hybrid handoffs across all departments.
+- Complete Prompt-to-Publishing from prompt through production-ready platform files and final publishing handover.
+- Full editable layered cover editor and print-wrap generation.
+- Production-grade DOCX, EPUB, KDP paperback/hardcover interior and cover outputs.
+- Email attachments sent through an authenticated provider integration.
+- KDP or other publisher submission.
+- Cloud project storage, cross-device sync, background jobs or push notifications.
+
+STATIC TESTS — COMPLETED
+- Inline app JS, service-worker JS, Cloudflare Worker JS and manifest JSON syntax checks passed.
+- HTML audit: 222 IDs, no duplicates; no missing static onclick function declarations.
+- 10 automated Node unit tests passed (WQAC baseline classification and gateway routing/security checks).
+- See RELEASE_TEST_REPORT.txt for the complete test record.
+
+LIVE / VISUAL TESTS NOT PERFORMED
+- Cloudflare deployment/secrets/CORS.
+- Groq API key authentication and generation.
+- Chromium headless UI smoke test could not complete because the browser process timed out during environment startup; no visual UI pass is claimed.
+- Actual Android browser rendering and device speech.
+- KDP/print shop, EPUBCheck, PDF preflight or email send.
+
+RELEASE RULE
+Do not represent any feature under NOT IMPLEMENTED OR NOT CERTIFIED as complete. A successful local syntax test is not a live integration or publishing validation.

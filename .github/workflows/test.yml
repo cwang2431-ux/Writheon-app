@@ -1,0 +1,58 @@
+
+name: Writheon 1.5.0 Tests
+
+on:
+  push:
+    branches:
+      - writheon-1.5.0-upload
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Writheon Test Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$REPOSITORY/tarball/$COMMIT_SHA" \
+            -o "$RUNNER_TEMP/writheon-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/writheon-source.tar.gz" \
+            --strip-components=1 -C "$GITHUB_WORKSPACE"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+
+      - name: Install Chromium for mobile smoke tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run all tests
+        run: node --test tests/*.test.mjs
+
+      - name: Package phone-ready Writheon release
+        run: |
+          zip -r "$RUNNER_TEMP/Writheon-phone-package.zip" . -x ".git/*" "node_modules/*"
+
+      - name: Upload phone-ready Writheon package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Writheon-phone-package-${{ github.sha }}
+          path: ${{ runner.temp }}/Writheon-phone-package.zip
+          if-no-files-found: error
+          retention-days: 30

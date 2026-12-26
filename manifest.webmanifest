@@ -1,6 +1,6 @@
 {
   "id": "./index.html",
-  "name": "Writheon 1.4.0",
+  "name": "Writheon — Write, Create, Publish",
   "short_name": "Writheon",
   "description": "An AI-assisted writing and publishing workspace.",
   "start_url": "./index.html",
@@ -27,6 +27,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "./writheon-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

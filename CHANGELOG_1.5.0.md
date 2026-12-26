@@ -1,0 +1,32 @@
+# Writheon 1.5.0 Changelog
+
+## Added
+- System & Progress workflow screen, stage validation, global Continue action and local workflow event records.
+- Offline publishing-profile save action, separate from AI generation.
+- Character Bible and Narrative Architecture screen for manual character profiles and POV/tense controls; saved data is included in writing prompts.
+- Built-in Offline FAQ page and updated offline User Guide answers.
+- Source-linked starter standards for KDP Kindle ebook, paperback and hardcover, selected IngramSpark print requirements and selected Lulu print requirements.
+- Local Sheriff consistency audit alongside the existing QAC structural baseline.
+- Manual Design Studio canvas with image import, portrait/landscape/square/custom dimensions, image fitting, cover text and approximate effective PPI estimate.
+- Offline app-shell caching for the new orchestration module.
+- Header emblem aligned to the left of the Writheon wordmark.
+
+## Changed
+- Workflow order now places front/back matter, editing, interior formatting and pagination before cover design.
+- Final publishing approval remains blocked until full platform-specific QAC is implemented and certified.
+- Existing 1.4.0 documentation and setup guide are preserved with explicit historical filenames.
+
+## Known limitations
+See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.0.md`. This is an architecture foundation, not completion of the full target product.
+
+
+## Phone installation and brand correction
+- Replaced the prior provisional emblem with the approved integrated W/open-book identity in deep blue and champagne gold.
+- Added a scalable square Writheon app icon and a horizontal logo lockup with the gold “Write • Create • Publish” tagline.
+- Updated the PWA manifest, favicon, dashboard emblem and service-worker shell cache to use the final artwork.
+- Enabled the home-screen installation path; real Android Chrome installation still requires hosted HTTPS delivery and device acceptance testing.
+
+- Bumped the offline shell cache to 1.5.2 so already-installed phones refresh the full-bleed maskable app icon on the next service-worker update.
+
+- Corrected fiction/nonfiction classification in outline planning, front/back matter recommendations and workflow stages; added regression coverage for both book types.
+- Corrected nested workflow-stage access during new project creation and manual stage confirmation.
