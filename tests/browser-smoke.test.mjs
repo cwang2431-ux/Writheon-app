@@ -112,7 +112,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(dependencyState.report.stageReviews.length,6,'Dependency Manager reports all invalidated stages for review');
     assert.ok(dependencyState.stages.every(stage=>stage.status==='needs-review'),'dependency changes never leave stale completed stages marked complete');
     assert.equal((await page.evaluate(() => w15MarkDependency('unknown-source',{}))).reason,'unknown-dependency','unknown dependency types are rejected rather than silently ignored');
-    const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',queuedEvent.id));
+    const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',id));
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),queuedEvent.id);
     assert.equal(heartbeat.ok,true,'active worker can renew its consumer-specific lease');
@@ -121,7 +121,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(expiredHeartbeat.reason,'lease-expired','an expired worker cannot renew a lease before recovery');
     const expiredResolve = await page.evaluate(id => w15ResolveDepartmentEvent(id,'quality-control','smoke-worker','completed','expired worker should not resolve'),queuedEvent.id);
     assert.equal(expiredResolve.reason,'lease-expired','an expired worker cannot acknowledge work before recovery');
-    const reclaimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','replacement-worker'),queuedEvent.id);
+    const reclaimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','replacement-worker',id),queuedEvent.id);
     assert.equal(reclaimedEvent.claimedDelivery.claimedBy,'replacement-worker','expired delivery lease can be reclaimed by another worker');
     assert.equal(reclaimedEvent.claimedDelivery.attempts,2,'lease recovery increments the consumer delivery attempt count');
     const rejectedClaim = await page.evaluate(id => w15ResolveDepartmentEvent(id,'quality-control','smoke-worker','completed','stale worker should not resolve'),queuedEvent.id);
