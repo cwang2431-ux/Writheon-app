@@ -394,6 +394,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.evaluate(() => {window.confirm=()=>true;deleteBookPart();});
     const deletedSectionEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='book-section-deleted'&&event.details?.section==='titlePage'));
     assert.ok(deletedSectionEvent,'clearing a saved section publishes a deletion handoff');
+    const immediateDeleteState = await page.evaluate(() => ({exists:!!project().sections.titlePage,selected:document.getElementById('partSelect').value,selectedPart,queuedTimers:[...partSaveTimers.keys()]}));
+    assert.equal(immediateDeleteState.exists,false,'delete removes the selected section immediately');
     assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='frontback').userAttested),false,'deleting a section cannot preserve an earlier author confirmation');
     await page.waitForTimeout(900);
     assert.equal(await page.evaluate(() => !!project().sections.titlePage),false,'a cancelled autosave cannot recreate a section after the author clears it');
