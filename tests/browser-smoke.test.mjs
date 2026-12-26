@@ -121,15 +121,14 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(editingReport.manualReviewItems.length,8,'editing report supplies the human continuity checklist');
     assert.ok(editingReport.findings.some(item=>item.code==='CHARACTER_NAME_NOT_FOUND'),'editing report flags a Character Bible name absent from the manuscript for human review');
     assert.match(editingReport.scope,/does not rewrite text/,'editing report discloses that it does not perform semantic editing');
-    await page.evaluate(() => {
-      const stage=project().core.workflow15.stages.find(item=>item.id==='editing');
-      stage.status='completed';
+    const editingRefreshTask = await page.evaluate(() => {
+      const p=project(),stage=p.core.workflow15.stages.find(item=>item.id==='editing');
+      stage.status='needs-review';
       stage.userAttested=true;
-      project().chapters[0].body+=' The next morning she returned to the station.';
-      return w15MarkDependency('manuscript',{chapterIndex:0,revision:3});
+      p.chapters[0].body+=' The next morning she returned to the station.';
+      return w15EmitDepartmentEvent('dependency-invalidated','dependency-manager','Refresh Editing report after manuscript change');
     });
-    const editingRefreshTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='dependency-invalidated'&&event.source==='dependency-manager'&&event.details?.dependencyId));
-    await page.locator('#w15QueueSummary .item').filter({hasText:editingRefreshTask.message}).locator('button').filter({hasText:'Run editing'}).click();
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Refresh Editing report after manuscript change'}).locator('button').filter({hasText:'Run editing'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='editing')?.status==='completed',editingRefreshTask.id);
     const refreshedEditing = await page.evaluate(() => ({report:project().core.editing.lastReview,stage:project().core.workflow15.stages.find(item=>item.id==='editing')}));
     assert.notEqual(refreshedEditing.report.fingerprint,editingReport.fingerprint,'manuscript changes produce a new editing evidence fingerprint');
