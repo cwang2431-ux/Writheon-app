@@ -94,3 +94,17 @@ The following are binding design requirements for the full target architecture. 
 
 ## Release governance
 A feature is not complete because a screen, button, prompt or schema field exists. It must have working logic, persisted data, correct handoffs, error handling, guide/FAQ documentation, automated tests, integration tests, offline tests where applicable and evidence reviewed by QAC and the Sheriff. The 1.5.0 build is an incremental foundation; it does not satisfy the entire target blueprint yet.
+
+
+## 1.6.0 completion-branch engineering additions
+
+The following changes are implemented on the separate `writheon-complete-build` branch and are not yet deployed to the live Pages site:
+
+- Legacy Groq credential migration: when no connection mode was previously saved, a surviving legacy `db.ai.key` selects direct mode so an existing saved key is not silently ignored. An explicitly saved worker/direct mode remains authoritative.
+- Gateway configuration no longer deletes the legacy direct-mode key. The key is retained locally for deliberate provider/mode switching; worker requests do not send it. This is a compatibility measure, not secure secret storage. Browser-local direct keys remain exposed to the browser profile and same-origin scripts.
+- Backup restore uses the same AI-mode migration decision.
+- New dependency-free ZIP-based DOCX and EPUB 3 manuscript exports. DOCX contains an editable WordprocessingML document, styles, title/author metadata, selected trim page dimensions, manuscript sections, chapters and source list. EPUB contains the required stored mimetype entry, EPUB 3 package metadata, navigation, spine, XHTML content and stylesheet. Both are cached for offline use.
+- WQAC structural baseline adds checks for unresolved drafting placeholders, repeated long paragraphs, duplicate chapter titles and incomplete source records. Duplicate/repetition findings are review flags, not proof of plagiarism.
+- Regression tests cover credential migration, export archive structure, empty-manuscript rejection, EPUB language metadata, and the additional WQAC findings.
+
+These additions do not complete the full blueprint. DOCX/EPUB are not publisher-certified interiors; PDF production/preflight, full-wrap cover production, exhaustive standards, semantic/factual/originality/legal/specialist validation, full Design Studio, complete department orchestration, cloud task persistence/sync, OpenAI support, live provider deployment and physical-device acceptance remain separate release gates.
