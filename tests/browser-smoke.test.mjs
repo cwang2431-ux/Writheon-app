@@ -131,7 +131,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     });
     const unsupportedStandardsResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'publishing-standards','standards-smoke-worker'),unsupportedStandardsTask.id);
     assert.equal(unsupportedStandardsResult.status,'blocked','standards handler blocks an undecided destination rather than guessing');
-    const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',id));
+    const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',id),qacTask.id);
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),qacTask.id);
     assert.equal(heartbeat.ok,true,'active worker can renew its consumer-specific lease');
