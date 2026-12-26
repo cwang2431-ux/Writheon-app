@@ -475,10 +475,10 @@ function saveManuscript(){
  let beforeSections=JSON.stringify(Object.fromEntries(Object.entries(p.sections||{}).map(([k,v])=>[k,String(v?.body||'')])));
  let bookTitle=root.querySelector('[data-book-title]'),bookAuthor=root.querySelector('[data-book-author]');
  if(bookTitle)p.title=bookTitle.innerText.trim()||p.title;
- if(bookAuthor)p.author=bookAuthor.innerText.replace(/^By\\s*/,'').trim();
- root.querySelectorAll('[data-chapter]').forEach(el=>{let i=Number(el.dataset.chapter);if(p.chapters[i])p.chapters[i].body=el.innerText.replace(/\\u00a0/g,' ');});
- root.querySelectorAll('[data-chapter-title]').forEach(el=>{let i=Number(el.dataset.chapterTitle);if(p.chapters[i])p.chapters[i].title=el.innerText.trim().replace(/^Chapter \\d+: /,'');});
- root.querySelectorAll('[data-section]').forEach(el=>{let k=el.dataset.section;p.sections=p.sections||{};p.sections[k]=p.sections[k]||{};p.sections[k].body=el.innerText.replace(/\\u00a0/g,' ');});
+ if(bookAuthor)p.author=bookAuthor.innerText.replace(/^By\s*/,'').trim();
+ root.querySelectorAll('[data-chapter]').forEach(el=>{let i=Number(el.dataset.chapter);if(p.chapters[i])p.chapters[i].body=el.innerText.replace(/\u00a0/g,' ');});
+ root.querySelectorAll('[data-chapter-title]').forEach(el=>{let i=Number(el.dataset.chapterTitle);if(p.chapters[i])p.chapters[i].title=el.innerText.trim().replace(/^Chapter \d+: /,'');});
+ root.querySelectorAll('[data-section]').forEach(el=>{let k=el.dataset.section;p.sections=p.sections||{};p.sections[k]=p.sections[k]||{};p.sections[k].body=el.innerText.replace(/\u00a0/g,' ');});
  let afterChapters=JSON.stringify((p.chapters||[]).map(c=>[String(c.title||''),String(c.body||'')]));
  let afterSections=JSON.stringify(Object.fromEntries(Object.entries(p.sections||{}).map(([k,v])=>[k,String(v?.body||'')])));
  let chaptersChanged=beforeChapters!==afterChapters,sectionsChanged=beforeSections!==afterSections;
