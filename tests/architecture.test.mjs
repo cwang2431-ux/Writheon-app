@@ -25,6 +25,14 @@ test('KDP starter registry distinguishes ebook, paperback and hardcover',()=>{
  for(const label of ['Kindle ebook','Paperback','Hardcover']) assert.ok(core.includes(label));
  assert.match(core,/kdp-pb-bleed/); assert.match(core,/kdp-pb-gutter/); assert.match(core,/kdp-hc-wrap/);
 });
+test('Design Studio exposes editable text layers with positioning, styling, add and delete controls',()=>{
+ for(const id of ['w15LayerList','w15LayerText','w15LayerX','w15LayerY','w15LayerSize','w15LayerColor','w15LayerAlign']) assert.ok(html.includes('id="'+id+'"'));
+ assert.match(core,/window\.w15AddTextLayer/);
+ assert.match(core,/window\.w15DeleteSelectedLayer/);
+ assert.match(core,/window\.w15UpdateSelectedLayer/);
+ assert.match(core,/type:'text'/);
+});
+
 test('saved manuscript changes increment revision and invalidate downstream production stages',()=>{
  const save=html.match(/function saveChapter\(\)\{[\s\S]*?\nfunction addChapter\(/)?.[0]||'';
  assert.match(save,/manuscriptRevision/);
