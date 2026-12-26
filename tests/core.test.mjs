@@ -105,7 +105,7 @@ test('an explicitly saved gateway or direct mode is respected during migration',
 test('WQAC flags unresolved drafting placeholders and repeated long paragraphs',()=>{
  const check=getFunction('buildWQACReport');
  const repeated='This is a deliberately long paragraph that appears twice in the manuscript and should be reviewed for accidental duplication.';
- const result=check({title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:repeated+'\\n\\n'+repeated+'\\n\\nTODO: add the missing example.'}],sections:{copyright:{body:'Copyright details supplied by author.'}},sources:[]});
+ const result=check({title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:repeated+'\n\n'+repeated+'\n\nTODO: add the missing example.'}],sections:{copyright:{body:'Copyright details supplied by author.'}},sources:[]});
  assert.ok(result.findings.some(x=>x.code==='UNRESOLVED_PLACEHOLDER'));
  assert.ok(result.findings.some(x=>x.code==='DUPLICATE_PARAGRAPH'));
  assert.ok(result.checks>11);
