@@ -96,6 +96,15 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(workflowState.evaluation.nextStage,'brief','Workflow Engine identifies the first incomplete stage');
     assert.equal(workflowState.evaluation.readiness[0].status,'blocked','Workflow Engine explains why an incomplete stage is not ready');
     assert.equal(workflowState.first.status,'pending','Workflow Engine does not falsely complete a stage on behalf of the user');
+    const routeTask = await page.evaluate(() => w15EmitDepartmentEvent('stage-completed','workflow-engine','Determine the next department from the saved workflow'));
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Determine the next department from the saved workflow'}).locator('button').filter({hasText:'Run next-department'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',routeTask.id);
+    const nextRoute = await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff);
+    assert.equal(nextRoute.stageId,'brief','next-department identifies the first incomplete workflow stage');
+    assert.equal(nextRoute.consumer,'book-director','next-department selects the appropriate manual department');
+    assert.equal(nextRoute.readiness,'blocked-by-prerequisite','routing exposes missing prerequisites instead of claiming readiness');
+    assert.equal(nextRoute.automaticExecution,false,'routing recommendation does not falsely claim that the next department executed');
+
     const dependencyResult = await page.evaluate(() => {
       const p=project();
       ['editing','interior','pagination','cover','quality','export'].forEach(id=>{const stage=p.core.workflow15.stages.find(item=>item.id===id);stage.status='completed';});
