@@ -117,6 +117,36 @@ departmentHandlers['workflow-engine']=function(event,pj){
  core.workflow15.lastUpdated=core.workflow15.lastEvaluation.at;
  return {status:'completed',message:issues.length?'Workflow reconciled; one or more completed stages require review.':'Workflow evaluated; next required action is recorded.',details:{nextStage:core.workflow15.current,invalidatedStages:issues.length,blockedStages:ready.filter(item=>item.status==='blocked').length,needsUserConfirmation:ready.filter(item=>item.status==='needs-user-confirmation').length,allStagesMarkedComplete:!next}};
 };
+departmentHandlers['next-department']=function(event,pj){
+ let core=ensure(pj)?.core;
+ if(!core)return {status:'blocked',message:'Workflow state is unavailable for department routing.'};
+ let stages=activeStages(pj),next=stages.find(stage=>stage.status!=='completed');
+ if(!next){
+  let q=core.quality?.lastRun,approved=q?.status==='passed'&&core.quality?.fullPlatformValidation===true;
+  let record={at:now(),sourceEventId:event.id,sourceEventType:event.type,stageId:null,department:null,consumer:null,readiness:approved?'workflow-complete':'awaiting-full-platform-quality-approval',handlerRegistered:false,automaticExecution:false,message:approved?'All configured stages are complete.':'Configured stages are complete, but full platform-specific QAC approval is still required.'};
+  core.workflow15.nextDepartmentHandoff=record;
+  return {status:'completed',message:record.message,details:record};
+ }
+ const routes={
+  brief:{department:'Book Director',consumer:'book-director',mode:'manual-workspace'},
+  plan:{department:'Book Director',consumer:'book-director',mode:'manual-workspace'},
+  characters:{department:'Character Development',consumer:'character-development',mode:'manual-workspace'},
+  manuscript:{department:'Manuscript Studio',consumer:'manuscript',mode:'manual-workspace'},
+  frontback:{department:'Book Sections',consumer:'book-sections',mode:'manual-workspace'},
+  editing:{department:'Editing and Revision',consumer:'editing',mode:'manual-workspace'},
+  interior:{department:'Interior Design',consumer:'interior-design',mode:'manual-workspace'},
+  pagination:{department:'Pagination and Proofing',consumer:'pagination',mode:'manual-workspace'},
+  cover:{department:'Cover Design Studio',consumer:'cover-design',mode:'manual-workspace'},
+  quality:{department:'Quality Control',consumer:'quality-control',mode:'registered-handler'},
+  export:{department:'Export Department',consumer:'export',mode:'registered-handler'}
+ };
+ let target=routes[next.id]||{department:next.label,consumer:'project-memory',mode:'manual-workspace'};
+ let check=stageCheck(pj,next),registered=typeof departmentHandlers[target.consumer]==='function';
+ let readiness=check.ok===false?'blocked-by-prerequisite':check.ok===null?'needs-user-confirmation':'ready';
+ let record={at:now(),sourceEventId:event.id,sourceEventType:event.type,stageId:next.id,stageLabel:next.label,department:target.department,consumer:target.consumer,executionMode:target.mode,readiness,prerequisite:check.msg,handlerRegistered:registered,automaticExecution:false,message:registered?'A department handler is available, but it has not been automatically executed.':'Continue in the manual department workspace; automatic execution is not registered for this department.'};
+ core.workflow15.nextDepartmentHandoff=record;
+ return {status:'completed',message:'Next-department routing recommendation recorded for '+target.department+'. '+record.message,details:record};
+};
 departmentHandlers['project-memory']=function(event,pj){let core=ensure(pj)?.core;if(!core)return {status:'blocked',message:'Project memory is unavailable.'};core.metadata.departmentInbox=Array.isArray(core.metadata.departmentInbox)?core.metadata.departmentInbox:[];if(!core.metadata.departmentInbox.some(item=>item.eventId===event.id&&item.consumer==='project-memory'))core.metadata.departmentInbox.unshift({eventId:event.id,sequence:event.sequence,type:event.type,source:event.source,message:event.message,details:event.details||{},receivedAt:now(),consumer:'project-memory'});core.metadata.departmentInbox=core.metadata.departmentInbox.slice(0,300);return {status:'completed',message:'Event stored in shared project memory.',details:{inboxEntries:core.metadata.departmentInbox.length}};};
 departmentHandlers['export']=async function(event,pj){
  let core=ensure(pj)?.core,format=String(event.details?.format||'').toLowerCase();
