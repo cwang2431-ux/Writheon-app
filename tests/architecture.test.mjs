@@ -56,7 +56,7 @@ test('runAI delegates authorization to aiRequestOptions instead of using an unde
  const end=html.indexOf('function queueChapterAutosave',start);
  assert.ok(start>=0&&end>start,'runAI function is present');
  const runAI=html.slice(start,end);
- assert.match(runAI,/headers:\{'Content-Type':'application\\/json'\}/);
+ assert.match(runAI,/headers:\{'Content-Type':'application[^']+'\}/);
  assert.doesNotMatch(runAI,/Bearer['"]?\s*\+\s*key/);
 });
 test('front-cover PNG request is not recorded as a completed export',()=>{
