@@ -24,11 +24,11 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB typesetting, embedded licensed fonts/images, pagination and full interior typesetting.
-- Durable sequenced department event ledger now supports consumer-scoped claims, worker ownership, explicit completed/blocked/failed acknowledgements, retryable failures and manual retry. These are queue primitives only: actual department workers, autonomous scheduling, background execution and full end-to-end automated/hybrid handoffs remain incomplete.
+- Durable sequenced department event queue supports consumer-scoped claims, worker ownership, renewable five-minute leases, stale-worker recovery, explicit completed/blocked/failed acknowledgements, retryable failures and manual retry. System & Progress displays queue counts and recent task states with a visible retry control. These are queue and visibility primitives only: registered department handlers, autonomous scheduling, background execution and full end-to-end automated/hybrid handoffs remain incomplete.
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- Latest verified CI run before the current queue-lifecycle change: 44 tests passed, 0 failed; Chromium mobile-viewport smoke test and phone-package artifact upload succeeded (commit cf3383cc). The queue-lifecycle change is awaiting CI.
+- Latest verified CI run before the queue-lifecycle and task-queue UI additions: 44 tests passed, 0 failed. The current branch adds mobile-browser coverage for queue creation, worker ownership, lease renewal/recovery, completion, failure, explicit retry and visible UI controls; verification is pending.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
