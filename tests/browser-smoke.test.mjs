@@ -112,6 +112,25 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(dependencyState.report.stageReviews.length,6,'Dependency Manager reports all invalidated stages for review');
     assert.ok(dependencyState.stages.every(stage=>stage.status==='needs-review'),'dependency changes never leave stale completed stages marked complete');
     assert.equal((await page.evaluate(() => w15MarkDependency('unknown-source',{}))).reason,'unknown-dependency','unknown dependency types are rejected rather than silently ignored');
+    const standardsTask = await page.evaluate(() => {
+      const p=project();
+      p.publishingProfile={destination:'amazon-kdp',selectedOutputFormat:'Amazon KDP paperback',formats:['Amazon KDP paperback']};
+      return w15EmitDepartmentEvent('publishing-profile-saved','publishing-standards','Review Amazon KDP paperback standards');
+    });
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Review Amazon KDP paperback standards'}).locator('button').filter({hasText:'Run publishing-standards'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='publishing-standards')?.status==='completed',standardsTask.id);
+    const standardsReport = await page.evaluate(() => project().core.registry.publishingStandardsReview);
+    assert.equal(standardsReport.status,'review-required','standards handler records a review state rather than falsely certifying compliance');
+    assert.equal(standardsReport.platform,'Amazon KDP','standards review resolves the saved publishing destination');
+    assert.ok(standardsReport.ruleCount>0,'KDP paperback profile matches cached product-specific rules');
+    assert.ok(standardsReport.rules.every(rule=>rule.platform==='Amazon KDP'),'review contains only rules for the selected platform');
+    assert.match(standardsReport.scope,/No file inspection/,'report clearly discloses the limits of the standards review');
+    const unsupportedStandardsTask = await page.evaluate(() => {
+      project().publishingProfile={destination:'undecided',selectedOutputFormat:'Multiple formats — decide later'};
+      return w15EmitDepartmentEvent('publishing-profile-saved','publishing-standards','Check unsupported undecided publishing profile');
+    });
+    const unsupportedStandardsResult = await page.evaluate(async id => await w15RunDepartmentDelivery(id,'publishing-standards','standards-smoke-worker'),unsupportedStandardsTask.id);
+    assert.equal(unsupportedStandardsResult.status,'blocked','standards handler blocks an undecided destination rather than guessing');
     const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker',id));
     assert.equal(claimedEvent.claimedDelivery.status,'running','eligible consumer can claim its routed delivery');
     const heartbeat = await page.evaluate(id => w15HeartbeatDepartmentEvent(id,'quality-control','smoke-worker'),qacTask.id);
