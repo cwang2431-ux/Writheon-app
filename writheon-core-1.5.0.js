@@ -126,8 +126,9 @@ departmentHandlers['export']=async function(event,pj){
  let blob;
  try{blob=window.WritheonExport[format](pj);}catch(error){return {status:'blocked',message:String(error?.message||error||'The manuscript could not be packaged.'),details:{format,packageGenerated:false}};}
  if(!(blob instanceof Blob)||blob.size<4)return {status:'failed',message:'The export engine did not return a valid non-empty file.',details:{format,packageGenerated:false}};
- let signature=new Uint8Array(await blob.slice(0,4).arrayBuffer());
- if(signature[0]!==0x50||signature[1]!==0x4b||signature[2]!==0x03||signature[3]!==0x04)return {status:'failed',message:'The generated file failed ZIP package signature verification. No download was requested.',details:{format,packageGenerated:true,packageVerified:false}};
+ if(typeof window.WritheonExport.verifyPackage!=='function')return {status:'blocked',message:'The full document-package verifier is unavailable. No download was requested.',details:{format,packageGenerated:true,packageVerified:false}};
+ let verification=await window.WritheonExport.verifyPackage(blob,format);
+ if(!verification.ok)return {status:'failed',message:'The generated document package failed structural verification. No download was requested.',details:{format,packageGenerated:true,packageVerified:false,verification}};
  let filename=(String(pj.title||'Writheon-manuscript').normalize('NFKD').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'Writheon-manuscript')+'.'+format;
  let mime=format==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/epub+zip';
  let url='',anchor=null;
@@ -135,7 +136,7 @@ departmentHandlers['export']=async function(event,pj){
   url=URL.createObjectURL(blob);anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.style.display='none';document.body.appendChild(anchor);anchor.click();
  }catch(error){core.integrity.lastExportAttempt={format,filename,status:'download-request-failed',at:now(),packageVerified:true,byteSize:blob.size,error:String(error?.message||error)};return {status:'failed',message:'The file package was verified, but the browser download could not be requested.',details:{format,filename,byteSize:blob.size,packageVerified:true}};}
  finally{if(anchor)anchor.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),1500);}
- let record={format,filename,mime,byteSize:blob.size,generatedAt:now(),status:'download-requested',downloadStatus:'requested-not-confirmed',packageVerified:true,projectRevision:core.changeSequence||0,chapterCount:(pj.chapters||[]).length,scope:'Package signature verified and browser download requested. Writheon cannot confirm the file was saved, opened successfully, or accepted by a publisher.'};
+ let record={format,filename,mime,byteSize:blob.size,generatedAt:now(),status:'download-requested',downloadStatus:'requested-not-confirmed',packageVerified:true,archiveEntryCount:verification.entryCount,verificationChecks:verification.checks,projectRevision:core.changeSequence||0,chapterCount:(pj.chapters||[]).length,scope:'DOCX/EPUB archive structure, required parts and CRC integrity verified; browser download requested. Writheon cannot confirm the file was saved, opened successfully, or accepted by a publisher.'};
  core.integrity.lastExportAttempt={...record};
  core.integrity.lastExport={...record};
  persist15();
