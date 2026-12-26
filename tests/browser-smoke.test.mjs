@@ -41,6 +41,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    await page.evaluate(() => showPage('control'));
+    assert.equal(await page.locator('#page-control').isVisible(),true,'System & Progress page is visible before interacting with its queue');
     const queuedEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Browser queue lifecycle smoke test'));
     assert.equal(await page.locator('#w15QueueSummary').count(),1,'System & Progress contains a department task queue panel');
     assert.equal(queuedEvent.status,'queued','new department work starts queued');
