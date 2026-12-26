@@ -73,6 +73,7 @@ test('workflow ensure safely repairs a project with a missing stages array', () 
   assert.equal(project.core.workflow15.stages.length, 1);
   assert.equal(project.core.workflow15.stages[0].id, 'brief');
   assert.deepEqual(Object.keys(project.core.integrity), []);
+  assert.deepEqual(Object.keys(project.core.metadata), [], 'metadata is initialized for offline publishing-profile saves');
 });
 
 test('activeStages reads the nested workflow record and initializes a new project safely',()=>{
