@@ -44,3 +44,15 @@ jobs:
 
       - name: Run all tests
         run: node --test tests/*.test.mjs
+
+      - name: Package phone-ready Writheon release
+        run: |
+          zip -r "$RUNNER_TEMP/Writheon-phone-package.zip" . -x ".git/*" "node_modules/*"
+
+      - name: Upload phone-ready Writheon package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Writheon-phone-package-${{ github.sha }}
+          path: ${{ runner.temp }}/Writheon-phone-package.zip
+          if-no-files-found: error
+          retention-days: 30
