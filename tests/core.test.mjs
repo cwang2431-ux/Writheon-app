@@ -100,3 +100,20 @@ test('an explicitly saved gateway or direct mode is respected during migration',
  assert.equal(resolve({aiMode:'worker'}, {key:'legacy-groq-key'}),'worker');
  assert.equal(resolve({aiMode:'direct'}, {key:''}),'direct');
 });
+
+
+test('WQAC flags unresolved drafting placeholders and repeated long paragraphs',()=>{
+ const check=getFunction('buildWQACReport');
+ const repeated='This is a deliberately long paragraph that appears twice in the manuscript and should be reviewed for accidental duplication.';
+ const result=check({title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:repeated+'\\n\\n'+repeated+'\\n\\nTODO: add the missing example.'}],sections:{copyright:{body:'Copyright details supplied by author.'}},sources:[]});
+ assert.ok(result.findings.some(x=>x.code==='UNRESOLVED_PLACEHOLDER'));
+ assert.ok(result.findings.some(x=>x.code==='DUPLICATE_PARAGRAPH'));
+ assert.ok(result.checks>11);
+});
+
+test('WQAC flags duplicate chapter titles and incomplete source records',()=>{
+ const check=getFunction('buildWQACReport');
+ const result=check({title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:'A complete first chapter.'},{title:'Chapter 1',body:'A complete second chapter.'}],sections:{copyright:{body:'Copyright details supplied by author.'}},sources:[{author:'Author'}]});
+ assert.ok(result.findings.some(x=>x.code==='DUPLICATE_CHAPTER_TITLE'));
+ assert.ok(result.findings.some(x=>x.code==='INCOMPLETE_SOURCE_RECORD'));
+});
