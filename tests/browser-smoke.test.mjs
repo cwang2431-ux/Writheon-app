@@ -327,6 +327,13 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.ok(restoredManuscript.dependency,'revision restore invalidates downstream manuscript dependencies');
 
     await page.evaluate(() => showPage('parts'));
+    await page.locator('#partSelect').selectOption('dedication');
+    await page.locator('#partBody').fill('A dedication that must survive a quick section switch.');
+    await page.locator('#partSelect').selectOption('introduction');
+    await page.waitForTimeout(900);
+    const switchedSectionAutosave = await page.evaluate(() => ({body:project().sections.dedication?.body,event:w15GetDepartmentEvents(100).find(event=>event.type==='book-section-saved'&&event.details?.section==='dedication')}));
+    assert.equal(switchedSectionAutosave.body,'A dedication that must survive a quick section switch.','debounced autosave saves the original section even after the user switches editors');
+    assert.ok(switchedSectionAutosave.event,'switch-safe autosave publishes the correct Book Sections event');
     await page.locator('#partSelect').selectOption('titlePage');
     await page.locator('#partBrief').fill('Prepare a clean title page.');
     await page.locator('#partFacts').fill('Use the saved project title and author.');
