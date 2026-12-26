@@ -18,3 +18,10 @@
 
 ## Known limitations
 See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.0.md`. This is an architecture foundation, not completion of the full target product.
+
+
+## Phone installation and brand correction
+- Replaced the prior provisional emblem with the approved integrated W/open-book identity in deep blue and champagne gold.
+- Added a scalable square Writheon app icon and a horizontal logo lockup with the gold “Write • Create • Publish” tagline.
+- Updated the PWA manifest, favicon, dashboard emblem and service-worker shell cache to use the final artwork.
+- Enabled the home-screen installation path; real Android Chrome installation still requires hosted HTTPS delivery and device acceptance testing.
