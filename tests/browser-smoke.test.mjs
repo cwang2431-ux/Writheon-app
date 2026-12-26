@@ -41,6 +41,17 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    const queuedEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Browser queue lifecycle smoke test'));
+    assert.equal(queuedEvent.status,'queued','new department work starts queued');
+    const claimedEvent = await page.evaluate(id => w15ClaimDepartmentEvent('quality-control','smoke-worker'),queuedEvent.id);
+    assert.equal(claimedEvent.status,'running','eligible consumer can claim queued work');
+    const rejectedClaim = await page.evaluate(id => w15ResolveDepartmentEvent(id,'different-worker','completed','should not resolve'),queuedEvent.id);
+    assert.equal(rejectedClaim.reason,'claim-mismatch','a different worker cannot acknowledge the claim');
+    const resolvedEvent = await page.evaluate(id => w15ResolveDepartmentEvent(id,'smoke-worker','completed','smoke test complete'),queuedEvent.id);
+    assert.equal(resolvedEvent.ok,true,'claim owner can acknowledge completion');
+    const persistedEvent = await page.evaluate(id => w15GetDepartmentEvents(100).find(event => event.id === id),queuedEvent.id);
+    assert.equal(persistedEvent.status,'completed','event lifecycle survives persistence');
+
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
