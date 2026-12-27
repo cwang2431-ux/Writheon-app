@@ -1,13 +1,13 @@
 WRITHEON 1.5.0 — RELEASE TEST REPORT
-Report date: 2026-12-26
+Report date: 2026-12-27
 Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52009229465
-Commit: 01c2f8ccef8199a70166220ad879d43a3fb8c2dcace1a71cf7b5b49dadc09273
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52011662070
+Commit: 06802581bd5a6c6453ff731ee2f94d0942e0f832f2924f7b4d3ef3fa7760b24e
 Result: 30 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
-Artifact ID: 17935706724 (expires 2027-01-25). SHA-256: 68f2a268d4a12d125cd93ad2329a6cb9eeed5cd0565b657e70bf2986142adf6a.
+Artifact ID: 17935709238 (expires 2027-01-25T21:32:27Z). SHA-256: a4557875edf1c91d730b635cdae1fb5636ed08cdc5f3d3b1b3b42343184cea57.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -19,7 +19,7 @@ COVERAGE
 - AI request authorization regression check.
 - Recovery from incomplete saved workflow state.
 - Secure Groq gateway route, origin, token and request validation.
-- Final Writheon W/open-book logo, PWA manifest and app icon.
+- Final Writheon W/open-book logo, PWA manifest, SVG icon and 192px/512px/maskable PNG install icons; all icon assets are verified as present and served.
 - Chromium browser smoke test at a 390×844 viewport:
   * App loads and boots without uncaught page errors.
   * Writheon header and dashboard show the approved symbol.
