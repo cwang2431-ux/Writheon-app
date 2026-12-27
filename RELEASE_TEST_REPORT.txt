@@ -2,7 +2,7 @@ WRITHEON 1.6.0 COMPLETION BRANCH — RELEASE TEST REPORT
 Report date: 2026-12-27
 Repository: cwang2431-ux/Writheon-app
 Branch: writheon-complete-build
-Latest verified source commit: eb67ae3c79be58402bcfcdbc63a5d6437eb4946fd27fdaaac6c5d88f90277e20
+Latest verified source commit: 5447f69fa28c0f6ad402dcdcdef4c924c86fd471e24d6ff515b600747571e0a9
 
 LATEST VERIFIED AUTOMATED RESULT
 Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52036927651
@@ -46,3 +46,21 @@ NOT COMPLETED / NOT CERTIFIED
 
 INTERPRETATION
 This is a verified engineering milestone, not final product acceptance. DOCX/EPUB package checks and the independent EPUBCheck fixture run do not certify production typesetting or publisher acceptance. The browser test is not a physical Android device test. Local department reports remain structural workflow evidence, not full semantic/factual/legal/originality review. The personal-use Worker has not been deployed or live-tested. Production readiness remains NOT APPROVED until the remaining blueprint items above are implemented and independently verified.
+
+
+LATEST PRINT PDF PROOF MILESTONE — 2026-12-27
+Source commit: 5447f69fa28c0f6ad402dcdcdef4c924c86fd471e24d6ff515b600747571e0a9
+Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52038239615
+Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52038242763
+
+- Unit/architecture/export/gateway suite: 81 passed, 0 failed.
+- Official EPUBCheck v5.4.0 fixture: 0 fatals, 0 errors, 0 warnings, 0 infos.
+- Chromium mobile browser smoke: 1 passed, 0 failed; includes in-browser PDF proof generation at 390×844.
+- Phone package artifact: 17947525710; 319,722 bytes; SHA-256 386ada673c2dc540f4036c2c5e12691df3cfe3bdd5382d17a05c3541e89dd0c3; expires 2027-01-26.
+- Push workflow completed successfully for the exact source commit. Pull-request workflow was still running at the time of this report update.
+
+PRINT PDF PROOF ENGINE — VERIFIED FUNCTIONALITY
+The Export & Publish page now offers a "Download print PDF proof (not publisher-ready)" action. The local proof engine creates a PDF 1.4 file from the saved project, paginates title/author, saved sections, chapters and references, applies a supported trim-size MediaBox, wraps text and writes page numbers. The offline shell cache includes the new engine (1.6.3).
+
+PRODUCTION LIMITATIONS — NOT COMPLETED
+This is an initial text-only proof generator, not the production interior pipeline. It uses unembedded Helvetica, supports ASCII text only, omits images/tables/footnotes/complex rich layout, and has no independent PDF preflight or visual proof inspection. It cannot be used as a publisher-ready interior. Licensed font embedding, semantic rich-text layout, image placement/effective DPI, widow/orphan and page parity controls, full preflight, rendered visual review, versioned publisher profiles and full-wrap cover generation remain outstanding.
