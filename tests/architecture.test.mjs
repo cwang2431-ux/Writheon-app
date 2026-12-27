@@ -19,7 +19,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.6\.2/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/);
+ assert.match(sw,/writheon-shell-1\.6\.3/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -377,8 +377,8 @@ test('personal gateway UI discloses that the browser-held token is not multi-use
 });
 
 test('print PDF proof engine is loaded, offline cached and explicitly not publisher-ready',()=>{
- assert.match(html,/writheon-print-pdf-1\\.0\\.0\\.js/);
- assert.match(html,/Download print PDF proof \\(not publisher-ready\\)/);
- assert.match(html,/function exportPrintPdf\\(\\)/);
- assert.match(sw,/writheon-print-pdf-1\\.0\\.0\\.js/);
+ assert.ok(html.includes('writheon-print-pdf-1.0.0.js'));
+ assert.ok(html.includes('Download print PDF proof (not publisher-ready)'));
+ assert.ok(html.includes('function exportPrintPdf()'));
+ assert.ok(sw.includes('writheon-print-pdf-1.0.0.js'));
 });
