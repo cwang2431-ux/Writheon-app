@@ -87,6 +87,7 @@ test('uses saved semantic manuscript HTML and preserves headings, emphasis, list
  assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.underline))));
  assert.match(pdf,/Helvetica-Bold/);
  assert.match(pdf,/Helvetica-Oblique/);
+ assert.match(pdf,/ m .* l S/,'underline marks are emitted as PDF vector strokes');
  assert.match(pdf,/Chapter One/);
  assert.match(pdf,/First item/);
  assert.match(pdf,/Quoted passage/);
