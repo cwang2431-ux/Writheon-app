@@ -109,7 +109,8 @@ self.addEventListener('push', event => {
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const target = new URL(event.notification.data?.url || './', self.location.origin).href;
+  const requested = new URL(event.notification.data?.url || './', self.location.origin);
+  const target = requested.origin === self.location.origin ? requested.href : new URL('./', self.location.origin).href;
   event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients => {
     for (const client of clients) {
       if (client.url.startsWith(self.location.origin) && 'focus' in client) {
