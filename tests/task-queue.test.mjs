@@ -26,9 +26,12 @@ test('durable queue class and SQLite schema are present in the Worker module', (
   assert.equal(typeof gatewaySource.WritheonTaskQueue, 'function');
   assert.match(workerSource, /CREATE TABLE IF NOT EXISTS tasks/);
   assert.match(workerSource, /idempotency_key TEXT NOT NULL UNIQUE/);
-  assert.match(workerSource, /async alarm\(\)/);
+  assert.match(workerSource, /async alarm\(alarmInfo\)/);
   assert.match(workerSource, /setAlarm\(/);
   assert.match(workerSource, /lease_until/);
+  assert.match(workerSource, /attempts<max_attempts/);
+  assert.match(workerSource, /outcome_unknown=1/);
+  assert.match(workerSource, /setAlarm\(Date\.now\(\) \+ 30000\)/);
 });
 
 test('background task endpoint requires authentication and rejects invalid submissions', async () => {
