@@ -77,3 +77,8 @@ Run this after the Book Sections and Interior Design reviews are current. Use **
 ### Cover Design review
 
 Save the cover publishing profile and copy in Cover Studio. In Manual Cover Composer, set the title and author, compose the front cover and save the editable design. Return to Cover Studio and run **Cover Design review**. For print editions, the review requires current Interior Design and Pagination reports. It checks that a front-cover PNG and title/author information are saved, then provides a manual checklist for image rights, legibility, safe areas, bleed, ISBN, barcode, spine and the current publisher template. Confirm the stage only after inspecting the actual artwork and current publisher requirements. The review does not produce or certify a full-wrap print cover.
+
+
+### Production Readiness and Sheriff audit
+
+Run QAC from System & Progress, then run the Quality Control and Sheriff tasks in the department queue. Production Readiness checks whether the upstream department reports are present, current and free of blocking findings, and whether completed workflow stages still have valid evidence. Sheriff independently checks the QAC and Production Readiness records. Read the findings and rerun affected departments when reports are stale. These local checks are not publication approval: full semantic, factual, legal, originality, technical-preflight and live publisher-rule validation are not yet implemented, so publication clearance remains **not approved**.
