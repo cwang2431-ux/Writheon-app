@@ -35,4 +35,4 @@ See `ARCHITECTURE_1.5.0.md`, `FEATURE_STATUS.txt`, `USER_GUIDE.md`, `THIRD_PARTY
 
 ## Development checks
 
-The GitHub Actions workflow installs Chromium and runs 30 automated checks plus a 390×844 mobile-viewport browser smoke test. It verifies application boot, the brand assets, dashboard navigation, manifest loading and reopening from the cached offline app shell. This emulates a phone-sized browser; it does not replace acceptance testing on Karl's physical Android device.
+The GitHub Actions workflow runs 74 unit/architecture/export/gateway tests, validates a generated EPUB fixture with the official W3C/DAISY EPUBCheck 5.4.0 command-line tool, and runs a 390×844 Chromium mobile-browser smoke test. The latest verified run reports zero EPUBCheck fatals, errors, warnings or infos. The browser test checks application boot, brand assets, dashboard navigation, manifest loading, offline app-shell reload and selected local workflow persistence. This emulates a phone-sized browser; it does not replace acceptance testing on a physical Android device. See RELEASE_TEST_REPORT.txt for the exact verified commit, run IDs and artifact checksum.
