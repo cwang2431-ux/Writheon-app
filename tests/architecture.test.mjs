@@ -253,7 +253,8 @@ test('Character Development and Narrative Architecture handlers gate fiction set
  assert.match(core,/characterReport\.fingerprint!==fingerprintValue\(chars\)/);
  assert.match(core,/narrativeReport\.fingerprint!==narrativeFingerprint/);
  assert.match(core,/character-deleted/);
- assert.match(core,/characters:\{department:'Character Development',consumer:'character-development',mode:'registered-handler'\}/);
+ assert.match(core,/characters:\{department:'Character Development and Narrative Architecture',consumer:'character-development',mode:'registered-handler',requiredHandlers:\['character-development','narrative-architecture'\]\}/);
+ assert.match(core,/quality:\{department:'Quality Control and Sheriff',consumer:'quality-control',mode:'registered-handler',requiredHandlers:\['quality-control','sheriff'\]\}/);
 });
 
 test('Book Sections department checks recommended coverage, unresolved placeholders and fresh author confirmation',()=>{
