@@ -109,3 +109,25 @@ test('release report result and interpretation counts stay consistent in both re
  assert.match(readme,/runs 31 automated tests, including a 390×844 mobile-viewport browser smoke test/);
  assert.match(featureStatus,/31 automated tests passed in the latest verified GitHub Actions run/);
 });
+
+test('new projects and prompt-created books do not invent an author identity',()=>{
+ const newProjectStart=html.indexOf('function newProject(){');
+ const newProjectEnd=html.indexOf('function startIfNone()',newProjectStart);
+ const promptPlanStart=html.indexOf('async function planFromPrompt()');
+ const promptPlanEnd=html.indexOf('async function startPromptAutoPilot()',promptPlanStart);
+ assert.ok(newProjectStart>=0&&newProjectEnd>newProjectStart,'newProject function is present');
+ assert.ok(promptPlanStart>=0&&promptPlanEnd>promptPlanStart,'planFromPrompt function is present');
+ const newProject=html.slice(newProjectStart,newProjectEnd);
+ const promptPlan=html.slice(promptPlanStart,promptPlanEnd);
+ assert.match(newProject,/author:''/);
+ assert.match(promptPlan,/author:''/);
+ assert.doesNotMatch(newProject,/author:'Karl Wong'/);
+ assert.doesNotMatch(promptPlan,/author:'Karl Wong'/);
+});
+test('AutoPilot records each saved chapter progress checkpoint once',()=>{
+ const start=html.indexOf('async function startPromptAutoPilot()');
+ const end=html.indexOf('finally{promptAutoPilotRunning=false',start);
+ assert.ok(start>=0&&end>start,'AutoPilot function is present');
+ const autoPilot=html.slice(start,end);
+ assert.equal((autoPilot.match(/brainReport\('Writing in progress'/g)||[]).length,1);
+});
