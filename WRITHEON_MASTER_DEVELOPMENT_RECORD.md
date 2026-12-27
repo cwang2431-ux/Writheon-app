@@ -189,3 +189,21 @@ These are not optional polish items. Track each to implementation, evidence and 
 ---
 
 **Status at record creation:** Writheon preview deployment succeeded. Product is an engineering completion candidate, not the final accepted product. PR #3 remains draft/open/unmerged; `main` remains unchanged. Production readiness remains **NOT APPROVED**.
+
+
+## 9. Latest verified navigation and full CI checkpoint — 2026-12-27
+
+Exact source commit: cf6c70b9967d6d495e7f573d530284ff9e0bac61f93b61877952816571487aac.
+
+- Push workflow #1058: test job and preview deployment both succeeded.
+- Pull-request workflow #1057: test job succeeded; Pages deployment correctly skipped for PR.
+- Unit/architecture/export/gateway: 117 passed, 0 failed.
+- Local SQLite Durable Object lifecycle/restart: 1 passed, 0 failed.
+- EPUBCheck 5.4.0 fixture: 0 fatals, errors, warnings or infos.
+- Independent qpdf/Poppler PDF proof checks passed.
+- Chromium acceptance: 4 passed, 0 failed. The new test visited all 19 primary navigation destinations, created/persisted a project through Book Director, checked mobile overflow and caught uncaught JavaScript errors.
+- PWA package upload and GitHub Pages deployment passed on push.
+- Exact test log showed the new navigation acceptance as ok 3; total browser result # pass 4, # fail 0.
+- All 15 currently registered handler IDs were enumerated and recorded in FEATURE_STATUS.txt. This is handler registration evidence, not proof of full department scope.
+- A documentation consistency correction updates USER_GUIDE's stale 1.5.0 upgrade/cache references to the current 1.6.0/current module wording. The Actions workflow label is being updated from 1.5.0 to 1.6.x; these are naming/documentation corrections, not a product-version release.
+- Production readiness remains NOT APPROVED. PR #3 stays draft/open/unmerged; main remains unchanged.
