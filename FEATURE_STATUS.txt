@@ -288,3 +288,55 @@ REMAINING EXTERNAL AND PRODUCT RELEASE GATES
 - QAC and Sheriff remain structural/department evidence, not complete semantic, factual, originality, legal, scientific, accessibility or publisher acceptance.
 - Full professional layered Design Studio, OpenAI/multi-provider integration and all remaining blueprint departments are not complete.
 - PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
+
+
+
+LATEST LOCAL-STORAGE RECOVERY ACCEPTANCE CHECK — 2026-12-27
+Exact source commit: 0c28930347938c85a8082b36e3b851f4e34690829cd3fddc01f897e86adbb955
+
+Both complete CI workflows passed against this exact commit:
+- Push run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52051283698
+- Pull-request run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52051289747
+
+Evidence in each workflow:
+- Unit/architecture/export/gateway/queue/backup/storage/package tests: 115 passed, 0 failed.
+- Local SQLite Durable Object lifecycle test, including process restart and task-record persistence: 1 passed.
+- Browser acceptance suite: 3 passed, 0 failed. This includes mobile app smoke, chapter-task recovery/stale-output protection and corrupt-local-storage recovery.
+- Official EPUBCheck 5.4.0 fixture: passed with no errors or warnings.
+- Independent qpdf/Poppler semantic PDF proof checks: passed.
+- Worker and Durable Object bundle validation: passed.
+- Clean PWA staging and artifact upload: passed.
+
+LOCAL DATABASE RECOVERY — ADDED AND ACCEPTANCE-TESTED
+- Added writheon-storage-1.0.0.js, loaded before app initialization.
+- A valid saved database is normalized and loaded; malformed JSON or structurally invalid project collections are treated as recovery conditions rather than crashing app startup.
+- If the saved value is corrupt, Writheon preserves the exact original string in a separate browser recovery key when possible. If it cannot preserve a copy, it pauses writes to the original key until the user downloads the raw recovery data.
+- A visible recovery notice offers a download and a user-confirmed fresh workspace action. A stored recovery copy remains available after a reload and can be downloaded before dismissal.
+- If browser storage cannot be accessed, Writheon warns that the session is memory-only and blocks false local-save claims.
+- All database writes now pass through writeDatabaseSafely(), except the explicit import/fresh-workspace commit paths.
+- tests/storage.test.mjs covers empty, valid, malformed, structurally invalid, legacy chapter and inaccessible-storage cases.
+- tests/storage-browser.test.mjs exercises corrupted storage in Chromium, confirms original data preservation, tests the Blob recovery-download action and verifies that the recovery copy is only removed after explicit confirmation.
+
+BACKUP IMPORT HARDENING — VERIFIED
+- Added writheon-backup-1.0.0.js and tests/backup.test.mjs.
+- Imports validate project IDs, duplicate IDs, chapter lists and content types; enforce project/chapter limits; normalize legacy string chapters; and clear invalid active-project references.
+- Existing local AI credentials and personal gateway settings override anything present in an imported backup.
+- Existing projects are not replaced until the user confirms and the complete candidate backup is successfully written to browser storage.
+- The service worker cache is now writheon-shell-1.6.6 and includes both backup and storage recovery modules.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17951968253
+- Name: Writheon-PWA-0c28930347938c85a8082b36e3b851f4e34690829cd3fddc01f897e86adbb955
+- Size: 262,778 bytes
+- SHA-256: e1923c9ae85af17bebbad652692996e63a389012a3ee8818be2e882c5d04128a
+- Expires: 2027-01-26T03:35:31Z
+- Downloaded and independently inspected: ZIP integrity passed; 22 files; all 14 unique HTML/manifest/service-worker asset references resolve to files; backup and storage helpers present; no nested ZIP, tests, GitHub metadata or Wrangler cache. This is a PWA folder package, not an APK.
+
+REMAINING RELEASE GATES
+- No production Cloudflare deployment or live Groq acceptance test.
+- Browser-held gateway token remains extractable; Worker remains single-tenant personal-use infrastructure, not a multi-user backend.
+- No Android OS push notifications or physical-device acceptance.
+- Browser-local project data only; no cross-device cloud sync/conflict resolution.
+- Production print interior PDF, embedded fonts, image/table/footnote support, full-wrap cover, spine calculation and professional print preflight remain outstanding.
+- Complete semantic/factual/originality/legal/scientific/accessibility/publisher QAC, full Design Studio, OpenAI/multi-provider support and all remaining blueprint departments remain outstanding.
+- PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
