@@ -402,3 +402,26 @@ Regression coverage now verifies:
 - Pull-request workflow [#52136038195](https://github.com/cwang243-ux/Writheon-app/actions/runs/52136038195): passed with the same validation stages.
 
 PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
+
+
+## 18. Compound department handoff requirements — 2026-12-27
+
+**Audit finding:** The department handler registry contains 15 executable handler IDs, but the Next Department router represented each stage with only one primary consumer. Two workflow stages are compound:
+- The fiction Characters stage requires both Character Development and Narrative Architecture reports.
+- The Quality stage requires Quality Control evidence and an independent Sheriff consistency audit.
+
+The stage gate already required both Character/Narrative reports, and QAC/Sheriff are separate registered handlers. However, the handoff record named only the primary department. This could send the user to Character Development or Quality Control without clearly exposing the second required handler. A single `handlerRegistered` boolean was insufficient evidence for a compound handoff.
+
+**Correction on `writheon-complete-build`:**
+- Next Department routes now declare explicit `requiredHandlers` for the compound Characters and Quality stages.
+- Every handoff now records `handlerAvailability`, `missingHandlers` and `allHandlersRegistered`.
+- Readiness is reported as `handler-unavailable` if any required handler is missing, rather than reporting the handoff as ready.
+- Existing primary-consumer fields are preserved for compatibility; the router still does not execute the handlers or claim that a department has completed its work.
+- Other registered-handler stages default to their single primary handler. Manual workspaces remain manual.
+
+**Verification added:** `tests/core.test.mjs` now directly executes the Next Department handler against compound Characters and Quality stages and asserts that both required handlers are exposed, checked and reported available. The new test and source changes are committed in:
+- `49a7495e393436f24da629ddb72ed4bc754b2599108fd8f6df2849d6e7474270` — handoff availability fields.
+- `79f04fed14e3b82baf8f7bde1b2f65bae6a76b2045093deda7309683efd5898` — explicit compound handler requirements.
+- `f692990e3ba87ec06681c785dc2bd17f3fdec379cee616b614978a20a2f704f6` — direct regression test.
+
+**Audit boundary:** This improves routing completeness; it does not turn the deterministic local handlers into semantic editors, factual researchers, specialist reviewers or production certification. Handler reports remain subject to their documented scope, human review and fresh-evidence gates. CI for this new checkpoint must pass before the correction is treated as verified. PR #3 remains draft/open/unmerged, `main` remains unchanged, and production readiness remains **NOT APPROVED**.
