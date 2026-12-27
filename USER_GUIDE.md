@@ -4,7 +4,14 @@
 Open the hosted HTTPS Writheon site in Chrome on your Android phone. Wait for the app shell to load, then use the in-app **Install Writheon** control if Chrome offers it. If no install prompt appears, open Chrome's three-dot menu and choose **Install app** or **Add to Home screen**. The app uses the integrated W/open-book identity in deep blue and champagne gold. First online opening is required to install the service worker and cache the app shell. AI features still require internet and a configured provider connection.
 
 ## Start and preserve projects
-Open the supplied `index.html` from the complete release folder or host the entire folder on an HTTPS static host. Keep all accompanying JavaScript, images, manifest and service-worker files together. The 1.5.0 upgrade uses the existing local project store key and adds fields without intentionally replacing earlier projects. Export a project backup before upgrading.
+Extract the PWA release archive and upload the contents of the extracted folder to an HTTPS static host. Keep all accompanying JavaScript, images, manifest and service-worker files together. Do not open `index.html` directly from the phone's file manager: the service worker and installation require HTTPS (localhost is permitted only for development). The 1.5.0 upgrade uses the existing local project store key and adds fields without intentionally replacing earlier projects. Export a project backup before upgrading.
+
+
+## Back up and restore projects
+
+Open **Settings** or the Projects screen and use **Export JSON backup** to save a copy outside the browser. Keep more than one copy if the manuscript is important; browser storage is tied to that browser profile and device and does not automatically sync.
+
+To restore, choose **Import JSON backup** and select the backup file. Writheon checks the backup structure, project IDs and chapter records before import. If projects already exist on the device, Writheon asks for confirmation because the import replaces the current project collection. The candidate backup is written to browser storage before Writheon switches the active in-memory project database; if that storage write fails, the existing projects remain loaded. The import preserves the AI key and personal gateway settings already stored on this device and does not import credentials from the backup. A backup is not a cross-device sync service or a merge tool.
 
 ## Offline use
 After the app has been opened online once from a supported HTTPS origin and the service worker has installed, the app shell and 1.5.0 orchestration module can be cached for later offline access. Manual project creation, writing, editing, manual design canvas, locally available standards, project tracking and supported local exports do not require an AI connection. AI manuscript generation, Prompt-to-Publishing automation, AI artwork generation, online stock asset retrieval and cloud services require internet/provider access. Browser local storage is device/browser-specific; export backups regularly.
@@ -23,6 +30,13 @@ Open **Design Studio**. Choose orientation and pixel dimensions, select a local 
 
 ## Project completion and notifications
 Progress is based on registered stage state and available checks. A final completion message is shown only after configured stages are complete and the existing QAC baseline is recorded as passed. Because the current QAC is only a structural baseline, this message means workflow completion under the currently implemented checks, not guaranteed KDP acceptance. Download/export notifications are shown after the local file-generation action succeeds.
+
+
+## Background chapter tasks
+
+When a personal Worker gateway is configured and deployed, chapter generation in Worker mode can be submitted to the server-side task queue. Writheon saves the task identity and chapter fingerprint, checks progress while open, and checks for the result when the project is reopened. If you changed the chapter while the task was running, Writheon preserves the generated text for review instead of overwriting your newer writing. You can cancel a task only while it is still queued.
+
+This feature is not active merely because the PWA is installed: the Cloudflare Worker must be deployed and connected, and the provider key must be configured on the server. No push or Android OS notification is available yet; reopen Writheon or use **Check background tasks** to retrieve results. Ambiguous provider outcomes are not automatically resubmitted because that could duplicate a billable generation. See THIRD_PARTY_SETUP.md for setup and security limits.
 
 ## Known limitations
 This release does not include a complete layered cover editor, complete platform standards library, full KDP print-wrap/PDF engine, production EPUB/DOCX engine, fully integrated manual/AI workflows, full semantic QAC, full Sheriff tamper-proofing, OpenAI provider setup or real-device/live publishing certification. See `FEATURE_STATUS_1.5.0.txt` and `ARCHITECTURE_1.5.0.md`.
