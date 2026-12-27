@@ -31,4 +31,4 @@ NOT IMPLEMENTED / NOT CERTIFIED
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 41 automated tests passed in GitHub Actions run 1372. The release artifact outer ZIP SHA-256 and nested release ZIP integrity were verified. No live third-party or real-device validation is claimed by this status file.
+- 42 automated tests passed in GitHub Actions run 1396. The one-layer PWA artifact ZIP SHA-256 and integrity were verified; it contains only deployable app files and essential guides. No live third-party or real-device validation is claimed by this status file.
