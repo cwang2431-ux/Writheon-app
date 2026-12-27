@@ -61,6 +61,200 @@ function validChatBody(body) {
   return '';
 }
 
+
+const MAX_TASKS_PER_LIST = 50;
+const TASK_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const TASK_TIMEOUT_MS = 25000;
+
+export function validateTaskSubmission(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return 'Task request must be a JSON object.';
+  if (typeof body.idempotencyKey !== 'string' || !/^[A-Za-z0-9._:-]{8,128}$/.test(body.idempotencyKey)) return 'Task request must include an 8–128 character idempotency key.';
+  if (body.type !== 'groq.chat.completion') return 'Unsupported background task type.';
+  const error = validChatBody(body.payload);
+  if (error) return error;
+  const maxAttempts = body.maxAttempts === undefined ? 3 : Number(body.maxAttempts);
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 4) return 'maxAttempts must be an integer from 1 to 4.';
+  return '';
+}
+
+export function retryDelayMs(attempt) {
+  return Math.min(60000, 2000 * Math.pow(2, Math.max(0, Number(attempt) - 1)));
+}
+
+function publicTask(row) {
+  if (!row) return null;
+  return {
+    id: row.id, type: row.type, status: row.status,
+    attempts: row.attempts, maxAttempts: row.max_attempts,
+    createdAt: row.created_at, updatedAt: row.updated_at,
+    runAfter: row.run_after, leaseUntil: row.lease_until,
+    providerStatus: row.provider_status,
+    result: row.result, contentType: row.content_type,
+    error: row.error, outcomeUnknown: !!row.outcome_unknown
+  };
+}
+
+/**
+ * Persistent, personal-use task executor. The SQLite database and alarm survive
+ * browser closure and Worker instance eviction. This class is intentionally
+ * single-tenant until real per-user authentication and authorization exist.
+ */
+export class WritheonTaskQueue {
+  constructor(ctx, env) {
+    this.ctx = ctx;
+    this.env = env;
+    this.sql = ctx.storage.sql;
+    ctx.blockConcurrencyWhile(async () => {
+      this.sql.exec(`
+        CREATE TABLE IF NOT EXISTS tasks (
+          id TEXT PRIMARY KEY,
+          idempotency_key TEXT NOT NULL UNIQUE,
+          type TEXT NOT NULL,
+          payload TEXT NOT NULL,
+          status TEXT NOT NULL,
+          attempts INTEGER NOT NULL DEFAULT 0,
+          max_attempts INTEGER NOT NULL DEFAULT 3,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL,
+          run_after INTEGER NOT NULL,
+          lease_until INTEGER,
+          provider_status INTEGER,
+          result TEXT,
+          content_type TEXT,
+          error TEXT,
+          outcome_unknown INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE INDEX IF NOT EXISTS tasks_ready_idx ON tasks(status, run_after, created_at);
+      `);
+    });
+  }
+
+  row(id) {
+    return this.sql.exec('SELECT * FROM tasks WHERE id = ?', id).toArray()[0] || null;
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\\/+$/, '') || '/';
+    const now = Date.now();
+
+    if (path === '/' && request.method === 'GET') {
+      const rows = this.sql.exec('SELECT * FROM tasks ORDER BY created_at DESC LIMIT ?', MAX_TASKS_PER_LIST).toArray();
+      return json({ tasks: rows.map(publicTask) }, 200);
+    }
+
+    if (path === '/' && request.method === 'POST') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: { message: 'Task request must be valid JSON.' } }, 400); }
+      const error = validateTaskSubmission(body);
+      if (error) return json({ error: { message: error } }, 400);
+      const existing = this.sql.exec('SELECT * FROM tasks WHERE idempotency_key = ?', body.idempotencyKey).toArray()[0];
+      if (existing) return json({ task: publicTask(existing), deduplicated: true }, 200);
+      const id = crypto.randomUUID();
+      const maxAttempts = body.maxAttempts === undefined ? 3 : Number(body.maxAttempts);
+      this.sql.exec(
+        'INSERT INTO tasks (id,idempotency_key,type,payload,status,attempts,max_attempts,created_at,updated_at,run_after) VALUES (?,?,?,?,?,?,?,?,?,?)',
+        id, body.idempotencyKey, body.type, JSON.stringify(body.payload), 'queued', 0, maxAttempts, now, now, now
+      );
+      this.sql.exec('DELETE FROM tasks WHERE status IN (\'completed\',\'failed\',\'cancelled\') AND updated_at < ?', now - TASK_RETENTION_MS);
+      await this.ctx.storage.setAlarm(now + 1);
+      return json({ task: publicTask(this.row(id)), deduplicated: false }, 202);
+    }
+
+    const cancel = path.match(/^\\/([A-Za-z0-9-]{8,64})\\/cancel$/);
+    if (cancel && request.method === 'POST') {
+      this.sql.exec("UPDATE tasks SET status='cancelled',updated_at=?,error='Cancelled before execution.' WHERE id=? AND status='queued'", now, cancel[1]);
+      const row = this.row(cancel[1]);
+      if (!row) return json({ error: { message: 'Task not found.' } }, 404);
+      if (row.status !== 'cancelled') return json({ task: publicTask(row), error: { message: 'Only queued tasks can be cancelled. A running provider request cannot be cancelled in this release.' } }, 409);
+      await this.scheduleNext();
+      return json({ task: publicTask(row) }, 200);
+    }
+
+    const match = path.match(/^\\/([A-Za-z0-9-]{8,64})$/);
+    if (match && request.method === 'GET') {
+      const row = this.row(match[1]);
+      return row ? json({ task: publicTask(row) }, 200) : json({ error: { message: 'Task not found.' } }, 404);
+    }
+    return json({ error: { message: 'Unknown task route or method.' } }, 404);
+  }
+
+  async scheduleNext() {
+    const next = this.sql.exec("SELECT MIN(run_after) AS next_at FROM tasks WHERE status='queued'").toArray()[0]?.next_at;
+    if (next !== null && next !== undefined) await this.ctx.storage.setAlarm(Math.max(Date.now() + 1, next));
+    else await this.ctx.storage.deleteAlarm();
+  }
+
+  async alarm() {
+    const now = Date.now();
+    const row = this.sql.exec(
+      "SELECT * FROM tasks WHERE status='queued' AND run_after<=? OR status='running' AND lease_until<=? ORDER BY created_at ASC LIMIT 1",
+      now, now
+    ).toArray()[0];
+    if (!row) { await this.scheduleNext(); return; }
+
+    const leaseUntil = now + TASK_TIMEOUT_MS + 5000;
+    this.sql.exec(
+      "UPDATE tasks SET status='running',attempts=attempts+1,updated_at=?,lease_until=?,error=NULL WHERE id=? AND (status='queued' OR (status='running' AND lease_until<=?))",
+      now, leaseUntil, row.id, now
+    );
+    const claimed = this.row(row.id);
+    if (!claimed || claimed.status !== 'running' || claimed.lease_until !== leaseUntil) { await this.scheduleNext(); return; }
+
+    let response;
+    let responseText = '';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), TASK_TIMEOUT_MS);
+    try {
+      response = await fetch(GROQ_BASE + '/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + this.env.GROQ_API_KEY, 'Content-Type': 'application/json' },
+        body: claimed.payload,
+        signal: controller.signal
+      });
+      responseText = await response.text();
+      if (new TextEncoder().encode(responseText).byteLength > MAX_BODY_BYTES) {
+        responseText = '';
+        response = { status: 502, ok: false };
+      }
+    } catch (error) {
+      // A network timeout can occur after the provider accepted the request.
+      // Do not retry automatically: that could duplicate a billable generation.
+      this.sql.exec(
+        "UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,error=?,outcome_unknown=1 WHERE id=? AND status='running'",
+        Date.now(), 'Provider connection ended before the outcome could be confirmed. Check provider usage before manually submitting again.', claimed.id
+      );
+      await this.scheduleNext();
+      return;
+    } finally { clearTimeout(timeout); }
+
+    const finishedAt = Date.now();
+    if (response.ok) {
+      this.sql.exec(
+        "UPDATE tasks SET status='completed',updated_at=?,lease_until=NULL,provider_status=?,result=?,content_type=?,error=NULL,outcome_unknown=0 WHERE id=? AND status='running'",
+        finishedAt, response.status, responseText, response.headers?.get('Content-Type') || 'application/json', claimed.id
+      );
+    } else {
+      const retryable = (response.status === 429 || response.status >= 500) && claimed.attempts < claimed.max_attempts;
+      let providerMessage = 'AI provider returned HTTP ' + response.status + '.';
+      try { const parsed = JSON.parse(responseText); providerMessage = String(parsed?.error?.message || providerMessage).slice(0, 1000); } catch {}
+      if (retryable) {
+        const nextAt = finishedAt + retryDelayMs(claimed.attempts);
+        this.sql.exec(
+          "UPDATE tasks SET status='queued',updated_at=?,run_after=?,lease_until=NULL,provider_status=?,error=? WHERE id=? AND status='running'",
+          finishedAt, nextAt, response.status, providerMessage, claimed.id
+        );
+      } else {
+        this.sql.exec(
+          "UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,provider_status=?,error=?,outcome_unknown=0 WHERE id=? AND status='running'",
+          finishedAt, response.status, providerMessage, claimed.id
+        );
+      }
+    }
+    await this.scheduleNext();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = allowedOrigin(request, env);
@@ -85,6 +279,35 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname === '/api/tasks' || url.pathname.startsWith('/api/tasks/')) {
+      if (!env.TASK_QUEUE) return json({ error: { message: 'Persistent task storage is not configured. Add the TASK_QUEUE Durable Object binding and deploy its migration.' } }, 503, corsHeaders(origin));
+      if (!['GET','POST'].includes(request.method)) return json({ error: { message: 'Method not allowed.' } }, 405, corsHeaders(origin));
+      const taskPath = url.pathname.slice('/api/tasks'.length) || '/';
+      let internalRequest;
+      if (request.method === 'POST') {
+        const contentType = request.headers.get('Content-Type') || '';
+        if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) return json({ error: { message: 'Content-Type must be application/json.' } }, 415, corsHeaders(origin));
+        const raw = await request.text();
+        if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return json({ error: { message: 'Task request exceeds the 900 KB limit.' } }, 413, corsHeaders(origin));
+        if (taskPath === '/') {
+          let taskBody;
+          try { taskBody = JSON.parse(raw); } catch { return json({ error: { message: 'Task request must be valid JSON.' } }, 400, corsHeaders(origin)); }
+          const taskError = validateTaskSubmission(taskBody);
+          if (taskError) return json({ error: { message: taskError } }, 400, corsHeaders(origin));
+        }
+        internalRequest = new Request('https://task-queue.internal' + taskPath, { method:'POST', headers:{'Content-Type':'application/json'}, body:raw });
+      } else {
+        internalRequest = new Request('https://task-queue.internal' + taskPath, { method:'GET' });
+      }
+      const id = env.TASK_QUEUE.idFromName('writheon-personal-task-queue');
+      const stub = env.TASK_QUEUE.get(id);
+      const result = await stub.fetch(internalRequest);
+      const headers = new Headers(result.headers);
+      for (const [key,value] of Object.entries(corsHeaders(origin))) headers.set(key,value);
+      headers.set('Cache-Control','no-store');
+      return new Response(result.body,{status:result.status,headers});
+    }
+
     const prefix = '/api/groq';
     if (!url.pathname.startsWith(prefix + '/')) {
       return json({ error: { message: 'Unknown gateway route.' } }, 404, corsHeaders(origin));
