@@ -396,8 +396,8 @@ test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded
  assert.match(sw,/\.\/writheon-manuscript-normalizer-1\.0\.0\.js/);
 });
 
-test('background task failure and cancellation are wired to deduplicated user notifications', async () => {
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+test('background task failure and cancellation are wired to deduplicated user notifications', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /function notifyBackgroundTaskFailure\(record,status\)/);
   assert.match(html, /id:'background:'\+record\.idempotencyKey\+':'\+status/);
   assert.match(html, /notifyBackgroundTaskFailure\(record,task\.status\)/);
