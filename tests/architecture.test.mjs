@@ -356,7 +356,10 @@ test('user-started department batch runner executes registered handlers and pres
  assert.match(html,/id="w15AutoRunButton"/);
  assert.match(html,/id="w15AutoRunStop"/);
  assert.match(html,/id="w15AutoRunStatus"/);
- assert.match(html,/while this page remains open/);
+ assert.match(html,/plan-to-chapter AutoPilot sequence runs in this browser session/);
+ assert.match(html,/eligible Writing Studio chapter-generation tasks can execute server-side/);
+ assert.match(html,/does not run the full AutoPilot workflow in the cloud/);
+ assert.match(html,/or deliver Android push notifications/);
  assert.match(core,/executionMode='manual'/);
  assert.match(core,/window\.w15SetExecutionMode=function\(mode\)/);
  assert.match(core,/window\.w15DrainAutoDepartmentQueue=async function/);
