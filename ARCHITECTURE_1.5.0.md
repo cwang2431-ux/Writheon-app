@@ -275,3 +275,9 @@ Backup import is handled by `writheon-backup-1.0.0.js`. It validates the top-lev
 The browser acceptance test intentionally seeds malformed project data, verifies that Writheon starts without crashing, checks that the exact original value is preserved, exercises the recovery Blob download action, and confirms that the recovery key is removed only after explicit fresh-workspace confirmation. Unit tests cover empty/valid/corrupt/inaccessible storage and backup structure/credential preservation.
 
 These protections improve local data integrity but do not provide cloud backup, cross-device sync, conflict-free merging, filesystem-level durability or recovery from browser profile deletion/device loss. Users must continue exporting backups outside the browser.
+
+
+
+## PWA install icon composition — 1.6.0 completion-branch addition
+
+The manifest retains 192×192 and 512×512 raster icons for ordinary install-icon use and provides a dedicated `writheon-icon-maskable.svg` for Android maskable use. The maskable artwork has an opaque `#08172d` full-canvas background. The W-and-book mark is rendered inside a centered 384×384 nested SVG with a 64 px inset on the 512 px canvas. Based on the source artwork bounds, the farthest content corner is 197.69 px from center, within the 204.8 px safe-circle radius (40% of 512 px). The service worker caches the SVG under shell version 1.6.7. The package test validates the manifest declaration, background and safe-zone geometry; browser smoke validates the manifest asset path. SVG support has raster ordinary-icon fallbacks; physical Android launcher acceptance remains outstanding.
