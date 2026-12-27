@@ -41,3 +41,16 @@ test('creates an application/pdf Blob and reports publisher-readiness blockers',
  assert.equal(result.report.productionReady,false);
  assert.ok(result.report.blockers.length>=4);
 });
+
+test('PDF cross-reference offsets point to the exact object headers',()=>{
+ const bytes=engine.create(project).bytes;
+ const text=new TextDecoder('latin1').decode(bytes);
+ const start=Number(text.match(/startxref\\n(\\d+)\\n%%EOF$/)?.[1]);
+ assert.ok(Number.isInteger(start)&&text.slice(start,start+5)==='xref\\n');
+ const lines=text.slice(start).split('\\n');
+ const count=Number(lines[1].split(' ')[1]);
+ for(let id=1;id<count;id++){
+  const offset=Number(lines[id+2].slice(0,10));
+  assert.ok(text.slice(offset).startsWith(id+' 0 obj\\n'),'xref entry '+id+' resolves to its PDF object');
+ }
+});
