@@ -446,5 +446,6 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 - `ff0522da2eae70b081924f63c24a7b190a924d0b2d967da01a3aef1407c3cf2c` — architecture contract assertions.
 - `b28d59ab20513cd3ef7a483f91ba2ba86de993197e16b98130290fbccae4138b` — browser acceptance workflow order and author sign-off.
 - `2722baa4c3c3514e6f8bb011c9f5dba8a2372a3d1a56a47a00d26c527f061783` — exposed the Editing evidence fingerprint for regression checks.
+- `7e48db0d40c4c105eb3af7ee310758d9994900a09c2d70028041fbcc8221b9f8` — corrected the architecture test matcher after CI showed it was asserting the wrong source-code branch; the application logic itself passed the other unit/architecture checks.
 
 **Audit boundary:** Editing remains a deterministic structural report and manual continuity checklist; it does not perform a semantic copyedit or prove correctness. Interior Design remains a specification review and rough page estimate, not typesetting or publisher certification. This correction enforces stage order and evidence freshness; it does not complete those specialist capabilities. CI must pass on the final checkpoint before this correction is treated as verified. PR #3 remains draft/open/unmerged, `main` remains unchanged, and production readiness remains **NOT APPROVED**.
