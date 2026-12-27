@@ -30,3 +30,13 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 
 - Corrected fiction/nonfiction classification in outline planning, front/back matter recommendations and workflow stages; added regression coverage for both book types.
 - Corrected nested workflow-stage access during new project creation and manual stage confirmation.
+
+
+## Corrective fixes — 2026-12-27
+- Added revision-linked completion fingerprints for the current workflow stages; changes to relevant saved inputs return completed stages to Needs review.
+- Bound qualitative editing, front/back matter and pagination confirmations to the content reviewed. Legacy completion flags without evidence are migrated once to Needs review, with project content preserved and a one-time user notice.
+- Fixed stage-completion audit logging to write to the project core instead of the project root.
+- Fixed home-screen JSON backup import so both input-element and event-based callers work; read failures are reported and the file input resets so the same backup can be selected again.
+- Removed hardcoded author defaults from new and prompt-created projects; existing author fields are unchanged.
+- Removed the duplicate AutoPilot chapter-progress report.
+- Added workflow-integrity and service-worker regression suites, plus UI-driven project creation and backup export/restore coverage.
