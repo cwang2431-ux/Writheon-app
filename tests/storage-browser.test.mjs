@@ -25,7 +25,7 @@ test('corrupt local project storage is preserved, downloadable and never silentl
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const address=server.address();
   const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',acceptDownloads:true});
   await context.addInitScript(value=>localStorage.setItem('writheon_foundation_v01',value),raw);
   const page=await context.newPage();
   const errors=[];
