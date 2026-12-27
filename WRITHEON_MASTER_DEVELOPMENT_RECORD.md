@@ -473,4 +473,10 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 - `aa75d040c74d14af1e4fb79ae4f03aa34c6c8c57c7fdf596b100d87522e7b287` — architecture regression guards.
 - `ab0aff75d6591da50bd2f7bd14886a9d147a372f2941552310bbf404606a7c45` — removed the superseded architecture assertion that still expected the old mutating lookup after the source correction.
 
-**Verification boundary:** The prior browser failure proved the stale-reference behavior; this fix must pass the new unit/architecture and mobile browser CI before acceptance. No production approval is implied.
+**Verification evidence:** The final checkpoint `8ebd8b68ea965fd55683a2043e443295ed5740b930aad0ab07da90262ef8cade` passed both workflows:
+- Push CI #52140645794: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52140645794 — success.
+- PR CI #52140650681: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52140650681 — success.
+- Both include the unit/architecture/export/gateway suite, Worker/DO validation, local Durable Object lifecycle, EPUBCheck 5.4.0, PDF parser checks and mobile browser smoke tests.
+- The push workflow also completed the isolated GitHub Pages preview deployment successfully.
+
+**Verification boundary:** This confirms the current regression correction and test pipeline only. It does not establish production readiness, live Worker/Groq configuration, physical Android background behavior, full semantic specialist review or publisher acceptance. No production approval is implied.
