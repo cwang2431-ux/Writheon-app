@@ -190,3 +190,36 @@ REMAINING PDF LIMITATIONS — NOT PRINT-PRODUCTION READY
 - Current trim/margin defaults are proof settings, not a verified current publisher/product profile. Do not use the rough output for spine calculations or print submission.
 
 Production readiness remains NOT APPROVED. This verifies automated code and a phone-sized Chromium simulation only. It does not establish physical Android acceptance, live-provider deployment, production hosting, complete blueprint delivery or publisher acceptance. PR #3 remains draft and unmerged; main remains unchanged.
+
+
+LATEST VERIFIED CI AND SEMANTIC PDF CHECK — 2026-12-27
+Exact source and documentation commit: ec29e74b3940fd4320d2e7df820a44fa7e1e83d279198a948afffab394a750ca
+
+Both full workflows completed successfully on this exact commit:
+- Push: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040882699
+- Pull request: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040887354
+- Unit/architecture/export/gateway tests: 92 passed, 0 failed.
+- Official EPUBCheck 5.4.0 fixture: no errors or warnings detected.
+- Independent PDF proof gate: qpdf --check succeeded; Poppler confirmed 2 pages at 432 × 648 points (6 × 9 inches) and extracted all 7 expected semantic text phrases.
+- Chromium 390 × 844 mobile-browser smoke: 1 passed, 0 failed.
+- Phone package creation and artifact upload: successful in both workflows.
+
+Push artifact:
+- ID: 17948581991
+- Size: 331,621 bytes
+- SHA-256: 71d2b9cf2aa028ff2983290f62940cbf4c54ab5111f4fbc97d21dc8bd913e0f1
+- Expires: 2027-01-26T01:56:35Z
+- Workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040882699
+
+Pull-request artifact:
+- ID: 17947807730
+- Size: 331,617 bytes
+- SHA-256: 82e5034e55d218e4622ca02df695c9186bee29a5bae8ddefb9f97dc9a5d91d03
+- Expires: 2027-01-26T01:56:19Z
+- Workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040887354
+
+The PDF checks verify structural readability, expected page geometry and text extraction for a controlled fixture. They are not a full PDF preflight, font embedding audit, visual page-by-page proof, image-resolution/bleed validation or publisher acceptance. The proof engine remains ASCII-only and uses unembedded standard Helvetica fonts; it does not support images, tables, footnotes or advanced typesetting. Production readiness remains NOT APPROVED.
+
+The text-extraction gate uses a dedicated whitespace-normalizing verifier to avoid false failures when Poppler wraps extracted text across lines. The earlier CI failure was in the brittle shell phrase comparison, not qpdf's PDF structural check; the corrected independent gate now passes on both workflows.
+
+These CI results are Chromium browser simulation, not physical Android acceptance. EPUBCheck validates the controlled fixture, not every user manuscript or retailer acceptance. PR #3 remains draft and unmerged; main remains unchanged.
