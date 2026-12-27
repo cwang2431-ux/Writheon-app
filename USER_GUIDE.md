@@ -97,3 +97,6 @@ In System & Progress, select the project's execution mode:
 - **Automatic:** newly queued registered-handler tasks start automatically while Writheon remains open; manual-workspace tasks still wait for you.
 
 New projects start in Manual mode. You can change the mode at any time. Automatic mode is not an Android background service: it stops when the app/browser closes, but persisted registered-handler tasks are resumed when you reopen the project. Manual-workspace tasks remain queued.
+
+
+If Writheon closes while a registered handler is running, its five-minute lease prevents another worker from taking over immediately. When you reopen the project in Automatic mode, Writheon resumes queued tasks and retries abandoned work after the lease expires. Manual-workspace tasks remain queued for you.
