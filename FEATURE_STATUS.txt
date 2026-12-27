@@ -91,3 +91,10 @@ Cover Design department — completion-branch addition
 - Review report includes platform/edition settings, ISBN/barcode review reminders and an eight-point rights, resolution, safe-area and print-template checklist.
 - Cover settings and saved manual compositions publish department/dependency events. Changes invalidate cover, QAC and export stages and revoke prior author confirmation.
 - The review covers the saved front-cover composition only. It does not verify image rights, effective DPI, colour profile, bleed, barcode, spine width, full-wrap geometry or publisher acceptance.
+
+
+Cross-department QAC and Sheriff evidence reconciliation — completion-branch addition
+- Quality Control now combines the deterministic WQAC baseline with freshness and blocking-state checks for Book Sections, Character Development/Narrative Architecture where applicable, Editing, Interior Design, Pagination, Cover Design and cached Publishing Standards evidence.
+- The Production Readiness report records stale/missing upstream reports, blocking findings, completed-stage evidence mismatches and a publication-clearance decision.
+- Sheriff independently checks the Production Readiness fingerprint, QAC freshness, upstream blockers, stage evidence and the full-platform-validation limitation.
+- Full semantic, factual, legal, originality, technical-preflight and live publisher-rule validation is still not implemented. The report explicitly keeps publication clearance at not-approved; neither QAC nor Sheriff can declare the book production-ready.
