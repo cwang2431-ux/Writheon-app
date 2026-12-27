@@ -46,7 +46,7 @@ test('creates an application/pdf Blob and reports publisher-readiness blockers',
 test('PDF cross-reference offsets point to the exact object headers',()=>{
  const bytes=engine.create(project).bytes;
  const text=new TextDecoder('latin1').decode(bytes);
- const start=Number(text.match(/startxref\n(\\d+)\n%%EOF$/)?.[1]);
+ const start=Number(text.match(/startxref\n(\d+)\n%%EOF$/)?.[1]);
  assert.ok(Number.isInteger(start)&&text.slice(start,start+5)==='xref\n');
  const lines=text.slice(start).split('\n');
  const count=Number(lines[1].split(' ')[1]);
