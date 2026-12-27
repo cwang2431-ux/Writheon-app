@@ -1,4 +1,4 @@
-const CACHE_NAME = 'writheon-shell-1.6.7';
+const CACHE_NAME = 'writheon-shell-1.6.8';
 const CACHE_PREFIX = 'writheon-shell-';
 
 const APP_SHELL = [
@@ -11,6 +11,7 @@ const APP_SHELL = [
   './writheon-print-pdf-1.0.0.js',
   './writheon-backup-1.0.0.js',
   './writheon-storage-1.0.0.js',
+  './writheon-notifications-1.0.0.js',
   './writheon-logo.svg',
   './writheon-symbol.svg',
   './writheon-app-icon.svg',
@@ -96,4 +97,27 @@ self.addEventListener('fetch', event => {
       }
     })
   );
+});
+
+self.addEventListener('push', event => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; }
+  catch (error) { payload = { body: event.data ? event.data.text() : '' }; }
+  const title = String(payload.title || 'Writheon update').slice(0, 120);
+  const options = { body:String(payload.body || 'A Writheon task has an update.').slice(0,500), tag:String(payload.tag || payload.id || 'writheon-update').slice(0,120), renotify:false, data:{url:typeof payload.url==='string'&&payload.url.startsWith('/')?payload.url:'./'} };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || './', self.location.origin).href;
+  event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients => {
+    for (const client of clients) {
+      if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+        await client.focus();
+        if ('navigate' in client && client.url !== target) await client.navigate(target);
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  }));
 });

@@ -510,3 +510,10 @@ Next release gates: live Cloudflare/Groq deployment and authenticated connection
 - All 15 currently registered department handler IDs in writheon-core-1.5.0.js were enumerated: dependency-manager, workflow-engine, next-department, project-memory, export, publishing-standards, character-development, narrative-architecture, book-sections, interior-design, pagination, cover-design, editing, quality-control and sheriff. Registration does not mean each handler provides full semantic or specialist work; consult each handler's documented scope and limitations.
 - The preview deployment is not a live Groq/Worker deployment, physical Android acceptance, push-notification test, print-production certification, publisher acceptance or full product release.
 - PR #3 remains draft/open/unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
+
+
+Progress notification foundation — completion-branch addition
+- Added local notification history with event-ID deduplication, bounded history, escaped display content and user-initiated browser permission request.
+- Completed server-side chapter recovery now creates a local completion notification; browser notification display is attempted only when permission is granted.
+- Service worker can display incoming Web Push payloads and handle notification clicks by focusing or opening Writheon.
+- Limitation: no push subscription creation, VAPID key, endpoint storage or server-side push sender is configured. This is a receiver and local-notification foundation, not a working closed-app push service. Physical Android notification acceptance remains outstanding.
