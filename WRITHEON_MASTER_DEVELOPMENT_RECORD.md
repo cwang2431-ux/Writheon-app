@@ -207,3 +207,29 @@ Exact source commit: cf6c70b9967d6d495e7f573d530284ff9e0bac61f93b618779528165714
 - All 15 currently registered handler IDs were enumerated and recorded in FEATURE_STATUS.txt. This is handler registration evidence, not proof of full department scope.
 - A documentation consistency correction updates USER_GUIDE's stale 1.5.0 upgrade/cache references to the current 1.6.0/current module wording. The Actions workflow label is being updated from 1.5.0 to 1.6.x; these are naming/documentation corrections, not a product-version release.
 - Production readiness remains NOT APPROVED. PR #3 stays draft/open/unmerged; main remains unchanged.
+
+
+## 10. Latest notification CI checkpoint and Web Push engineering plan — 2026-12-27
+
+Current source checkpoint before this documentation update: `fff88ec88d16c21dd6a76e19722b94998fc1918644263540c121dcbf2bac936a`.
+
+- Push workflow [#52075678923](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52075678923): completed successfully.
+- Pull-request workflow [#52075683535](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52075683535): completed successfully.
+- Both ran against the same exact head commit `fff88ec88d16c21dd6a76e19722b94998fc1918644263540c121dcbf2bac936a`.
+- The full workflow passed, including unit/architecture/export/gateway tests, Wrangler bundle validation, local SQLite Durable Object lifecycle/restart, official EPUBCheck 5.4.0, independent qpdf/Poppler PDF checks, Chromium mobile smoke tests, and clean PWA package build/upload.
+- No new product implementation was included in these runs beyond the code already present at that commit. The green runs verify that checkpoint only; they do not establish live Cloudflare/Groq deployment or real OS push delivery.
+
+A new `WEB_PUSH_IMPLEMENTATION_PLAN.md` records the secure implementation contract for turning the existing service-worker push receiver into actual closed-app delivery. It explicitly distinguishes current local/browser notifications from true Web Push and specifies:
+- authenticated browser subscription lifecycle and durable storage;
+- VAPID public/private key separation and server-only private secrets;
+- RFC 8291 encryption and RFC 8292 VAPID authorization;
+- strict push endpoint validation and redirect/SSRF protections;
+- durable notification outbox, bounded retries and expired-subscription cleanup;
+- privacy-minimal payloads that never contain manuscript text;
+- unit, cryptographic, Worker, restart, browser and real Android acceptance tests.
+
+**Current notification truth remains unchanged:** Writheon has local history, browser notifications while app code is active, and a service-worker push receiver. It does not yet create subscriptions or send Web Push from the server. Closed-app/OS push is not implemented or verified. The new document is a design/acceptance contract, not feature-completion evidence.
+
+Immediate next implementation work: build and independently test the Web Push cryptographic module first, then wire authenticated subscription storage and the durable outbox/sender into the existing Cloudflare Durable Object. Keep the user-facing UI honest until a real subscribed device confirms closed-app delivery.
+
+PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
