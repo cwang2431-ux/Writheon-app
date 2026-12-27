@@ -306,7 +306,8 @@ test('Pagination and Proofing requires current upstream reviews and records a ma
  assert.match(core,/INTERIOR_REVIEW_NOT_CURRENT/);
  assert.match(core,/BOOK_SECTIONS_REVIEW_NOT_CURRENT/);
  assert.match(core,/UNRESOLVED_CHAPTER_PLACEHOLDER/);
- assert.match(core,/if\(s\.id==='pagination'\)\{let report=pj\.core\?\.pagination/);
+ assert.match(core,/if\(s\.id==='pagination'\)\{let interiorStage=pj\.core\?\.workflow15\?\.stages\?\.find/);
+ assert.match(core,/Complete and confirm the current Interior Design stage before continuing to Pagination and Proofing/);
  assert.match(core,/pagination:{department:'Pagination and Proofing',consumer:'pagination',mode:'registered-handler'\}/);
  assert.match(core,/pagination-review-requested/);
  assert.match(core,/if\(\['frontback','editing','interior','pagination','cover'\]\.includes\(id\)\)stage\.userAttested=false/);
