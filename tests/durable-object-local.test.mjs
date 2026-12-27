@@ -23,7 +23,7 @@ test('Wrangler local runtime persists task records in the SQLite Durable Object'
     '--var','WRITHEON_GATEWAY_TOKEN:'+token,
     '--var','ALLOWED_ORIGINS:'+origin,
     '--config','cloudflare-groq-gateway/wrangler.toml'
-  ], { cwd: process.cwd(), stdio:['ignore','pipe','pipe'], env:process.env });
+  ], { cwd: process.cwd(), stdio:['ignore','pipe','pipe'], env:process.env, detached:true });
 
   let output = '';
   child.stdout.on('data', chunk => { output += chunk.toString(); });
@@ -33,7 +33,8 @@ test('Wrangler local runtime persists task records in the SQLite Durable Object'
     const response = await fetch(base + path, {
       method,
       headers: body === undefined ? headers : {...headers,'Content-Type':'application/json'},
-      body: body === undefined ? undefined : JSON.stringify(body)
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal:AbortSignal.timeout(5000)
     });
     return { response, data:await response.json().catch(()=>({})) };
   };
@@ -80,7 +81,7 @@ test('Wrangler local runtime persists task records in the SQLite Durable Object'
     assert.equal(readBack.response.status,200);
     assert.equal(readBack.data.task.status,'cancelled');
   } finally {
-    child.kill('SIGTERM');
+    try { process.kill(-child.pid,'SIGTERM'); } catch { child.kill('SIGTERM'); }
     await Promise.race([new Promise(resolve=>child.once('exit',resolve)),sleep(5000)]);
   }
 });
