@@ -46,7 +46,7 @@ test('a completed stage remains completed when its relevant project content is u
   assert.equal(api.mark(project, stage).ok, true);
   assert.equal(project.core.registry.audit.length, 1, 'stage completion writes its audit record to the project core');
   api.ensure(project);
-  assert.equal(stage.status, 'completed');
+  assert.equal(project.core.workflow15.stages.find(s => s.id === 'manuscript').status, 'completed');
 });
 
 test('editing a completed manuscript invalidates its completion evidence', () => {
@@ -55,8 +55,9 @@ test('editing a completed manuscript invalidates its completion evidence', () =>
   assert.equal(api.mark(project, stage).ok, true);
   project.chapters[0].body = 'A materially revised manuscript.';
   api.ensure(project);
-  assert.equal(stage.status, 'needs-review');
-  assert.equal(stage.completionFingerprint, undefined);
+  const currentStage = project.core.workflow15.stages.find(s => s.id === 'manuscript');
+  assert.equal(currentStage.status, 'needs-review');
+  assert.equal(currentStage.completionFingerprint, undefined);
 });
 
 test('editing attestation cannot complete without a current content-linked confirmation', () => {
@@ -76,6 +77,7 @@ test('a manuscript change invalidates a previously attested editing stage', () =
   assert.equal(api.mark(project, stage).ok, true);
   project.chapters[0].body += ' Added revision.';
   api.ensure(project);
-  assert.equal(stage.status, 'needs-review');
-  assert.equal(stage.userAttested, false);
+  const currentStage = project.core.workflow15.stages.find(s => s.id === 'editing');
+  assert.equal(currentStage.status, 'needs-review');
+  assert.equal(currentStage.userAttested, false);
 });
