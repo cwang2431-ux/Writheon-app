@@ -42,6 +42,15 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    const pdfProof = await page.evaluate(() => {
+      const result = WritheonPrintPdf.create({title:'Browser Proof',author:'Test Author',design:{trim:'6 × 9 in'},sections:{},chapters:[{title:'Chapter One',body:'A browser-generated PDF proof.'}]});
+      return {type:result.blob.type,size:result.blob.size,productionReady:result.report.productionReady,pageCount:result.report.pageCount};
+    });
+    assert.equal(pdfProof.type,'application/pdf','browser loads the print PDF engine');
+    assert.ok(pdfProof.size>500,'browser engine creates a non-empty PDF');
+    assert.equal(pdfProof.productionReady,false,'browser exposes the proof-only status honestly');
+    assert.equal(pdfProof.pageCount,2,'browser proof paginates title and chapter pages');
+
     await page.evaluate(() => showPage('control'));
     assert.equal(await page.locator('#page-control').isVisible(),true,'System & Progress page is visible before interacting with its queue');
     const queuedEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Browser queue lifecycle smoke test'));
