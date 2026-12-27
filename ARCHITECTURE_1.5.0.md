@@ -230,3 +230,10 @@ Cover settings and manual composition saves publish department events and mark `
 The Quality Control handler now runs the deterministic WQAC baseline and builds a separate Production Readiness report. The report fingerprints upstream Book Sections, Character Development/Narrative Architecture where applicable, Editing, Interior Design, Pagination, Cover Design, Publishing Standards metadata and workflow-stage evidence. It identifies missing/stale reports, blocking upstream findings, publishing-rule mismatches and stages marked completed without fully confirmed current evidence.
 
 The Sheriff handler independently checks the QAC project fingerprint, Production Readiness fingerprint, blocking findings, stage consistency and the full-platform-validation limitation. Both handler deliveries mean only that the local audits executed. `fullPlatformValidation` remains false and `publicationClearance` remains `not-approved` because semantic/factual/legal/originality validation, technical preflight and live publisher-rule verification are not implemented. No local audit is allowed to claim publication approval.
+
+
+## User-started department batch runner — completion-branch addition
+
+`w15RunReadyDepartmentQueue` sequentially scans queued deliveries in event order and executes only consumers for which a registered handler exists. It supports an optional event filter, bounded task limit, single-run lock, progress counters and a stop request that pauses after the current handler returns. It records completed, blocked, failed and skipped outcomes and reports remaining registered-handler and manual-workspace deliveries. Manual departments without handlers remain queued; the runner never marks them complete.
+
+The runner is explicitly in-session and user-started. It does not survive app/browser closure, provide Android background execution, schedule work persistently or issue operating-system notifications. Those require a separate native/background service and notification integration.
