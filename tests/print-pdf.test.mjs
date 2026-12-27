@@ -77,13 +77,14 @@ test('mirrors the binding gutter correctly for left-to-right and right-to-left b
 });
 
 test('uses saved semantic manuscript HTML and preserves headings, emphasis, lists and quotations',()=>{
- const rich={...project,sections:{},chapters:[],manuscriptHTML:'<article><h1 data-book-title="true">Print Proof Example</h1><p data-book-author="true">By A. Writer</p><article><h2>Chapter One</h2><p>A <strong>bold</strong> word and <em>italic</em> word.</p><ul><li>First item</li></ul><blockquote><p>Quoted passage.</p></blockquote></article></article>'};
+ const rich={...project,sections:{},chapters:[],manuscriptHTML:'<article><h1 data-book-title="true">Print Proof Example</h1><p data-book-author="true">By A. Writer</p><article><h2>Chapter One</h2><p>A <strong>bold</strong> word and <em>italic</em> word with <u>underline</u>.</p><ul><li>First item</li></ul><blockquote><p>Quoted passage.</p></blockquote></article></article>'};
  const result=engine.create(rich);
  const pdf=new TextDecoder('latin1').decode(result.bytes);
  assert.equal(result.report.richTextPreserved,true);
  assert.equal(result.layout.pages.length,2,'the semantic article boundary begins a new page');
  assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.bold))));
  assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.italic))));
+ assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.underline))));
  assert.match(pdf,/Helvetica-Bold/);
  assert.match(pdf,/Helvetica-Oblique/);
  assert.match(pdf,/Chapter One/);
