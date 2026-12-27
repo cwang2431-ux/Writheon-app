@@ -495,3 +495,18 @@ Latest PWA artifacts from the exact same source head:
 Audit correction: the Writing Studio chapter-generation path IS connected to the personal Worker task API. It submits idempotent jobs, polls status, recovers after reopening, and preserves completed output for manual review if the chapter changed. This is covered by browser acceptance tests. The Worker is still not deployed or live-tested against Groq. The browser-held gateway token is extractable; this remains single-tenant personal-use infrastructure. Android OS notifications and cross-device project sync are not implemented.
 
 Next release gates: live Cloudflare/Groq deployment and authenticated connection test; security review of the personal gateway; physical Android install/acceptance; OS notifications; cross-device sync; production print interior/full-wrap/preflight; complete semantic/factual/originality/legal/specialist QAC and independent Sheriff; complete Design Studio; OpenAI/multi-provider support; remaining department handlers and end-to-end orchestration. Production readiness remains NOT APPROVED.
+
+
+## LATEST VERIFIED COMPLETION-BRANCH CHECK — 2026-12-27
+- Source commit: cf6c70b9967d6d495e7f573d530284ff9e0bac61f93b61877952816571487aac.
+- Push test workflow 52058697454 completed successfully; PR test workflow 52058602766 completed successfully.
+- Unit, architecture, export and gateway suite: 117 passed, 0 failed.
+- Local Wrangler SQLite Durable Object lifecycle/restart test: 1 passed, 0 failed.
+- Official EPUBCheck 5.4.0 controlled EPUB fixture: 0 fatals, 0 errors, 0 warnings, 0 infos.
+- Independent qpdf and Poppler semantic PDF proof checks passed for the controlled fixture.
+- Chromium browser acceptance: 4 passed, 0 failed. Includes the 390×844 PWA/offline-shell smoke test, chapter task recovery and stale-output protection, all 19 primary navigation destinations, and corrupt-storage preservation/recovery.
+- Push workflow PWA package build/upload and GitHub Pages preview deployment both succeeded. PR workflow test suite passed; preview deploy is intentionally skipped for PR events.
+- Added tests/navigation-browser.test.mjs; it opens all 19 primary navigation destinations, creates and persists a project via Book Director, checks mobile horizontal overflow and catches uncaught JavaScript errors.
+- All 15 currently registered department handler IDs in writheon-core-1.5.0.js were enumerated: dependency-manager, workflow-engine, next-department, project-memory, export, publishing-standards, character-development, narrative-architecture, book-sections, interior-design, pagination, cover-design, editing, quality-control and sheriff. Registration does not mean each handler provides full semantic or specialist work; consult each handler's documented scope and limitations.
+- The preview deployment is not a live Groq/Worker deployment, physical Android acceptance, push-notification test, print-production certification, publisher acceptance or full product release.
+- PR #3 remains draft/open/unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
