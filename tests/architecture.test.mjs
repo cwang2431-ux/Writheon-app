@@ -351,4 +351,11 @@ test('user-started department batch runner executes registered handlers and pres
  assert.match(html,/id="w15AutoRunStop"/);
  assert.match(html,/id="w15AutoRunStatus"/);
  assert.match(html,/while this page remains open/);
+ assert.match(core,/executionMode='manual'/);
+ assert.match(core,/window\.w15SetExecutionMode=function\(mode\)/);
+ assert.match(core,/window\.w15DrainAutoDepartmentQueue=async function/);
+ assert.match(core,/c\.workflow15\.executionMode==='automatic'/);
+ assert.match(html,/id="w15ExecutionMode"/);
+ assert.match(html,/value="hybrid"/);
+ assert.match(html,/value="automatic"/);
 });
