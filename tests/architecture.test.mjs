@@ -5,6 +5,11 @@ import fs from 'node:fs';
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
 const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
+test('visible product version and release status match the 1.6.0 completion candidate',()=>{
+ assert.match(html,/Writheon 1\\.6\\.0 completion candidate/);
+ assert.match(html,/document\\.title='Writheon 1\\.6\\.0/);
+ assert.doesNotMatch(html,/This is Writheon 1\\.5\\.0/);
+});
 test('1.5.0 retains the legacy local project store key and upgrades schema additively',()=>{
  assert.match(html,/const STORE='writheon_foundation_v01'/);
  assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\.5\.0'/);
