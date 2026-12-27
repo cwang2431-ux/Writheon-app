@@ -6,8 +6,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 import { base64UrlEncode } from '../cloudflare-groq-gateway/web-push.js';
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function freePort() {
   const server = net.createServer();
@@ -132,6 +133,9 @@ test('SQLite Durable Object task records survive a Wrangler process restart', { 
     const cancelled = await request('/api/tasks/'+id+'/cancel','POST',{});
     assert.equal(cancelled.response.status,200,JSON.stringify(cancelled.data));
     assert.equal(cancelled.data.task.status,'cancelled');
+    const queuedPush = await request('/api/push/status');
+    assert.equal(queuedPush.response.status,200);
+    assert.ok(Object.values(queuedPush.data.deliveries||{}).reduce((sum,count)=>sum+count,0)>=1,'terminal task should create a durable push delivery record');
 
     await stopWrangler(server);
     server = null;
