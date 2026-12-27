@@ -33,7 +33,8 @@ test('wraps long text and creates additional pages instead of silently clipping 
 });
 test('rejects empty manuscripts and unsupported glyphs rather than silently corrupting output',()=>{
  assert.throws(()=>engine.create({title:'Empty',author:'A',chapters:[],sections:{}}),/Add manuscript text/);
- assert.throws(()=>engine.create({...project,chapters:[{title:'Unicode',body:'Unsupported 漢字'}],sections:{}}),/ASCII characters only/);\n assert.throws(()=>engine.create({...project,title:'Café',chapters:[{title:'Unicode',body:'Plain text'}],sections:{}}),/ASCII characters only/);
+ assert.throws(()=>engine.create({...project,chapters:[{title:'Unicode',body:'Unsupported 漢字'}],sections:{}}),/ASCII characters only/);
+ assert.throws(()=>engine.create({...project,title:'Café',chapters:[{title:'Unicode',body:'Plain text'}],sections:{}}),/ASCII characters only/);
 });
 test('creates an application/pdf Blob and reports publisher-readiness blockers',()=>{
  const result=engine.create(project);
