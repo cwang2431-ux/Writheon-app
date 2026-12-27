@@ -1,4 +1,4 @@
-import { validatePushSubscription, sendWebPushNotification } from './web-push.js';
+import { validatePushSubscription, sendWebPushNotification, base64UrlDecode } from './web-push.js';
 
 // Writheon 1.7.0 — personal-use Groq gateway and push delivery for Cloudflare Workers.
 // Required Worker secrets/variables:
@@ -185,7 +185,7 @@ export class WritheonTaskQueue {
       await this.scheduleNext();
       return json({ subscription:{ id, expirationTime:subscription.expirationTime }, registered:true },201);
     }
-    const deleteSubscription = path.match(/^\\/push\\/subscriptions\\/([a-f0-9]{32})$/);
+    const deleteSubscription = path.match(/^\/push\/subscriptions\/([a-f0-9]{32})$/);
     if (deleteSubscription && request.method === 'DELETE') {
       this.sql.exec('DELETE FROM push_subscriptions WHERE id=?',deleteSubscription[1]);
       this.sql.exec("UPDATE push_deliveries SET status='expired',updated_at=?,last_error='Subscription removed by user.' WHERE subscription_id=? AND status IN ('pending','blocked','retry')",now,deleteSubscription[1]);
@@ -421,7 +421,15 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname === '/api/push/vapid-public-key' && request.method === 'GET') {
-      if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) return json({ error:{ message:'Web Push is not configured on this Worker. Set the VAPID public key, private key and subject secrets.' } },503,corsHeaders(origin));
+      try {
+        const publicBytes = base64UrlDecode(env.VAPID_PUBLIC_KEY || '');
+        if (publicBytes.length !== 65 || publicBytes[0] !== 4) throw new Error('Invalid VAPID public key.');
+        const privateBytes = base64UrlDecode(env.VAPID_PRIVATE_KEY || '');
+        await crypto.subtle.importKey('pkcs8',privateBytes,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+        if (typeof env.VAPID_SUBJECT !== 'string' || !(env.VAPID_SUBJECT.startsWith('mailto:') || env.VAPID_SUBJECT.startsWith('https://'))) throw new Error('Invalid VAPID subject.');
+      } catch (error) {
+        return json({ error:{ message:'Web Push configuration is incomplete or invalid. Check the VAPID public key, PKCS#8 private key and subject.' } },503,corsHeaders(origin));
+      }
       return json({ publicKey:env.VAPID_PUBLIC_KEY, enabled:true },200,corsHeaders(origin));
     }
     if (url.pathname === '/api/push/subscriptions' || url.pathname.startsWith('/api/push/subscriptions/')) {
@@ -431,13 +439,13 @@ export default {
       let body;
       if (request.method === 'POST') {
         const contentType = request.headers.get('Content-Type') || '';
-        if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) return json({ error:{ message:'Content-Type must be application/json.' } },415,corsHeaders(origin));
+        if (!/^application\/json(?:\s*;|$)/i.test(contentType)) return json({ error:{ message:'Content-Type must be application/json.' } },415,corsHeaders(origin));
         const raw = await request.text();
         if (new TextEncoder().encode(raw).byteLength > 12000) return json({ error:{ message:'Push subscription exceeds the 12 KB limit.' } },413,corsHeaders(origin));
         try { body = JSON.parse(raw); } catch { return json({ error:{ message:'Push subscription must be valid JSON.' } },400,corsHeaders(origin)); }
         try { validatePushSubscription(body); } catch (error) { return json({ error:{ message:error.message } },400,corsHeaders(origin)); }
       }
-      const internal = new Request('https://task-queue.internal'+subPath,{method:request.method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+      const internal = new Request('https://task-queue.internal/push'+subPath,{method:request.method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
       const stub = env.TASK_QUEUE.get(env.TASK_QUEUE.idFromName('writheon-personal-task-queue'));
       const result = await stub.fetch(internal);
       const responseHeaders = new Headers(result.headers);
