@@ -159,3 +159,34 @@ LATEST VERIFIED BRANCH-HEAD CHECK — 2026-12-27
 - Phone package artifact 17946849151: 321,971 bytes; SHA-256 bbf7eb117051bb37d6b933232737220e974cbde3cd7e2bcf371b4e5f685a7f43; expires 2027-01-26T01:36:55Z.
 - Print PDF proof engine tests include title-page section ordering, LTR/RTL mirrored binding gutter, and centred page-number placement. The engine remains text-only, ASCII-only, uses unembedded Helvetica and has no independent PDF preflight or visual page inspection. It is not publisher-ready.
 - Production readiness remains NOT APPROVED. No physical Android, live-provider, production deployment, full publisher acceptance or print-production certification is claimed.
+
+
+LATEST VERIFIED SEMANTIC PDF PROOF CHECK — 2026-12-27
+Exact source commit: 193f69912b1f70a5411f6726d9026d47d37cf770f3b46962c1c456e598c9876a
+Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040150328
+Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040154598
+Both workflows completed successfully on this exact source commit.
+
+- Unit, architecture, export and gateway tests: 92 passed, 0 failed.
+- Official EPUBCheck 5.4.0 generated EPUB fixture: no errors or warnings.
+- Chromium 390×844 mobile-browser smoke: 1 passed, 0 failed. This is a browser simulation, not physical Android acceptance.
+- Phone package build and upload: successful in both workflows.
+- Push artifact ID: 17947324675; 327,974 bytes; SHA-256 b9b68962dfa3b26c675155ef2b47ffa0446e82db2d0b642a9dfc872b050aa3e3; expires 2027-01-26T01:48:54Z.
+- Pull-request artifact ID: 17948207037; 327,974 bytes; SHA-256 20e2c2482abe505a6c77513124a53ef13460a1a19b57e17ad7de288060b9f1b4; expires 2027-01-26T01:48:58Z.
+
+SEMANTIC MANUSCRIPT / PDF PROOF ENGINEERING
+- Added a DOM-free parser for the editor's sanitized HTML allowlist. It preserves heading levels, paragraphs, bold, italic, underline, safe alignment, list items, block quotations, approved data attributes and article boundaries.
+- Unsafe embedded content is dropped from normalization. Unsupported tags are not interpreted as executable markup.
+- The proof engine consumes saved manuscript HTML when available and falls back to legacy project sections and chapters when rich HTML is absent.
+- PDF proof layout now preserves semantic headings, inline bold/italic/underline, list indentation, quotation indentation, alignment and article-level page starts. It retains LTR/RTL mirrored binding gutters and centred page numbers.
+- The offline app shell loads and caches the normalizer; service-worker cache version is 1.6.4.
+- Regression coverage includes the DOM-free normalizer, unsafe content filtering, semantic attributes, article boundaries, rich-text PDF output, plain-text fallback, page layout and PDF cross-reference integrity.
+
+REMAINING PDF LIMITATIONS — NOT PRINT-PRODUCTION READY
+- ASCII-only output; unsupported Unicode glyphs are rejected rather than silently substituted.
+- Helvetica standard PDF base fonts (regular/bold/oblique/bold-oblique) are not embedded.
+- No images, tables, footnotes, advanced tables of contents, running headers, widow/orphan controls, sophisticated page parity, or professional typographic composition.
+- No independent PDF preflight, font audit, visual page-by-page inspection, bleed verification or publisher acceptance.
+- Current trim/margin defaults are proof settings, not a verified current publisher/product profile. Do not use the rough output for spine calculations or print submission.
+
+Production readiness remains NOT APPROVED. This verifies automated code and a phone-sized Chromium simulation only. It does not establish physical Android acceptance, live-provider deployment, production hosting, complete blueprint delivery or publisher acceptance. PR #3 remains draft and unmerged; main remains unchanged.
