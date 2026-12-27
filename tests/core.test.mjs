@@ -288,7 +288,7 @@ test('unknown event types route registered handlers and manual workspaces but re
 
 
 test('next-department handoffs disclose every required handler for compound stages',()=>{
- const handlerMatch=coreSource.match(/departmentHandlers\\['next-department'\\]=(function\\(event,pj\\)\\{[\\s\\S]*?\\n\\});\\ndepartmentHandlers\\['project-memory'\\]/);
+ const handlerMatch=coreSource.match(/departmentHandlers\['next-department'\]=(function\(event,pj\)\{[\s\S]*?\n\});\ndepartmentHandlers\['project-memory'\]/);
  assert.ok(handlerMatch,'next-department handler is available for direct contract testing');
  const handlers=Object.create(null);
  for(const id of ['character-development','narrative-architecture','quality-control','sheriff'])handlers[id]=()=>({});
