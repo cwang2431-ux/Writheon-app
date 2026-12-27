@@ -386,3 +386,36 @@ LATEST VERIFIED PWA ARTIFACT
 - ZIP integrity passed; 22 root files; 14 unique HTML/manifest/service-worker references all resolve; exact brand icon, maskable SVG, backup and storage helpers present; no nested ZIP or development caches.
 
 The product is still a verified PWA development candidate, not a full release. Cloudflare deployment/live Groq, physical Android acceptance, OS notifications, cross-device sync, production print interior/full-wrap PDF, full QAC, complete Design Studio, multi-provider support and remaining blueprint departments are open. PR #3 remains draft/open/unmerged; main remains unchanged.
+
+
+
+LATEST VERCEL PREVIEW CONFIGURATION AND FULL CI CHECK — 2026-12-27
+Exact tested source commit: 66565a8b6318ea3cbfe5998afc7443da2169854ccc8db5147d22602c651aabb6
+
+Both full workflows passed:
+- Push 52052819216: https://github.com/cwang243-ux/Writheon-app/actions/runs/52052819216
+- PR 52052822867: https://github.com/cwang243-ux/Writheon-app/actions/runs/52052822867
+
+In each workflow:
+- 117 unit/architecture/export/gateway/queue/backup/storage/deployment-config/package tests passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart test passed.
+- 3 Chromium browser acceptance tests passed, including portrait/landscape layout, chapter-task recovery and local-storage recovery.
+- EPUBCheck 5.4.0 fixture passed with no errors/warnings.
+- qpdf/Poppler PDF proof checks passed.
+- Cloudflare Worker/DO bundle validation passed.
+- Clean PWA release package and upload passed.
+
+VERCEL PREVIEW CONFIGURATION
+`vercel.json` configures a static preview deployment: Vercel runs `bash scripts/package-pwa.sh` and publishes only `dist/Writheon-PWA`. The config sets no-cache headers for the service worker and manifest and adds baseline security headers. `DEPLOYMENT.md` explains importing the GitHub repository, creating a Preview Deployment from `writheon-complete-build`, leaving `main` as the production branch, and keeping provider secrets out of frontend environment variables. `tests/deploy-config.test.mjs` validates the configuration and release safeguards.
+
+No Vercel account is connected and no deployment has occurred. The user must connect Vercel before I can create a preview. This does not deploy the Cloudflare Worker or enable AI provider execution.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17952869439
+- Name: Writheon-PWA-66565a8b6318ea3cbfe5998afc7443da2169854ccc8db5147d22602c651aabb6
+- Size: 218,413 bytes
+- SHA-256: 795c3cf307a9c1b1b89075f14ed9d75aae8ffa0eee214275d0dae0411dd74235
+- Expires: 2027-01-26T03:50:56Z
+- ZIP integrity passed; 22 root files; all 14 unique HTML/manifest/service-worker references resolve; exact-brand maskable SVG, backup and storage recovery modules included; no nested ZIP or development caches.
+
+Production acceptance remains NOT APPROVED pending live Cloudflare/Groq, production security/auth, OS notifications, physical Android acceptance, cross-device sync, production print interiors/full-wrap PDF, complete QAC, Design Studio, multi-provider support and remaining blueprint departments. PR #3 remains open/draft/unmerged; main remains unchanged.
