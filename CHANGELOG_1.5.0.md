@@ -83,3 +83,8 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 ### User-started department batch runner
 - Added a bounded sequential runner for queued deliveries with registered handlers, including progress, stop request, per-event filtering and outcome counts.
 - Kept manual-workspace tasks queued and explicitly documented that the runner is in-session, not a persistent background service.
+
+
+### Per-project Manual, Hybrid and Automatic execution modes
+- Added a saved per-project execution mode with Manual as the default, Hybrid for user-started batch execution and Automatic for newly queued registered handlers while the app remains open.
+- Kept manual-workspace tasks outside automatic execution and documented that persistent background execution and OS notifications remain future work.
