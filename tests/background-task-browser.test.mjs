@@ -135,7 +135,8 @@ test('chapter AI tasks continue server-side and recover safely after Writheon is
     await secondPage.evaluate(id=>{db.active=id;selectedChapter=0;persist();showPage('writer');document.getElementById('aiInstruction').value='Generate another chapter revision.';},projectId);
     await secondPage.evaluate(()=>{void runAI();return true;});
     const secondKey=await Promise.race([secondCreated,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Second task was not submitted.')),10000))]);
-    await secondPage.waitForFunction(()=>{const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const p=state.projects.find(x=>x.id===state.active);return !!p?.core?.backgroundTasks?.find(t=>t.idempotencyKey);},null,{timeout:10000});
+    await secondPage.evaluate(key=>{window.__testSecondTaskKey=key;},secondKey);
+    await secondPage.waitForFunction(()=>{const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const p=state.projects.find(x=>x.id===state.active);return !!p?.core?.backgroundTasks?.find(t=>t.idempotencyKey===window.__testSecondTaskKey&&t.taskId);},null,{timeout:10000});
     await secondPage.evaluate(()=>{let p=project();p.chapters[0].body='New manual text written after the AI request started.';persist();});
     await secondPage.close();
     await new Promise(resolve=>setTimeout(resolve,900));
