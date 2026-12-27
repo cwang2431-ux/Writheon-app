@@ -30,6 +30,18 @@ The new System & Progress workflow checks the available stage conditions, saves 
 ## Are my previous projects preserved?
 The upgrade retains the existing `writheon_foundation_v01` browser storage key and adds fields to the shared project record. Export a JSON backup before upgrading. Projects remain local to the browser/device unless a separate sync system is implemented.
 
+## What if Writheon says saved project data needs recovery?
+
+Do not clear browser data or uninstall the app. Select **Download original recovery data** and keep the raw text file safe. If you created new work in the current session, also download the current workspace backup. Only after downloading the original raw data should you start a fresh workspace or import a known-good backup. The raw recovery file may be damaged and may require repair; it is not guaranteed to import directly.
+
+## What if browser storage is unavailable?
+
+Writheon will warn that changes may remain in memory only. Download the current workspace backup before closing the tab, then check browser storage permissions and reload. Do not assume work has been saved if the status message reports storage unavailable.
+
+## Are backup files checked before import?
+
+Yes. Writheon validates the project database structure, project identifiers and chapter records before replacing the current workspace. Files larger than 25 MB are rejected. The current local AI key and gateway settings are preserved where the backup does not provide them.
+
 ## What should I do before using this release?
 Keep the full release folder together, open `index.html` or host the complete folder on HTTPS, export a project backup, and read `USER_GUIDE_1.5.0.md`, `ARCHITECTURE_1.5.0.md` and `FEATURE_STATUS_1.5.0.txt`.
 
