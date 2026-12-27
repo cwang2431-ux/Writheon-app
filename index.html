@@ -536,8 +536,10 @@ document.addEventListener('change',e=>{if(e.target&&e.target.tagName==='SELECT'&
 document.addEventListener('keydown',e=>{let mac=/Mac|iPhone|iPad/.test(navigator.platform),mod=mac?e.metaKey:e.ctrlKey;if(!mod)return;let k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();undoAction();}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redoAction();}});
 
 async function pushGatewayFetch(path,method='GET',body){
- const integration=db.integrations||{},base=String(integration.gatewayUrl||'').replace(/\\/+$/,'');
- if(!/^https:\\/\\//i.test(base)||!integration.gatewayToken)throw new Error('Save the HTTPS Worker URL and personal gateway token in AI connection settings first.');
+ const integration=db.integrations||{};
+ let base=String(integration.gatewayUrl||'');
+ while(base.endsWith('/'))base=base.slice(0,-1);
+ if(!base.startsWith('https://')||!integration.gatewayToken)throw new Error('Save the HTTPS Worker URL and personal gateway token in AI connection settings first.');
  const headers={'X-Writheon-Token':integration.gatewayToken};
  const options={method,headers};
  if(body!==undefined){headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
