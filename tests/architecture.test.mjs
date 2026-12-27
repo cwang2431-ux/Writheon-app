@@ -83,7 +83,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
 });
 
 test('manual stage confirmation reads workflow stages from the nested project core',()=>{
- assert.match(core,/window\.w15ConfirmStage=function\(id\)\{let pj=p\(\);if\(!pj\)return;ensure\(pj\);let s=pj\.core\.workflow15\.stages\.find/);
+ assert.match(core,/window\.w15ConfirmStage=function\(id\)\{let pj=p\(\);if\(!pj\)return;let s=ensure\(pj\)\.core\.workflow15\.stages\.find/);
 });
 
 test('Nonfiction is not misclassified as fiction in outline or front/back matter logic',()=>{
