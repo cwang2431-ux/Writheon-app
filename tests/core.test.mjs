@@ -257,14 +257,18 @@ test('quality workflow stage uses the shared full-platform QAC approval rule',()
 
 
 test('department event maps enqueue only registered executable consumers',()=>{
- const match=coreSource.match(/function departmentConsumers\(type,actor\)\{let map=(\{[\s\S]*?\});return map\[type\]\|\|([^;]+);/);
- assert.ok(match,'department consumer routing map exists');
- const map=vm.runInNewContext('('+match[1]+')');
+ const functionMatch=coreSource.match(/function departmentConsumers\(type,actor\)\{([\s\S]*?)\nfunction syncDepartmentEventStatus/);
+ assert.ok(functionMatch,'department consumer routing function exists');
+ const mapMatch=functionMatch[1].match(/let map=(\{[\s\S]*?\});/);
+ assert.ok(mapMatch,'department consumer routing map exists');
+ const fallbackMatch=functionMatch[1].match(/return map\[type\]\|\|([^;]+);/);
+ assert.ok(fallbackMatch,'department consumer fallback exists');
+ const map=vm.runInNewContext('('+mapMatch[1]+')');
  const registered=[...coreSource.matchAll(/departmentHandlers\[['"]([^'"]+)['"]\]\s*=/g)].map(item=>item[1]);
  for(const [eventType,consumers] of Object.entries(map)){
   for(const consumer of consumers) assert.ok(registered.includes(consumer),eventType+' must not queue unexecutable consumer '+consumer);
  }
- assert.match(match[2],/departmentHandlers\[consumer\]/,'fallback routing checks whether the actor has a registered executable handler');
+ assert.match(fallbackMatch[1],/departmentHandlers\[consumer\]/,'fallback routing checks whether the actor has a registered executable handler');
 });
 
 
