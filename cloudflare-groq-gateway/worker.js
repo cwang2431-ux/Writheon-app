@@ -161,7 +161,7 @@ export class WritheonTaskQueue {
       return json({ task: publicTask(saved), deduplicated: saved.id !== id }, saved.id !== id ? 200 : 202);
     }
 
-    const byKey = path.match(/^\\/by-key\\/([A-Za-z0-9._:-]{8,128})$/);
+    const byKey = path.match(/^\/by-key\/([A-Za-z0-9._:-]{8,128})$/);
     if (byKey && request.method === 'GET') {
       const row = this.sql.exec('SELECT * FROM tasks WHERE idempotency_key = ?', byKey[1]).toArray()[0];
       return row ? json({ task: publicTask(row, true) }, 200) : json({ error: { message: 'Task not found.' } }, 404);
