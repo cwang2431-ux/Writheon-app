@@ -553,22 +553,23 @@ window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,mess
 };
 window.w15RunDepartmentDelivery=async function(eventId,consumer,workerId='writheon-local-worker'){let pj=p();if(!pj)return {ok:false,reason:'no-project'};let claim=window.w15ClaimDepartmentEvent(consumer,workerId,eventId);if(!claim)return {ok:false,reason:'not-claimable'};let handler=departmentHandlers[String(consumer||'')];if(typeof handler!=='function'){let blocked=window.w15ResolveDepartmentEvent(eventId,consumer,workerId,'blocked','No execution handler is registered for this department.',{requiresImplementation:true});return {...blocked,reason:'handler-not-registered'};}try{let result=await handler(claim,pj)||{};let status=['completed','blocked','failed'].includes(result.status)?result.status:'blocked';let resolved=window.w15ResolveDepartmentEvent(eventId,consumer,workerId,status,String(result.message||'Department handler returned no explanation.'),result.details||{});persist15();render();return {...resolved,consumer,eventId,message:String(result.message||''),details:result.details||{}};}catch(error){let message=String(error?.message||error||'Department handler failed');let failed=window.w15ResolveDepartmentEvent(eventId,consumer,workerId,'failed',message,{handlerException:true});persist15();render();return {...failed,reason:'handler-exception',message};}};
 window.w15QueueRunnerState={running:false,stopRequested:false,executed:0,completed:0,blocked:0,failed:0,skipped:0,currentTask:null};
+window.w15AutoRunPendingEventIds=window.w15AutoRunPendingEventIds||new Set();
 window.w15StopReadyDepartmentQueue=function(){let state=window.w15QueueRunnerState;if(!state?.running)return {ok:false,reason:'not-running'};state.stopRequested=true;let el=document.getElementById('w15AutoRunStatus');if(el)el.textContent='Stop requested. The current department task will finish before the runner pauses.';return {ok:true,stopRequested:true};};
 window.w15RunReadyDepartmentQueue=async function(options={}){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};
- let eventFilter=typeof options==='string'?options:String(options?.eventId||''),maxTasks=Math.max(1,Math.min(100,Number(options?.maxTasks)||30)),workerId=String(options?.workerId||'writheon-auto-runner');
+ let eventFilter=typeof options==='string'?options:String(options?.eventId||''),eventFilters=Array.isArray(options?.eventIds)?new Set(options.eventIds):eventFilter?new Set([eventFilter]):null,automaticRun=options?.automatic===true,maxTasks=Math.max(1,Math.min(100,Number(options?.maxTasks)||30)),workerId=String(options?.workerId||'writheon-auto-runner');
  let state=window.w15QueueRunnerState;
  if(state.running)return {ok:false,reason:'already-running'};
  Object.assign(state,{running:true,stopRequested:false,executed:0,completed:0,blocked:0,failed:0,skipped:0,currentTask:null});
  let attempted=new Set();
- const queueCounts=()=>{let automated=0,manual=0;for(let event of window.w15GetDepartmentEvents(500)){if(eventFilter&&event.id!==eventFilter)continue;for(let delivery of event.deliveries||[]){if(delivery.status!=='queued')continue;if(window.w15HasDepartmentHandler(delivery.consumer))automated++;else manual++;}}return {automated,manual};};
- const updateStatus=message=>{let el=document.getElementById('w15AutoRunStatus');if(el)el.textContent=message;let run=document.getElementById('w15AutoRunButton'),stop=document.getElementById('w15AutoRunStop');if(run)run.disabled=state.running;if(stop)stop.disabled=!state.running;};
- updateStatus('Automatic task runner started. Manual-workspace tasks will remain queued.');
+ const queueCounts=()=>{let automated=0,manual=0;for(let event of window.w15GetDepartmentEvents(500)){if(eventFilters&&!eventFilters.has(event.id))continue;for(let delivery of event.deliveries||[]){if(delivery.status!=='queued')continue;if(window.w15HasDepartmentHandler(delivery.consumer))automated++;else manual++;}}return {automated,manual};};
+ const updateStatus=message=>{let el=document.getElementById('w15AutoRunStatus');if(el)el.textContent=message;let run=document.getElementById('w15AutoRunButton'),stop=document.getElementById('w15AutoRunStop');if(run)run.disabled=state.running||pj.core.workflow15.executionMode==='manual';if(stop)stop.disabled=!state.running;};
+ updateStatus('Department task runner started. Manual-workspace tasks will remain queued.');
  try{
   while(state.executed<maxTasks&&!state.stopRequested){
    let next=null,events=window.w15GetDepartmentEvents(500).slice().reverse();
    for(let event of events){
-    if(eventFilter&&event.id!==eventFilter)continue;
+    if(eventFilters&&!eventFilters.has(event.id))continue;
     for(let delivery of event.deliveries||[]){
      let key=event.id+'|'+delivery.consumer;
      if(delivery.status==='queued'&&window.w15HasDepartmentHandler(delivery.consumer)&&!attempted.has(key)){next={eventId:event.id,consumer:delivery.consumer,message:event.message,key};break;}
@@ -586,15 +587,42 @@ window.w15RunReadyDepartmentQueue=async function(options={}){
    state.executed++;
    updateStatus('Processed '+state.executed+' task(s): '+state.completed+' completed, '+state.blocked+' blocked, '+state.failed+' failed. Current: '+next.consumer+'.');
   }
+  if(automaticRun&&eventFilters){
+   for(let id of eventFilters){let event=window.w15GetDepartmentEvents(500).find(item=>item.id===id),queued=event?.deliveries?.some(delivery=>delivery.status==='queued'&&window.w15HasDepartmentHandler(delivery.consumer));if(!queued)window.w15AutoRunPendingEventIds.delete(id);}
+  }
   let remaining=queueCounts(),stopped=state.stopRequested,limitReached=state.executed>=maxTasks&&remaining.automated>0;
   let summary='Task run '+(stopped?'paused':limitReached?'reached its task limit':'finished')+': '+state.completed+' completed, '+state.blocked+' blocked, '+state.failed+' failed, '+state.skipped+' skipped. '+remaining.automated+' registered task(s) remain queued; '+remaining.manual+' manual-workspace task(s) remain queued.';
   updateStatus(summary);
   return {ok:true,executed:state.executed,completed:state.completed,blocked:state.blocked,failed:state.failed,skipped:state.skipped,queuedAutomated:remaining.automated,queuedManual:remaining.manual,stopped,limitReached,summary};
  }catch(error){
-  let message=String(error?.message||error||'Automatic task runner failed');updateStatus('Task runner stopped with an error: '+message);return {ok:false,reason:'runner-exception',message,executed:state.executed};
+  let message=String(error?.message||error||'Department task runner failed');updateStatus('Task runner stopped with an error: '+message);return {ok:false,reason:'runner-exception',message,executed:state.executed};
  }finally{
-  state.running=false;state.currentTask=null;let run=document.getElementById('w15AutoRunButton'),stop=document.getElementById('w15AutoRunStop');if(run)run.disabled=false;if(stop)stop.disabled=true;
+  state.running=false;state.currentTask=null;let run=document.getElementById('w15AutoRunButton'),stop=document.getElementById('w15AutoRunStop');if(run)run.disabled=pj.core.workflow15.executionMode==='manual';if(stop)stop.disabled=true;
  }
+};
+window.w15DrainAutoDepartmentQueue=async function(){
+ let pj=p();if(!pj||pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
+ if(window.w15QueueRunnerState.running)return {ok:false,reason:'already-running'};
+ let total={executed:0,completed:0,blocked:0,failed:0,skipped:0},cycles=0,last=null;
+ while(pj.core.workflow15.executionMode==='automatic'&&window.w15AutoRunPendingEventIds.size&&cycles<10){
+  let ids=[...window.w15AutoRunPendingEventIds];last=await window.w15RunReadyDepartmentQueue({eventIds:ids,maxTasks:30,automatic:true});
+  if(!last.ok||last.stopped||last.executed===0)break;
+  for(let key of ['executed','completed','blocked','failed','skipped'])total[key]+=last[key]||0;
+  cycles++;
+ }
+ return {...total,ok:true,cycles,pendingEvents:window.w15AutoRunPendingEventIds.size,last};
+};
+window.w15SetExecutionMode=function(mode){
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};
+ if(!['manual','hybrid','automatic'].includes(mode))return {ok:false,reason:'invalid-mode'};
+ pj.core.workflow15.executionMode=mode;
+ if(mode!=='automatic'){window.w15AutoRunPendingEventIds.clear();if(window.w15QueueRunnerState.running)window.w15StopReadyDepartmentQueue();}
+ persist15();render();
+ if(mode==='automatic'){
+  for(let event of window.w15GetDepartmentEvents(500)){if((event.deliveries||[]).some(delivery=>delivery.status==='queued'&&window.w15HasDepartmentHandler(delivery.consumer)))window.w15AutoRunPendingEventIds.add(event.id);}
+  setTimeout(()=>window.w15DrainAutoDepartmentQueue(),0);
+ }
+ return {ok:true,mode};
 };
 window.w15RetryDepartmentEvent=function(eventId,consumer){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
