@@ -7,9 +7,9 @@ This addendum supplements the cumulative Writheon Master Development Record reta
 
 ## Verified code and release evidence
 - Latest code commit verified by CI: `b6ad991e4f312b56315fc789daf77bef7d26392b988ba1b6b5291544d38f7f87`.
-- GitHub Actions run 1396 / ID `52160864624`: 42 tests passed, 0 failed.
-- Release artifact: `17996835561` (one-layer clean PWA package, 201,009 bytes).
-- Artifact SHA-256: `7021416b6ffbd1d97e764baea12cc16c1a766348662c921c281b577c034974f3`.
+- GitHub Actions run 1413 / ID `52161338934`: 43 tests passed, 0 failed.
+- Release artifact: `17996492131` (one-layer clean PWA package, 201,009 bytes).
+- Artifact SHA-256: `5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261`.
 - The artifact ZIP passed integrity verification and contains only runtime PWA files and essential guides; no nested ZIP or test/dev files.
 - Both ZIP integrity checks passed.
 - Working branch is 114 commits ahead and 2 commits behind `main`. No merge/rebase/force-push or production deployment is authorized.
@@ -59,3 +59,7 @@ Writheon 1.5.0 is a tested foundation, not the completed blueprint. CI success d
 A separate branch, `writheon-complete-build`, was inspected read-only. It is 710 commits ahead and 0 behind `main`, latest inspected commit `97e4f1b204538a81362ca7bd5f9a8bd8b2b1c9843fddc1f404b30b9c6240419f`. Its latest inspected CI run 52144783478 succeeded with 151 tests total (146 main-suite + 1 Durable Object lifecycle + 4 browser), official EPUBCheck 5.4.0 and independent qpdf/Poppler PDF proof checks. It includes DOCX/EPUB export, a text-only PDF proof engine, storage recovery, a Durable Object task queue and clean PWA packaging. It still has two hardcoded author defaults and duplicate AutoPilot progress calls; it has per-report fingerprints but not the global stage completion fingerprints implemented on the active 1.5.0 branch. No edits, merge or branch switch were made.
 
 **Critical deployment warning:** the 1.6 candidate's workflow labelled “Publish isolated Writheon preview website” calls `actions/deploy-pages@v4` with `preview:false` and resolves to the root Pages URL `https://cwang2431-ux.github.io/Writheon-app/`. This is not an isolated preview and could replace the existing production site. Do not rerun that job. The 1.6 branch's Vercel instructions describe the safer route, but the Vercel integration is not connected. Continue on `writheon-1.5.0-upload` as previously designated unless Karl explicitly authorizes a branch change.
+
+
+## Button wiring audit — 2026-12-27
+A static scan found 140 authored button elements in the active 1.5.0 UI. All have an inline action handler or are explicitly disabled. A regression test now enforces this structural condition. This does not establish that every action succeeds end-to-end; physical Android acceptance remains required.
