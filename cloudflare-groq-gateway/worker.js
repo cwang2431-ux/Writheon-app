@@ -31,10 +31,17 @@ async function hasValidVapidConfiguration(env) {
   try {
     const publicBytes = base64UrlDecode(env.VAPID_PUBLIC_KEY || '');
     if (publicBytes.length !== 65 || publicBytes[0] !== 4) return false;
-    await crypto.subtle.importKey('raw',publicBytes,{name:'ECDH',namedCurve:'P-256'},false,[]);
+    const publicKey = await crypto.subtle.importKey('raw',publicBytes,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
     const privateBytes = base64UrlDecode(env.VAPID_PRIVATE_KEY || '');
-    await crypto.subtle.importKey('pkcs8',privateBytes,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-    return typeof env.VAPID_SUBJECT === 'string' && (env.VAPID_SUBJECT.startsWith('mailto:') || env.VAPID_SUBJECT.startsWith('https://'));
+    const privateKey = await crypto.subtle.importKey('pkcs8',privateBytes,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const signature = await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},privateKey,challenge);
+    if (!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},publicKey,signature,challenge)) return false;
+    const subject = env.VAPID_SUBJECT;
+    if (typeof subject !== 'string') return false;
+    if (subject.startsWith('mailto:')) return subject.length > 7 && !/\\s/.test(subject);
+    if (subject.startsWith('https://')) return new URL(subject).protocol === 'https:';
+    return false;
   } catch { return false; }
 }
 
