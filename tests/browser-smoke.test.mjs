@@ -595,7 +595,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#updateBanner').count(),1,'update notice is present for service-worker upgrades');
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
-    assert.match(workerSource,/writheon-shell-1.6.1/,'service-worker cache version is bumped for the new update experience');
+    assert.match(workerSource,/writheon-shell-1.6.2/,'service-worker cache version is bumped for the new update experience');
     await page.evaluate(() => showPage('designStudio'));
     await page.waitForFunction(() => document.querySelectorAll('#w15LayerList button').length === 3);
     await page.evaluate(() => w15AddTextLayer());
