@@ -374,3 +374,34 @@ LATEST VERIFIED PWA ARTIFACT
 
 RELEASE STATUS REMAINS NOT APPROVED
 Cloudflare deployment/live Groq, production security, Android OS notifications, physical Android acceptance, cross-device sync, production print interior/full-wrap PDF, complete QAC, full Design Studio, multi-provider support and remaining blueprint departments remain outstanding. PR #3 remains open/draft/unmerged; main remains unchanged.
+
+
+
+LATEST LANDSCAPE AND EXACT-BRAND MASKABLE ICON ACCEPTANCE — 2026-12-27
+Exact tested source commit: d77f46f026275883b63d90d0fc17b0612b7f592a445756643afb812dfaa2f395
+
+Both full CI workflows passed on this exact commit:
+- Push: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52052373902
+- Pull request: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52052378120
+
+Verified in each:
+- 115 unit/architecture/export/gateway/queue/backup/storage/package tests: passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart test: passed.
+- 3 Chromium browser acceptance tests: passed, 0 failed.
+- The mobile browser smoke test now checks both portrait and 844×390 landscape viewport; no horizontal document overflow.
+- The storage-recovery browser test verifies corrupt data preservation, download action and explicit confirmation before recovery-copy deletion.
+- Official EPUBCheck 5.4.0 fixture: no errors/warnings.
+- qpdf/Poppler semantic PDF proof: passed.
+- Worker/DO bundle validation and clean PWA package build/upload: passed.
+
+The maskable SVG now reuses the exact approved paths and gradients from writheon-app-icon.svg, not a separately approximated mark. It is placed on an opaque #08172d background, scaled to 75% within a 64 px inset. The computed farthest artwork radius remains 197.69 px within the 204.8 px safe circle. Manifest ordinary raster fallbacks remain in place. Service-worker cache version: writheon-shell-1.6.7.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17952644511
+- Name: Writheon-PWA-d77f46f026275883b63d90d0fc17b0612b7f592a445756643afb812dfaa2f395
+- Size: 218,413 bytes
+- SHA-256: 73f340e72094da63dc4347a74f879b4e1198b2b116623b8bb2eebe9e554e60cb
+- Expires: 2027-01-26T03:46:42Z
+- Independently inspected: 22 files, 14 unique asset references all present, no nested ZIP, tests, GitHub metadata or Wrangler cache. Exact brand mark, maskable icon, backup and storage helpers are included.
+
+PR #3 remains open/draft/unmerged; main remains unchanged. Full production readiness remains NOT APPROVED pending Cloudflare/live provider, physical Android, notifications, sync, production print exports, full QAC, Design Studio and remaining blueprint work.
