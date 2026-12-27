@@ -434,7 +434,6 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const finalEditingState = await page.evaluate(() => {
       const p=project(),stage=p.core.workflow15.stages.find(item=>item.id==='editing');
       stage.status='completed';stage.userAttested=true;
-      persist15();
       return {report:p.core.editing.lastReview,stage:{status:stage.status,userAttested:stage.userAttested}};
     });
     assert.equal(finalEditingState.report.fingerprint,await page.evaluate(() => w15EditingFingerprint(project())),'final Editing report matches the latest manuscript, sections and narrative controls');
