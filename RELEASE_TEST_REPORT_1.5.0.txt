@@ -6,7 +6,7 @@ Working branch: writheon-1.5.0-upload
 LATEST VERIFIED AUTOMATED RESULT
 GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52159864961
 Commit: b6ad991e4f312b56315fc789daf77bef7d26392b988ba1b6b5291544d38f7f87
-Result: 41 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
+Result: 42 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
 Artifact ID: 17996396376 (expires 2027-01-26T19:29:42Z). SHA-256: 2857dc94e005e601e40f95ca281378e206e0329fff01e00b9b35b14a9eee386d.
 
 COVERAGE
@@ -34,6 +34,7 @@ COVERAGE
 - Workflow-integrity tests cover legacy-stage migration, unchanged completion evidence, manuscript-change invalidation, content-bound editing attestations and project-core audit logging.
 - Service-worker tests cover cache cleanup boundaries, offline image fallback behavior and cached navigation fallback.
 - New-project author defaults and duplicate AutoPilot progress reporting have regression coverage.
+- Clean PWA package test verifies the artifact contains only deployable runtime files and essential guides, all referenced assets exist, temporary branding and tests are excluded, Android installation instructions are present, and the Vercel preview config keeps main as production.
 
 NOT COMPLETED / NOT CERTIFIED
 - Physical Android installation and real-device acceptance.
@@ -47,4 +48,4 @@ NOT COMPLETED / NOT CERTIFIED
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 41 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. The GitHub artifact outer ZIP and nested phone package ZIP passed integrity checks. Outer artifact SHA-256: 2857dc94e005e601e40f95ca281378e206e0329fff01e00b9b35b14a9eee386d. Nested release ZIP SHA-256: dd2c6c68b15ed8ba4db86ea86973ac372b53c7cda42bb1ba85852995a32f2c03. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 42 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. The one-layer GitHub PWA artifact passed ZIP integrity checks and contains only deployable app files plus essential guides; it has no nested repository ZIP or test suite. Artifact SHA-256: 7021416b6ffbd1d97e764baea12cc16c1a766348662c921c281b577c034974f3. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
