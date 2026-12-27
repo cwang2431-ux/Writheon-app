@@ -514,6 +514,24 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(invalidatedCover.status,'needs-review','changing cover specifications invalidates the completed Cover Design stage');
     assert.equal(invalidatedCover.userAttested,false,'changing cover specifications revokes the previous author confirmation');
 
+    await page.evaluate(() => showPage('control'));
+    await page.evaluate(() => w15RunQAC());
+    const qacEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='qac-run'));
+    assert.ok(qacEvent,'QAC run publishes a cross-department audit task');
+    await page.locator('#w15QueueSummary .item').filter({hasText:'QAC inspection completed'}).locator('button').filter({hasText:'Run quality-control'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='quality-control')?.status==='completed',qacEvent.id);
+    const readinessReport = await page.evaluate(() => project().core.quality.productionReadiness);
+    assert.ok(readinessReport,'QAC handler stores a cross-department production-readiness report');
+    assert.equal(readinessReport.fullPlatformValidation,false,'the local structural audit does not claim full platform validation');
+    assert.equal(readinessReport.publicationClearance,'not-approved','structural checks cannot approve publication');
+    assert.ok(readinessReport.findings.some(item=>item.code==='FULL_PLATFORM_VALIDATION_NOT_IMPLEMENTED'),'report states the missing full validation capability');
+    await page.locator('#w15QueueSummary .item').filter({hasText:'QAC inspection completed'}).locator('button').filter({hasText:'Run sheriff'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='sheriff')?.status==='completed',qacEvent.id);
+    const sheriffReport = await page.evaluate(() => project().core.auditMeta.sheriffLastRun);
+    assert.equal(sheriffReport.status,'intervention-required','Sheriff refuses to clear the project while full platform validation is unavailable');
+    assert.ok(sheriffReport.issues.some(issue=>issue.includes('Full platform-specific validation is not implemented')),'Sheriff explains why publication clearance remains unavailable');
+    assert.match(await page.locator('#w15AuditSummary').textContent(),/Production readiness/,'System & Progress exposes the cross-department readiness report');
+
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
