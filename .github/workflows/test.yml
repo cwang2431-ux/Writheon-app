@@ -49,7 +49,7 @@ jobs:
         run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/worker.test.mjs
 
       - name: Set up Java for official EPUBCheck
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -62,14 +62,16 @@ jobs:
             -o "$RUNNER_TEMP/epubcheck.zip"
           mkdir -p "$RUNNER_TEMP/epubcheck"
           unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP/epubcheck"
-          test -f "$RUNNER_TEMP/epubcheck/epubcheck.jar"
-          java -jar "$RUNNER_TEMP/epubcheck/epubcheck.jar" --version
+          EPUBCHECK_JAR="$(find "$RUNNER_TEMP/epubcheck" -type f -name epubcheck.jar -print -quit)"
+          test -n "$EPUBCHECK_JAR"
+          echo "EPUBCHECK_JAR=$EPUBCHECK_JAR" >> "$GITHUB_ENV"
+          java -jar "$EPUBCHECK_JAR" --version
 
       - name: Generate EPUB fixture and validate with official EPUBCheck
         run: |
           set -euo pipefail
           node tests/write-epubcheck-fixture.mjs
-          java -jar "$RUNNER_TEMP/epubcheck/epubcheck.jar" \
+          java -jar "$EPUBCHECK_JAR" \
             /tmp/writheon-epubcheck-fixture.epub
 
       - name: Install browser test dependency
