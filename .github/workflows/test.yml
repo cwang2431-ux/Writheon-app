@@ -1,4 +1,3 @@
-
 name: Writheon 1.5.0 Tests
 
 on:
@@ -84,34 +83,7 @@ jobs:
           set -euo pipefail
           node tests/write-pdf-proof-fixture.mjs
           qpdf --check /tmp/writheon-semantic-pdf-proof.pdf
-          pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Pages:[[:space:]]+2        run: npm install --no-save playwright
-
-      - name: Restore Playwright browser cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('**/package.json') }}
-          restore-keys: |
-            ${{ runner.os }}-playwright-chromium-
-
-      - name: Install Chromium for mobile smoke tests
-        run: npx playwright install --with-deps chromium
-
-      - name: Run mobile browser smoke tests
-        run: node --test tests/browser-smoke.test.mjs
-
-      - name: Package phone-ready Writheon release
-        run: |
-          zip -r "$RUNNER_TEMP/Writheon-phone-package.zip" . -x ".git/*" "node_modules/*"
-
-      - name: Upload phone-ready Writheon package
-        uses: actions/upload-artifact@v4
-        with:
-          name: Writheon-phone-package-${{ github.sha }}
-          path: ${{ runner.temp }}/Writheon-phone-package.zip
-          if-no-files-found: error
-          retention-days: 30
-
+          pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Pages:[[:space:]]+2$'
           pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Page size:.*432 x 648 pts'
           pdftotext /tmp/writheon-semantic-pdf-proof.pdf /tmp/writheon-semantic-pdf-proof.txt
           for phrase in "Writheon Semantic PDF Verification" "Semantic Chapter" "bold emphasis" "italic emphasis" "underlined text" "First list item" "A quotation is retained in the proof."; do
