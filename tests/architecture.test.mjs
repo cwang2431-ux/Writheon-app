@@ -280,7 +280,7 @@ test('Interior Design department checks saved specifications and gates confirmat
  assert.match(core,/UNSUPPORTED_INTERIOR_SPECIFICATION/);
  assert.match(core,/case'interior':\{/);
  assert.match(core,/if\(s\.id==='interior'\)\{let report=pj\.core\?\.interiorDesign/);
- assert.match(core,/interior-specification:\['interior','pagination','cover','quality','export'\]/);
+ assert.match(core,/'interior-specification':\['interior','pagination','cover','quality','export'\]/);
  assert.match(core,/interior:{department:'Interior Design',consumer:'interior-design',mode:'registered-handler'\}/);
  assert.match(core,/interior-design-review-requested/);
  assert.match(html,/w15MarkDependency\('interior-specification'/);
