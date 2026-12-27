@@ -59,6 +59,8 @@ Departments must have clear responsibilities, shared project context, task statu
 
 The dependency/change-impact engine must invalidate only affected outputs when manuscript, sections, title, author, assets, trim, page count, binding, paper, platform or format changes. It must trigger appropriate recalculation and QAC reinspection.
 
+The original named architecture systems and responsibilities are: **Writheon Brain** (coordination/intelligence); **Project Memory** (one shared project record and history); **Workflow Engine** (stages, dependencies and Continue); **Department Network** (structured interdepartmental events and handoffs); **Manuscript**; **Editing**; **Character/Story Intelligence**; **Design Studio**; **Interior Production**; **Publishing Standards Registry**; **Publishing Production**; **Asset Manager**; **Provider Control**; **Offline Engine**; **Progress/Notifications**; **Export Engine**; **QAC**; **Sheriff**; and **System Health Monitor**. These are logical systems/responsibilities in one coordinated product, not a requirement to split them into separate apps. Preserve the originally agreed 15-department organization while mapping these cross-cutting systems to the correct departments; do not silently replace the approved organization with only the currently registered prototype handlers.
+
 ### 2.3 Manual, Hybrid and Automatic execution
 
 - **Manual:** users direct and approve stages and can run supported tasks individually; users do not have to write code or manage technical internals.
