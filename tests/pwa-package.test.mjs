@@ -19,7 +19,7 @@ test('release packager creates a directly deployable PWA folder without reposito
       'writheon-core-1.5.0.js','writheon-export-1.6.0.js',
       'writheon-manuscript-normalizer-1.0.0.js','writheon-print-pdf-1.0.0.js',
       'writheon-icon-192.png','writheon-icon-512.png',
-      'writheon-icon-maskable-512.png','INSTALL-ON-ANDROID.txt'
+      'writheon-icon-maskable.svg','INSTALL-ON-ANDROID.txt'
     ]) assert.ok(names.includes(file), 'Missing release file: ' + file);
 
     assert.ok(!names.includes('.wrangler'));
@@ -31,6 +31,12 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.deepEqual(workerDir.sort(), ['worker.js','wrangler.toml']);
     const manifest = JSON.parse(await readFile(join(output,'manifest.webmanifest'),'utf8'));
     assert.equal(manifest.display,'standalone');
+    const maskable = manifest.icons.find(icon=>String(icon.purpose).includes('maskable'));
+    assert.ok(maskable,'manifest declares a maskable icon');
+    assert.equal(maskable.src,'./writheon-icon-maskable.svg');
+    const maskableSvg = await readFile(join(output,'writheon-icon-maskable.svg'),'utf8');
+    assert.match(maskableSvg,/<rect[^>]+fill="#08172d"/);
+    assert.match(maskableSvg,/<svg x="51.2" y="51.2" width="409.6" height="409.6"/);
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
     const referenced = [
