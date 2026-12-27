@@ -375,3 +375,10 @@ test('personal gateway UI discloses that the browser-held token is not multi-use
  assert.match(html,/not multi-user authentication/);
  assert.doesNotMatch(html,/secure gateway/i);
 });
+
+test('print PDF proof engine is loaded, offline cached and explicitly not publisher-ready',()=>{
+ assert.match(html,/writheon-print-pdf-1\\.0\\.0\\.js/);
+ assert.match(html,/Download print PDF proof \\(not publisher-ready\\)/);
+ assert.match(html,/function exportPrintPdf\\(\\)/);
+ assert.match(sw,/writheon-print-pdf-1\\.0\\.0\\.js/);
+});
