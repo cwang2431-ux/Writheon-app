@@ -6,12 +6,12 @@ Durable handover record. Continue the existing Writheon project on the designate
 ## Active development baseline
 - Repository: cwang2431-ux/Writheon-app
 - Active branch: writheon-1.5.0-upload
-- Latest code/package commit verified by CI: dc457bebafc0c0412d0878aa178505d7141ed3cd41c2a10fbf5714b0f5f28490
-- GitHub Actions run 1396 / ID 52160864624: 42 tests passed, 0 failed.
-- Release artifact: 17996835561
-- Artifact name: Writheon-PWA-dc457bebafc0c0412d0878aa178505d7141ed3cd41c2a10fbf5714b0f5f28490
+- Latest code/package commit verified by CI: c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be
+- GitHub Actions run 1413 / ID 52161338934: 43 tests passed, 0 failed.
+- Release artifact: 17996492131
+- Artifact name: Writheon-PWA-c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be
 - Artifact size: 201,009 bytes; retention: 90 days.
-- Artifact SHA-256: 7021416b6ffbd1d97e764baea12cc16c1a766348662c921c281b577c034974f3
+- Artifact SHA-256: 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261
 - The ZIP passed integrity verification. It contains a single clean PWA folder at archive root; no nested repository ZIP, tests or GitHub workflows.
 
 ## Verified corrective work
@@ -28,7 +28,7 @@ Durable handover record. Continue the existing Writheon project on the designate
 11. Vercel preview configuration publishes only `dist/Writheon-PWA`; deployment instructions require keeping `main` as the Production Branch and using `writheon-1.5.0-upload` only as a Preview Deployment. No Vercel deployment has occurred.
 
 ## Verified test coverage
-42 tests passed, 0 failed in run 1396. Coverage includes architecture, core workflow, secure gateway, workflow-integrity, service-worker, browser smoke and clean PWA packaging. The 390×844 Chromium test covers first-run guide interaction, visible UI project creation/navigation, local persistence, offline app-shell reopening, backup export and restore after local data removal. The packaging test verifies one-layer PWA files, required asset references, no test/dev files, Android installation instructions and safe Vercel preview configuration.
+43 tests passed, 0 failed in run 1413. Coverage includes architecture, core workflow, secure gateway, workflow-integrity, service-worker, browser smoke and clean PWA packaging. The 390×844 Chromium test covers first-run guide interaction, visible UI project creation/navigation, local persistence, offline app-shell reopening, backup export and restore after local data removal. The packaging test verifies one-layer PWA files, required asset references, no test/dev files, Android installation instructions and safe Vercel preview configuration.
 
 ## Release/production branch protection
 - The active branch remains separate from main. No merge, rebase, force-push or production deployment is authorized.
