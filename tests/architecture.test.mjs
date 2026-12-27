@@ -96,6 +96,8 @@ test('Nonfiction is not misclassified as fiction in outline or front/back matter
 test('release report result and interpretation counts stay consistent in both report copies',()=>{
  const report=fs.readFileSync(new URL('../RELEASE_TEST_REPORT.txt',import.meta.url),'utf8');
  const versioned=fs.readFileSync(new URL('../RELEASE_TEST_REPORT_1.5.0.txt',import.meta.url),'utf8');
+ const readme=fs.readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ const featureStatus=fs.readFileSync(new URL('../FEATURE_STATUS.txt',import.meta.url),'utf8');
  for(const text of [report,versioned]){
   const result=text.match(/Result:\s*(\d+)\s+tests passed,\s*(\d+)\s+failed/i);
   const interpretation=text.match(/The\s+(\d+)\s+passing tests verify/i);
@@ -104,4 +106,6 @@ test('release report result and interpretation counts stay consistent in both re
   assert.equal(Number(result[2]),0,'release report must record zero failed tests');
  }
  assert.equal(report,versioned,'both release report copies must remain identical');
+ assert.match(readme,/runs 31 automated tests, including a 390×844 mobile-viewport browser smoke test/);
+ assert.match(featureStatus,/31 automated tests passed in the latest verified GitHub Actions run/);
 });
