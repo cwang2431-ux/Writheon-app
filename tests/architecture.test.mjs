@@ -323,3 +323,18 @@ test('Cover Design department requires saved artwork and current print-productio
  assert.match(html,/requestCoverDesignReview/);
  assert.match(html,/w15CoverDesignFingerprint/);
 });
+
+test('QAC and Sheriff reconcile cross-department evidence without claiming publication clearance',()=>{
+ assert.match(core,/function productionReadinessFingerprint\(pj\)/);
+ assert.match(core,/function buildProductionReadinessReport\(pj,sourceEventId=null\)/);
+ assert.match(core,/MISSING_UPSTREAM_REVIEW/);
+ assert.match(core,/STALE_UPSTREAM_REVIEW/);
+ assert.match(core,/FULL_PLATFORM_VALIDATION_NOT_IMPLEMENTED/);
+ assert.match(core,/departmentHandlers\['quality-control'\]=function\(event,pj\)/);
+ assert.match(core,/let readiness=buildProductionReadinessReport\(pj,event\.id\)/);
+ assert.match(core,/departmentHandlers\['sheriff'\]=function\(event,pj\)/);
+ assert.match(core,/readiness\.fingerprint!==productionReadinessFingerprint\(pj\)/);
+ assert.match(core,/readiness\.fullPlatformValidation!==true/);
+ assert.match(core,/window\.w15BuildProductionReadinessReport=buildProductionReadinessReport/);
+ assert.match(core,/Production readiness/);
+});
