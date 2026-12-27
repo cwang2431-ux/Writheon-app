@@ -96,4 +96,4 @@ In System & Progress, select the project's execution mode:
 - **Hybrid:** start the batch runner when you decide it is ready; manual-workspace tasks remain yours to complete.
 - **Automatic:** newly queued registered-handler tasks start automatically while Writheon remains open; manual-workspace tasks still wait for you.
 
-New projects start in Manual mode. You can change the mode at any time. Automatic mode is not an Android background service: it stops when the app/browser closes, and previously queued work is not automatically replayed after a restart.
+New projects start in Manual mode. You can change the mode at any time. Automatic mode is not an Android background service: it stops when the app/browser closes, but persisted registered-handler tasks are resumed when you reopen the project. Manual-workspace tasks remain queued.
