@@ -20,7 +20,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-\\d+\\.\\d+\\.\\d+/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/); assert.match(sw,/writheon-manuscript-normalizer-1\.0\.0\.js/); assert.match(html,/writheon-manuscript-normalizer-1\.0\.0\.js/);
+ assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/); assert.match(sw,/writheon-manuscript-normalizer-1\.0\.0\.js/); assert.match(html,/writheon-manuscript-normalizer-1\.0\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -105,7 +105,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-\\d+\\.\\d+\\.\\d+/);
+ assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
@@ -389,6 +389,6 @@ test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded
  assert.match(normalizer,/const ALLOWED=new Set/);
  assert.match(normalizer,/function normalize\(html\)/);
  assert.match(normalizer,/function blocks\(document\)/);
- assert.match(sw,/writheon-shell-\\d+\\.\\d+\\.\\d+/);
+ assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/);
  assert.match(sw,/\.\/writheon-manuscript-normalizer-1\.0\.0\.js/);
 });
