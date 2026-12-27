@@ -44,6 +44,7 @@ test('a completed stage remains completed when its relevant project content is u
   const project = projectWith();
   const stage = project.core.workflow15.stages.find(s => s.id === 'manuscript');
   assert.equal(api.mark(project, stage).ok, true);
+  assert.equal(project.core.registry.audit.length, 1, 'stage completion writes its audit record to the project core');
   api.ensure(project);
   assert.equal(stage.status, 'completed');
 });
