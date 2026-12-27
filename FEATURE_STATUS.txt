@@ -84,3 +84,10 @@ Pagination and Proofing department — completion-branch addition
 - Checks chapter titles, chapter text, duplicate titles, unresolved placeholders and unusually long paragraphs; records chapter/section word counts and the inherited rough page range.
 - Provides an eight-point manual proofing checklist and requires explicit author confirmation. It does not render pages, calculate actual page numbers or certify a PDF/publisher submission.
 - Changes to manuscript, book sections or interior specifications invalidate pagination evidence and revoke prior confirmation.
+
+
+Cover Design department — completion-branch addition
+- Registered Cover Design handler checks saved front-cover PNG presence/type, title/author text, composition dimensions and current upstream Interior Design and Pagination reports for print editions.
+- Review report includes platform/edition settings, ISBN/barcode review reminders and an eight-point rights, resolution, safe-area and print-template checklist.
+- Cover settings and saved manual compositions publish department/dependency events. Changes invalidate cover, QAC and export stages and revoke prior author confirmation.
+- The review covers the saved front-cover composition only. It does not verify image rights, effective DPI, colour profile, bleed, barcode, spine width, full-wrap geometry or publisher acceptance.
