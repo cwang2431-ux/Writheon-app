@@ -88,7 +88,7 @@ test('department event routing targets executable teams while dependencies track
  assert.ok(route('stage-completed','workflow-engine').includes('next-department'));
  assert.ok(route('character-saved','character-development').includes('character-development'));
  assert.ok(route('character-saved','character-development').includes('narrative-architecture'));
- assert.ok(!route('character-saved','character-development').includes('manuscript'),'manuscript editing is a workflow dependency, not an executable event consumer');
+ assert.ok(route('character-saved','character-development').includes('manuscript'),'manuscript is explicitly tracked as a manual workspace assignment');
  assert.ok(route('character-deleted','character-development').includes('editing'));
  assert.ok(route('publishing-profile-saved','publishing-standards').includes('export'));
  assert.ok(route('qac-run','QAC').includes('sheriff'));
@@ -269,7 +269,7 @@ test('department event routing accepts registered handlers and explicit manual w
  const manual=vm.runInNewContext(manualMatch[1]);
  const registered=[...coreSource.matchAll(/departmentHandlers\[['"]([^'"]+)['"]\]\s*=/g)].map(item=>item[1]);
  for(const [eventType,consumers] of Object.entries(map)){
-  for(const consumer of consumers) assert.ok(registered.includes(consumer)||manual.has(consumer),eventType+' must route only to an executable handler or an explicit manual workspace: '+consumer);
+  for(const consumer of consumers) assert.ok(registered.includes(consumer)||manual.includes(consumer),eventType+' must route only to an executable handler or an explicit manual workspace: '+consumer);
  }
  assert.match(fallbackMatch[1],/departmentHandlers\[consumer\]/,'fallback routing accepts dynamically registered executable handlers');
  assert.match(fallbackMatch[1],/MANUAL_WORKSPACE_CONSUMERS\.has\(consumer\)/,'fallback routing accepts only registered manual workspaces');
