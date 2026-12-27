@@ -2,7 +2,7 @@
 
 ## Groq personal-use gateway
 
-The completion branch includes a personal Cloudflare Worker gateway and a manual GitHub Actions deployment workflow at **Actions → Deploy Writheon Groq Gateway → Run workflow**. The Worker keeps the Groq provider key in Cloudflare's server-side secret store. It is intended for one owner's personal Writheon installation; it is not a production multi-user service and does not provide per-user accounts, durable task queues, cross-device project sync, or full quota/abuse controls.
+The completion branch includes a personal Cloudflare Worker gateway and a manual GitHub Actions deployment workflow at **Actions → Deploy Writheon Groq Gateway → Run workflow**. The Worker keeps the Groq provider key in Cloudflare's server-side secret store. It is intended for one owner's personal Writheon installation; it is not a production multi-user service and does not provide per-user accounts, cross-device project sync, or full quota/abuse controls. A SQLite-backed Durable Object task executor has now been added to the source branch, but it is not yet deployed, live-tested, or connected to the Writheon app interface.
 
 The CORS allowlist is configured for the existing Writheon Pages origin: `https://cwang2431-ux.github.io`. The live site itself is not changed by deploying the Worker.
 
@@ -34,6 +34,31 @@ The Groq key belongs only in the GitHub secret and Cloudflare Worker secret. Wri
 If a previous Writheon version saved the Groq key in the existing local project database and no connection mode was explicitly saved, the completion branch selects Direct mode and reuses that saved key. It does not require you to type it again. Switching to the Worker preserves the old local key for deliberate fallback, but Worker mode does not send it. If the key was already deleted from browser storage, revoked at Groq, or stored under a different browser origin/profile, it cannot be recovered by the app.
 
 Direct mode is a personal-use fallback only: the key remains in browser local storage and is accessible to the browser profile and same-origin scripts. Personal gateway mode keeps the provider key on the server, but the browser-held gateway token can be extracted by the browser owner. It is not strong user authentication and must not be treated as protection for a public or multi-user service.
+
+
+## Persistent background task executor — implementation status
+
+The Worker source now includes a SQLite-backed Cloudflare Durable Object named `WritheonTaskQueue`. It is configured in Wrangler with a SQLite migration and uses Durable Object alarms to continue eligible Groq chat-completion jobs after the browser tab or PWA closes. Task records include an idempotency key, status, attempt count, bounded retry policy, lease, timestamps, provider status, result and error details.
+
+The authenticated Worker API is:
+- `POST /api/tasks` — submit a `groq.chat.completion` task with an 8–128 character `idempotencyKey`, a validated Groq-compatible chat `payload`, and optional `maxAttempts` (1–4).
+- `GET /api/tasks` — list the latest 50 task summaries.
+- `GET /api/tasks/{taskId}` — retrieve one task and its saved result.
+- `POST /api/tasks/{taskId}/cancel` — cancel a task only while it is still queued. A running provider request cannot yet be cancelled.
+
+The executor retries HTTP 429 and 5xx responses with bounded exponential backoff. If the network fails after a request may have reached the provider, the task is marked failed with an uncertain outcome rather than automatically resubmitted; this avoids silently duplicating a potentially billable generation. Duplicate submissions with the same idempotency key return the existing task.
+
+**Important current boundaries:** this is a single personal queue protected by the existing personal gateway token, not per-user authentication. The browser-held token remains extractable. The app's chapter-writing interface has not yet been wired to submit/poll these tasks, and there is no push/OS notification delivery yet. Therefore this is a backend implementation milestone, not proof that the app can already resume every writing task after closure. Do not expose it publicly or treat it as production multi-user infrastructure.
+
+### Cloudflare free-plan limits and cost boundary
+
+Cloudflare currently lists SQLite-backed Durable Objects on Workers Free, with daily allowances including 100,000 Durable Object requests, 13,000 GB-seconds, 5 million SQL rows read, 100,000 SQL rows written and 5 GB stored data. Workers Free separately includes 100,000 requests/day and 10 ms CPU time per invocation. Exceeding a free allowance can cause operations to fail rather than transparently upgrading the account. These limits are account-wide and can change; verify the live dashboard before deployment. Groq API usage is separate and may have its own limits or charges. No deployment or provider billing is initiated by this code change.
+
+Official references:
+- https://developers.cloudflare.com/durable-objects/platform/pricing/
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/durable-objects/api/alarms/
+- https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
 
 ## OpenAI provider
 
