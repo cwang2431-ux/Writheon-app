@@ -6,6 +6,7 @@
  'use strict';
  const ALLOWED=new Set(['ARTICLE','DIV','P','BR','STRONG','B','EM','I','U','UL','OL','LI','H1','H2','H3','H4','BLOCKQUOTE','SPAN']);
  const VOID=new Set(['BR']);
+ const DROP_CONTENT=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH']);
  const DATA=new Set(['data-chapter','data-chapter-title','data-section','data-book-title','data-book-author']);
  const decode=s=>String(s||'').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,(m,k)=>{
   const key=k.toLowerCase();
@@ -35,7 +36,7 @@
    const tagMatch=token.match(/^<\s*(\/?)\s*([a-zA-Z0-9]+)([\s\S]*?)>$/);
    if(!tagMatch){if(!blocked)stack[stack.length-1].children.push({type:'text',value:decode(token)});continue;}
    const closing=!!tagMatch[1],tag=tagMatch[2].toUpperCase();
-   if(tag==='SCRIPT'||tag==='STYLE'){if(closing)blocked=Math.max(0,blocked-1);else blocked++;continue;}
+   if(DROP_CONTENT.has(tag)){if(closing)blocked=Math.max(0,blocked-1);else blocked++;continue;}
    if(blocked)continue;
    if(closing){
     for(let i=stack.length-1;i>0;i--){if(stack[i].tag===tag){stack.length=i;break;}}
