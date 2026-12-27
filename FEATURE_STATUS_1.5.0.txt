@@ -31,4 +31,4 @@ NOT IMPLEMENTED / NOT CERTIFIED
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 43 automated tests are now defined; button-wiring regression test awaits CI verification. The one-layer PWA artifact ZIP SHA-256 and integrity were verified; it contains only deployable app files and essential guides. No live third-party or real-device validation is claimed by this status file.
+- 43 automated tests passed in GitHub Actions run 1413; one-layer PWA artifact ZIP verified (SHA-256 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261). The one-layer PWA artifact ZIP SHA-256 and integrity were verified; it contains only deployable app files and essential guides. No live third-party or real-device validation is claimed by this status file.
