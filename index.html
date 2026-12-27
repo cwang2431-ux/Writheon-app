@@ -560,9 +560,13 @@ async function refreshWritheonPushStatus(){
  const supported=!!(window.isSecureContext&&navigator.serviceWorker&&window.PushManager);
  if(!supported){pushStatusText('Background push is not supported in this browser context. Local notification history remains available.');return false;}
  try{
-  const status=await pushGatewayFetch('/api/push/status');
+  const [status,serverSubscriptions]=await Promise.all([
+   pushGatewayFetch('/api/push/status'),
+   pushGatewayFetch('/api/push/subscriptions')
+  ]);
   const subscription=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
-  const registered=!!subscription&&!!localStorage.getItem('writheon-push-subscription-id');
+  const localId=localStorage.getItem('writheon-push-subscription-id');
+  const registered=!!subscription&&!!localId&&(serverSubscriptions.subscriptions||[]).some(item=>item.id===localId);
   const permissionText='Browser permission: '+permission+'. ';
   const serverText=status.configured?'Worker VAPID configuration: ready.':'Worker VAPID configuration: missing or incomplete.';
   const deviceText=registered?'This device is registered.':'This device is not registered.';
@@ -596,7 +600,11 @@ async function enableWritheonPush(){
     await subscription.unsubscribe();subscription=null;localStorage.removeItem('writheon-push-subscription-id');
    }
   }
-  if(!subscription)subscription=await manager.subscribe({userVisibleOnly:true,applicationServerKey});
+  if(!subscription){
+   const staleId=localStorage.getItem('writheon-push-subscription-id');
+   if(staleId){await pushGatewayFetch('/api/push/subscriptions/'+encodeURIComponent(staleId),'DELETE');localStorage.removeItem('writheon-push-subscription-id');}
+   subscription=await manager.subscribe({userVisibleOnly:true,applicationServerKey});
+  }
   const saved=await pushGatewayFetch('/api/push/subscriptions','POST',subscription.toJSON());
   localStorage.setItem('writheon-push-subscription-id',saved.subscription.id);
   pushStatusText('This device is registered for Web Push. Delivery depends on browser, operating-system and network availability.','success');
@@ -606,8 +614,11 @@ async function enableWritheonPush(){
 }
 async function disableWritheonPush(){
  try{
-  const registration=await navigator.serviceWorker.ready;
-  const subscription=await registration.pushManager.getSubscription();
+  let subscription=null;
+  if(navigator.serviceWorker&&window.PushManager){
+   const registration=await navigator.serviceWorker.ready;
+   subscription=await registration.pushManager.getSubscription();
+  }
   let id=localStorage.getItem('writheon-push-subscription-id');
   if(subscription&&!id){
    const saved=await pushGatewayFetch('/api/push/subscriptions','POST',subscription.toJSON());
