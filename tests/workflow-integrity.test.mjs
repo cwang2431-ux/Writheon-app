@@ -36,6 +36,8 @@ test('legacy completed stages are downgraded to needs-review without deleting pr
   });
   assert.equal(project.chapters[0].body, 'Keep this manuscript.');
   assert.equal(project.core.workflow15.stages.find(s => s.id === 'manuscript').status, 'needs-review');
+  assert.equal(project.core.workflow15.integrityNeedsPersist, true);
+  assert.equal(project.core.workflow15.integrityMigrationNoticePending, true);
 });
 
 test('a completed stage remains completed when its relevant project content is unchanged', () => {
