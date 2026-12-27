@@ -135,7 +135,7 @@ export class WritheonTaskQueue {
 
   async fetch(request) {
     const url = new URL(request.url);
-    const path = url.pathname.replace(/\\/+$/, '') || '/';
+    const path = url.pathname.replace(/\/+$/, '') || '/';
     const now = Date.now();
 
     if (path === '/' && request.method === 'GET') {
@@ -161,7 +161,7 @@ export class WritheonTaskQueue {
       return json({ task: publicTask(saved), deduplicated: saved.id !== id }, saved.id !== id ? 200 : 202);
     }
 
-    const cancel = path.match(/^\\/([A-Za-z0-9-]{8,64})\\/cancel$/);
+    const cancel = path.match(/^\/([A-Za-z0-9-]{8,64})\/cancel$/);
     if (cancel && request.method === 'POST') {
       this.sql.exec("UPDATE tasks SET status='cancelled',updated_at=?,error='Cancelled before execution.' WHERE id=? AND status='queued'", now, cancel[1]);
       const row = this.row(cancel[1]);
@@ -171,7 +171,7 @@ export class WritheonTaskQueue {
       return json({ task: publicTask(row) }, 200);
     }
 
-    const match = path.match(/^\\/([A-Za-z0-9-]{8,64})$/);
+    const match = path.match(/^\/([A-Za-z0-9-]{8,64})$/);
     if (match && request.method === 'GET') {
       const row = this.row(match[1]);
       return row ? json({ task: publicTask(row, true) }, 200) : json({ error: { message: 'Task not found.' } }, 404);
