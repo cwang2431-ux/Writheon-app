@@ -256,26 +256,32 @@ test('quality workflow stage uses the shared full-platform QAC approval rule',()
 });
 
 
-test('department event maps enqueue only registered executable consumers',()=>{
+test('department event routing accepts registered handlers and explicit manual workspaces only',()=>{
  const functionMatch=coreSource.match(/function departmentConsumers\(type,actor\)\{([\s\S]*?)\nfunction syncDepartmentEventStatus/);
  assert.ok(functionMatch,'department consumer routing function exists');
  const mapMatch=functionMatch[1].match(/let map=(\{[\s\S]*?\});/);
  assert.ok(mapMatch,'department consumer routing map exists');
  const fallbackMatch=functionMatch[1].match(/return map\[type\]\|\|([^;]+);/);
  assert.ok(fallbackMatch,'department consumer fallback exists');
+ const manualMatch=coreSource.match(/const MANUAL_WORKSPACE_CONSUMERS=new Set\((\[[\s\S]*?\])\)/);
+ assert.ok(manualMatch,'manual workspace consumers are explicitly registered');
  const map=vm.runInNewContext('('+mapMatch[1]+')');
+ const manual=vm.runInNewContext(manualMatch[1]);
  const registered=[...coreSource.matchAll(/departmentHandlers\[['"]([^'"]+)['"]\]\s*=/g)].map(item=>item[1]);
  for(const [eventType,consumers] of Object.entries(map)){
-  for(const consumer of consumers) assert.ok(registered.includes(consumer),eventType+' must not queue unexecutable consumer '+consumer);
+  for(const consumer of consumers) assert.ok(registered.includes(consumer)||manual.has(consumer),eventType+' must route only to an executable handler or an explicit manual workspace: '+consumer);
  }
- assert.match(fallbackMatch[1],/departmentHandlers\[consumer\]/,'fallback routing checks whether the actor has a registered executable handler');
+ assert.match(fallbackMatch[1],/departmentHandlers\[consumer\]/,'fallback routing accepts dynamically registered executable handlers');
+ assert.match(fallbackMatch[1],/MANUAL_WORKSPACE_CONSUMERS\.has\(consumer\)/,'fallback routing accepts only registered manual workspaces');
 });
 
 
-test('unknown event types enqueue a registered actor handler but never an unregistered actor',()=>{
+test('unknown event types route registered handlers and manual workspaces but reject unknown actors',()=>{
  const handlers=Object.create(null);handlers['runtime-department']=async()=>({status:'completed'});
- const route=getCoreFunction('departmentConsumers',{departmentHandlers:handlers});
+ const manual=new Set(['book-director']);
+ const route=getCoreFunction('departmentConsumers',{departmentHandlers:handlers,MANUAL_WORKSPACE_CONSUMERS:manual});
  assert.deepEqual(Array.from(route('runtime-custom-event','runtime-department')),['runtime-department','project-memory']);
+ assert.deepEqual(Array.from(route('runtime-custom-event','book-director')),['book-director','project-memory']);
  assert.deepEqual(Array.from(route('runtime-custom-event','unregistered-department')),['project-memory']);
  assert.deepEqual(Array.from(route('runtime-custom-event','project-memory')),['project-memory'],'project memory is never duplicated');
 });
