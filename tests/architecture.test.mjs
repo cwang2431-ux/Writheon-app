@@ -99,7 +99,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.6\.1/);
+ assert.match(sw,/writheon-shell-1\.6\.2/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
@@ -356,7 +356,7 @@ test('user-started department batch runner executes registered handlers and pres
  assert.match(core,/window\.w15DrainAutoDepartmentQueue=async function/);
  assert.match(core,/window\.w15ResumeAutoDepartmentQueue=function/);
  assert.match(core,/function departmentDeliveryClaimable\(delivery\)/);
- assert.match(core,/delivery\.status==='running'&&delivery\.leaseUntil&&Date\.parse\(delivery\.leaseUntil\)<=Date\.now\(\)/);
+ assert.match(core,/delivery?\.status==='running'&&delivery\.leaseUntil&&Date\.parse\(delivery\.leaseUntil\)<=Date\.now\(\)/);
  assert.match(core,/executionMode==='automatic'&&typeof window\.w15ResumeAutoDepartmentQueue/);
  assert.match(core,/c\.workflow15\.executionMode==='automatic'/);
  assert.match(html,/id="w15ExecutionMode"/);
