@@ -6,12 +6,12 @@ Durable handover record. Continue the existing Writheon project on the designate
 ## Active development baseline
 - Repository: cwang2431-ux/Writheon-app
 - Active branch: writheon-1.5.0-upload
-- Latest code/package commit verified by CI: c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be
+- Latest code/package commit verified by CI: 108da637a1090e2a447d9134da50dad7fdde41455c492d820a5ea7d23bab036e
 - GitHub Actions run 1413 / ID 52161338934: 43 tests passed, 0 failed.
-- Release artifact: 17996492131
-- Artifact name: Writheon-PWA-c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be
-- Artifact size: 201,009 bytes; retention: 90 days.
-- Artifact SHA-256: 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261
+- Release artifact: 17997510685
+- Artifact name: Writheon-PWA-108da637a1090e2a447d9134da50dad7fdde41455c492d820a5ea7d23bab036e
+- Artifact size: 204,304 bytes; retention: 90 days.
+- Artifact SHA-256: 7a1f03b305fca314192ea8de4b0dc9e37a9e0b9b3371ce143258a4203557f873
 - The ZIP passed integrity verification. It contains a single clean PWA folder at archive root; no nested repository ZIP, tests or GitHub workflows.
 
 ## Verified corrective work
