@@ -17,6 +17,8 @@ concurrency:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
   test:
@@ -122,3 +124,28 @@ jobs:
           path: ${{ runner.temp }}/writheon-release/
           if-no-files-found: error
           retention-days: 90
+
+  deploy-preview:
+    name: Publish isolated Writheon preview website
+    needs: test
+    if: github.ref == 'refs/heads/writheon-complete-build'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+      - name: Build clean deployable PWA
+        run: bash scripts/package-pwa.sh "$GITHUB_WORKSPACE/dist/Writheon-PWA"
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/Writheon-PWA
+      - name: Publish GitHub Pages preview
+        id: deployment
+        uses: actions/deploy-pages@v4
