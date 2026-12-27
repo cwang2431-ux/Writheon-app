@@ -405,6 +405,51 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.match(await page.locator('#bookSectionsReviewSummary').textContent(),/Latest review:/,'Book Sections page displays the current review summary');
     assert.ok(await page.locator('#bookSectionsReviewDetails').textContent().then(text=>text.includes('Author review checklist')),'Book Sections page displays the human review checklist');
 
+    await page.evaluate(() => showPage('design'));
+    await page.locator('#trim').selectOption({label:'6 × 9 in'});
+    await page.locator('#binding').selectOption({label:'Paperback'});
+    await page.locator('#interior').selectOption({label:'Black & white, cream paper'});
+    await page.locator('#designStyle').selectOption({label:'Modern nonfiction'});
+    await page.evaluate(() => {window.alert=()=>{};saveDesign();});
+    const interiorSpecEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='interior-specification-saved'));
+    assert.ok(interiorSpecEvent,'saving the interior design brief publishes a dependency-aware handoff');
+    await page.locator('#page-design button').filter({hasText:'Run Interior Design review'}).click();
+    await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='interior-design-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='interior-design')?.status==='completed'));
+    const interiorReport = await page.evaluate(() => project().core.interiorDesign.lastReview);
+    assert.equal(interiorReport.status,'review-required','Interior Design report is review evidence, not a print-ready certification');
+    assert.equal(interiorReport.blockingFindingCount,0,'supported trim, binding, paper and design selections satisfy the structural specification gate');
+    assert.equal(interiorReport.specifications.trim,'6 × 9 in');
+    assert.equal(interiorReport.specifications.binding,'Paperback');
+    assert.ok(interiorReport.contentMetrics.wordCount>0,'report measures saved manuscript and section words');
+    assert.ok(interiorReport.contentMetrics.roughPageRange,'report provides a clearly labelled rough page estimate');
+    assert.ok(interiorReport.manualReviewItems.length>=8,'report provides a production review checklist');
+    assert.match(await page.locator('#interiorReviewSummary').textContent(),/Latest review:/,'Book Design page displays the current Interior Design report');
+    assert.ok(await page.locator('#interiorReviewDetails').textContent().then(text=>text.includes('Production review checklist')),'Book Design page displays the human production checklist');
+
+    await page.evaluate(() => {
+      const p=project();
+      ['brief','plan','characters','manuscript','frontback','editing'].forEach(id=>{let stage=p.core.workflow15.stages.find(item=>item.id===id);if(stage)stage.status='completed';});
+      const stage=p.core.workflow15.stages.find(item=>item.id==='interior');
+      stage.status='pending';stage.userAttested=false;
+      showPage('control');
+    });
+    const interiorRouteTask = await page.evaluate(() => w15EmitDepartmentEvent('stage-completed','workflow-engine','Route to Interior Design'));
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Route to Interior Design'}).locator('button').filter({hasText:'Run next-department'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',interiorRouteTask.id);
+    const interiorHandoff = await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff);
+    assert.equal(interiorHandoff.stageId,'interior','router selects the Interior Design workflow stage');
+    assert.equal(interiorHandoff.department,'Interior Design','router identifies the Interior Design department');
+    assert.equal(interiorHandoff.readiness,'needs-user-confirmation','fresh specification evidence still requires author confirmation');
+    assert.equal(interiorHandoff.handlerRegistered,true,'Interior Design handler is registered');
+    await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
+    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='interior').status),'completed','author confirmation completes the reviewed Interior Design stage');
+    await page.evaluate(() => showPage('design'));
+    await page.locator('#designStyle').selectOption({label:'Academic / reference'});
+    await page.evaluate(() => {window.alert=()=>{};saveDesign();});
+    const invalidatedInterior = await page.evaluate(() => {const stage=project().core.workflow15.stages.find(item=>item.id==='interior');return {status:stage.status,userAttested:stage.userAttested};});
+    assert.equal(invalidatedInterior.status,'needs-review','changing the interior specification invalidates the completed stage');
+    assert.equal(invalidatedInterior.userAttested,false,'changing the interior specification revokes the previous author confirmation');
+
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
