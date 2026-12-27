@@ -1,4 +1,6 @@
-// Writheon 1.6.0 — personal-use Groq gateway for Cloudflare Workers.
+import { validatePushSubscription, sendWebPushNotification } from './web-push.js';
+
+// Writheon 1.7.0 — personal-use Groq gateway and push delivery for Cloudflare Workers.
 // Required Worker secrets/variables:
 //   GROQ_API_KEY (secret): the provider API key; never put it in browser code.
 //   WRITHEON_GATEWAY_TOKEN (secret): private personal-use access token.
@@ -29,7 +31,7 @@ function corsHeaders(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
     'Vary': 'Origin',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-Writheon-Token',
     'Access-Control-Max-Age': '86400'
   };
@@ -137,6 +139,20 @@ export class WritheonTaskQueue {
           outcome_unknown INTEGER NOT NULL DEFAULT 0
         );
         CREATE INDEX IF NOT EXISTS tasks_ready_idx ON tasks(status, run_after, created_at);
+        CREATE TABLE IF NOT EXISTS push_subscriptions (
+          id TEXT PRIMARY KEY, endpoint TEXT NOT NULL UNIQUE, p256dh TEXT NOT NULL,
+          auth TEXT NOT NULL, expiration_time INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS push_outbox (
+          id TEXT PRIMARY KEY, task_id TEXT NOT NULL, task_status TEXT NOT NULL, created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS push_deliveries (
+          id TEXT PRIMARY KEY, event_id TEXT NOT NULL, subscription_id TEXT NOT NULL,
+          status TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, next_at INTEGER NOT NULL,
+          last_error TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+          UNIQUE(event_id, subscription_id)
+        );
+        CREATE INDEX IF NOT EXISTS push_deliveries_ready_idx ON push_deliveries(status, next_at);
       `);
     });
   }
@@ -149,6 +165,33 @@ export class WritheonTaskQueue {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const now = Date.now();
+
+    if (path === '/push/subscriptions' && request.method === 'GET') {
+      const rows = this.sql.exec('SELECT id,expiration_time,created_at,updated_at FROM push_subscriptions ORDER BY created_at DESC').toArray();
+      return json({ subscriptions: rows.map(row => ({ id:row.id, expirationTime:row.expiration_time, createdAt:row.created_at, updatedAt:row.updated_at })) }, 200);
+    }
+    if (path === '/push/subscriptions' && request.method === 'POST') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error:{ message:'Push subscription must be valid JSON.' } },400); }
+      let subscription;
+      try { subscription = validatePushSubscription(body); } catch (error) { return json({ error:{ message:error.message } },400); }
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(subscription.endpoint)));
+      const id = Array.from(digest.slice(0,16), byte => byte.toString(16).padStart(2,'0')).join('');
+      const count = this.sql.exec('SELECT COUNT(*) AS total FROM push_subscriptions').toArray()[0]?.total || 0;
+      const exists = this.sql.exec('SELECT id FROM push_subscriptions WHERE id=?',id).toArray()[0];
+      if (!exists && count >= 5) return json({ error:{ message:'This personal Writheon deployment supports up to five push devices.' } },429);
+      this.sql.exec('INSERT INTO push_subscriptions (id,endpoint,p256dh,auth,expiration_time,created_at,updated_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET endpoint=excluded.endpoint,p256dh=excluded.p256dh,auth=excluded.auth,expiration_time=excluded.expiration_time,updated_at=excluded.updated_at', id,subscription.endpoint,subscription.keys.p256dh,subscription.keys.auth,subscription.expirationTime,now,now);
+      this.sql.exec("UPDATE push_deliveries SET status='pending',next_at=?,last_error=NULL,updated_at=? WHERE subscription_id=? AND status='blocked'",now,now,id);
+      await this.scheduleNext();
+      return json({ subscription:{ id, expirationTime:subscription.expirationTime }, registered:true },201);
+    }
+    const deleteSubscription = path.match(/^\\/push\\/subscriptions\\/([a-f0-9]{32})$/);
+    if (deleteSubscription && request.method === 'DELETE') {
+      this.sql.exec('DELETE FROM push_subscriptions WHERE id=?',deleteSubscription[1]);
+      this.sql.exec("UPDATE push_deliveries SET status='expired',updated_at=?,last_error='Subscription removed by user.' WHERE subscription_id=? AND status IN ('pending','blocked','retry')",now,deleteSubscription[1]);
+      await this.scheduleNext();
+      return json({ removed:true },200);
+    }
 
     if (path === '/' && request.method === 'GET') {
       const rows = this.sql.exec('SELECT * FROM tasks ORDER BY created_at DESC LIMIT ?', MAX_TASKS_PER_LIST).toArray();
@@ -187,6 +230,7 @@ export class WritheonTaskQueue {
       const row = this.row(cancel[1]);
       if (!row) return json({ error: { message: 'Task not found.' } }, 404);
       if (row.status !== 'cancelled') return json({ task: publicTask(row), error: { message: 'Only queued tasks can be cancelled. A running provider request cannot be cancelled in this release.' } }, 409);
+      await this.reconcileTerminalNotifications();
       await this.scheduleNext();
       return json({ task: publicTask(row) }, 200);
     }
@@ -199,18 +243,74 @@ export class WritheonTaskQueue {
     return json({ error: { message: 'Unknown task route or method.' } }, 404);
   }
 
+  async reconcileTerminalNotifications() {
+    const now = Date.now();
+    const terminal = this.sql.exec("SELECT t.id,t.status FROM tasks t LEFT JOIN push_outbox o ON o.id=('task:'||t.id||':'||t.status) WHERE t.status IN ('completed','failed','cancelled') AND o.id IS NULL LIMIT 100").toArray();
+    for (const task of terminal) {
+      const eventId = 'task:' + task.id + ':' + task.status;
+      this.sql.exec('INSERT OR IGNORE INTO push_outbox (id,task_id,task_status,created_at) VALUES (?,?,?,?)',eventId,task.id,task.status,now);
+      this.sql.exec("INSERT OR IGNORE INTO push_deliveries (id,event_id,subscription_id,status,attempts,next_at,created_at,updated_at) SELECT ? || ':' || id,?,id,'pending',0,?,?,? FROM push_subscriptions",eventId,eventId,now,now,now);
+    }
+  }
+
   async scheduleNext() {
-    const next = this.sql.exec("SELECT MIN(CASE WHEN status='queued' THEN run_after WHEN status='running' THEN lease_until END) AS next_at FROM tasks WHERE status IN ('queued','running')").toArray()[0]?.next_at;
-    if (next !== null && next !== undefined) await this.ctx.storage.setAlarm(Math.max(Date.now() + 1, next));
+    const taskNext = this.sql.exec("SELECT MIN(CASE WHEN status='queued' THEN run_after WHEN status='running' THEN lease_until END) AS next_at FROM tasks WHERE status IN ('queued','running')").toArray()[0]?.next_at;
+    const pushNext = this.sql.exec("SELECT MIN(next_at) AS next_at FROM push_deliveries WHERE status IN ('pending','retry')").toArray()[0]?.next_at;
+    const candidates = [taskNext,pushNext].filter(value => value !== null && value !== undefined).map(Number);
+    if (candidates.length) await this.ctx.storage.setAlarm(Math.max(Date.now() + 1,Math.min(...candidates)));
     else await this.ctx.storage.deleteAlarm();
+  }
+
+  async processPushOutbox() {
+    const now = Date.now();
+    const pending = this.sql.exec("SELECT d.*,o.task_status,s.endpoint,s.p256dh,s.auth,s.expiration_time FROM push_deliveries d JOIN push_outbox o ON o.id=d.event_id JOIN push_subscriptions s ON s.id=d.subscription_id WHERE d.status IN ('pending','retry') AND d.next_at<=? ORDER BY d.created_at LIMIT 5",now).toArray();
+    if (!pending.length) return;
+    const vapid = { publicKey:this.env.VAPID_PUBLIC_KEY, privateKeyPkcs8:this.env.VAPID_PRIVATE_KEY, subject:this.env.VAPID_SUBJECT };
+    const configured = !!(vapid.publicKey && vapid.privateKeyPkcs8 && vapid.subject);
+    for (const delivery of pending) {
+      if (!configured) {
+        this.sql.exec("UPDATE push_deliveries SET status='blocked',last_error='VAPID secrets are not configured.',updated_at=? WHERE id=?",Date.now(),delivery.id);
+        continue;
+      }
+      const subscription = { endpoint:delivery.endpoint, keys:{p256dh:delivery.p256dh,auth:delivery.auth}, expirationTime:delivery.expiration_time };
+      const completed = delivery.task_status === 'completed';
+      const cancelled = delivery.task_status === 'cancelled';
+      const payload = { v:1,id:delivery.event_id,title:completed?'Writheon task finished':cancelled?'Writheon task cancelled':'Writheon task needs attention',body:completed?'A background task has finished. Open Writheon to review its result.':cancelled?'A background task was cancelled. Open Writheon to review its status.':'A background task could not complete. Open Writheon to review its status.',tag:delivery.event_id,url:'./' };
+      try {
+        const result = await sendWebPushNotification(subscription,JSON.stringify(payload),vapid);
+        if (result.status >= 200 && result.status < 300) {
+          this.sql.exec("UPDATE push_deliveries SET status='sent',attempts=attempts+1,last_error=NULL,updated_at=? WHERE id=?",Date.now(),delivery.id);
+        } else if (result.status === 404 || result.status === 410) {
+          this.sql.exec('DELETE FROM push_subscriptions WHERE id=?',delivery.subscription_id);
+          this.sql.exec("UPDATE push_deliveries SET status='expired',attempts=attempts+1,last_error='Push service reports an expired subscription.',updated_at=? WHERE id=?",Date.now(),delivery.id);
+        } else {
+          await this.recordPushFailure(delivery,result.status,'Push service returned HTTP '+result.status+'.');
+        }
+      } catch (error) {
+        await this.recordPushFailure(delivery,0,'Push delivery could not be completed.');
+      }
+    }
+  }
+
+  async recordPushFailure(delivery,status,message) {
+    const attempts = Number(delivery.attempts) + 1;
+    const retryable = status === 0 || status === 429 || status >= 500;
+    if (retryable && attempts < 5) {
+      const delay = Math.min(60*60*1000,30000*Math.pow(2,attempts-1));
+      this.sql.exec("UPDATE push_deliveries SET status='retry',attempts=?,next_at=?,last_error=?,updated_at=? WHERE id=?",attempts,Date.now()+delay,message,Date.now(),delivery.id);
+    } else {
+      this.sql.exec("UPDATE push_deliveries SET status='failed',attempts=?,last_error=?,updated_at=? WHERE id=?",attempts,message,Date.now(),delivery.id);
+    }
   }
 
   async alarm(alarmInfo) {
     try {
       await this.processNextTask();
+      await this.reconcileTerminalNotifications();
+      await this.processPushOutbox();
+      await this.scheduleNext();
     } catch (error) {
-      // Cloudflare retries a failed alarm up to six times. Persisted leases plus
-      // our own reschedule keep transient storage/runtime failures recoverable.
+      // Task state remains durable; notification delivery is a separate retryable concern.
       await this.ctx.storage.setAlarm(Date.now() + 30000);
     }
   }
@@ -320,6 +420,32 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname === '/api/push/vapid-public-key' && request.method === 'GET') {
+      if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) return json({ error:{ message:'Web Push is not configured on this Worker. Set the VAPID public key, private key and subject secrets.' } },503,corsHeaders(origin));
+      return json({ publicKey:env.VAPID_PUBLIC_KEY, enabled:true },200,corsHeaders(origin));
+    }
+    if (url.pathname === '/api/push/subscriptions' || url.pathname.startsWith('/api/push/subscriptions/')) {
+      if (!env.TASK_QUEUE) return json({ error:{ message:'Persistent task storage is not configured.' } },503,corsHeaders(origin));
+      if (!['GET','POST','DELETE'].includes(request.method)) return json({ error:{ message:'Method not allowed.' } },405,corsHeaders(origin));
+      const subPath = url.pathname.slice('/api/push'.length) || '/';
+      let body;
+      if (request.method === 'POST') {
+        const contentType = request.headers.get('Content-Type') || '';
+        if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) return json({ error:{ message:'Content-Type must be application/json.' } },415,corsHeaders(origin));
+        const raw = await request.text();
+        if (new TextEncoder().encode(raw).byteLength > 12000) return json({ error:{ message:'Push subscription exceeds the 12 KB limit.' } },413,corsHeaders(origin));
+        try { body = JSON.parse(raw); } catch { return json({ error:{ message:'Push subscription must be valid JSON.' } },400,corsHeaders(origin)); }
+        try { validatePushSubscription(body); } catch (error) { return json({ error:{ message:error.message } },400,corsHeaders(origin)); }
+      }
+      const internal = new Request('https://task-queue.internal'+subPath,{method:request.method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+      const stub = env.TASK_QUEUE.get(env.TASK_QUEUE.idFromName('writheon-personal-task-queue'));
+      const result = await stub.fetch(internal);
+      const responseHeaders = new Headers(result.headers);
+      for (const [key,value] of Object.entries(corsHeaders(origin))) responseHeaders.set(key,value);
+      responseHeaders.set('Cache-Control','no-store');
+      return new Response(result.body,{status:result.status,headers:responseHeaders});
+    }
+
     if (url.pathname === '/api/tasks' || url.pathname.startsWith('/api/tasks/')) {
       if (!env.TASK_QUEUE) return json({ error: { message: 'Persistent task storage is not configured. Add the TASK_QUEUE Durable Object binding and deploy its migration.' } }, 503, corsHeaders(origin));
       if (!['GET','POST'].includes(request.method)) return json({ error: { message: 'Method not allowed.' } }, 405, corsHeaders(origin));
