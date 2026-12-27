@@ -118,7 +118,7 @@
     const nav='<ol>'+parts.map((part,index)=>'<li><a href="text/'+part.id+'.xhtml">'+xml(part.title)+'</a></li>').join('')+'</ol>';
     files.push({name:'OEBPS/nav.xhtml',data:'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1>'+nav+'</nav></body></html>'});
     files.push({name:'OEBPS/styles/book.css',data:'body{font-family:serif;line-height:1.5;margin:5%;}h1{text-align:center;page-break-before:always;font-size:1.5em;}p{margin:0 0 1em;text-indent:1.2em;}nav ol{list-style:none;} '});
-    files.push({name:'OEBPS/package.opf',data:'<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+xml(uid)+'</dc:identifier><dc:title>'+xml(project.title||'Untitled book')+'</dc:title><dc:creator>'+xml(project.author||'')+'</dc:creator><dc:language>'+xml(language)+'</dc:language><meta property="dcterms:modified">'+stamp+'</meta></metadata><manifest>'+manifest.join('')+'</manifest><spine>'+spine.join('')+'</spine></package>'});
+    files.push({name:'OEBPS/package.opf',data:'<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" xmlns:dcterms="http://purl.org/dc/terms/" version="3.0" unique-identifier="bookid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+xml(uid)+'</dc:identifier><dc:title>'+xml(project.title||'Untitled book')+'</dc:title><dc:creator>'+xml(project.author||'')+'</dc:creator><dc:language>'+xml(language)+'</dc:language><meta property="dcterms:modified">'+stamp+'</meta></metadata><manifest>'+manifest.join('')+'</manifest><spine>'+spine.join('')+'</spine></package>'});
     return zipStore(files);
   }
 
@@ -164,7 +164,7 @@
       checks.push(['content-types',types.includes('wordprocessingml.document.main+xml')],['document-body',document.includes('<w:body>')&&document.includes('<w:document')],['styles-part',styles.includes('<w:styles')],['office-document-relationship',rels.includes('word/document.xml')]);
     }else if(format==='epub'){
       const mimetype=entries[0],container=textOf('META-INF/container.xml'),opf=textOf('OEBPS/package.opf'),nav=textOf('OEBPS/nav.xhtml');
-      checks.push(['mimetype-first',mimetype.name==='mimetype'&&decoder.decode(mimetype.data)==='application/epub+zip'],['container-rootfile',container.includes('OEBPS/package.opf')],['epub3-package',opf.includes('version="3.0"')&&opf.includes('<manifest>')&&opf.includes('<spine>')],['navigation-document',nav.includes('epub:type="toc"')]);
+      checks.push(['mimetype-first',mimetype.name==='mimetype'&&decoder.decode(mimetype.data)==='application/epub+zip'],['container-rootfile',container.includes('OEBPS/package.opf')],['epub3-package',opf.includes('version="3.0"')&&opf.includes('<manifest>')&&opf.includes('<spine>')],['dcterms-namespace',opf.includes('xmlns:dcterms="http://purl.org/dc/terms/"')&&opf.includes('property="dcterms:modified"')],['navigation-document',nav.includes('epub:type="toc"')]);
       const hrefs=[...opf.matchAll(/<item\b[^>]*\bhref="([^"]+)"/g)].map(match=>match[1]);
       const missingResources=hrefs.filter(href=>!seen.has('OEBPS/'+href));
       checks.push(['manifest-resources-present',missingResources.length===0]);
