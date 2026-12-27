@@ -12,8 +12,6 @@ test('VAPID key generator emits a valid P-256 public point and PKCS#8 private ke
   assert.match(values.VAPID_PUBLIC_KEY,/^[A-Za-z0-9_-]+$/);
   assert.match(values.VAPID_PRIVATE_KEY,/^[A-Za-z0-9_-]+$/);
   assert.equal(values.VAPID_SUBJECT,'mailto:security@writheon.example');
-  const publicDer=Buffer.concat([Buffer.from('302a300506032b656f032100','hex'),Buffer.from(values.VAPID_PUBLIC_KEY,'base64url')]);
-  assert.equal(publicDer.length,44); // Ed25519 wrapper is not used; the raw P-256 point is exactly 65 bytes.
   assert.equal(Buffer.from(values.VAPID_PUBLIC_KEY,'base64url').length,65);
   const privateKey=createPrivateKey({key:Buffer.from(values.VAPID_PRIVATE_KEY,'base64url'),format:'der',type:'pkcs8'});
   const publicKey=createPublicKey(privateKey).export({format:'der',type:'spki'});
