@@ -285,3 +285,31 @@ test('unknown event types route registered handlers and manual workspaces but re
  assert.deepEqual(Array.from(route('runtime-custom-event','unregistered-department')),['project-memory']);
  assert.deepEqual(Array.from(route('runtime-custom-event','project-memory')),['project-memory'],'project memory is never duplicated');
 });
+
+
+test('next-department handoffs disclose every required handler for compound stages',()=>{
+ const handlerMatch=coreSource.match(/departmentHandlers\\['next-department'\\]=(function\\(event,pj\\)\\{[\\s\\S]*?\\n\\});\\ndepartmentHandlers\\['project-memory'\\]/);
+ assert.ok(handlerMatch,'next-department handler is available for direct contract testing');
+ const handlers=Object.create(null);
+ for(const id of ['character-development','narrative-architecture','quality-control','sheriff'])handlers[id]=()=>({});
+ const handler=vm.runInNewContext('('+handlerMatch[1]+')',{
+  ensure:project=>({core:project.core}),
+  activeStages:project=>project.core.workflow15.stages,
+  stageCheck:()=>({ok:true,msg:'All stage prerequisites are present.'}),
+  hasFullPlatformQacApproval:()=>false,
+  departmentHandlers:handlers,
+  now:()=> '2026-12-27T00:00:00.000Z'
+ });
+ for(const item of [
+  {id:'characters',expected:['character-development','narrative-architecture']},
+  {id:'quality',expected:['quality-control','sheriff']}
+ ]){
+  const project={core:{workflow15:{stages:[{id:item.id,label:item.id,status:'pending'}]}}};
+  const result=handler({id:'event-'+item.id,type:'stage-completed'},project);
+  assert.equal(result.status,'completed');
+  assert.deepEqual(Array.from(result.details.requiredHandlers),item.expected);
+  assert.deepEqual(Array.from(result.details.missingHandlers),[]);
+  assert.equal(result.details.allHandlersRegistered,true);
+  assert.equal(result.details.readiness,'ready');
+ }
+});
