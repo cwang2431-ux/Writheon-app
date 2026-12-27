@@ -191,17 +191,28 @@ export class WritheonTaskQueue {
     else await this.ctx.storage.deleteAlarm();
   }
 
-  async alarm() {
+  async alarm(alarmInfo) {
+    try {
+      await this.processNextTask();
+    } catch (error) {
+      // Cloudflare retries a failed alarm up to six times. Persisted leases plus
+      // our own reschedule keep transient storage/runtime failures recoverable.
+      await this.ctx.storage.setAlarm(Date.now() + 30000);
+    }
+  }
+
+  async processNextTask() {
     const now = Date.now();
+    this.sql.exec("UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,error='Execution lease expired after maximum attempts; provider outcome may be unknown.',outcome_unknown=1 WHERE status='running' AND lease_until<=? AND attempts>=max_attempts", now, now);
     const row = this.sql.exec(
-      "SELECT * FROM tasks WHERE status='queued' AND run_after<=? OR status='running' AND lease_until<=? ORDER BY created_at ASC LIMIT 1",
+      "SELECT * FROM tasks WHERE (status='queued' AND run_after<=?) OR (status='running' AND lease_until<=? AND attempts<max_attempts) ORDER BY created_at ASC LIMIT 1",
       now, now
     ).toArray()[0];
     if (!row) { await this.scheduleNext(); return; }
 
     const leaseUntil = now + TASK_TIMEOUT_MS + 5000;
     this.sql.exec(
-      "UPDATE tasks SET status='running',attempts=attempts+1,updated_at=?,lease_until=?,error=NULL WHERE id=? AND (status='queued' OR (status='running' AND lease_until<=?))",
+      "UPDATE tasks SET status='running',attempts=attempts+1,updated_at=?,lease_until=?,error=NULL WHERE id=? AND (status='queued' OR (status='running' AND lease_until<=? AND attempts<max_attempts))",
       now, leaseUntil, row.id, now
     );
     const claimed = this.row(row.id);
