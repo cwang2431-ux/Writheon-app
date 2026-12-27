@@ -432,9 +432,13 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#w15QueueSummary .item').filter({hasText:'Prepare final Editing and Continuity sign-off before Interior Design'}).locator('button').filter({hasText:'Run editing'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='editing')?.status==='completed',finalEditingTask.id);
     const finalEditingState = await page.evaluate(() => {
-      const p=project(),stage=p.core.workflow15.stages.find(item=>item.id==='editing');
-      stage.status='completed';stage.userAttested=true;
-      return {report:p.core.editing.lastReview,stage:{status:stage.status,userAttested:stage.userAttested}};
+      const p=project();
+      ['brief','plan','characters','manuscript','frontback'].forEach(id=>{const stage=p.core.workflow15.stages.find(item=>item.id===id);if(stage)stage.status='completed';});
+      const stage=p.core.workflow15.stages.find(item=>item.id==='editing');
+      stage.status='pending';stage.userAttested=false;
+      window.confirm=()=>true;
+      w15Continue();
+      return {report:p.core.editing.lastReview,stage:{status:stage.status,userAttested:stage.userAttested},next:p.core.workflow15.stages.find(item=>item.status!=='completed')?.id};
     });
     assert.equal(finalEditingState.report.fingerprint,await page.evaluate(() => w15EditingFingerprint(project())),'final Editing report matches the latest manuscript, sections and narrative controls');
     assert.equal(finalEditingState.stage.status,'completed','editing sign-off is explicitly recorded before Interior Design');
