@@ -27,6 +27,17 @@ function allowedOrigin(request, env) {
   return allow.includes(origin) ? origin : '';
 }
 
+async function hasValidVapidConfiguration(env) {
+  try {
+    const publicBytes = base64UrlDecode(env.VAPID_PUBLIC_KEY || '');
+    if (publicBytes.length !== 65 || publicBytes[0] !== 4) return false;
+    await crypto.subtle.importKey('raw',publicBytes,{name:'ECDH',namedCurve:'P-256'},false,[]);
+    const privateBytes = base64UrlDecode(env.VAPID_PRIVATE_KEY || '');
+    await crypto.subtle.importKey('pkcs8',privateBytes,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+    return typeof env.VAPID_SUBJECT === 'string' && (env.VAPID_SUBJECT.startsWith('mailto:') || env.VAPID_SUBJECT.startsWith('https://'));
+  } catch { return false; }
+}
+
 function corsHeaders(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
@@ -169,7 +180,7 @@ export class WritheonTaskQueue {
     if (path === '/push/status' && request.method === 'GET') {
       const subscriptions = this.sql.exec('SELECT COUNT(*) AS total FROM push_subscriptions').toArray()[0]?.total || 0;
       const deliveries = this.sql.exec('SELECT status,COUNT(*) AS total FROM push_deliveries GROUP BY status').toArray().reduce((result,row)=>{result[row.status]=row.total;return result;},{});
-      return json({ configured:!!(this.env.VAPID_PUBLIC_KEY&&this.env.VAPID_PRIVATE_KEY&&this.env.VAPID_SUBJECT), subscriptions, deliveries },200);
+      return json({ configured:await hasValidVapidConfiguration(this.env), subscriptions, deliveries },200);
     }
     if (path === '/push/subscriptions' && request.method === 'GET') {
       const rows = this.sql.exec('SELECT id,expiration_time,created_at,updated_at FROM push_subscriptions ORDER BY created_at DESC').toArray();
@@ -271,7 +282,7 @@ export class WritheonTaskQueue {
     const pending = this.sql.exec("SELECT d.*,o.task_status,s.endpoint,s.p256dh,s.auth,s.expiration_time FROM push_deliveries d JOIN push_outbox o ON o.id=d.event_id JOIN push_subscriptions s ON s.id=d.subscription_id WHERE d.status IN ('pending','retry') AND d.next_at<=? ORDER BY d.created_at LIMIT 5",now).toArray();
     if (!pending.length) return;
     const vapid = { publicKey:this.env.VAPID_PUBLIC_KEY, privateKeyPkcs8:this.env.VAPID_PRIVATE_KEY, subject:this.env.VAPID_SUBJECT };
-    const configured = !!(vapid.publicKey && vapid.privateKeyPkcs8 && vapid.subject);
+    const configured = await hasValidVapidConfiguration(this.env);
     for (const delivery of pending) {
       if (!configured) {
         this.sql.exec("UPDATE push_deliveries SET status='blocked',last_error='VAPID secrets are not configured.',updated_at=? WHERE id=?",Date.now(),delivery.id);
@@ -426,13 +437,7 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname === '/api/push/vapid-public-key' && request.method === 'GET') {
-      try {
-        const publicBytes = base64UrlDecode(env.VAPID_PUBLIC_KEY || '');
-        if (publicBytes.length !== 65 || publicBytes[0] !== 4) throw new Error('Invalid VAPID public key.');
-        const privateBytes = base64UrlDecode(env.VAPID_PRIVATE_KEY || '');
-        await crypto.subtle.importKey('pkcs8',privateBytes,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-        if (typeof env.VAPID_SUBJECT !== 'string' || !(env.VAPID_SUBJECT.startsWith('mailto:') || env.VAPID_SUBJECT.startsWith('https://'))) throw new Error('Invalid VAPID subject.');
-      } catch (error) {
+      if (!await hasValidVapidConfiguration(env)) {
         return json({ error:{ message:'Web Push configuration is incomplete or invalid. Check the VAPID public key, PKCS#8 private key and subject.' } },503,corsHeaders(origin));
       }
       return json({ publicKey:env.VAPID_PUBLIC_KEY, enabled:true },200,corsHeaders(origin));
