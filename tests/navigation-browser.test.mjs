@@ -84,7 +84,8 @@ test('every primary Writheon navigation destination opens without a browser runt
     await page.locator('nav button[data-page="settings"]').click();
     const settingsHelp = await page.locator('#page-settings').innerText();
     assert.match(settingsHelp, /eligible chapter-generation tasks for server-side execution/);
-    assert.match(settingsHelp, /not push notification delivery/);
+    assert.match(settingsHelp, /can register this device for Web Push/);
+    assert.match(settingsHelp, /real-device acceptance testing/);
     assert.match(settingsHelp, /does not provide cloud project storage or cross-device synchronization/);
     assert.doesNotMatch(settingsHelp, /does not add cloud project storage, background jobs/);
 
