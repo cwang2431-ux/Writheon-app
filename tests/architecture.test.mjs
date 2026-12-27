@@ -399,7 +399,7 @@ test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded
 test('background task failure and cancellation are wired to deduplicated user notifications', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /function notifyBackgroundTaskFailure\(record,status\)/);
-  assert.match(html, /background:\s*\+record\.idempotencyKey\s*\+\s*':\s*'\s*\+\s*status/);
+  assert.match(html, /id:'background:'\+record\.idempotencyKey\+': '\+status/);
   assert.match(html, /notifyBackgroundTaskFailure\(record,task\.status\)/);
   assert.match(html, /Background chapter task failed/);
   assert.match(html, /Background chapter task cancelled/);
