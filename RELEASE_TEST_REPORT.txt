@@ -41,7 +41,7 @@ NOT COMPLETED / NOT CERTIFIED
 - Complete, current publisher standards catalogue for every product/option/territory.
 - Production typeset interior PDF, print-wrap PDF, validated spine calculator, PDF preflight and full font/image embedding.
 - Full professional layered Design Studio and AI artwork generation.
-- Durable cloud job queue, cross-device sync, and Android background execution/OS notifications.
+- Cross-device project sync and Android OS push notifications. (A server-side Durable Object task queue and Writing Studio chapter integration are implemented and browser-tested, but the Worker is not deployed/live-tested.)
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
@@ -451,3 +451,29 @@ LATEST VERIFIED PWA ARTIFACT
 - Service-worker cache: writheon-shell-1.6.7.
 
 Production approval remains blocked by the remaining external and blueprint gates. PR #3 remains open/draft/unmerged; main remains unchanged.
+
+
+LATEST VERIFIED BRANCH-HEAD ACCEPTANCE — 2026-12-27
+Exact tested commit: 1bcf5f01df3f37eeaff20652801f46f27eee48fcead965fafa9a142d1eb5d3c2
+
+Both full CI workflows passed on the exact commit:
+- Push: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053674488
+- Pull request: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053678291
+
+Verified results:
+- 117 unit/architecture/export/gateway/queue/backup/storage/deployment-config/package tests passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart test passed.
+- 3 Chromium browser acceptance tests passed, 0 failed. Coverage includes background chapter-task submission/recovery and stale-output protection, mobile portrait/landscape layout, and corrupt-storage recovery.
+- Wrangler Worker/Durable Object deployment dry-run passed; this did not deploy the Worker.
+- Official EPUBCheck 5.4.0 controlled fixture passed without errors/warnings.
+- qpdf/Poppler semantic PDF proof checks passed.
+- Clean PWA package creation and upload passed; 14 referenced assets were verified.
+
+PWA artifacts for this exact source head:
+- Push artifact ID 17953113766; 219,397 bytes; SHA-256 efa7e4d15bcfee45b5aa6216fd73facdc1f17ee0a47717c90a8e4c0675168245.
+- Pull-request artifact ID 17952794863; 219,397 bytes; SHA-256 03ddf592e42628598ae87ff3fcfaad8dc9af34e128b34f1531938bac90ad1761.
+- Artifacts are deployable static PWA packages, not APKs. Chromium simulation does not establish physical Android acceptance.
+
+Audit correction: Writing Studio is already integrated with the personal Durable Object task API. The app persists idempotency/recovery metadata, submits and polls chapter jobs, and restores results only when the original chapter fingerprint still matches. A changed chapter is preserved and the generated result is held for manual review. The Worker has not been deployed or live-tested with Groq; OS notifications and cross-device project sync remain outstanding.
+
+PR #3 remains open/draft/unmerged. The completion branch is 78 commits ahead and 2 behind main; review the divergence before any merge. Main and the live site remain unchanged. Production readiness remains NOT APPROVED.
