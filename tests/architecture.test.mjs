@@ -321,7 +321,7 @@ test('Cover Design department requires saved artwork and current print-productio
  assert.match(core,/if\(s\.id==='cover'\)\{let report=pj\.core\?\.coverDesign/);
  assert.match(core,/cover:{department:'Cover Design Studio',consumer:'cover-design',mode:'registered-handler'\}/);
  assert.match(core,/cover-design-review-requested/);
- assert.match(core,/design-saved':\['cover-design','quality-control'/);
+ assert.match(core,/design-saved':\['design-studio','cover-design'/);
  assert.match(core,/w15MarkDependency\('cover-artwork'/);
  assert.match(core,/'cover-artwork':\['cover','quality','export'\]/);
  assert.match(core,/'cover-specification':\['cover','quality','export'\]/);
