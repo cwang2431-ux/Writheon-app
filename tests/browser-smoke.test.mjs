@@ -428,6 +428,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.ok(await page.locator('#bookSectionsReviewDetails').textContent().then(text=>text.includes('Author review checklist')),'Book Sections page displays the human review checklist');
 
     const finalEditingTask = await page.evaluate(() => w15EmitDepartmentEvent('dependency-invalidated','dependency-manager','Prepare final Editing and Continuity sign-off before Interior Design'));
+    await page.evaluate(() => showPage('control'));
     await page.locator('#w15QueueSummary .item').filter({hasText:'Prepare final Editing and Continuity sign-off before Interior Design'}).locator('button').filter({hasText:'Run editing'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='editing')?.status==='completed',finalEditingTask.id);
     const finalEditingState = await page.evaluate(() => {
