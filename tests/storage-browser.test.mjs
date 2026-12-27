@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.webmanifest':'application/manifest+json', '.png':'image/png' };
+
+test('corrupt local project storage is preserved, downloadable and never silently overwritten', async () => {
+  const raw = '{"projects":[broken recovery test';
+  const server = http.createServer((req,res) => {
+    const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
+    const file = path.resolve(root,relative);
+    if (!file.startsWith(root+path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403);res.end('Forbidden');return; }
+    fs.readFile(file,(error,data) => {
+      if(error){res.writeHead(404);res.end('Not found');return;}
+      res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
+      res.end(data);
+    });
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const address=server.address();
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+  await context.addInitScript(value=>localStorage.setItem('writheon_foundation_v01',value),raw);
+  const page=await context.newPage();
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  try {
+    await page.goto('http://localhost:'+address.port+'/',{waitUntil:'networkidle'});
+    await page.waitForSelector('#storageRecoveryNotice:not(.hidden)');
+    assert.match(await page.locator('#storageRecoveryNotice').innerText(),/Saved project data needs recovery/);
+    const state=await page.evaluate(()=>{
+      const key=Object.keys(localStorage).find(item=>item.startsWith('writheon_foundation_v01_recovery_'));
+      return {
+        recoveryKey:key||null,
+        recoveryRaw:key?localStorage.getItem(key):null,
+        database:JSON.parse(localStorage.getItem('writheon_foundation_v01'))
+      };
+    });
+    assert.ok(state.recoveryKey,'a separate recovery copy is stored');
+    assert.equal(state.recoveryRaw,raw,'the original corrupt value is preserved byte-for-byte');
+    assert.deepEqual(state.database.projects,[],'the app starts with a safe empty working database');
+
+    const downloadPromise=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Download original recovery data'}).click();
+    const download=await downloadPromise;
+    assert.match(download.suggestedFilename(),/writheon-storage-recovery-/);
+
+    page.once('dialog',dialog=>dialog.accept());
+    await page.getByRole('button',{name:'Start with a fresh workspace'}).click();
+    await page.waitForFunction(()=>document.getElementById('storageRecoveryNotice').classList.contains('hidden'));
+    const finalState=await page.evaluate(()=>({
+      projects:JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects,
+      recoveryKeys:Object.keys(localStorage).filter(key=>key.startsWith('writheon_foundation_v01_recovery_'))
+    }));
+    assert.deepEqual(finalState.projects,[]);
+    assert.equal(finalState.recoveryKeys.length,0,'the downloaded recovery copy is removed only after the user confirms a fresh workspace');
+    assert.deepEqual(errors,[]);
+  } finally {
+    await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});
