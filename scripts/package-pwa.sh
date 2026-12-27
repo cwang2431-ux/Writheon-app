@@ -17,6 +17,7 @@ RUNTIME_FILES=(
   writheon-export-1.6.0.js
   writheon-manuscript-normalizer-1.0.0.js
   writheon-print-pdf-1.0.0.js
+  writheon-backup-1.0.0.js
   writheon-app-icon.svg
   writheon-logo.svg
   writheon-symbol.svg
