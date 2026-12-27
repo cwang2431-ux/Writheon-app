@@ -87,3 +87,13 @@ Run QAC from System & Progress, then run the Quality Control and Sheriff tasks i
 ### Run ready department tasks
 
 In System & Progress, choose **Run ready automated tasks** to process queued tasks that already have registered handlers. The runner works through them sequentially and reports completed, blocked, failed and remaining work. Use **Stop runner** to pause after the current task finishes. Tasks that require a manual department workspace remain queued for you; they are not marked complete automatically. This runner only works while Writheon remains open. It is not a background service and will not continue after the app closes.
+
+
+### Choose how a project executes department tasks
+
+In System & Progress, select the project's execution mode:
+- **Manual:** run each registered department task individually.
+- **Hybrid:** start the batch runner when you decide it is ready; manual-workspace tasks remain yours to complete.
+- **Automatic:** newly queued registered-handler tasks start automatically while Writheon remains open; manual-workspace tasks still wait for you.
+
+New projects start in Manual mode. You can change the mode at any time. Automatic mode is not an Android background service: it stops when the app/browser closes, and previously queued work is not automatically replayed after a restart.
