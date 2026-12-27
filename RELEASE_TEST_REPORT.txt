@@ -476,4 +476,4 @@ PWA artifacts for this exact source head:
 
 Audit correction: Writing Studio is already integrated with the personal Durable Object task API. The app persists idempotency/recovery metadata, submits and polls chapter jobs, and restores results only when the original chapter fingerprint still matches. A changed chapter is preserved and the generated result is held for manual review. The Worker has not been deployed or live-tested with Groq; OS notifications and cross-device project sync remain outstanding.
 
-PR #3 remains open/draft/unmerged. The completion branch is 78 commits ahead and 2 behind main; review the divergence before any merge. Main and the live site remain unchanged. Production readiness remains NOT APPROVED.
+PR #3 remains open/draft/unmerged. GitHub compare currently reports the completion branch 553 commits ahead of main and 0 behind; the PR remains draft and requires full review before any merge. Main and the live site remain unchanged. Production readiness remains NOT APPROVED.
