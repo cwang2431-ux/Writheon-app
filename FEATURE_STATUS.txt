@@ -25,6 +25,6 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 30 automated tests passed in the latest verified GitHub Actions run, including the Chromium mobile-sized/offline smoke test.
+- 31 automated tests passed in the latest verified GitHub Actions run, including the Chromium mobile-sized/offline smoke test.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
