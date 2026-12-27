@@ -263,6 +263,7 @@ function renderStorageRecoveryNotice(){
   const heading=document.createElement('b');
   const message=document.createElement('p');
   const addButton=(label,handler,disabled=false)=>{const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;button.disabled=disabled;button.addEventListener('click',handler);notice.appendChild(button);};
+  notice.append(heading,message);
   if(storageRecovery.status==='unavailable'){
     heading.textContent='Writheon cannot access browser storage';
     message.textContent='This session is running in memory-only mode. Changes may not persist. Check the browser site-storage permission, then reload Writheon. Do not clear browser data while trying to recover saved projects.';
@@ -277,7 +278,6 @@ function renderStorageRecoveryNotice(){
     addButton('Download recovery copy',downloadStorageRecovery);
     addButton('Dismiss after download',dismissStorageRecovery,!storageRecovery.downloaded);
   }
-  notice.append(heading,message);
 }
 function downloadStorageRecovery(){
   if(!storageRecovery?.recoveryRaw)return;
