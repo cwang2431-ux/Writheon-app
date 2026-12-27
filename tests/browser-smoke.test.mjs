@@ -443,12 +443,25 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(interiorHandoff.handlerRegistered,true,'Interior Design handler is registered');
     await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
     assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='interior').status),'completed','author confirmation completes the reviewed Interior Design stage');
+    await page.locator('#page-design button').filter({hasText:'Run Pagination and Proofing review'}).click();
+    await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='pagination-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='pagination')?.status==='completed'));
+    const paginationReport = await page.evaluate(() => project().core.pagination.lastReview);
+    assert.equal(paginationReport.status,'review-required','Pagination and Proofing report is a review aid, not actual pagination');
+    assert.equal(paginationReport.blockingFindingCount,0,'current Book Sections and Interior Design evidence plus complete chapter text satisfy the structural pagination gate');
+    assert.ok(paginationReport.contentMetrics.roughPageRange,'pagination report carries only the clearly labelled rough page estimate');
+    assert.ok(paginationReport.manualReviewItems.length>=8,'pagination report supplies a manual proofing checklist');
+    assert.match(await page.locator('#paginationReviewSummary').textContent(),/Latest review:/,'Book Design page displays the Pagination and Proofing report');
+    await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
+    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='pagination').status),'completed','author confirmation completes the current Pagination and Proofing stage');
     await page.evaluate(() => showPage('design'));
     await page.locator('#designStyle').selectOption({label:'Academic / reference'});
     await page.evaluate(() => {window.alert=()=>{};saveDesign();});
     const invalidatedInterior = await page.evaluate(() => {const stage=project().core.workflow15.stages.find(item=>item.id==='interior');return {status:stage.status,userAttested:stage.userAttested};});
-    assert.equal(invalidatedInterior.status,'needs-review','changing the interior specification invalidates the completed stage');
+    assert.equal(invalidatedInterior.status,'needs-review','changing the interior specification invalidates the completed Interior Design stage');
     assert.equal(invalidatedInterior.userAttested,false,'changing the interior specification revokes the previous author confirmation');
+    const invalidatedPagination = await page.evaluate(() => {const stage=project().core.workflow15.stages.find(item=>item.id==='pagination');return {status:stage.status,userAttested:stage.userAttested};});
+    assert.equal(invalidatedPagination.status,'needs-review','changing the interior specification also invalidates downstream Pagination and Proofing');
+    assert.equal(invalidatedPagination.userAttested,false,'changing the interior specification revokes downstream proofing confirmation');
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
