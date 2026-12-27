@@ -1,71 +1,57 @@
 # Writheon Development Checkpoint — 2026-12-27
 
 ## Purpose
-Durable handover record. Continue the existing Writheon project; do not restart, replace the repository, or declare completion based on build success alone.
+Durable handover record. Continue the existing Writheon project on the designated working branch. Do not restart, replace the repository, merge PRs, or alter production without Karl's explicit approval.
 
-## Repository state
+## Active development baseline
 - Repository: cwang2431-ux/Writheon-app
-- Working branch: writheon-1.5.0-upload
-- Latest code commit verified by CI: b6ad991e4f312b56315fc789daf77bef7d26392b988ba1b6b5291544d38f7f87
-- GitHub Actions run: 52159864961 (run number 1372)
-- Result: 41 tests passed, 0 failed.
-- Release artifact: 17996396376
-- Artifact outer ZIP SHA-256: 2857dc94e005e601e40f95ca281378e206e0329fff01e00b9b35b14a9eee386d
-- Nested phone package ZIP SHA-256: dd2c6c68b15ed8ba4db86ea86973ac372b53c7cda42bb1ba85852995a32f2c03
-- Outer artifact checksum matched GitHub's digest; both outer ZIP and nested release ZIP passed archive integrity checks.
-- Artifact expires: 2027-01-26T19:29:42Z.
-- GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52159864961
-
-## Branch relationship to production
-- Working branch is 114 commits ahead and 2 commits behind main; branches are diverged.
-- Merge base: cee0b451bc53dfac748f27bc2481dd5bd0f616014bb6f780d0835e8c9530ccfa.
-- Do not merge, rebase, force-push, or replace main without deliberate reconciliation and Karl's explicit approval.
-- Main branch has no gh-pages branch and no deployment workflow was found among the inspected common workflow paths. GitHub Pages settings are not exposed by the available repository integration.
-- Do not deploy this branch to the existing Pages target because that could overwrite the production site. A separate HTTPS preview host is required.
-- A Render integration was suggested as a possible isolated static-host route; it requires the user's explicit connection and approval. No deployment has been made.
+- Active branch: writheon-1.5.0-upload
+- Latest code/package commit verified by CI: dc457bebafc0c0412d0878aa178505d7141ed3cd41c2a10fbf5714b0f5f28490
+- GitHub Actions run 1396 / ID 52160864624: 42 tests passed, 0 failed.
+- Release artifact: 17996835561
+- Artifact name: Writheon-PWA-dc457bebafc0c0412d0878aa178505d7141ed3cd41c2a10fbf5714b0f5f28490
+- Artifact size: 201,009 bytes; retention: 90 days.
+- Artifact SHA-256: 7021416b6ffbd1d97e764baea12cc16c1a766348662c921c281b577c034974f3
+- The ZIP passed integrity verification. It contains a single clean PWA folder at archive root; no nested repository ZIP, tests or GitHub workflows.
 
 ## Verified corrective work
-1. **Backup recovery:** fixed the home-screen Import backup handler. It now accepts either an event or an input element, handles file-read errors, and resets the input so the same file can be selected again. Chromium UI test exports a backup, clears local project data, imports the backup through the home screen and verifies project recovery.
-2. **Author identity:** removed hardcoded Karl Wong defaults from new and prompt-created projects. Existing project author fields are not changed.
-3. **AutoPilot progress:** removed the duplicate chapter-progress report.
-4. **Workflow audit logger:** fixed stage-completion logging to write to the project core registry, not the project root. A regression test verifies the audit entry is written.
-5. **Revision-linked stage evidence:** the current 11 workflow stages now use per-stage input snapshots and fingerprints. Relevant changes return completed stages to Needs review. Qualitative attestations are bound to the reviewed content. Legacy completion flags without evidence are downgraded once; manuscript and project content are preserved and a one-time notice explains the change. Fingerprints are change-detection identifiers, not cryptographic proofs.
-6. **Service worker:** tests verify cache cleanup is limited to Writheon-owned caches, offline image requests return an unavailable response rather than HTML, and offline navigation can use the cached app shell.
-7. **First-use UI:** Chromium test dismisses the first-run welcome guide, creates a project using the visible control and navigates through the actual dashboard control.
+1. Home-screen JSON backup import accepts both event and input-element callers, reports file-read errors and resets the input for same-file re-selection. Browser UI test exports a backup, clears local project data, imports it through the home screen and verifies recovery.
+2. New and prompt-created projects no longer hardcode Karl Wong as author. Existing project author fields remain unchanged.
+3. Duplicate AutoPilot chapter-progress report removed.
+4. Stage-completion audit logging writes to `project.core.registry.audit`; regression test verifies the audit event.
+5. Revision-linked stage fingerprints cover the current 11 workflow stages and relevant brief, plan, Character Bible, manuscript, sections, editing, interior, pagination, cover, publishing profile, source and QAC inputs. Relevant changes return completed stages to Needs review.
+6. Qualitative attestations are bound to the content reviewed. Later relevant changes clear the attestation.
+7. Legacy completion flags without evidence are migrated once to Needs review. Project/manuscript content is preserved and a one-time notice explains the migration. Fingerprints are local change-detection identifiers, not cryptographic proofs.
+8. Service-worker tests verify Writheon-only cache cleanup, offline image fallback and cached navigation fallback.
+9. First-use browser test dismisses the welcome guide, creates a project via the visible UI control and navigates through the dashboard.
+10. Clean PWA packaging script copies only runtime files and essential guides, verifies all HTML/service-worker/manifest asset references, excludes tests and temporary branding, and adds Android installation instructions.
+11. Vercel preview configuration publishes only `dist/Writheon-PWA`; deployment instructions require keeping `main` as the Production Branch and using `writheon-1.5.0-upload` only as a Preview Deployment. No Vercel deployment has occurred.
 
-## Test coverage in the verified run
-- 41 tests passed, 0 failed.
-- Mobile-sized Chromium viewport: 390 × 844.
-- First-run guide dismissal and visible UI project creation/navigation.
-- Local project persistence and offline shell reopening.
-- Backup export, local data removal and backup import/recovery through the home screen.
-- Revision-linked stage evidence, legacy migration, content-change invalidation and current-content attestations.
-- Project-core stage audit logging.
-- Service-worker cache ownership and offline fallbacks.
-- Author-default and AutoPilot progress regressions.
-- Release-report count consistency.
+## Verified test coverage
+42 tests passed, 0 failed in run 1396. Coverage includes architecture, core workflow, secure gateway, workflow-integrity, service-worker, browser smoke and clean PWA packaging. The 390×844 Chromium test covers first-run guide interaction, visible UI project creation/navigation, local persistence, offline app-shell reopening, backup export and restore after local data removal. The packaging test verifies one-layer PWA files, required asset references, no test/dev files, Android installation instructions and safe Vercel preview configuration.
 
-## Current implementation scope
-The 1.5.0 build remains an incremental PWA and publishing-workflow foundation. It includes local project storage and migration, offline app shell, stage workflow, manual publishing profile, Character Bible/narrative controls, source-linked starter standards, structural QAC baseline, local Sheriff audit, manual front-cover PNG canvas, Groq gateway starter, device voice narration/dictation, project backup export/import and the approved W/open-book brand identity.
+## Release/production branch protection
+- The active branch remains separate from main. No merge, rebase, force-push or production deployment is authorized.
+- Do not use GitHub Pages root as a preview. The separate `writheon-complete-build` branch has a Pages workflow that calls `actions/deploy-pages@v4` with `preview:false` and resolves to `https://cwang2431-ux.github.io/Writheon-app/`; that is the root Pages URL, not an isolated preview. Do not rerun that job.
+- Vercel is the intended isolated preview route for this branch, with `main` remaining the Production Branch. The Vercel connector is not yet connected, so no preview is deployed.
 
-## Outstanding work — not complete or certified
-1. Complete the requirement audit against the original Writheon 1.0.0 source, the full master development record and all historical 1.1–1.4 artifacts. Preserve all required capabilities; classify each as implemented/tested, partial, not implemented or not certified.
-2. Establish an isolated HTTPS preview without modifying or overwriting the existing production site. This currently requires a separate hosting integration/connection or a user-approved preview route.
-3. Perform physical Android installation and acceptance: first online load, install, reopen, offline, create/edit/save, close/reopen, export backup, import recovery, update flow, touch controls and responsive layout.
-4. Expand the dependency graph to every department and specialist artifact; add research traceability, source verification, mathematics/science validators and domain-specific QAC.
-5. Complete QAC and independent Sheriff evidence/coverage; current QAC is structural only and Sheriff is browser-local, not tamper-proof.
-6. Complete current publisher standards by platform/product/options, including local-printer specifications and recalculation.
-7. Implement and validate production DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculations, font/image checks and print preflight.
-8. Complete the layered Design Studio and automated/hybrid department handoffs.
-9. Securely implement and live-test Groq gateway deployment, OpenAI provider support, provider controls, durable task execution/checkpointing and cloud sync.
-10. Test deployment, rollback and publisher/print-shop acceptance before any production-readiness claim.
+## Read-only review of separate 1.6.0 candidate
+- Branch: `writheon-complete-build`, latest inspected commit `97e4f1b204538a81362ca7bd5f9a8bd8b2b1c9843fddc1f404b30b9c6240419f`.
+- It is a separate line 710 commits ahead and 0 behind main; it is not the active branch designated for current work.
+- Its latest inspected CI run 52144783478 succeeded with 146 main-suite tests, 1 Durable Object lifecycle test and 4 browser tests (151 total). It includes DOCX/EPUB manuscript export, a text-only PDF proof engine, local storage recovery, a Durable Object task queue, Web Push receiver code and a clean PWA packager.
+- It still contains two hardcoded author defaults and two duplicate AutoPilot progress-report calls. It has per-report fingerprints (WQAC, book sections, cover, interior, pagination), but no equivalent global stage completion fingerprint system in `writheon-core`.
+- Its README says preview, but the GitHub Pages job uses `preview:false` and publishes to the root Pages URL. Its Vercel instructions describe a safer route. No edits, merge or branch switch were made.
+- Do not port the branch wholesale. If selected later, reconcile its advanced modules with the 1.5.0 fixes and tests deliberately.
 
-## Next sequence
-1. Confirm the latest documentation-updated commit's CI run passes all 41 tests.
-2. Update the master development record and traceability matrix with final commit/run evidence.
-3. Obtain a separate preview host connection/approval; do not change Pages production.
-4. Complete Android acceptance and fix evidenced defects.
-5. Continue the full blueprint audit and specialist production work in bounded, testable changes.
+## Remaining work
+1. Confirm the documentation-updated branch head also passes all 42 tests.
+2. Obtain the user's Vercel connection/approval and create an isolated preview; keep `main` as production.
+3. Install and test on physical Android: online load, install, reopen, offline, project create/edit/save, backup export/import, update flow, touch and responsive layout.
+4. Continue the complete requirement audit against the original 1.0.0 source, the master record and historical 1.4 docs. Historical 1.1–1.3 source archives have not yet been located.
+5. Expand dependency graph, source traceability, specialist QAC and independent Sheriff evidence.
+6. Complete current publisher standards, local-printer recalculation, production DOCX/EPUB/interior PDF/full-wrap PDF, spine calculations and print preflight.
+7. Complete layered Design Studio, end-to-end automated/hybrid departments, live Groq/OpenAI provider control, durable cloud task execution and cross-device sync.
+8. Obtain publisher/print-shop acceptance before production-readiness claims.
 
 ## Release truth
-Version 1.5.0 is a tested foundation, not the finished Writheon blueprint. A passing CI workflow is not proof of physical Android compatibility, live provider security, full semantic QAC, print-production compliance, publisher acceptance or completion of every agreed feature.
+The 1.5.0 branch is a tested foundation with a clean deployable PWA package. It is not the completed Writheon blueprint. CI success does not prove physical Android compatibility, live provider security, full semantic QAC, print-production compliance or publisher acceptance.
