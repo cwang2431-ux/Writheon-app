@@ -341,3 +341,14 @@ test('QAC and Sheriff reconcile cross-department evidence without claiming publi
  assert.match(core,/window\.w15BuildProductionReadinessReport=buildProductionReadinessReport/);
  assert.match(core,/Production readiness/);
 });
+
+test('user-started department batch runner executes registered handlers and preserves manual work',()=>{
+ assert.match(core,/window\.w15RunReadyDepartmentQueue=async function\(options=\{\}\)/);
+ assert.match(core,/window\.w15StopReadyDepartmentQueue=function/);
+ assert.match(core,/window\.w15HasDepartmentHandler\(delivery\.consumer\)/);
+ assert.match(core,/queuedManual:remaining\.manual/);
+ assert.match(html,/id="w15AutoRunButton"/);
+ assert.match(html,/id="w15AutoRunStop"/);
+ assert.match(html,/id="w15AutoRunStatus"/);
+ assert.match(html,/while this page remains open/);
+});
