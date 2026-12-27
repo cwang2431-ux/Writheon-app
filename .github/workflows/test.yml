@@ -45,14 +45,13 @@ jobs:
       - name: Run all tests
         run: node --test tests/*.test.mjs
 
-      - name: Package phone-ready Writheon release
-        run: |
-          zip -r "$RUNNER_TEMP/Writheon-phone-package.zip" . -x ".git/*" "node_modules/*"
+      - name: Build clean, directly deployable Writheon PWA folder
+        run: bash scripts/package-pwa.sh "$RUNNER_TEMP/writheon-release"
 
-      - name: Upload phone-ready Writheon package
+      - name: Upload clean Writheon PWA package (one archive layer)
         uses: actions/upload-artifact@v4
         with:
-          name: Writheon-phone-package-${{ github.sha }}
-          path: ${{ runner.temp }}/Writheon-phone-package.zip
+          name: Writheon-PWA-${{ github.sha }}
+          path: ${{ runner.temp }}/writheon-release/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
