@@ -313,3 +313,71 @@ test('next-department handoffs disclose every required handler for compound stag
   assert.equal(result.details.readiness,'ready');
  }
 });
+
+
+test('pagination approval requires a completed author-confirmed Interior Design stage',()=>{
+ const check=getCoreFunction('stageCheck',{
+  paginationFingerprint:()=> 'pagination-fingerprint',
+  interiorDesignFingerprint:()=> 'interior-fingerprint',
+  coverDesignFingerprint:()=> 'cover-fingerprint',
+  editingFingerprint:()=> 'editing-fingerprint',
+  bookSectionsFingerprint:()=> 'sections-fingerprint',
+  hasFullPlatformQacApproval:()=>false
+ });
+ const project={chapters:[{title:'Chapter 1',body:'Text'}],core:{workflow15:{stages:[{id:'interior',status:'pending',userAttested:false}]},pagination:{lastReview:{fingerprint:'pagination-fingerprint',blockingFindingCount:0}}}};
+ const stage={id:'pagination',kind:'attest',userAttested:true};
+ const blocked=check(project,stage);
+ assert.equal(blocked.ok,false);
+ assert.match(blocked.msg,/confirm the current Interior Design stage/);
+ project.core.workflow15.stages[0].status='completed';
+ project.core.workflow15.stages[0].userAttested=true;
+ assert.equal(check(project,stage).ok,true);
+});
+
+test('cover approval requires a completed author-confirmed Pagination stage',()=>{
+ const check=getCoreFunction('stageCheck',{
+  paginationFingerprint:()=> 'pagination-fingerprint',
+  interiorDesignFingerprint:()=> 'interior-fingerprint',
+  coverDesignFingerprint:()=> 'cover-fingerprint',
+  editingFingerprint:()=> 'editing-fingerprint',
+  bookSectionsFingerprint:()=> 'sections-fingerprint',
+  hasFullPlatformQacApproval:()=>false
+ });
+ const project={chapters:[{title:'Chapter 1',body:'Text'}],core:{workflow15:{stages:[{id:'pagination',status:'needs-review',userAttested:false}]},coverDesign:{lastReview:{fingerprint:'cover-fingerprint',blockingFindingCount:0}}}};
+ const stage={id:'cover',kind:'cover',userAttested:true};
+ const blocked=check(project,stage);
+ assert.equal(blocked.ok,false);
+ assert.match(blocked.msg,/confirm the current Pagination and Proofing stage/);
+ project.core.workflow15.stages[0].status='completed';
+ project.core.workflow15.stages[0].userAttested=true;
+ assert.equal(check(project,stage).ok,true);
+});
+
+test('pagination and cover evidence fingerprints change when upstream author sign-off is revoked',()=>{
+ const fingerprintValue=getCoreFunction('fingerprintValue');
+ const pagination=getCoreFunction('paginationFingerprint',{fingerprintValue});
+ const cover=getCoreFunction('coverDesignFingerprint',{fingerprintValue});
+ const project={title:'Test',author:'Author',chapters:[],sections:{},core:{workflow15:{stages:[{id:'interior',status:'completed',userAttested:true},{id:'pagination',status:'completed',userAttested:true}]},designStudio:{},interiorDesign:{lastReview:{fingerprint:'interior-report'}},pagination:{lastReview:{fingerprint:'pagination-report'}},coverDesign:{lastReview:{fingerprint:'cover-report'}}}};
+ const paginationBefore=pagination(project),coverBefore=cover(project);
+ project.core.workflow15.stages.find(stage=>stage.id==='interior').userAttested=false;
+ assert.notEqual(pagination(project),paginationBefore,'pagination evidence must include Interior Design sign-off');
+ project.core.workflow15.stages.find(stage=>stage.id==='interior').userAttested=true;
+ project.core.workflow15.stages.find(stage=>stage.id==='pagination').status='needs-review';
+ project.core.workflow15.stages.find(stage=>stage.id==='pagination').userAttested=false;
+ assert.notEqual(cover(project),coverBefore,'cover evidence must include Pagination sign-off');
+});
+
+test('pagination and cover department handlers independently enforce upstream stage confirmation',()=>{
+ const paginationStart=coreSource.indexOf("departmentHandlers['pagination']=function(event,pj){");
+ const paginationEnd=coreSource.indexOf("\ndepartmentHandlers['cover-design']",paginationStart);
+ const coverStart=paginationEnd;
+ const coverEnd=coreSource.indexOf("\ndepartmentHandlers['editing']",coverStart);
+ assert.ok(paginationStart>=0&&paginationEnd>paginationStart,'pagination handler is present');
+ assert.ok(coverEnd>coverStart,'cover handler is present');
+ const paginationHandler=coreSource.slice(paginationStart,paginationEnd);
+ const coverHandler=coreSource.slice(coverStart,coverEnd);
+ assert.match(paginationHandler,/INTERIOR_STAGE_NOT_CONFIRMED/);
+ assert.match(paginationHandler,/interiorStage\.status==='completed'&&interiorStage\.userAttested===true/);
+ assert.match(coverHandler,/PAGINATION_STAGE_NOT_CONFIRMED/);
+ assert.match(coverHandler,/paginationStage\.status==='completed'&&paginationStage\.userAttested===true/);
+});
