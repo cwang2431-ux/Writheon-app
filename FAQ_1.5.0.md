@@ -38,3 +38,13 @@ Open **Character & Narrative**. Add a profile for each major character and fill 
 
 ## Does Writheon automatically verify character consistency?
 Not yet. The saved Character Bible and narrative controls are supplied to the manuscript-writing prompt, but full independent scene-by-scene character psychology and continuity validation remains a required future QAC capability.
+
+
+## Why did some completed stages return to Needs review after upgrading?
+Earlier workflow records did not retain evidence tied to the exact project content that was reviewed. The corrected workflow changes those old completion flags to **Needs review** so an old status is not treated as proof of a current review. Your manuscript, chapters, sections, sources and other project data are preserved. Complete the affected stages again; future completions are linked to the relevant saved content. Export a JSON backup before upgrading.
+
+## Why is the author field blank in a new project?
+Writheon is designed for different authors and must not assume a particular person's identity. Enter and confirm the correct author in Project Brief. Existing projects retain their saved author field.
+
+## Why did a stage return to Needs review after I edited the book?
+A completed stage is tied to the saved inputs it checked. If a relevant manuscript, section, publishing, design, cover or source input changes, Writheon asks you to review that stage again. This prevents an old completion status from silently applying to changed content.
