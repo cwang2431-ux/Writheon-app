@@ -356,3 +356,33 @@ LATEST VERIFIED PWA ARTIFACT
 - Service-worker cache version: writheon-shell-1.6.7.
 
 The build remains a verified PWA development candidate, not a full release. Production hosting and live Groq, physical Android acceptance, OS notifications, cloud sync, production print PDF/wrap, full QAC, Design Studio completion, multi-provider support and remaining blueprint work are outstanding. PR #3 remains open/draft/unmerged; main remains unchanged.
+
+
+
+LATEST LANDSCAPE AND EXACT-BRAND MASKABLE ICON ACCEPTANCE — 2026-12-27
+Exact tested source commit: d77f46f026275883b63d90d0fc17b0612b7f592a445756643afb812dfaa2f395
+
+Both complete workflows passed:
+- Push 52052373902: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52052373902
+- PR 52052378120: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52052378120
+
+Results in both workflows:
+- 115 unit/architecture/export/gateway/queue/backup/storage/package tests passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart test passed.
+- 3 Chromium browser acceptance tests passed, including mobile smoke, background task recovery/stale-output protection and corrupt-storage recovery.
+- Mobile browser smoke now also resizes to 844×390 landscape and verifies no horizontal document overflow.
+- Official EPUBCheck 5.4.0 fixture passed with no errors/warnings.
+- qpdf/Poppler semantic PDF proof passed.
+- Cloudflare Worker/DO bundle validation and PWA packaging passed.
+
+The maskable SVG now uses the exact approved paths and gradients from writheon-app-icon.svg on a full opaque #08172d background. The logo is scaled to 75% within a 64 px inset. The computed farthest artwork radius is 197.69 px, within the 204.8 px safe circle. The manifest retains ordinary 192×192 and 512×512 raster fallback icons. Service-worker cache: writheon-shell-1.6.7.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17952644511
+- Name: Writheon-PWA-d77f46f026275883b63d90d0fc17b0612b7f592a445756643afb812dfaa2f395
+- Size: 218,413 bytes
+- SHA-256: 73f340e72094da63dc4347a74f879b4e1198b2b116623b8bb2eebe9e554e60cb
+- Expires: 2027-01-26T03:46:42Z
+- ZIP integrity passed; 22 root files; 14 unique HTML/manifest/service-worker references all resolve; exact brand icon, maskable SVG, backup and storage helpers present; no nested ZIP or development caches.
+
+The product is still a verified PWA development candidate, not a full release. Cloudflare deployment/live Groq, physical Android acceptance, OS notifications, cross-device sync, production print interior/full-wrap PDF, full QAC, complete Design Studio, multi-provider support and remaining blueprint departments are open. PR #3 remains draft/open/unmerged; main remains unchanged.
