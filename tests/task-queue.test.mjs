@@ -31,7 +31,8 @@ test('durable queue class and SQLite schema are present in the Worker module', (
   assert.match(workerSource, /async alarm\(alarmInfo\)/);
   assert.match(workerSource, /setAlarm\(/);
   assert.match(workerSource, /lease_until/);
-  assert.match(workerSource, /attempts<max_attempts/);
+  assert.match(workerSource, /WHERE id=\\? AND status='queued' AND run_after<=\\?/);
+  assert.match(workerSource, /shouldRetryProviderResponse/);
   assert.match(workerSource, /outcome_unknown=1/);
   assert.match(workerSource, /setAlarm\(Date\.now\(\) \+ 30000\)/);
   assert.match(workerSource, /setAlarm\(leaseUntil\)/);
