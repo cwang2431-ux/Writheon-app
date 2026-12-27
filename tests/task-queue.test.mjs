@@ -13,6 +13,8 @@ test('validates bounded, supported background chat submissions', () => {
   assert.match(gatewaySource.validateTaskSubmission({ idempotencyKey: 'chapter-01-attempt-1', type: 'unsupported', payload: validPayload }), /Unsupported/);
   assert.match(gatewaySource.validateTaskSubmission({ idempotencyKey: 'chapter-01-attempt-1', type: 'groq.chat.completion', payload: { model: 'm', messages: [] } }), /messages/);
   assert.match(gatewaySource.validateTaskSubmission({ idempotencyKey: 'chapter-01-attempt-1', type: 'groq.chat.completion', payload: validPayload, maxAttempts: 5 }), /1 to 4/);
+  assert.equal(gatewaySource.validateTaskSubmission({ idempotencyKey: 'chapter-01-attempt-1', type: 'groq.chat.completion', payload: validPayload, delayMs: 300000 }), '');
+  assert.match(gatewaySource.validateTaskSubmission({ idempotencyKey: 'chapter-01-attempt-1', type: 'groq.chat.completion', payload: validPayload, delayMs: 300001 }), /delayMs/);
 });
 
 test('retry delay is exponential and capped', () => {
