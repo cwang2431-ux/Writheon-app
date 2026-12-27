@@ -7,10 +7,10 @@ This addendum supplements the cumulative Writheon Master Development Record reta
 
 ## Verified code and release evidence
 - Latest code commit verified by CI: `c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be`.
-- GitHub Actions run 1413 / ID `52161338934`: 43 tests passed, 0 failed.
-- Release artifact: `17996492131` (one-layer clean PWA package, 201,009 bytes).
-- Artifact SHA-256: `5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261`.
-- The artifact ZIP passed integrity verification and contains only runtime PWA files and essential guides; no nested ZIP or test/dev files.
+- GitHub Actions run 1445 / ID `52162806097`: 54 tests passed, 0 failed.
+- Release artifact: `17997510685` (204,304 bytes; 90-day retention). (one-layer clean PWA package, 201,009 bytes).
+- Artifact SHA-256: `7a1f03b305fca314192ea8de4b0dc9e37a9e0b9b3371ce143258a4203557f873`.
+- The artifact ZIP passed integrity verification and contains only runtime PWA files and essential guides, including the storage recovery module; no nested ZIP or test/dev files.
 - Both ZIP integrity checks passed.
 - Working branch is 114 commits ahead and 2 commits behind `main`. No merge/rebase/force-push or production deployment is authorized.
 
@@ -63,3 +63,9 @@ A separate branch, `writheon-complete-build`, was inspected read-only. It is 710
 
 ## Button wiring audit — 2026-12-27
 A static scan found 140 authored button elements in the active 1.5.0 UI. All have an inline action handler or are explicitly disabled. A regression test now enforces this structural condition. This does not establish that every action succeeds end-to-end; physical Android acceptance remains required.
+
+
+## Storage recovery and backup validation — 2026-12-27
+The active 1.5.0 branch now loads its project database through `writheon-storage-1.0.0.js`. It distinguishes empty, valid, corrupt and inaccessible storage, normalizes legacy string chapters and numeric IDs, and preserves the exact raw corrupt value. The main database writer pauses on corrupt/unavailable storage; the user must download the original raw data before starting fresh. The recovery notice also offers a separate current-workspace backup. Backup imports are structurally validated, limited to 25 MB and preserve current local AI/gateway settings where absent. Prompt-template storage operations catch browser storage exceptions.
+
+GitHub Actions run 1445 passed 54/54 tests, including seven storage unit tests, a phone-sized browser recovery test, guarded-writer static checks, and service-worker precache coverage. The one-layer artifact 17997510685 includes the new storage module. This is browser-local recovery, not cloud sync or guaranteed repair of arbitrary corrupted data.
