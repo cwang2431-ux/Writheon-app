@@ -5,7 +5,8 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const js = source.match(/<script[^>]*>([\s\S]*?)<\/script>/i)?.[1] || '';
+const inlineScripts = [...source.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+const js = inlineScripts.map(match => match[1]).find(code => code.includes('function buildWQACReport')) || '';
 
 function getFunction(name, extra={}) {
   const line = js.split('\n').find(x => x.startsWith(`function ${name}(`));
