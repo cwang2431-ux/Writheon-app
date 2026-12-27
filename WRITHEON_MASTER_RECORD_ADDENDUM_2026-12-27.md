@@ -6,7 +6,7 @@ Branch: writheon-1.5.0-upload
 This addendum supplements the cumulative Writheon Master Development Record retained in the ChatGPT Library. It does not replace the original blueprint or historical decisions.
 
 ## Verified code and release evidence
-- Latest code commit verified by CI: `b6ad991e4f312b56315fc789daf77bef7d26392b988ba1b6b5291544d38f7f87`.
+- Latest code commit verified by CI: `c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be`.
 - GitHub Actions run 1413 / ID `52161338934`: 43 tests passed, 0 failed.
 - Release artifact: `17996492131` (one-layer clean PWA package, 201,009 bytes).
 - Artifact SHA-256: `5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261`.
