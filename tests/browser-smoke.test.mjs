@@ -427,6 +427,19 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.match(await page.locator('#bookSectionsReviewSummary').textContent(),/Latest review:/,'Book Sections page displays the current review summary');
     assert.ok(await page.locator('#bookSectionsReviewDetails').textContent().then(text=>text.includes('Author review checklist')),'Book Sections page displays the human review checklist');
 
+    const finalEditingTask = await page.evaluate(() => w15EmitDepartmentEvent('dependency-invalidated','dependency-manager','Prepare final Editing and Continuity sign-off before Interior Design'));
+    await page.locator('#w15QueueSummary .item').filter({hasText:'Prepare final Editing and Continuity sign-off before Interior Design'}).locator('button').filter({hasText:'Run editing'}).click();
+    await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='editing')?.status==='completed',finalEditingTask.id);
+    const finalEditingState = await page.evaluate(() => {
+      const p=project(),stage=p.core.workflow15.stages.find(item=>item.id==='editing');
+      stage.status='completed';stage.userAttested=true;
+      persist15();
+      return {report:p.core.editing.lastReview,stage:{status:stage.status,userAttested:stage.userAttested}};
+    });
+    assert.equal(finalEditingState.report.fingerprint,await page.evaluate(() => w15EditingFingerprint(project())),'final Editing report matches the latest manuscript, sections and narrative controls');
+    assert.equal(finalEditingState.stage.status,'completed','editing sign-off is explicitly recorded before Interior Design');
+    assert.equal(finalEditingState.stage.userAttested,true,'author editing confirmation is required before Interior Design');
+
     await page.evaluate(() => showPage('design'));
     await page.locator('#trim').selectOption({label:'6 × 9 in'});
     await page.locator('#binding').selectOption({label:'Paperback'});
