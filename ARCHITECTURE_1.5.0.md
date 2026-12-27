@@ -216,3 +216,10 @@ Saving changed interior specifications publishes `interior-specification-saved` 
 The registered `pagination` handler requires fresh, non-blocking Book Sections and Interior Design reports. Its fingerprint includes project identity, interior specifications, publishing profile, both upstream report fingerprints, all chapter titles/bodies and normalized saved sections. It flags missing chapter titles/text, duplicate chapter titles, unresolved placeholders and unusually long paragraphs. It records chapter/section word counts and carries forward only the clearly labelled rough page range from Interior Design.
 
 The report remains `review-required` and supplies a manual proofing checklist. The Pagination stage requires a fresh matching report, no blocking structural findings and explicit author confirmation. Manuscript, section and interior-specification dependencies revoke prior confirmations. The handler does not render PDF pages, calculate actual page numbers, preflight page layout or certify publisher compliance.
+
+
+## Cover Design department — completion-branch addition
+
+The registered `cover-design` handler fingerprints project title/author, cover concept, publishing platform/edition/trim/ISBN/barcode/copy, saved composition layers and image content, plus current Interior Design and Pagination report fingerprints. It checks for a saved PNG front-cover composition, title/author text, pixel dimensions and current upstream evidence for print editions. It records ISBN/barcode review reminders and a manual checklist for image rights, thumbnail legibility, safe zones, bleed, spine and publisher templates.
+
+Cover settings and manual composition saves publish department events and mark `cover-specification` or `cover-artwork` dependencies. These invalidate the Cover stage and downstream QAC/export evidence and clear prior author confirmation. The stage requires a fresh matching report, no blocking issues and explicit author confirmation. The report is not an image-rights, DPI, colour-profile, bleed, barcode, spine-width, full-wrap or publisher-acceptance certification; the saved composition remains a front-cover image only.
