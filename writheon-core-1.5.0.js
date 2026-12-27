@@ -618,10 +618,7 @@ window.w15SetExecutionMode=function(mode){
  pj.core.workflow15.executionMode=mode;
  if(mode!=='automatic'){window.w15AutoRunPendingEventIds.clear();if(window.w15QueueRunnerState.running)window.w15StopReadyDepartmentQueue();}
  persist15();render();
- if(mode==='automatic'){
-  for(let event of window.w15GetDepartmentEvents(500)){if((event.deliveries||[]).some(delivery=>delivery.status==='queued'&&window.w15HasDepartmentHandler(delivery.consumer)))window.w15AutoRunPendingEventIds.add(event.id);}
-  setTimeout(()=>window.w15DrainAutoDepartmentQueue(),0);
- }
+ if(mode==='automatic')window.w15AutoRunPendingEventIds.clear();
  return {ok:true,mode};
 };
 window.w15RetryDepartmentEvent=function(eventId,consumer){
