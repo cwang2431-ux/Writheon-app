@@ -624,7 +624,7 @@ window.w15ResumeAutoDepartmentQueue=function(){
   else for(let delivery of event.deliveries||[])if(delivery.status==='running'&&delivery.leaseUntil&&Date.parse(delivery.leaseUntil)>nowMs&&window.w15HasDepartmentHandler(delivery.consumer))nextLease=Math.min(nextLease,Date.parse(delivery.leaseUntil));
  }
  if(window.w15AutoRunPendingEventIds.size&&!window.w15QueueRunnerState.running)setTimeout(()=>window.w15DrainAutoDepartmentQueue(),0);
- else if(nextLease<Infinity)window.w15AutoResumeTimer=setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),Math.max(1000,nextLease-Date.now()+100));
+ if(nextLease<Infinity)window.w15AutoResumeTimer=setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),Math.max(1000,nextLease-Date.now()+100));
  return {ok:true,queuedEvents,nextLeaseAt:nextLease<Infinity?new Date(nextLease).toISOString():null};
 };
 window.w15SetExecutionMode=function(mode){
