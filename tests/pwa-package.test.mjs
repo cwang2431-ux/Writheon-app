@@ -32,8 +32,14 @@ test('release packager creates a directly deployable PWA folder without reposito
     const manifest = JSON.parse(await readFile(join(output,'manifest.webmanifest'),'utf8'));
     assert.equal(manifest.display,'standalone');
     const index = await readFile(join(output,'index.html'),'utf8');
-    for (const match of index.matchAll(/<script[^>]+src=["']([^"']+)["']/g)) {
-      assert.ok((await stat(join(output,match[1]))).isFile(), 'Missing script: '+match[1]);
+    const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
+    const referenced = [
+      ...[...index.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(match=>match[1]),
+      ...[...serviceWorker.matchAll(/["']\.\/(.*?)["']/g)].map(match=>match[1]).filter(Boolean),
+      ...manifest.icons.map(icon=>icon.src.replace(/^\.\//,''))
+    ];
+    for (const file of new Set(referenced)) {
+      assert.ok((await stat(join(output,file))).isFile(), 'Missing PWA asset: '+file);
     }
     assert.match(await readFile(join(output,'INSTALL-ON-ANDROID.txt'),'utf8'),/HTTPS/);
   } finally {
