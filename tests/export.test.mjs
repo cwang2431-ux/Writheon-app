@@ -49,6 +49,7 @@ test('DOCX and EPUB packages pass full directory, required-part and CRC verifica
   assert.equal(epub.format, 'epub');
   assert.ok(epub.entryCount >= 7);
   assert.ok(epub.checks.includes('mimetype-first'));
+  assert.ok(epub.checks.includes('dcterms-namespace'));
   assert.ok(epub.checks.includes('manifest-resources-present'));
 });
 
