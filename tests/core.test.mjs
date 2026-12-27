@@ -239,3 +239,13 @@ test('shared QAC release predicate requires the actual baseline status and full 
  assert.equal(approved({quality:{lastRun:{status:'needs-review'},fullPlatformValidation:true}}),false);
  assert.equal(approved({}),false);
 });
+
+
+test('quality workflow stage uses the shared full-platform QAC approval rule',()=>{
+ const check=getCoreFunction('stageCheck',{hasFullPlatformQacApproval:core=>core?.quality?.lastRun?.status==='baseline-passed'&&core?.quality?.fullPlatformValidation===true});
+ const project={core:{quality:{lastRun:{status:'baseline-passed'},fullPlatformValidation:true}}};
+ const stage={kind:'quality'};
+ assert.equal(check(project,stage).ok,true);
+ project.core.quality.fullPlatformValidation=false;
+ assert.equal(check(project,stage).ok,false,'a structural baseline alone cannot complete the quality stage');
+});
