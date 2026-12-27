@@ -422,6 +422,7 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 **Verification added:** `tests/core.test.mjs` now directly executes the Next Department handler against compound Characters and Quality stages and asserts that both required handlers are exposed, checked and reported available. The new test and source changes are committed in:
 - `49a7495e393436f24da629ddb72ed4bc754b2599108fd8f6df2849d6e7474270` — handoff availability fields.
 - `79f04fed14e3b82baf8f7bde1b2f65bae6a76b2045093deda7309683efd5898` — explicit compound handler requirements.
-- `f692990e3ba87ec06681c785dc2bd17f3fdec379cee616b614978a20a2f704f6` — direct regression test.
+- `f692990e3ba87ec06681c785dc2bd17f3fdec379cee616b614978a20a2f704f6` — initial direct regression test.
+- `2a29966c9bbe20708e15d3eb8f3b2d4f0c3f06260da08c10e6c25619bc9f8687` — corrected the test's source matcher before CI verification.
 
 **Audit boundary:** This improves routing completeness; it does not turn the deterministic local handlers into semantic editors, factual researchers, specialist reviewers or production certification. Handler reports remain subject to their documented scope, human review and fresh-evidence gates. CI for this new checkpoint must pass before the correction is treated as verified. PR #3 remains draft/open/unmerged, `main` remains unchanged, and production readiness remains **NOT APPROVED**.
