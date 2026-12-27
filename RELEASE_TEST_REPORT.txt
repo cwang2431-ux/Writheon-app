@@ -161,3 +161,46 @@ SCOPE LIMITATIONS
 The PDF verification is a controlled-fixture check only. qpdf reports no syntax or stream-encoding errors, but explicitly cannot detect every possible PDF issue. The checks do not constitute PDF/X validation, complete print preflight, embedded-font audit, visual page-by-page review, bleed/image-resolution verification or publisher acceptance. The engine remains ASCII-only, uses unembedded Helvetica base fonts, and lacks image, table, footnote and advanced typesetting support. The generated output is a proof, not a publisher-ready interior.
 
 EPUBCheck validates the controlled generated fixture, not every user manuscript or retailer acceptance. Chromium smoke testing is not physical Android testing. No full production readiness or publisher acceptance is claimed. PR #3 remains open, draft and unmerged; main remains unchanged.
+
+LATEST VERIFIED PERSISTENT TASK-EXECUTOR FOUNDATION — 2026-12-27
+Exact source commit: 62057cc47a652128efb7a760217a70da6b058e3571e06f0b6968fab3fa111fd6
+
+Both full workflows completed successfully against this exact commit:
+- Push: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52041899670
+- Pull request: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52041906815
+- Unit/architecture/export/gateway/task-queue suite: 98 passed, 0 failed.
+- Cloudflare Wrangler 4.86.0 deployment dry-run: successful; Worker bundle 18.04 KiB (4.99 KiB gzip); TASK_QUEUE Durable Object binding and SQLite migration were recognized. This is a bundle/configuration check only, not a deployment.
+- Official EPUBCheck 5.4.0 generated fixture: no errors or warnings.
+- Independent PDF proof gate: qpdf structural check and Poppler page geometry/text extraction passed.
+- Chromium 390 × 844 mobile-browser smoke: 1 passed, 0 failed.
+- Phone package creation and upload succeeded in both workflows.
+
+Push package:
+- Artifact ID: 17947799155
+- Size: 339,992 bytes
+- SHA-256: 110a982956d26b6f5f2b4e2ed8a07cfb134152e12cad40ec982c7d24efcce068
+- Expires: 2027-01-26T02:06:25Z
+- Workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52041899670
+
+Pull-request package:
+- Artifact ID: 17948453127
+- Size: 339,984 bytes
+- SHA-256: 646639e348c2207536210addba9c9bf3363bbd0879f9355d3b575c57f6bba368
+- Expires: 2027-01-26T02:06:19Z
+- Workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52041906815
+
+BACKGROUND TASK EXECUTOR — VERIFIED SOURCE/BUILD SCOPE
+- Added SQLite-backed Durable Object WritheonTaskQueue and alarm-driven execution of bounded Groq chat-completion jobs.
+- Added authenticated task submission, latest-task listing, task-result lookup and queued-task cancellation endpoints.
+- Added idempotency keys, task lifecycle state, attempt limits, leases, bounded exponential retry for HTTP 429/5xx responses, saved provider result and explicit uncertain-outcome handling for network failures.
+- Added six regression tests for request validation, retry delay, task class/schema presence, authenticated endpoint behavior, missing binding behavior and Wrangler SQLite migration configuration.
+- Wrangler dry-run confirms the Worker bundle and TASK_QUEUE binding are valid. No Cloudflare account deployment, secrets, live Groq request, production security test or real background execution test was performed.
+
+IMPORTANT LIMITATIONS
+- The task executor is single-tenant personal-use infrastructure protected by the existing browser-held gateway token. That token is extractable; this is not multi-user authentication or public-service security.
+- The Writheon writing interface has not yet been connected to task submission, status recovery or result application. Closing the app does not yet mean the chapter editor will automatically recover and apply a completed task when reopened.
+- No push notification or Android OS notification delivery exists yet.
+- The current executor handles one bounded provider chat-completion request per task. It does not yet implement multi-stage chapter checkpoints, pause/resume within a long generation, cross-device project synchronization or a full workflow orchestration engine.
+- Network failures are marked outcome-unknown and not retried automatically to avoid silently duplicating potentially billable requests. Provider HTTP 429/5xx retries are bounded; duplicate provider work/cost remains possible if a provider processes a request but returns a retryable server error.
+- Cloudflare Free limits are account-wide and can cause requests or storage operations to fail when exceeded. Groq API usage is separate and may incur provider charges. See THIRD_PARTY_SETUP.md for official current pricing/limit links.
+- No Worker deployment or live provider integration is claimed. Production readiness remains NOT APPROVED.
