@@ -5,6 +5,7 @@ import fs from 'node:fs';
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
 const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
+const normalizer=fs.readFileSync(new URL('../writheon-manuscript-normalizer-1.0.0.js',import.meta.url),'utf8');
 test('visible product version and release status match the 1.6.0 completion candidate',()=>{
  assert.match(html,/Writheon 1\.6\.0 completion candidate/);
  assert.match(html,/document\.title='Writheon 1\.6\.0/);
@@ -381,4 +382,13 @@ test('print PDF proof engine is loaded, offline cached and explicitly not publis
  assert.ok(html.includes('Download print PDF proof (not publisher-ready)'));
  assert.ok(html.includes('function exportPrintPdf()'));
  assert.ok(sw.includes('writheon-print-pdf-1.0.0.js'));
+});
+
+test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded in the offline app shell',()=>{
+ assert.match(normalizer,/WritheonManuscriptNormalizer/);
+ assert.match(normalizer,/const ALLOWED=new Set/);
+ assert.match(normalizer,/function normalize\(html\)/);
+ assert.match(normalizer,/function blocks\(document\)/);
+ assert.match(sw,/writheon-shell-1\.6\.4/);
+ assert.match(sw,/\.\/writheon-manuscript-normalizer-1\.0\.0\.js/);
 });
