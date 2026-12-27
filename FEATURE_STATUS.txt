@@ -340,3 +340,37 @@ REMAINING RELEASE GATES
 - Production print interior PDF, embedded fonts, image/table/footnote support, full-wrap cover, spine calculation and professional print preflight remain outstanding.
 - Complete semantic/factual/originality/legal/scientific/accessibility/publisher QAC, full Design Studio, OpenAI/multi-provider support and all remaining blueprint departments remain outstanding.
 - PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
+
+
+
+LATEST PWA MASKABLE-ICON AND RELEASE VERIFICATION — 2026-12-27
+Exact tested source commit: 55a3b8d37020eea691a17bb143f1fbf607f132df2077678e177d5939434e7b91
+
+Both full CI workflows passed on the same commit:
+- Push: https://github.com/cwang243-ux/Writheon-app/actions/runs/52051998129
+- Pull request: https://github.com/cwang243-ux/Writheon-app/actions/runs/52052002412
+- Unit/architecture/export/gateway/queue/backup/storage/package tests: 115 passed, 0 failed in each.
+- Local SQLite Durable Object lifecycle and process restart: 1 passed in each.
+- Chromium browser acceptance: 3 passed in each.
+- Official EPUBCheck 5.4.0: no errors or warnings.
+- qpdf/Poppler semantic PDF proof: passed.
+- Worker/DO bundle validation and clean package staging: passed.
+
+PWA ICON CORRECTION
+- The previous maskable PNG was the same artwork as the ordinary icon and did not keep all important artwork within the Android maskable safe circle.
+- Added writheon-icon-maskable.svg with an opaque #08172d background and the W-and-book artwork scaled to 75% and centered.
+- The visible artwork's computed farthest corner radius is 197.69 px, inside the 204.8 px safe-circle radius for a 512 px icon.
+- manifest.webmanifest now uses the SVG with purpose=maskable; 192 px and 512 px raster icons remain available as ordinary fallback icons.
+- service-worker cache version is writheon-shell-1.6.7 and caches the maskable SVG.
+- The PWA package test validates manifest purpose, opaque background and safe-zone geometry. Browser smoke tests validate the new manifest icon path.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17953190911
+- Name: Writheon-PWA-55a3b8d37020eea691a17bb143f1fbf607f132df2077678e177d5939434e7b91
+- Size: 218,413 bytes
+- SHA-256: 3552ecc17c8f9ef97a14daf3b95c90d1c16ef550dde47cd2066f72fb3c8073ad
+- Expires: 2027-01-26T03:42:29Z
+- Archive inspection: 22 files, 14 unique HTML/manifest/service-worker references all resolve, maskable and backup/storage helpers present, no nested ZIP, tests or development caches.
+
+RELEASE STATUS REMAINS NOT APPROVED
+Cloudflare deployment/live Groq, production security, Android OS notifications, physical Android acceptance, cross-device sync, production print interior/full-wrap PDF, complete QAC, full Design Studio, multi-provider support and remaining blueprint departments remain outstanding. PR #3 remains open/draft/unmerged; main remains unchanged.
