@@ -21,9 +21,10 @@
 
       const ids = new Set();
       parsed.projects = parsed.projects.map((project, projectIndex) => {
-        if (!isRecord(project) || typeof project.id !== 'string' || !project.id.trim()) {
-          throw new Error('Saved project ' + (projectIndex + 1) + ' has no valid project ID.');
+        if (!isRecord(project) || !['string', 'number'].includes(typeof project.id) || !String(project.id).trim()) {
+          throw new Error('Saved project ' + (projectIndex + 1) + ' has no valid string or numeric project ID.');
         }
+        project.id = String(project.id);
         if (ids.has(project.id)) throw new Error('Saved project database contains duplicate project IDs.');
         ids.add(project.id);
         if (project.chapters === undefined) project.chapters = [];
@@ -44,7 +45,10 @@
       if (!Array.isArray(parsed.trash)) parsed.trash = [];
       if (!isRecord(parsed.ai)) parsed.ai = { key: '', model: 'openai/gpt-oss-120b' };
       if (!isRecord(parsed.integrations)) parsed.integrations = {};
-      if (parsed.active !== null && parsed.active !== undefined && !ids.has(parsed.active)) parsed.active = null;
+      if (parsed.active !== null && parsed.active !== undefined) {
+        const activeId = String(parsed.active);
+        parsed.active = ids.has(activeId) ? activeId : null;
+      }
       return { status: 'loaded', database: parsed, recoveryRaw: null, error: '' };
     } catch (error) {
       return { status: 'corrupt', database: fallback(), recoveryRaw: String(raw), error: String(error.message || error) };
