@@ -229,6 +229,7 @@ test('Editing and Continuity handler records deterministic review evidence and r
 test('all manuscript editing surfaces advance revision evidence and invalidate downstream work',()=>{
  assert.match(html,/function registerManuscriptRevision\(p,reason,details=\{\}\)/);
  assert.match(html,/registerManuscriptRevision\(p,'full-manuscript-editor-save'/);
+ assert.match(html,/clearTimeout\(window\.msSaveTimer\);window\.msSaveTimer=null/);
  assert.match(html,/registerManuscriptRevision\(p,'chapter-autosave'/);
  assert.match(html,/registerManuscriptRevision\(p,'ai-writing-assistant'/);
  assert.match(html,/registerManuscriptRevision\(p,'ai-assisted-manuscript-edit'/);
