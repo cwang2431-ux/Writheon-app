@@ -18,7 +18,7 @@ test('Wrangler local runtime persists task records in the SQLite Durable Object'
   const token = 'local-durable-object-test-token';
   const origin = 'https://writheon.example';
   const child = spawn('npx', [
-    '--yes','wrangler@4','dev','--local','--ip','127.0.0.1','--port',String(port),
+    '--yes','wrangler@4.177.0','dev','--local','--ip','127.0.0.1','--port',String(port),
     '--var','GROQ_API_KEY:local-test-key',
     '--var','WRITHEON_GATEWAY_TOKEN:'+token,
     '--var','ALLOWED_ORIGINS:'+origin,
