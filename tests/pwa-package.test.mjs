@@ -36,7 +36,7 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.equal(maskable.src,'./writheon-icon-maskable.svg');
     const maskableSvg = await readFile(join(output,'writheon-icon-maskable.svg'),'utf8');
     assert.match(maskableSvg,/<rect[^>]+fill="#08172d"/);
-    assert.match(maskableSvg,/<svg x="51.2" y="51.2" width="409.6" height="409.6"/);
+    assert.match(maskableSvg,/<svg x="64" y="64" width="384" height="384"/);
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
     const referenced = [
