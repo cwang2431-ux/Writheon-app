@@ -11,11 +11,12 @@ test('normalizes editor HTML without requiring browser DOM APIs',()=>{
  assert.equal(doc.type,'document');
  assert.equal(doc.children[0].tag,'ARTICLE');
  const blocks=normalizer.blocks(doc);
- assert.equal(blocks[0].type,'heading');
- assert.equal(blocks[0].level,1);
- assert.equal(blocks[1].type,'paragraph');
- assert.deepEqual(Array.from(blocks[1].runs,r=>r.text),['One ','bold',' sentence.']);
- assert.equal(blocks[1].runs[1].marks.bold,true);
+ assert.equal(blocks[0].type,'section-start');
+ assert.equal(blocks[1].type,'heading');
+ assert.equal(blocks[1].level,1);
+ assert.equal(blocks[2].type,'paragraph');
+ assert.deepEqual(Array.from(blocks[2].runs,r=>r.text),['One ','bold',' sentence.']);
+ assert.equal(blocks[2].runs[1].marks.bold,true);
 });
 test('preserves headings, paragraphs, lists, quotations and inline emphasis as semantic nodes',()=>{
  const doc=normalizer.normalize('<h2>Section</h2><p><em>Italic</em> and <u>underlined</u>.</p><ul><li>First</li><li>Second</li></ul><blockquote><p>Quoted text</p></blockquote>');
