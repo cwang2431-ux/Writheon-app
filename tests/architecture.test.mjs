@@ -368,3 +368,10 @@ test('user-started department batch runner executes registered handlers and pres
  assert.match(html,/value="hybrid"/);
  assert.match(html,/value="automatic"/);
 });
+
+test('personal gateway UI discloses that the browser-held token is not multi-user authentication',()=>{
+ assert.match(html,/Personal gateway \(private use\)/);
+ assert.match(html,/visible to the browser owner/);
+ assert.match(html,/not multi-user authentication/);
+ assert.doesNotMatch(html,/secure gateway/i);
+});
