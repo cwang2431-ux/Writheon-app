@@ -480,7 +480,7 @@ function buildProductionReadinessReport(pj,sourceEventId=null){
   if(stage.status!=='completed'||stage.id==='quality'||stage.id==='export')continue;
   let result=stageCheck(pj,stage);
   stageConsistency.push({stageId:stage.id,status:stage.status,checkOk:result.ok,message:result.msg});
-  if(result.ok===false)add('blocking','COMPLETED_STAGE_EVIDENCE_FAILED','Stage '+stage.id+' is marked completed but its current evidence fails: '+result.msg,stage.label);
+  if(result.ok!==true)add('blocking','COMPLETED_STAGE_EVIDENCE_FAILED','Stage '+stage.id+' is marked completed but its current evidence is not confirmed: '+result.msg,stage.label);
  }
  let fullPlatformValidation=core.quality?.fullPlatformValidation===true;
  if(!fullPlatformValidation)add('scope-limit','FULL_PLATFORM_VALIDATION_NOT_IMPLEMENTED','Full semantic, factual, legal, originality, technical-preflight and live publisher-rule validation is not implemented; publication clearance is unavailable.','QAC');
