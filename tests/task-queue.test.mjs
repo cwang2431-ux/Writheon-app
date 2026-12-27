@@ -97,3 +97,62 @@ test('task lookup by idempotency key supports recovery when the submit response 
   assert.equal(forwardedPath, '/by-key/chapter-01-attempt-1');
   assert.equal((await response.json()).task.idempotencyKey, 'chapter-01-attempt-1');
 });
+
+
+test('expired running leases fail with unknown provider outcome instead of resubmitting and risking duplicate charges', async () => {
+  const row = {
+    id: '12345678-1234-1234-1234-123456789012',
+    idempotency_key: 'expired-lease-attempt-1',
+    type: 'groq.chat.completion',
+    payload: JSON.stringify(validPayload),
+    status: 'running',
+    attempts: 1,
+    max_attempts: 3,
+    created_at: Date.now() - 60000,
+    updated_at: Date.now() - 60000,
+    run_after: Date.now() - 60000,
+    lease_until: Date.now() - 1000,
+    outcome_unknown: 0
+  };
+  class FakeSql {
+    constructor() { this.rows = [row]; }
+    exec(sql, ...args) {
+      if (/^CREATE TABLE|^CREATE INDEX/.test(sql.trim())) return { toArray: () => [] };
+      if (sql.includes("SET status='failed'") && sql.includes("WHERE status='running' AND lease_until<=?")) {
+        for (const item of this.rows) {
+          if (item.status === 'running' && item.lease_until <= args[1]) {
+            item.status = 'failed';
+            item.updated_at = args[0];
+            item.lease_until = null;
+            item.error = 'Execution lease expired; the provider may have processed this request. Check provider usage before manually retrying.';
+            item.outcome_unknown = 1;
+          }
+        }
+        return { toArray: () => [] };
+      }
+      if (sql.includes("SELECT * FROM tasks WHERE status='queued' AND run_after<=?")) {
+        return { toArray: () => this.rows.filter(item => item.status === 'queued' && item.run_after <= args[0]).slice(0, 1) };
+      }
+      if (sql.includes("SELECT MIN(CASE WHEN status='queued' THEN run_after WHEN status='running' THEN lease_until END)")) {
+        const active = this.rows.filter(item => item.status === 'queued' || item.status === 'running');
+        return { toArray: () => [{ next_at: active.length ? Math.min(...active.map(item => item.status === 'queued' ? item.run_after : item.lease_until)) : null }] };
+      }
+      throw new Error('Unexpected SQL in lease-expiry test: ' + sql);
+    }
+  }
+  const storage = { setAlarm: async () => {}, deleteAlarm: async () => {} };
+  const ctx = { storage: { ...storage, sql: new FakeSql() }, blockConcurrencyWhile: fn => fn() };
+  const queue = new gatewaySource.WritheonTaskQueue(ctx, { GROQ_API_KEY: 'test-key' });
+  const originalFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async () => { providerCalls++; throw new Error('Provider must not be called for an expired lease.'); };
+  try {
+    await queue.processNextTask();
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  assert.equal(providerCalls, 0, 'Expired ambiguous request must not be submitted again.');
+  assert.equal(row.status, 'failed');
+  assert.equal(row.outcome_unknown, 1);
+  assert.match(row.error, /provider may have processed this request/i);
+});
