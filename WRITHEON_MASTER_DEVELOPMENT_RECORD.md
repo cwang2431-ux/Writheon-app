@@ -286,3 +286,20 @@ Push payloads contain only generic task status text and an opaque event identifi
 - Review the large PR #3 diff before any merge. No merge or change to `main` without Karl's explicit approval.
 
 **Production readiness remains NOT APPROVED.**
+
+
+## 12. Terminal-task notification durability hardening — 2026-12-27
+
+**Implementation commit:** `87321f7293f864a8695451939d2de87c711f8585ca5fbd0682b52a7348441c9e`.
+
+A recovery edge case was closed: a task could be written as terminal, then the Durable Object could clear its alarm before the alarm handler's later reconciliation pass. The task now reconciles terminal outcomes immediately after expired-lease, provider-timeout, and provider-response state writes, before clearing/replacing the recovery alarm. The alarm-level reconciliation remains idempotent and repairs interrupted event/delivery fan-out. The task-queue regression test verifies that an expired, outcome-unknown task is recorded in the notification outbox before alarm cleanup.
+
+Verification:
+- Push workflow [#52077952660](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52077952660): passed.
+- Pull-request workflow [#52077955924](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52077955924): passed.
+- Both verified the same exact source commit `87321f7293f864a8695451939d2de87c711f8585ca5fbd0682b52a7348441c9e`.
+- Unit/architecture/export/gateway tests: 133 passed, 0 failed.
+- Worker dry-run bundle, local Wrangler Durable Object lifecycle/restart, EPUBCheck 5.4.0, independent PDF parser, mobile Chromium browser smoke and PWA packaging/upload: all passed.
+- This verifies the source and local lifecycle; it still does not prove live Cloudflare push-service delivery or physical-device closed-app notification acceptance.
+
+Current source code, documentation and test checkpoints are preserved on `writheon-complete-build`. PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
