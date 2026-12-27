@@ -29,7 +29,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- Latest verified CI on commit 4784d6192e480c4c6e02e59063d0215258d3d5ebbc0687bb420a8b36b32442a7: 68 unit/architecture/export/gateway tests passed, 0 failed; Chromium mobile browser smoke test: 1 passed, 0 failed. Both push and pull-request workflows completed successfully (runs 52034539114 and 52034543564). The result validates the automated scenarios only; it is not physical Android, live-provider, print-production or publisher acceptance.
+- Latest verified CI on commit ba9170ef545fda63bd234ca8931dac2ae79caef84ff7fe5fd3f9a99b6cc54fbf: 73 unit/architecture/export/gateway tests passed, 0 failed; Chromium mobile browser smoke test: 1 passed, 0 failed. Both push run 52035295555 and pull-request run 52035300857 completed successfully. Package artifact 17945822983 uploaded (307,856 bytes; SHA-256 894500d2ef4d5f302b0793c1f02d4331e763581fd31c93328426d0951e51bc76; expires 2027-01-26). The result validates automated scenarios only; it is not physical Android, live-provider, print-production or publisher acceptance.
 - Queue lease guards now reject heartbeat and acknowledgement attempts from an expired lease holder, even before another worker reclaims the task. The browser test also targets the exact consumer delivery instead of relying on the first matching queue button.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
