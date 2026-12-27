@@ -117,7 +117,7 @@ test('expired running leases fail with unknown provider outcome instead of resub
     outcome_unknown: 0
   };
   class FakeSql {
-    constructor() { this.rows = [row]; }
+    constructor() { this.rows = [row]; this.outbox = new Map(); }
     exec(sql, ...args) {
       if (/^CREATE TABLE|^CREATE INDEX/.test(sql.trim())) return { toArray: () => [] };
       if (sql.includes("SET status='failed'") && sql.includes("WHERE status='running' AND lease_until<=?")) {
@@ -132,6 +132,16 @@ test('expired running leases fail with unknown provider outcome instead of resub
         }
         return { toArray: () => [] };
       }
+      if (sql.includes('SELECT t.id,t.status FROM tasks t LEFT JOIN push_outbox')) {
+        return { toArray: () => this.rows.filter(item => ['completed','failed','cancelled'].includes(item.status)).map(item => ({id:item.id,status:item.status})) };
+      }
+      if (sql.includes('INSERT OR IGNORE INTO push_outbox')) {
+        this.outbox.set(args[0],{id:args[0],taskId:args[1],status:args[2]});
+        return { toArray: () => [] };
+      }
+      if (sql.includes('INSERT OR IGNORE INTO push_deliveries') || sql.startsWith('DELETE FROM push_deliveries') || sql.startsWith('DELETE FROM push_outbox') || sql.startsWith('UPDATE push_deliveries')) {
+        return { toArray: () => [] };
+      }
       if (sql.includes("SELECT * FROM tasks WHERE status='queued' AND run_after<=?")) {
         return { toArray: () => this.rows.filter(item => item.status === 'queued' && item.run_after <= args[0]).slice(0, 1) };
       }
@@ -144,7 +154,8 @@ test('expired running leases fail with unknown provider outcome instead of resub
     }
   }
   const storage = { setAlarm: async () => {}, deleteAlarm: async () => {} };
-  const ctx = { storage: { ...storage, sql: new FakeSql() }, blockConcurrencyWhile: fn => fn() };
+  const sql = new FakeSql();
+  const ctx = { storage: { ...storage, sql }, blockConcurrencyWhile: fn => fn() };
   const queue = new gatewaySource.WritheonTaskQueue(ctx, { GROQ_API_KEY: 'test-key' });
   const originalFetch = globalThis.fetch;
   let providerCalls = 0;
@@ -158,6 +169,7 @@ test('expired running leases fail with unknown provider outcome instead of resub
   assert.equal(row.status, 'failed');
   assert.equal(row.outcome_unknown, 1);
   assert.match(row.error, /provider may have processed this request/i);
+  assert.equal(sql.outbox.get('task:'+row.id+':failed')?.status,'failed','terminal failure is reconciled to the durable notification outbox before the alarm is cleared');
 });
 
 
