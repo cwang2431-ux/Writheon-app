@@ -68,10 +68,10 @@ test('mirrors the binding gutter correctly for left-to-right and right-to-left b
  const firstText=page=>page.lines.find(line=>!line.footer);
  assert.equal(ltr.readingDirection,'ltr');
  assert.equal(rtl.readingDirection,'rtl');
- assert.equal(firstText(ltr.pages[0]).x,28.8,'LTR recto page places gutter on the left');
- assert.equal(firstText(ltr.pages[1]).x,50.4,'LTR verso page places gutter on the right');
- assert.equal(firstText(rtl.pages[0]).x,50.4,'RTL recto page places gutter on the right');
- assert.equal(firstText(rtl.pages[1]).x,28.8,'RTL verso page places gutter on the left');
+ assert.equal(firstText(ltr.pages[2]).x,28.8,'LTR recto chapter page places gutter on the left');
+ assert.equal(firstText(ltr.pages[3]).x,50.4,'LTR verso chapter page places gutter on the right');
+ assert.equal(firstText(rtl.pages[2]).x,50.4,'RTL recto chapter page places gutter on the right');
+ assert.equal(firstText(rtl.pages[3]).x,28.8,'RTL verso chapter page places gutter on the left');
  const footer=ltr.pages[0].lines.find(line=>line.footer);
  assert.ok(Math.abs(footer.x+footer.footer.length*2.2/2-216)<0.01,'page number is horizontally centred');
 });
