@@ -229,3 +229,50 @@ Latest documentation-head pull-request artifact:
 - Expires: 2027-01-26T02:09:04Z
 
 The verified application/Worker source remains commit 62057cc47a652128efb7a760217a70da6b058e3571e06f0b6968fab3fa111fd6. Documentation-head CI confirms the documentation-only changes did not break the package or automated checks. No live Worker deployment, provider request, app-level background-task recovery, physical Android acceptance or production publishing certification is claimed.
+
+
+
+LATEST VERIFIED PWA PACKAGE AND TASK-EXECUTOR SAFETY CHECK — 2026-12-27
+Exact tested source commit: b82bd961c3824bb6e19ecd1c653f199ea019fad9f25ff31f9dd9b9dc6e7bb1f3
+
+Both complete GitHub Actions workflows passed against this exact commit:
+- Push run 52048937540: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52048937540
+- Pull-request run 52048941104: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52048941104
+
+Results from both workflow logs:
+- Unit, architecture, export, gateway, task-queue and PWA-package tests: 102 passed, 0 failed.
+- Wrangler Worker and SQLite Durable Object bundle validation: passed.
+- Local Durable Object integration: task creation, idempotency, listing, cancellation and persistence across a Wrangler process restart passed.
+- Official EPUBCheck 5.4.0 generated fixture: no errors or warnings.
+- Independent qpdf structural check and Poppler PDF geometry/text extraction: passed.
+- Chromium 390×844 mobile-browser smoke and background chapter-task recovery tests: passed.
+- Clean PWA package staging and artifact upload: passed.
+
+VERIFIED PWA ARTIFACT
+- Artifact ID: 17950749231
+- Artifact name: Writheon-PWA-b82bd961c3824bb6e19ecd1c653f199ea019fad9f25ff31f9dd9b9dc6e7bb1f3
+- Size: 257,127 bytes
+- SHA-256: 2ee9cd06645108c811a45fcce245f1a1a91f67bb9e37ce83ec373f4baf019d6a
+- Expires: 2027-01-26T03:13:28Z
+
+The artifact was downloaded and inspected independently. ZIP integrity passed. It contains 20 files at the archive root, including index.html, manifest.webmanifest, service-worker.js, all referenced JavaScript, app icons, gateway source/configuration and Android install instructions. All 12 unique HTML/manifest/service-worker asset references resolve to actual files. No nested ZIP, repository tests, GitHub workflow metadata or Wrangler local cache is included.
+
+PACKAGING DEFECT CORRECTION
+The earlier artifact workflow placed a repository ZIP inside the GitHub artifact ZIP. The new scripts/package-pwa.sh creates a clean runtime-only release folder; GitHub Actions uploads that folder directly as the artifact. tests/pwa-package.test.mjs verifies required assets, actual file references, exclusions and installation guidance. This removes the nested ZIP defect.
+
+BACKGROUND TASK EXECUTION SAFETY CHANGES
+- Writing Studio chapter requests are connected in source to submit, poll and recover Worker tasks. The browser tests verify normal recovery, uncertain submission lookup by idempotency key and protection against late results overwriting newer manual edits.
+- The Durable Object arms a lease recovery alarm before the provider request. An expired running lease is marked outcome-unknown and is not automatically resubmitted.
+- Only explicit HTTP 429 responses are automatically retried. HTTP 5xx, network failures and expired leases are treated as potentially ambiguous provider outcomes to reduce duplicate billable work.
+- The local SQLite Durable Object test proves task records survive a Wrangler process restart. This is not a live Cloudflare deployment or live Groq test.
+
+RELEASE LIMITS — NOT FINAL PRODUCT ACCEPTANCE
+- The PWA is not an APK. It must be hosted on HTTPS and installed through Android Chrome. Physical Android installation/acceptance remains outstanding.
+- Cloudflare Worker deployment, live Groq connection, production security validation and OS push notifications remain outstanding.
+- The personal gateway token is browser-held and extractable. The Worker remains single-tenant personal-use infrastructure, not a secure multi-user backend.
+- Project data remains browser-local; no cross-device cloud sync or conflict-safe merge exists.
+- Production print interiors, embedded fonts, images/tables/footnotes, full-wrap covers, spine calculation and professional PDF preflight remain outstanding.
+- Full semantic/factual/originality/legal/scientific/accessibility QAC, complete publisher rules, complete Design Studio, OpenAI/multi-provider support and all blueprint departments are not complete.
+- PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
+
+The older task-executor notes above describing no app integration or automatic retries for HTTP 5xx are historical checkpoints. The exact current behavior is documented in THIRD_PARTY_SETUP.md and FEATURE_STATUS.txt.
