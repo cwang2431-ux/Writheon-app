@@ -276,3 +276,51 @@ RELEASE LIMITS — NOT FINAL PRODUCT ACCEPTANCE
 - PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
 
 The older task-executor notes above describing no app integration or automatic retries for HTTP 5xx are historical checkpoints. The exact current behavior is documented in THIRD_PARTY_SETUP.md and FEATURE_STATUS.txt.
+
+
+
+LATEST VERIFIED LOCAL-STORAGE RECOVERY AND PWA ACCEPTANCE — 2026-12-27
+Exact tested source commit: 0c28930347938c85a8082b36e3b851f4e34690829cd3fddc01f897e86adbb955
+
+Both full CI workflows passed on the exact source commit:
+- Push: https://github.com/cwang243-ux/Writheon-app/actions/runs/52051283698
+- Pull request: https://github.com/cwang243-ux/Writheon-app/actions/runs/52051289747
+
+Verified results in both workflows:
+- Unit, architecture, export, gateway, task-queue, backup, storage and package tests: 115 passed, 0 failed.
+- Local SQLite Durable Object task lifecycle and process-restart persistence: passed.
+- Chromium browser acceptance: 3 passed, 0 failed, including mobile app smoke, chapter-task recovery/stale-output protection and local-storage recovery.
+- Official EPUBCheck 5.4.0 fixture: no errors or warnings.
+- Independent qpdf/Poppler semantic PDF proof checks: passed.
+- Cloudflare Worker and Durable Object bundle validation: passed.
+- Clean PWA release folder and artifact upload: passed.
+
+LOCAL STORAGE RECOVERY
+The app now uses writheon-storage-1.0.0.js before database initialization. Invalid JSON and structurally invalid saved project collections no longer immediately crash app startup. The original raw value is preserved in a separate browser recovery key when possible; if a copy cannot be saved, writes to the original key are paused until the user downloads the recovery data. A visible warning offers recovery download and an explicit fresh-workspace action. When browser storage is unavailable, the app warns that it is memory-only and blocks local-save claims. The browser acceptance test verifies the corrupted raw value is preserved, downloaded via a generated Blob link, and removed from browser recovery storage only after the user confirms a fresh workspace.
+
+BACKUP IMPORT
+The new backup helper validates project IDs, duplicate IDs, chapter structures and size/count limits; normalizes legacy string chapters; and preserves current local AI credentials and personal gateway settings. Existing projects are replaced only after confirmation and successful storage of the candidate backup.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17951968253
+- Name: Writheon-PWA-0c28930347938c85a8082b36e3b851f4e34690829cd3fddc01f897e86adbb955
+- Size: 262,778 bytes
+- SHA-256: e1923c9ae85af17bebbad652692996e63a389012a3ee8818be2e882c5d04128a
+- Expires: 2027-01-26T03:35:31Z
+
+Independent archive inspection:
+- ZIP integrity passed.
+- 22 files at archive root.
+- All 14 unique HTML, manifest and service-worker asset references resolve to actual files.
+- Backup and storage recovery helpers are present.
+- No nested ZIP, test directory, GitHub metadata or Wrangler local cache is included.
+- Service-worker cache version: writheon-shell-1.6.6.
+
+REMAINING RELEASE LIMITATIONS
+- The PWA is not an APK and still requires HTTPS hosting for installation and service-worker operation.
+- Cloudflare Worker deployment, live Groq execution, production security validation and Android OS notifications remain outstanding.
+- The browser-held personal gateway token is extractable; this is not multi-user authentication.
+- Project data remains local to the browser/device; no cloud sync or conflict-safe cross-device merge exists.
+- Full production print interior PDF, embedded fonts, images/tables/footnotes, wrap cover, spine calculation and professional print preflight remain outstanding.
+- Full semantic/factual/originality/legal/scientific/accessibility/publisher QAC, complete Design Studio, OpenAI/multi-provider support and all blueprint departments are not complete.
+- PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
