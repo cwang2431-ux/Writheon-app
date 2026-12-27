@@ -134,18 +134,38 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out preview branch
-        uses: actions/checkout@v4
+      - name: Download exact tested repository source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$REPOSITORY/tarball/$COMMIT_SHA" \
+            -o "$RUNNER_TEMP/writheon-deploy-source.tar.gz"
+          mkdir -p "$RUNNER_TEMP/writheon-deploy-source"
+          tar -xzf "$RUNNER_TEMP/writheon-deploy-source.tar.gz" \
+            --strip-components=1 -C "$RUNNER_TEMP/writheon-deploy-source"
+          test -f "$RUNNER_TEMP/writheon-deploy-source/scripts/package-pwa.sh"
+          test -f "$RUNNER_TEMP/writheon-deploy-source/index.html"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22.19.0
+
       - name: Build clean deployable PWA
+        working-directory: ${{ runner.temp }}/writheon-deploy-source
         run: bash scripts/package-pwa.sh "$GITHUB_WORKSPACE/dist/Writheon-PWA"
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/Writheon-PWA
+
       - name: Publish GitHub Pages preview
         id: deployment
         uses: actions/deploy-pages@v4
