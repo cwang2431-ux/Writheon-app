@@ -77,3 +77,10 @@ Interior Design department — completion-branch addition
 - Report includes saved manuscript/section word count, a clearly labelled rough page range, structural findings and a human production checklist.
 - Saving interior specifications publishes a department handoff and invalidates Interior Design, pagination, cover, quality and export stages. The stage requires a fresh matching report and explicit author confirmation.
 - This review does not typeset pages, calculate exact pagination, preflight margins/fonts/images or certify publisher compliance.
+
+
+Pagination and Proofing department — completion-branch addition
+- Registered Pagination and Proofing handler requires current, non-blocking Book Sections and Interior Design reports before producing its report.
+- Checks chapter titles, chapter text, duplicate titles, unresolved placeholders and unusually long paragraphs; records chapter/section word counts and the inherited rough page range.
+- Provides an eight-point manual proofing checklist and requires explicit author confirmation. It does not render pages, calculate actual page numbers or certify a PDF/publisher submission.
+- Changes to manuscript, book sections or interior specifications invalidate pagination evidence and revoke prior confirmation.
