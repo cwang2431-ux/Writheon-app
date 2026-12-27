@@ -398,7 +398,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(immediateDeleteState.exists,false,'delete removes the selected section immediately');
     assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='frontback').userAttested),false,'deleting a section cannot preserve an earlier author confirmation');
     await page.waitForTimeout(900);
-    assert.equal(await page.evaluate(() => !!project().sections.titlePage),false,'a cancelled autosave cannot recreate a section after the author clears it');
+    const postDeleteState = await page.evaluate(() => ({exists:!!project().sections.titlePage,section:project().sections.titlePage,selectedPart,queuedTimers:[...partSaveTimers.keys()],versions:[...partSaveVersions.entries()],recentEvents:w15GetDepartmentEvents(100).filter(event=>['book-section-saved','book-section-deleted'].includes(event.type)&&event.details?.section==='titlePage').slice(0,8).map(event=>({type:event.type,id:event.id,details:event.details}))}));
+    assert.equal(postDeleteState.exists,false,'a cancelled autosave cannot recreate a section after the author clears it: '+JSON.stringify(postDeleteState));
     await page.locator('#page-parts button').filter({hasText:'Run review'}).click();
     await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='book-sections-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='book-sections')?.status==='completed'));
     assert.match(await page.locator('#bookSectionsReviewSummary').textContent(),/Latest review:/,'Book Sections page displays the current review summary');
