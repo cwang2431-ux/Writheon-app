@@ -123,3 +123,41 @@ LIMITATIONS / RELEASE GATES
 The generated PDF remains a proof, not a publisher-ready interior. It is ASCII-only and uses standard unembedded Helvetica family fonts. Images, tables, footnotes, professional TOC, running headers, advanced pagination controls, embedded fonts, image DPI validation, bleed, independent PDF preflight, visual page inspection and current publisher-profile acceptance remain outstanding. Do not use it for spine calculations or print submission.
 
 The EPUBCheck result validates the controlled fixture, not every user manuscript or retailer acceptance. The mobile test is Chromium simulation, not physical Android acceptance. No production hosting, live provider, cloud background queue, full-blueprint completion or publisher acceptance is claimed. PR #3 remains draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
+
+
+LATEST FULL CI VERIFICATION — 2026-12-27
+Verified commit: ec29e74b3940fd4320d2e7df820a44fa7e1e83d279198a948afffab394a750ca
+
+Both complete workflows passed:
+- Push run 52040882699: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040882699
+- Pull-request run 52040887354: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040887354
+
+Results verified from completed workflow logs:
+- 92 unit/architecture/export/gateway tests passed; 0 failed.
+- EPUBCheck 5.4.0 fixture: no errors or warnings detected.
+- qpdf structural check passed.
+- Poppler PDF inspection: 2 pages; 432 × 648 pt (6 × 9 in) page size.
+- Poppler text extraction preserved all 7 required phrases: document title, chapter heading, bold, italic, underline, list item and quotation.
+- Chromium mobile browser smoke: 1 passed, 0 failed.
+- Package creation and upload succeeded in both workflows.
+
+Push package artifact:
+- ID 17948581991
+- 331,621 bytes
+- SHA-256 71d2b9cf2aa028ff2983290f62940cbf4c54ab5111f4fbc97d21dc8bd913e0f1
+- Expires 2027-01-26T01:56:35Z
+- Workflow/download page: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040882699
+
+Pull-request package artifact:
+- ID 17947807730
+- 331,617 bytes
+- SHA-256 82e5034e55d218e4622ca02df695c9186bee29a5bae8ddefb9f97dc9a5d91d03
+- Expires 2027-01-26T01:56:19Z
+- Workflow/download page: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52040887354
+
+The Poppler verifier collapses whitespace before checking extracted phrases. This replaces a brittle shell comparison that failed when text extraction introduced line breaks. The corrected qpdf/Poppler gate passed on both workflows.
+
+SCOPE LIMITATIONS
+The PDF verification is a controlled-fixture check only. qpdf reports no syntax or stream-encoding errors, but explicitly cannot detect every possible PDF issue. The checks do not constitute PDF/X validation, complete print preflight, embedded-font audit, visual page-by-page review, bleed/image-resolution verification or publisher acceptance. The engine remains ASCII-only, uses unembedded Helvetica base fonts, and lacks image, table, footnote and advanced typesetting support. The generated output is a proof, not a publisher-ready interior.
+
+EPUBCheck validates the controlled generated fixture, not every user manuscript or retailer acceptance. Chromium smoke testing is not physical Android testing. No full production readiness or publisher acceptance is claimed. PR #3 remains open, draft and unmerged; main remains unchanged.
