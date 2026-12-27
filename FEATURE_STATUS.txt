@@ -36,6 +36,6 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 54 automated tests passed in GitHub Actions run 1445; clean one-layer PWA artifact verified (SHA-256 7a1f03b305fca314192ea8de4b0dc9e37a9e0b9b3371ce143258a4203557f873), including the Chromium mobile-sized/offline smoke test.
+- 54 automated tests passed in GitHub Actions run 1459; clean one-layer PWA artifact verified (SHA-256 0c96a11d4cd6a118eac4275e6bb1ad0409416a60e096508806fb79717bfaf09b), including the Chromium mobile-sized/offline smoke test.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
