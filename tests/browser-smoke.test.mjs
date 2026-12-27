@@ -594,7 +594,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
-    for (const iconPath of ['./writheon-icon-192.png','./writheon-icon-512.png','./writheon-icon-maskable-512.png']) {
+    for (const iconPath of ['./writheon-icon-192.png','./writheon-icon-512.png','./writheon-icon-maskable.svg']) {
       assert.ok(manifest.icons.some(icon => icon.src === iconPath), `manifest includes ${iconPath}`);
       assert.equal((await page.request.get(`http://localhost:${address.port}/${iconPath.slice(2)}`)).status(),200,`${iconPath} is served`);
     }
