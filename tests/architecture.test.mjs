@@ -131,3 +131,9 @@ test('AutoPilot records each saved chapter progress checkpoint once',()=>{
  const autoPilot=html.slice(start,end);
  assert.equal((autoPilot.match(/brainReport\('Writing in progress'/g)||[]).length,1);
 });
+
+test('every authored button has an action handler or is explicitly disabled',()=>{
+ const buttons=[...html.matchAll(/<button\\b([^>]*)>/gi)].map(match=>match[1]);
+ const unhandled=buttons.filter(attrs=>!/\\bonclick\\s*=/.test(attrs)&&!(/\\bdisabled\\b/.test(attrs)));
+ assert.deepEqual(unhandled,[]);
+});
