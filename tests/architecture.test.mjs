@@ -7,14 +7,14 @@ const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),
 const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
 test('1.5.0 retains the legacy local project store key and upgrades schema additively',()=>{
  assert.match(html,/const STORE='writheon_foundation_v01'/);
- assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\.5\.0'/);
+ assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\\.5\\.0'/);
 });
 test('System & Progress and manual Design Studio are reachable from navigation',()=>{
  assert.match(html,/data-page="control"/); assert.match(html,/id="page-control"/);
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.5\.4/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/);
+ assert.match(sw,/writheon-shell-1\\.5\\.4/); assert.match(sw,/\\.\\/writheon-core-1\\.5\\.0\\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -44,10 +44,10 @@ test('in-app offline guide documents the new progress, Sheriff and Design Studio
 test('fiction workflow has a dedicated manual Character Bible and narrative POV screen',()=>{
  assert.match(html,/id="page-characters"/); assert.match(html,/w15CharPersonality/); assert.match(html,/w15CharBehavioralLimits|w15CharLimits/);
  assert.match(html,/Alternating first person/); assert.match(html,/Third person omniscient/);
- assert.match(core,/character-development/); assert.match(html,/CHARACTER BIBLE \(maintain each character/);
+ assert.match(core,/character-development/); assert.match(html,/CHARACTER BIBLE \\(maintain each character/);
 });
 test('offline publishing profile can be saved without starting AI generation',()=>{
- assert.match(html,/Save publishing profile \(offline\)/);
+ assert.match(html,/Save publishing profile \\(offline\\)/);
  assert.match(core,/savePublishingProfileManual/);
 });
 
@@ -56,18 +56,18 @@ test('runAI delegates authorization to aiRequestOptions instead of using an unde
  const end=html.indexOf('function queueChapterAutosave',start);
  assert.ok(start>=0&&end>start,'runAI function is present');
  const runAI=html.slice(start,end);
- assert.match(runAI,/headers:\{'Content-Type':'application[^']+'\}/);
- assert.doesNotMatch(runAI,/Bearer['"]?\s*\+\s*key/);
+ assert.match(runAI,/headers:\\{'Content-Type':'application[^']+'\\}/);
+ assert.doesNotMatch(runAI,/Bearer['"]?\\s*\\+\\s*key/);
 });
 test('front-cover PNG request is not recorded as a completed export',()=>{
- assert.match(core,/lastExportAttempt=\{kind:'front-cover-png',status:'download-requested'/);
- assert.doesNotMatch(core,/lastExport=\{kind:'front-cover-png'/);
+ assert.match(core,/lastExportAttempt=\\{kind:'front-cover-png',status:'download-requested'/);
+ assert.doesNotMatch(core,/lastExport=\\{kind:'front-cover-png'/);
 });
 
 test('final Writheon identity is an integrated W-and-open-book mark, not the temporary emblem',()=>{
- assert.match(html,/writheon-symbol\.svg/);
- assert.match(html,/writheon-app-icon\.svg/);
- assert.doesNotMatch(html,/writheon-temporary-emblem\.svg/);
+ assert.match(html,/writheon-symbol\\.svg/);
+ assert.match(html,/writheon-app-icon\\.svg/);
+ assert.doesNotMatch(html,/writheon-temporary-emblem\\.svg/);
  assert.match(html,/FINAL_HOME_ICON_APPROVED=true/);
  assert.match(html,/Write · Create · Publish/);
 });
@@ -78,17 +78,30 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.5\.4/);
- assert.match(sw,/\.\/writheon-app-icon\.svg/);
+ assert.match(sw,/writheon-shell-1\\.5\\.4/);
+ assert.match(sw,/\\.\\/writheon-app-icon\\.svg/);
 });
 
 test('manual stage confirmation reads workflow stages from the nested project core',()=>{
- assert.match(core,/window\.w15ConfirmStage=function\(id\)\{let pj=p\(\);if\(!pj\)return;ensure\(pj\);let s=pj\.core\.workflow15\.stages\.find/);
+ assert.match(core,/window\\.w15ConfirmStage=function\\(id\\)\\{let pj=p\\(\\);if\\(!pj\\)return;ensure\\(pj\\);let s=pj\\.core\\.workflow15\\.stages\\.find/);
 });
 
 test('Nonfiction is not misclassified as fiction in outline or front/back matter logic',()=>{
- assert.match(html,/function isFictionProject\(p\)\{return \/\(\^\|\[\^a-z\]\)fiction/);
- assert.match(html,/let fiction=isFictionProject\(p\)/);
- assert.match(html,/fiction=isFictionProject\(p\)/);
- assert.doesNotMatch(html,/fiction=\/fiction\|novel/);
+ assert.match(html,/function isFictionProject\\(p\\)\\{return \\/\\(\\^\\|\\[\\^a-z\\]\\)fiction/);
+ assert.match(html,/let fiction=isFictionProject\\(p\\)/);
+ assert.match(html,/fiction=isFictionProject\\(p\\)/);
+ assert.doesNotMatch(html,/fiction=\\/fiction\\|novel/);
+});
+
+test('release report result and interpretation counts stay consistent in both report copies',()=>{
+ const report=fs.readFileSync(new URL('../RELEASE_TEST_REPORT.txt',import.meta.url),'utf8');
+ const versioned=fs.readFileSync(new URL('../RELEASE_TEST_REPORT_1.5.0.txt',import.meta.url),'utf8');
+ for(const text of [report,versioned]){
+  const result=text.match(/Result:\\s*(\\d+)\\s+tests passed,\\s*(\\d+)\\s+failed/i);
+  const interpretation=text.match(/The\\s+(\\d+)\\s+passing tests verify/i);
+  assert.ok(result&&interpretation,'both reported test counts must be present');
+  assert.equal(Number(interpretation[1]),Number(result[1]),'interpretation count must match result count');
+  assert.equal(Number(result[2]),0,'release report must record zero failed tests');
+ }
+ assert.equal(report,versioned,'both release report copies must remain identical');
 });
