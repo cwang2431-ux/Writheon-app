@@ -4,10 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52011662070
-Commit: 06802581bd5a6c6453ff731ee2f94d0942e0f832f2924f7b4d3ef3fa7760b24e
-Result: 30 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
-Artifact ID: 17935709238 (expires 2027-01-25T21:32:27Z). SHA-256: a4557875edf1c91d730b635cdae1fb5636ed08cdc5f3d3b1b3b42343184cea57.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52150916536
+Commit: 4781b87fdca54d0475f5e4078ec02907dd3d9b2759933cf1138f023c929f1b7e
+Result: 31 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
+Artifact ID: 17993115055 (expires 2027-01-26T18:16:06Z). SHA-256: 4a520854d4d9b7ffdbce9261fcd5bd43946af6de0cf6e47f7c7be591e682fd78.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -28,6 +28,7 @@ COVERAGE
   * Service worker installs and the app shell reopens after the browser is put offline.
 - A new project is created, stored locally, and survives an offline reload.
 - Mobile layout is checked for horizontal overflow at the phone-sized viewport.
+- Release-report regression test verifies the reported test count matches the interpretation in both report copies and that both copies are identical.
 
 NOT COMPLETED / NOT CERTIFIED
 - Physical Android installation and real-device acceptance.
@@ -41,4 +42,4 @@ NOT COMPLETED / NOT CERTIFIED
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 30 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 31 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
