@@ -471,5 +471,6 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 **Commits:**
 - `0bee039919a670f618a683ebe0537673471febdc021cca79279af089835bcd47` — direct stage lookups in Interior Design gate and fingerprint.
 - `aa75d040c74d14af1e4fb79ae4f03aa34c6c8c57c7fdf596b100d87522e7b287` — architecture regression guards.
+- `ab0aff75d6591da50bd2f7bd14886a9d147a372f2941552310bbf404606a7c45` — removed the superseded architecture assertion that still expected the old mutating lookup after the source correction.
 
 **Verification boundary:** The prior browser failure proved the stale-reference behavior; this fix must pass the new unit/architecture and mobile browser CI before acceptance. No production approval is implied.
