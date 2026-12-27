@@ -42,7 +42,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22.19.0
 
       - name: Run unit, architecture, export and gateway tests
         run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/print-pdf.test.mjs tests/manuscript-normalizer.test.mjs tests/worker.test.mjs tests/task-queue.test.mjs
