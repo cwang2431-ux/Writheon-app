@@ -36,7 +36,7 @@ done
 cp "$ROOT/cloudflare-groq-gateway/worker.js" "$STAGE/cloudflare-groq-gateway/worker.js"
 cp "$ROOT/cloudflare-groq-gateway/wrangler.toml" "$STAGE/cloudflare-groq-gateway/wrangler.toml"
 
-for file in README.md USER_GUIDE.md FAQ_1.5.0.md THIRD_PARTY_SETUP.md; do
+for file in README.md USER_GUIDE.md FAQ_1.5.0.md THIRD_PARTY_SETUP.md DEPLOYMENT.md; do
   test -s "$ROOT/$file" && cp "$ROOT/$file" "$STAGE/$file"
 done
 
