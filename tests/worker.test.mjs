@@ -105,6 +105,17 @@ test('refuses incomplete or malformed VAPID configuration without exposing secre
   assert.doesNotMatch(JSON.stringify(payload),/bad/);
 });
 
+test('rejects a VAPID public/private key mismatch', async () => {
+  const first = await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const second = await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const publicKey = base64UrlEncode(new Uint8Array(await crypto.subtle.exportKey('raw',first.publicKey)));
+  const wrongPrivate = base64UrlEncode(new Uint8Array(await crypto.subtle.exportKey('pkcs8',second.privateKey)));
+  const response = await worker.fetch(new Request('https://worker.example/api/push/vapid-public-key',{headers}),{
+    ...env,VAPID_PUBLIC_KEY:publicKey,VAPID_PRIVATE_KEY:wrongPrivate,VAPID_SUBJECT:'mailto:security@writheon.example'
+  });
+  assert.equal(response.status,503);
+});
+
 test('validates and forwards push subscription registration through the authenticated Durable Object binding', async () => {
   const pair = await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
   const p256dh = base64UrlEncode(new Uint8Array(await crypto.subtle.exportKey('raw',pair.publicKey)));
