@@ -110,5 +110,5 @@ User-started department batch runner — completion-branch addition
 Per-project execution modes — completion-branch addition
 - Each project stores Manual, Hybrid or Automatic execution mode; new projects default to Manual.
 - Manual mode runs registered tasks one at a time through their individual Run controls. Hybrid mode enables the user-started batch runner. Automatic mode starts registered handlers when new department events are queued while Writheon remains open.
-- All modes leave manual-workspace deliveries queued for the user. Automatic mode does not replay old queued work after a browser restart; the user can start a bounded batch run for backlog.
+- All modes leave manual-workspace deliveries queued for the user. Automatic mode resumes persisted registered-handler work when the project is reopened; manual-workspace deliveries remain queued.
 - Automatic execution remains in-session only. It does not survive app closure or provide Android background services, persistent scheduling or OS notifications.
