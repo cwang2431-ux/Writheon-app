@@ -476,8 +476,16 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(interiorHandoff.department,'Interior Design','router identifies the Interior Design department');
     assert.equal(interiorHandoff.readiness,'needs-user-confirmation','fresh specification evidence still requires author confirmation');
     assert.equal(interiorHandoff.handlerRegistered,true,'Interior Design handler is registered');
+    const interiorSignoffState = await page.evaluate(() => {
+      const p=project(),editing=p.core.workflow15.stages.find(item=>item.id==='editing'),interior=p.core.workflow15.stages.find(item=>item.id==='interior');
+      editing.status='completed';editing.userAttested=true;interior.status='pending';interior.userAttested=false;
+      return {editing:{status:editing.status,userAttested:editing.userAttested,reportFresh:p.core.editing.lastReview?.fingerprint===w15EditingFingerprint(p)},firstIncomplete:p.core.workflow15.stages.find(item=>item.status!=='completed')?.id};
+    });
+    assert.deepEqual(interiorSignoffState.editing,{status:'completed',userAttested:true,reportFresh:true},'editing report and explicit sign-off remain current immediately before Interior Design confirmation');
+    assert.equal(interiorSignoffState.firstIncomplete,'interior','Interior Design is the next incomplete stage after editing sign-off');
     await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
-    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='interior').status),'completed','author confirmation completes the reviewed Interior Design stage');
+    const interiorCompletionState = await page.evaluate(() => ({status:project().core.workflow15.stages.find(item=>item.id==='interior').status,next:project().core.workflow15.stages.find(item=>item.status!=='completed')?.id}));
+    assert.equal(interiorCompletionState.status,'completed','author confirmation completes the reviewed Interior Design stage: '+JSON.stringify(interiorCompletionState));
     await page.locator('#page-design button').filter({hasText:'Run Pagination and Proofing review'}).click();
     await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='pagination-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='pagination')?.status==='completed'));
     const paginationReport = await page.evaluate(() => project().core.pagination.lastReview);
