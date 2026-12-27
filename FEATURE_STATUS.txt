@@ -114,3 +114,11 @@ Per-project execution modes — completion-branch addition
 - Automatic execution remains in-session only. It does not survive app closure or provide Android background services, persistent scheduling or OS notifications.
 
 - Automatic startup recovery also detects expired five-minute worker leases and reclaims abandoned registered-handler deliveries; unexpired leases are retried when they expire while the app remains open.
+
+
+Independent EPUB conformance validation — completion-branch addition
+- GitHub Actions now downloads the official W3C/DAISY EPUBCheck 5.4.0 distribution and runs the current EPUB export generator against a controlled EPUB 3 fixture.
+- The fixture includes metadata, language, front matter, chapter XHTML, navigation, stylesheet and package resources.
+- Latest verified source commit eb67ae3c79be58402bcfcdbc63a5d6437eb4946fd27fdaaac6c5d88f90277e20 passed EPUBCheck using EPUB 3.4 rules: 0 fatals, 0 errors, 0 warnings and 0 infos.
+- Push workflow 52036927651 and pull-request workflow 52036931385 both passed; 74 automated tests and one 390×844 Chromium smoke test also passed.
+- This is independent validation of the generated CI fixture. Every user-generated EPUB still needs to be run through the validator; no retailer acceptance or production-publishing certification is claimed.
