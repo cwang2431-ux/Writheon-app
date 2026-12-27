@@ -265,8 +265,13 @@ export class WritheonTaskQueue {
     for (const task of terminal) {
       const eventId = 'task:' + task.id + ':' + task.status;
       this.sql.exec('INSERT OR IGNORE INTO push_outbox (id,task_id,task_status,created_at) VALUES (?,?,?,?)',eventId,task.id,task.status,now);
-      this.sql.exec("INSERT OR IGNORE INTO push_deliveries (id,event_id,subscription_id,status,attempts,next_at,created_at,updated_at) SELECT ? || ':' || id,?,id,'pending',0,?,?,? FROM push_subscriptions",eventId,eventId,now,now,now);
     }
+    // Repair a crash between outbox insertion and delivery fan-out, but never
+    // send historical events to devices registered after the event was created.
+    this.sql.exec("INSERT OR IGNORE INTO push_deliveries (id,event_id,subscription_id,status,attempts,next_at,created_at,updated_at) SELECT o.id || ':' || s.id,o.id,s.id,'pending',0,?,?,? FROM push_outbox o JOIN push_subscriptions s ON s.created_at<=o.created_at LEFT JOIN push_deliveries d ON d.event_id=o.id AND d.subscription_id=s.id WHERE d.id IS NULL",now,now,now);
+    this.sql.exec('DELETE FROM push_deliveries WHERE created_at < ?',now-TASK_RETENTION_MS);
+    this.sql.exec('DELETE FROM push_outbox WHERE created_at < ?',now-TASK_RETENTION_MS);
+    this.sql.exec('DELETE FROM push_subscriptions WHERE expiration_time IS NOT NULL AND expiration_time <= ?',now);
   }
 
   async scheduleNext() {
@@ -298,7 +303,7 @@ export class WritheonTaskQueue {
           this.sql.exec("UPDATE push_deliveries SET status='sent',attempts=attempts+1,last_error=NULL,updated_at=? WHERE id=?",Date.now(),delivery.id);
         } else if (result.status === 404 || result.status === 410) {
           this.sql.exec('DELETE FROM push_subscriptions WHERE id=?',delivery.subscription_id);
-          this.sql.exec("UPDATE push_deliveries SET status='expired',attempts=attempts+1,last_error='Push service reports an expired subscription.',updated_at=? WHERE id=?",Date.now(),delivery.id);
+          this.sql.exec("UPDATE push_deliveries SET status='expired',attempts=attempts+1,last_error='Push service reports an expired subscription.',updated_at=? WHERE subscription_id=? AND status IN ('pending','retry','blocked')",Date.now(),delivery.subscription_id);
         } else {
           await this.recordPushFailure(delivery,result.status,'Push service returned HTTP '+result.status+'.');
         }
