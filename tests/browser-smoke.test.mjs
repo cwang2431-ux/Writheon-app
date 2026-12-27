@@ -479,7 +479,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const interiorSignoffState = await page.evaluate(() => {
       const p=project(),editing=p.core.workflow15.stages.find(item=>item.id==='editing'),interior=p.core.workflow15.stages.find(item=>item.id==='interior');
       editing.status='completed';editing.userAttested=true;interior.status='pending';interior.userAttested=false;
-      return {editing:{status:editing.status,userAttested:editing.userAttested,reportFresh:p.core.editing.lastReview?.fingerprint===w15EditingFingerprint(p)},firstIncomplete:p.core.workflow15.stages.find(item=>item.status!=='completed')?.id};
+      return {editing:{status:editing.status,userAttested:editing.userAttested,reportFresh:p.core.editing.lastReview?.fingerprint===w15EditingFingerprint(p)},interiorReportFresh:p.core.interiorDesign?.lastReview?.fingerprint===w15InteriorDesignFingerprint(p),interiorGate:w15CheckStage('interior'),firstIncomplete:p.core.workflow15.stages.find(item=>item.status!=='completed')?.id};
     });
     assert.deepEqual(interiorSignoffState.editing,{status:'completed',userAttested:true,reportFresh:true},'editing report and explicit sign-off remain current immediately before Interior Design confirmation');
     assert.equal(interiorSignoffState.firstIncomplete,'interior','Interior Design is the next incomplete stage after editing sign-off');
