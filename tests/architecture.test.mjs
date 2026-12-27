@@ -326,6 +326,7 @@ test('Cover Design department requires saved artwork and current print-productio
 
 test('QAC and Sheriff reconcile cross-department evidence without claiming publication clearance',()=>{
  assert.match(core,/function productionReadinessFingerprint\(pj\)/);
+ assert.match(core,/qacStatus:c\.quality\?\.lastRun\?\.status/);
  assert.match(core,/function buildProductionReadinessReport\(pj,sourceEventId=null\)/);
  assert.match(core,/MISSING_UPSTREAM_REVIEW/);
  assert.match(core,/STALE_UPSTREAM_REVIEW/);
