@@ -71,10 +71,13 @@ const sw = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
 const refs = [
   ...[...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(x => x[1]),
-  ...[...sw.matchAll(/['"]\.\/(.*?)['"]/g)].map(x => x[1]),
+  ...[...sw.matchAll(/['"]\.\/(.*?)['"]/g)].map(x => x[1]).filter(Boolean),
   ...manifest.icons.map(x => x.src.replace(/^\.\//, ''))
 ];
-const missing = [...new Set(refs)].filter(ref => !fs.existsSync(path.join(root, ref)));
+const missing = [...new Set(refs)].filter(ref => {
+  const target = path.join(root, ref);
+  return !fs.existsSync(target) || !fs.statSync(target).isFile();
+});
 if (missing.length) {
   console.error('PWA package is missing referenced assets:', missing.join(', '));
   process.exit(1);
