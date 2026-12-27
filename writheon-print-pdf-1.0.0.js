@@ -121,6 +121,7 @@
      x+=width;
     });
     stream+='ET\n';
+    underlines.forEach(u=>{stream+=u[0].toFixed(2)+' '+u[2].toFixed(2)+' m '+(u[0]+u[1]).toFixed(2)+' '+u[2].toFixed(2)+' l S\n';});
    });
    const bytes=encoder.encode(stream),contentId=add('<< /Length '+bytes.length+' >>\nstream\n'+stream+'endstream');
    const pageId=add('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 '+layout.widthPt+' '+layout.heightPt+'] /Resources << /Font << /F1 '+fontIds.regular+' 0 R /F2 '+fontIds.bold+' 0 R /F3 '+fontIds.italic+' 0 R /F4 '+fontIds.boldItalic+' 0 R >> >> /Contents '+contentId+' 0 R >>');
