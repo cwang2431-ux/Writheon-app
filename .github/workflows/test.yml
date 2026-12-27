@@ -74,6 +74,51 @@ jobs:
           java -jar "$EPUBCHECK_JAR" \
             /tmp/writheon-epubcheck-fixture.epub
 
+      - name: Install independent PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qpdf poppler-utils
+
+      - name: Generate semantic PDF proof and validate with independent parsers
+        run: |
+          set -euo pipefail
+          node tests/write-pdf-proof-fixture.mjs
+          qpdf --check /tmp/writheon-semantic-pdf-proof.pdf
+          pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Pages:[[:space:]]+2        run: npm install --no-save playwright
+
+      - name: Restore Playwright browser cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-chromium-
+
+      - name: Install Chromium for mobile smoke tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run mobile browser smoke tests
+        run: node --test tests/browser-smoke.test.mjs
+
+      - name: Package phone-ready Writheon release
+        run: |
+          zip -r "$RUNNER_TEMP/Writheon-phone-package.zip" . -x ".git/*" "node_modules/*"
+
+      - name: Upload phone-ready Writheon package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Writheon-phone-package-${{ github.sha }}
+          path: ${{ runner.temp }}/Writheon-phone-package.zip
+          if-no-files-found: error
+          retention-days: 30
+
+          pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Page size:.*432 x 648 pts'
+          pdftotext /tmp/writheon-semantic-pdf-proof.pdf /tmp/writheon-semantic-pdf-proof.txt
+          for phrase in "Writheon Semantic PDF Verification" "Semantic Chapter" "bold emphasis" "italic emphasis" "underlined text" "First list item" "A quotation is retained in the proof."; do
+            grep -Fq "$phrase" /tmp/writheon-semantic-pdf-proof.txt
+          done
+          echo "Independent qpdf and Poppler checks passed."
+
       - name: Install browser test dependency
         run: npm install --no-save playwright
 
