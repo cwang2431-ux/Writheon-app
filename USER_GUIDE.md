@@ -82,3 +82,8 @@ Save the cover publishing profile and copy in Cover Studio. In Manual Cover Comp
 ### Production Readiness and Sheriff audit
 
 Run QAC from System & Progress, then run the Quality Control and Sheriff tasks in the department queue. Production Readiness checks whether the upstream department reports are present, current and free of blocking findings, and whether completed workflow stages still have valid evidence. Sheriff independently checks the QAC and Production Readiness records. Read the findings and rerun affected departments when reports are stale. These local checks are not publication approval: full semantic, factual, legal, originality, technical-preflight and live publisher-rule validation are not yet implemented, so publication clearance remains **not approved**.
+
+
+### Run ready department tasks
+
+In System & Progress, choose **Run ready automated tasks** to process queued tasks that already have registered handlers. The runner works through them sequentially and reports completed, blocked, failed and remaining work. Use **Stop runner** to pause after the current task finishes. Tasks that require a manual department workspace remain queued for you; they are not marked complete automatically. This runner only works while Writheon remains open. It is not a background service and will not continue after the app closes.
