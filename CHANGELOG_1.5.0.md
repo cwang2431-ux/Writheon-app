@@ -66,3 +66,9 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a registered proofing-readiness handler gated by fresh Book Sections and Interior Design reports.
 - Added chapter structure, empty text, duplicate title, placeholder and long-paragraph checks plus a manual proofing checklist.
 - Added report freshness and explicit author-confirmation gates, with downstream invalidation from manuscript, section and interior specification changes.
+
+
+### Cover Design department
+- Added a registered Cover Design review handler for saved front-cover artwork, image type, composition dimensions, title/author text and current print-production evidence.
+- Connected cover settings and manual composition saves to cover-stage dependency invalidation and explicit author confirmation.
+- Added a rights/resolution/print-template checklist and browser coverage for the print evidence gate; the review explicitly does not certify a full-wrap cover.
