@@ -15,9 +15,9 @@
  function semanticParts(p){
   const n=root.WritheonManuscriptNormalizer;
   if(!p.manuscriptHTML||!n||typeof n.normalize!=='function'||typeof n.blocks!=='function')return null;
-  const doc=n.normalize(p.manuscriptHTML),blocks=n.blocks(doc),out=[];
+  const doc=n.normalize(p.manuscriptHTML),blocks=n.blocks(doc),out=[];let seenArticle=false;
   blocks.forEach(b=>{
-   if(b.type==='section-start'){if(out.length)out.push({title:'',body:'',kind:'section-start'});return;}
+   if(b.type==='section-start'){if(seenArticle)out.push({title:'',body:'',kind:'section-start'});seenArticle=true;return;}
    if(b.attrs?.['data-book-title']!==undefined||b.attrs?.['data-book-author']!==undefined)return;
    const runs=(b.runs||[]).filter(r=>r.text).map(r=>({text:r.text,marks:r.marks||{}}));
    if(!runs.length&&b.type!=='break')return;
