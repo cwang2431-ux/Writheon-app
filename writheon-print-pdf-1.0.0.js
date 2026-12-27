@@ -9,7 +9,7 @@
  const PT=72, encoder=new TextEncoder();
  const TRIMS={'6 × 9 in':[6,9],'5 × 8 in':[5,8],'5.5 × 8.5 in':[5.5,8.5],'7 × 10 in':[7,10],'8.5 × 11 in':[8.5,11]};
  const clean=s=>String(s??'').replace(/\r/g,'').replace(/[\t ]+/g,' ').trim();
- const ascii=s=>{const v=String(s??'').replace(/[\\r\\n]/g,' ');for(const ch of v){if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)throw new Error('This proof engine currently supports ASCII characters only. Unsupported character: '+ch);}return v;};
+ const ascii=s=>{const v=String(s??'').replace(/[\r\n]/g,' ');for(const ch of v){if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)throw new Error('This proof engine currently supports ASCII characters only. Unsupported character: '+ch);}return v;};
  const pdfString=s=>'('+ascii(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[\r\n]/g,' ')+')';
  function partsFor(p){
   const out=[{title:p.title||'Untitled book',body:'By '+(p.author||''),kind:'title'}];
