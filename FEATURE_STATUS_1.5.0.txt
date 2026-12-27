@@ -6,6 +6,8 @@ IMPLEMENTED IN SOURCE
 - Revision-linked stage completion evidence, content-bound qualitative attestations and one-time legacy status migration to Needs review; project content is preserved.
 - Stage-completion audit events correctly written to the project core.
 - Home-screen JSON backup import/restore verified through the browser UI.
+- Clean PWA packaging script and one-layer artifact workflow added; packager validates manifest/service-worker references and excludes tests and temporary assets.
+- Vercel preview configuration added with main protected as the production branch.
 - Offline publishing-profile save action and built-in Offline FAQ page.
 - Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
