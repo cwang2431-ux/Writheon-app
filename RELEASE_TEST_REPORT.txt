@@ -4,10 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52161338934
-Commit: c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be
-Result: 43 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
-Artifact ID: 17996492131 (expires 2027-03-27T19:41:20Z). Size: 201,009 bytes. SHA-256: 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52162806097
+Commit: 108da637a1090e2a447d9134da50dad7fdde41455c492d820a5ea7d23bab036e
+Result: 54 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
+Artifact ID: 17997510685 (expires 2027-03-27T19:53:46Z). Size: 204,304 bytes. SHA-256: 7a1f03b305fca314192ea8de4b0dc9e37a9e0b9b3371ce143258a4203557f873.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -36,6 +36,9 @@ COVERAGE
 - New-project author defaults and duplicate AutoPilot progress reporting have regression coverage.
 - Clean PWA package test verifies the artifact contains only deployable runtime files and essential guides, all referenced assets exist, temporary branding and tests are excluded, Android installation instructions are present, and the Vercel preview config keeps main as production.
 - Button-wiring static audit covers all 140 authored button elements: every button has an inline action handler or is explicitly disabled. This is a structural wiring check, not end-to-end acceptance of every action.
+- Seven storage-loader unit tests cover empty, valid, corrupt, structurally invalid, legacy chapter strings, unavailable browser storage and numeric legacy project IDs.
+- Phone-sized browser test verifies corrupt database data is not overwritten before raw recovery download; after download, the user can explicitly save a fresh workspace.
+- Static tests verify all main database writes use the guarded writer and prompt-template storage failures are handled.
 
 NOT COMPLETED / NOT CERTIFIED
 - Physical Android installation and real-device acceptance.
@@ -49,4 +52,4 @@ NOT COMPLETED / NOT CERTIFIED
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 43 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. The one-layer GitHub PWA artifact passed ZIP integrity checks and contains only deployable app files plus essential guides; it has no nested repository ZIP or test suite. Artifact SHA-256: 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 54 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. The one-layer GitHub PWA artifact passed ZIP integrity checks and contains only deployable app files plus essential guides; it has no nested repository ZIP or test suite. Artifact SHA-256: 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
