@@ -2,30 +2,35 @@ WRITHEON 1.6.0 COMPLETION BRANCH — RELEASE TEST REPORT
 Report date: 2026-12-27
 Repository: cwang2431-ux/Writheon-app
 Branch: writheon-complete-build
-Verified commit: 4784d6192e480c4c6e02e59063d0215258d3d5ebbc0687bb420a8b36b32442a7
+Verified source commit: ba9170ef545fda63bd234ca8931dac2ae79caef84ff7fe5fd3f9a99b6cc54fbf
 
 LATEST VERIFIED AUTOMATED RESULT
-Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52034539114
-Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52034543564
-Both runs completed successfully against the exact commit above.
-Unit, architecture, export and gateway suite: 68 passed, 0 failed.
-Chromium mobile-browser smoke suite: 1 passed, 0 failed.
+Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52035295555
+Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52035300857
+Both workflows completed successfully against the same completion-branch source commit.
+Unit, architecture, export and gateway suite: 73 passed, 0 failed.
+Chromium mobile-browser smoke suite: 1 passed, 0 failed (390×844 viewport).
 Packaging: completed successfully; artifact uploaded.
-Artifact ID: 17945439560
-Artifact name: Writheon-phone-package-4784d6192e480c4c6e02e59063d0215258d3d5ebbc0687bb420a8b36b32442a7
-Artifact size: 305,923 bytes
-SHA-256: 6c663d984c828d37cb68088c6f1bf5d3eb634b6b427d6a012ece015e5c083c36
-Artifact expiry: 2027-01-26T00:56:47Z
+
+Latest push artifact:
+Artifact ID: 17945822983
+Artifact name: Writheon-phone-package-ba9170ef545fda63bd234ca8931dac2ae79caef84ff7fe5fd3f9a99b6cc54fbf
+Artifact size: 307,856 bytes
+SHA-256: 894500d2ef4d5f302b0793c1f02d4331e763581fd31c93328426d0951e51bc76
+Artifact expiry: 2027-01-26T01:04:10Z
+Download through the artifact section of the push Actions run above.
 
 TEST COVERAGE
-The 68-test suite covers project-store migration, workflow navigation and gating, QAC limitations, publisher starter-rule distinctions, Design Studio structure, manuscript revision invalidation, department event routing, lease/ownership controls, department handlers, export package validation, secure AI routing, recovery from incomplete workflow state, WQAC structural findings, and Cloudflare Worker request validation.
-The Chromium test at a 390×844 mobile viewport verifies app boot, approved branding, dashboard navigation, manifest and icon retrieval, service-worker installation, offline app-shell reload, and local project/cover state persistence as exercised by the test.
-The previously failing automatic-mode recovery path is now covered by the browser smoke test and passed on the verified commit above.
+The 73-test suite covers project-store migration, workflow navigation and gating, QAC limitations, publisher starter-rule distinctions, Design Studio structure, manuscript revision invalidation, department event routing, lease/ownership controls, department handlers, export package validation, secure AI routing, recovery from incomplete workflow state, WQAC structural findings, and Cloudflare Worker request validation.
+The new gateway regression cases verify exact-origin rejection, missing-token rejection, server-side provider-key forwarding, valid bounded chat forwarding, streaming rejection, malformed/empty/excessive message rejection, invalid model identifiers, content-type rejection, restricted routes and sanitised provider-timeout handling.
+The Chromium test at a 390×844 mobile viewport verifies app boot, approved branding, dashboard navigation, manifest and icon retrieval, service-worker installation, offline app-shell reload, local project/cover persistence, and registered department handler/queue lifecycle behaviour exercised by the test.
+The prior automatic-mode recovery regression remains covered by the browser smoke test. The latest run passed that browser test as part of the full suite.
 
 NOT COMPLETED / NOT CERTIFIED
 - Physical Android installation and real-device acceptance.
-- Production hosting/deployment of this branch; no production deployment is claimed.
+- Production hosting/deployment of this completion branch; no production deployment is claimed.
 - Cloudflare Worker deployment, live Groq API, live CORS and production security validation.
+- The current Worker is a personal-use gateway only. Its browser-held token is extractable, it has no durable per-user authentication, quota or rate-limit enforcement, and it must not be exposed as a public multi-user backend.
 - OpenAI provider integration and multi-provider control centre.
 - Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
 - Complete, current publisher standards catalogue for every product/option/territory.
@@ -35,4 +40,4 @@ NOT COMPLETED / NOT CERTIFIED
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The automated result is a verified development milestone, not final product acceptance. The 68 unit/architecture/export/gateway tests and one Chromium phone-sized browser test passed. The browser test is not a physical Android device test. DOCX/EPUB package validation does not certify publisher-ready typesetting. Local department reports are structural workflow evidence, not full semantic/factual/legal/originality review. Production readiness remains NOT APPROVED until the outstanding items above are implemented and independently verified.
+The 73 unit/architecture/export/gateway tests and one Chromium phone-sized browser test passed on the exact source commit above, with both push and pull-request workflows successful and a phone package uploaded. This is a verified development milestone, not final product acceptance. The browser test is not a physical Android device test. DOCX/EPUB package validation does not certify publisher-ready typesetting. Local department reports are structural workflow evidence, not full semantic/factual/legal/originality review. The current personal-use Worker has not been deployed or live-tested. Production readiness remains NOT APPROVED until the outstanding items above are implemented and independently verified.
