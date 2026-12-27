@@ -288,6 +288,8 @@ test('Interior Design department checks saved specifications and gates confirmat
  assert.match(core,/UNSUPPORTED_INTERIOR_SPECIFICATION/);
  assert.match(core,/case'interior':\{/);
  assert.match(core,/editingEvidence:\{reportFingerprint:pj\.core\?\.editing\?\.lastReview\?\.fingerprint\|\|null,stageStatus:editingStage\?\.status\|\|'missing',userAttested:!!editingStage\?\.userAttested\}/);
+ assert.match(core,/function interiorDesignFingerprint\(pj\)\{let chapters=[\s\S]*?let editingStage=pj\.core\?\.workflow15\?\.stages\?\.find/);
+ assert.match(core,/case'interior':\{let editingStage=pj\.core\?\.workflow15\?\.stages\?\.find/);
  assert.match(core,/requiresEditingSignoff:true/);
  assert.match(core,/case'interior':\{let editingStage=activeStages\(pj\)\.find\(stage=>stage\.id==='editing'\)/);
  assert.match(core,/'interior-specification':\['interior','pagination','cover','quality','export'\]/);
