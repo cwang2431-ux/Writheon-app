@@ -86,11 +86,7 @@ jobs:
           pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Pages:[[:space:]]+2$'
           pdfinfo /tmp/writheon-semantic-pdf-proof.pdf | grep -E '^Page size:.*432 x 648 pts'
           pdftotext /tmp/writheon-semantic-pdf-proof.pdf /tmp/writheon-semantic-pdf-proof.txt
-          tr '\\n' ' ' < /tmp/writheon-semantic-pdf-proof.txt | tr -s ' ' > /tmp/writheon-semantic-pdf-proof-flat.txt
-          for phrase in "Writheon Semantic PDF Verification" "Semantic Chapter" "bold emphasis" "italic emphasis" "underlined text" "First list item" "A quotation is retained in the proof."; do
-            echo "Checking extracted phrase: $phrase"
-            grep -Fq "$phrase" /tmp/writheon-semantic-pdf-proof-flat.txt || { cat /tmp/writheon-semantic-pdf-proof-flat.txt; exit 1; }
-          done
+          node tests/check-pdf-text.mjs /tmp/writheon-semantic-pdf-proof.txt
           echo "Independent qpdf and Poppler checks passed."
 
       - name: Install browser test dependency
