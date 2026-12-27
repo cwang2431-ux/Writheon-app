@@ -2,22 +2,22 @@ WRITHEON 1.6.0 COMPLETION BRANCH — RELEASE TEST REPORT
 Report date: 2026-12-27
 Repository: cwang2431-ux/Writheon-app
 Branch: writheon-complete-build
-Verified source commit: ba9170ef545fda63bd234ca8931dac2ae79caef84ff7fe5fd3f9a99b6cc54fbf
+Verified source commit: 1ed26a1801d6f4275c0884f7479dded482818f1c46c0e203cb2e73640a384945
 
 LATEST VERIFIED AUTOMATED RESULT
-Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52035295555
-Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52035300857
+Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52035602049
+Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52035607491
 Both workflows completed successfully against the same completion-branch source commit.
-Unit, architecture, export and gateway suite: 73 passed, 0 failed.
+Unit, architecture, export and gateway suite: 74 passed, 0 failed.
 Chromium mobile-browser smoke suite: 1 passed, 0 failed (390×844 viewport).
 Packaging: completed successfully; artifact uploaded.
 
 Latest push artifact:
-Artifact ID: 17945822983
-Artifact name: Writheon-phone-package-ba9170ef545fda63bd234ca8931dac2ae79caef84ff7fe5fd3f9a99b6cc54fbf
-Artifact size: 307,856 bytes
-SHA-256: 894500d2ef4d5f302b0793c1f02d4331e763581fd31c93328426d0951e51bc76
-Artifact expiry: 2027-01-26T01:04:10Z
+Artifact ID: 17946271320
+Artifact name: Writheon-phone-package-1ed26a1801d6f4275c0884f7479dded482818f1c46c0e203cb2e73640a384945
+Artifact size: 308,383 bytes
+SHA-256: 6d318929df3d91898be9865e8376b9399cdbb0504bb6504ccfdf7b1de97c98df
+Artifact expiry: 2027-01-26T01:06:48Z
 Download through the artifact section of the push Actions run above.
 
 TEST COVERAGE
@@ -41,3 +41,7 @@ NOT COMPLETED / NOT CERTIFIED
 
 INTERPRETATION
 The 73 unit/architecture/export/gateway tests and one Chromium phone-sized browser test passed on the exact source commit above, with both push and pull-request workflows successful and a phone package uploaded. This is a verified development milestone, not final product acceptance. The browser test is not a physical Android device test. DOCX/EPUB package validation does not certify publisher-ready typesetting. Local department reports are structural workflow evidence, not full semantic/factual/legal/originality review. The current personal-use Worker has not been deployed or live-tested. Production readiness remains NOT APPROVED until the outstanding items above are implemented and independently verified.
+
+
+FOLLOW-ON EXPORT DEFECT FOUND AFTER THIS VERIFIED BUILD
+A subsequent standards review of the EPUB 3 package generator found that the package metadata uses the dcterms:modified prefix but did not declare the dcterms namespace. This can make the generated OPF XML invalid. The fix and a regression check have been committed to the completion branch at 3752a6635786f8cd92d205b24abb5d00f748497b7fad7dc617fa3ef447b7d1ee. CI runs 52036118799 (push) and 52036120528 (pull request) are queued. Do not use the earlier package as a corrected EPUB release until this follow-on commit passes. This finding reinforces that a passing package-structure test is not equivalent to validation by an independent EPUBCheck implementation.
