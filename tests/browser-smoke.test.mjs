@@ -80,7 +80,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#updateBanner').count(),1,'update notice is present for service-worker upgrades');
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
-    assert.match(workerSource,/writheon-shell-1\.5\.4/,'service-worker cache version is bumped for the new update experience');
+    assert.match(workerSource,/writheon-shell-1\.5\.5/,'service-worker cache version is bumped for the new update experience');
     await page.locator('nav button[data-page="dashboard"]').click();
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
@@ -93,6 +93,56 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
     assert.deepEqual(pageErrors,[]);
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
+test('corrupt local project storage is preserved and can be downloaded before a fresh workspace is saved', async () => {
+  const raw = '{broken saved project JSON';
+  const server = http.createServer((req, res) => {
+    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
+    const file = path.resolve(root, relative);
+    if (!file.startsWith(root + path.sep) && file !== path.join(root, 'index.html')) { res.writeHead(403); res.end('Forbidden'); return; }
+    fs.readFile(file, (error, data) => {
+      if (error) { res.writeHead(404); res.end('Not found'); return; }
+      res.writeHead(200, {'Content-Type':mime[path.extname(file)] || 'application/octet-stream','Cache-Control':'no-store'});
+      res.end(data);
+    });
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  const browser = await chromium.launch({headless:true,args:['--no-sandbox']});
+  const context = await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'allow'});
+  await context.addInitScript(value => localStorage.setItem('writheon_foundation_v01', value), raw);
+  const page = await context.newPage();
+  try {
+    await page.goto(`http://localhost:${address.port}/`,{waitUntil:'networkidle'});
+    if (await page.locator('#guidePanel').isVisible()) await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
+    const notice = page.locator('#storageRecoveryNotice');
+    await notice.waitFor({state:'visible'});
+    assert.match(await notice.innerText(),/Saved project data needs recovery/);
+    const recoveryKey = await page.evaluate(() => Object.keys(localStorage).find(key => key.startsWith('writheon_foundation_v01_recovery_')));
+    assert.ok(recoveryKey,'raw recovery copy is saved separately when browser storage permits');
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), recoveryKey), raw);
+    assert.equal(await page.evaluate(() => localStorage.getItem('writheon_foundation_v01')), raw,'corrupt source is not overwritten before the user downloads it');
+
+    const downloadPromise = page.waitForEvent('download');
+    await notice.getByRole('button',{name:'Download original recovery data'}).click();
+    const download = await downloadPromise;
+    const downloadPath = await download.path();
+    assert.equal(fs.readFileSync(downloadPath,'utf8'), raw,'download contains the exact original raw data');
+
+    page.once('dialog', dialog => dialog.accept());
+    await notice.getByRole('button',{name:'Start with a fresh workspace'}).click();
+    await page.waitForFunction(() => document.getElementById('storageRecoveryNotice')?.classList.contains('hidden'));
+    const fresh = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
+    assert.deepEqual(fresh.projects,[]);
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), recoveryKey), null,'recovery key is removed only after the raw data has been downloaded');
   } finally {
     await context.close();
     await browser.close();
