@@ -48,7 +48,7 @@ jobs:
         run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/print-pdf.test.mjs tests/manuscript-normalizer.test.mjs tests/worker.test.mjs tests/task-queue.test.mjs
 
       - name: Validate Cloudflare Worker and Durable Object bundle
-        run: npx --yes wrangler@4 deploy --dry-run --config cloudflare-groq-gateway/wrangler.toml
+        run: npx --yes wrangler@4.177.0 deploy --dry-run --config cloudflare-groq-gateway/wrangler.toml
 
       - name: Exercise SQLite Durable Object task lifecycle in local Wrangler runtime
         run: node --test tests/durable-object-local.test.mjs
