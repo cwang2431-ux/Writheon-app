@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+import { base64UrlEncode } from '../cloudflare-groq-gateway/web-push.js';
 
 async function freePort() {
   const server = net.createServer();
@@ -91,6 +92,23 @@ test('SQLite Durable Object task records survive a Wrangler process restart', { 
     await waitForReady(server,headers);
     let request = requestFor(server,headers);
 
+    const receiver = await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+    const pushSubscription = {
+      endpoint:'https://fcm.googleapis.com/fcm/send/local-persistence-test',
+      expirationTime:null,
+      keys:{
+        p256dh:base64UrlEncode(new Uint8Array(await crypto.subtle.exportKey('raw',receiver.publicKey))),
+        auth:base64UrlEncode(crypto.getRandomValues(new Uint8Array(16)))
+      }
+    };
+    const registered = await request('/api/push/subscriptions','POST',pushSubscription);
+    assert.equal(registered.response.status,201,JSON.stringify(registered.data));
+    const subscriptionId = registered.data.subscription.id;
+    assert.match(subscriptionId,/^[a-f0-9]{32}$/);
+    const pushStatus = await request('/api/push/status');
+    assert.equal(pushStatus.response.status,200);
+    assert.equal(pushStatus.data.subscriptions,1);
+
     const payload = { model:'openai/gpt-oss-120b', messages:[{role:'user',content:'Local durable storage test only.'}] };
     const submission = { idempotencyKey:'local-do-test-0001', type:'groq.chat.completion', payload, maxAttempts:2, delayMs:120000 };
     const created = await request('/api/tasks','POST',submission);
@@ -133,6 +151,14 @@ test('SQLite Durable Object task records survive a Wrangler process restart', { 
     assert.equal(recoveredByKey.response.status,200);
     assert.equal(recoveredByKey.data.task.id,id);
     assert.equal(recoveredByKey.data.task.status,'cancelled');
+    const persistedSubscriptions = await request('/api/push/subscriptions');
+    assert.equal(persistedSubscriptions.response.status,200);
+    assert.equal(persistedSubscriptions.data.subscriptions.length,1);
+    assert.equal(persistedSubscriptions.data.subscriptions[0].id,subscriptionId);
+    const removed = await request('/api/push/subscriptions/'+subscriptionId,'DELETE');
+    assert.equal(removed.response.status,200);
+    const afterRemoval = await request('/api/push/status');
+    assert.equal(afterRemoval.data.subscriptions,0);
   } finally {
     await stopWrangler(server);
     await rm(persistDir,{recursive:true,force:true});
