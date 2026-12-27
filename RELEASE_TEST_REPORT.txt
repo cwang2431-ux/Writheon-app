@@ -324,3 +324,35 @@ REMAINING RELEASE LIMITATIONS
 - Full production print interior PDF, embedded fonts, images/tables/footnotes, wrap cover, spine calculation and professional print preflight remain outstanding.
 - Full semantic/factual/originality/legal/scientific/accessibility/publisher QAC, complete Design Studio, OpenAI/multi-provider support and all blueprint departments are not complete.
 - PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
+
+
+
+LATEST PWA MASKABLE ICON ACCEPTANCE — 2026-12-27
+Exact tested source commit: 55a3b8d37020eea691a17bb143f1fbf607f132df2077678e177d5939434e7b91
+
+Both complete workflows passed:
+- Push run 52051998129: https://github.com/cwang243-ux/Writheon-app/actions/runs/52051998129
+- PR run 52052002412: https://github.com/cwang243-ux/Writheon-app/actions/runs/52052002412
+
+Results in each:
+- 115 unit/architecture/export/gateway/queue/backup/storage/package tests passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart integration test passed.
+- 3 Chromium browser acceptance tests passed.
+- EPUBCheck 5.4.0 fixture passed with no errors/warnings.
+- qpdf/Poppler semantic PDF proof checks passed.
+- Cloudflare Worker/DO bundle validation passed.
+- Clean PWA staging and upload passed.
+
+MASKABLE ICON FIX
+The old maskable PNG did not use a dedicated safe-zone composition. It has been replaced in the manifest and service-worker cache with writheon-icon-maskable.svg: opaque #08172d background, centered artwork scaled to 75% within a 64 px outer inset. With the original logo path bounds, the farthest artwork corner is 197.69 px from center, within the W3C maskable safe-zone radius of 204.8 px for a 512 px icon. The manifest retains 192×192 and 512×512 raster ordinary icons as fallback. The package test checks maskable purpose, opaque background and geometry; browser smoke verifies the manifest path.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17953190911
+- Name: Writheon-PWA-55a3b8d37020eea691a17bb143f1fbf607f132df2077678e177d5939434e7b91
+- Size: 218,413 bytes
+- SHA-256: 3552ecc17c8f9ef97a14daf3b95c90d1c16ef550dde47cd2066f72fb3c8073ad
+- Expires: 2027-01-26T03:42:29Z
+- ZIP integrity passed; 22 root files; 14 unique HTML/manifest/service-worker references all resolve; no nested ZIP or development cache.
+- Service-worker cache version: writheon-shell-1.6.7.
+
+The build remains a verified PWA development candidate, not a full release. Production hosting and live Groq, physical Android acceptance, OS notifications, cloud sync, production print PDF/wrap, full QAC, Design Studio completion, multi-provider support and remaining blueprint work are outstanding. PR #3 remains open/draft/unmerged; main remains unchanged.
