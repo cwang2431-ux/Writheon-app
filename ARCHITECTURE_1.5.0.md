@@ -209,3 +209,10 @@ Book section saves and clears publish department events and mark the `frontback`
 The registered `interior-design` handler validates the saved Book Design trim, binding/output product, interior ink/paper and design direction against supported UI values. Its fingerprint includes project identity, language, word target, saved design specifications, publishing profile, all chapter titles/bodies and normalized book sections. The report includes saved word counts, a rough 250–300-words-per-page estimate, structural findings and a human production checklist. The estimate is explicitly not pagination.
 
 Saving changed interior specifications publishes `interior-specification-saved` and marks the `interior-specification` dependency, invalidating Interior Design, pagination, cover, QAC and export stages. The Interior Design stage requires a fresh matching report, no blocking specification gaps and explicit author confirmation. The review does not typeset pages, calculate exact page counts, preflight margins/fonts/images or certify publisher rules.
+
+
+## Pagination and Proofing department — completion-branch addition
+
+The registered `pagination` handler requires fresh, non-blocking Book Sections and Interior Design reports. Its fingerprint includes project identity, interior specifications, publishing profile, both upstream report fingerprints, all chapter titles/bodies and normalized saved sections. It flags missing chapter titles/text, duplicate chapter titles, unresolved placeholders and unusually long paragraphs. It records chapter/section word counts and carries forward only the clearly labelled rough page range from Interior Design.
+
+The report remains `review-required` and supplies a manual proofing checklist. The Pagination stage requires a fresh matching report, no blocking structural findings and explicit author confirmation. Manuscript, section and interior-specification dependencies revoke prior confirmations. The handler does not render PDF pages, calculate actual page numbers, preflight page layout or certify publisher compliance.
