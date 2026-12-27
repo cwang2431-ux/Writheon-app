@@ -11,9 +11,9 @@ Writheon is an offline-first writing and publishing workspace. This repository c
 5. Open Writheon from the home-screen icon.
 6. When a new service-worker version is installed, Writheon shows an **Update ready** notice. Select **Refresh app** to load the new version. Normal updates do not require uninstalling the PWA.
 
-Updates are checked when the hosted app is opened or revisited online. An update cannot be downloaded while the device is offline, and the user may need to reopen the app to receive it. The CI release artifact contains the deployable PWA files directly at its archive root; it is not a repository ZIP wrapped inside another ZIP. Extract the artifact once and upload the extracted folder contents to an HTTPS static host.
+Updates are checked when the hosted app is opened or revisited online. An update cannot be downloaded while the device is offline, and the user may need to reopen the app to receive it. The CI release artifact contains the deployable PWA files directly at its archive root; it is not a repository ZIP wrapped inside another ZIP. Extract the artifact once and upload the extracted folder contents to an HTTPS static host. For a Vercel preview, use `DEPLOYMENT.md`; `vercel.json` publishes only the clean PWA folder and keeps `main` as the production branch.
 
-The final visual identity is the integrated W/open-book emblem: deep royal-blue book pages, a champagne-gold W, the Writheon wordmark and the gold **Write • Create • Publish** tagline. The same mark is used in the app icon and application interface. The PWA manifest includes 192px and 512px PNG install icons, a dedicated maskable 512px icon, and a scalable SVG fallback.
+The final visual identity is the integrated W/open-book emblem: deep royal-blue book pages, a champagne-gold W, the Writheon wordmark and the gold **Write • Create • Publish** tagline. The same mark is used in the app icon and application interface. The PWA manifest includes 192px and 512px PNG ordinary install icons plus a dedicated safe-zone maskable SVG icon.
 
 ## Data preservation
 
@@ -21,7 +21,7 @@ Projects are stored in the browser on the device where they were created. They d
 
 ## AI connection
 
-AI generation requires internet access and a separately configured provider. Groq is the current provider foundation. The Cloudflare Worker in `cloudflare-groq-gateway/` is a personal-use gateway starter, not a complete multi-user backend. Follow `THIRD_PARTY_SETUP.md` and the historical 1.4.0 setup guide. Never commit API keys or gateway secrets to this public repository. ChatGPT subscriptions do not include OpenAI API credits; an OpenAI API connection is not implemented in this build.
+AI generation requires internet access and a separately configured provider. Groq is the current provider foundation. The Cloudflare Worker in `cloudflare-groq-gateway/` is a personal-use gateway starter, not a complete multi-user backend. Follow `THIRD_PARTY_SETUP.md`. Never commit API keys or gateway secrets to this public repository. ChatGPT subscriptions do not include OpenAI API credits; an OpenAI API connection is not implemented in this build.
 
 ## Manuscript export formats
 
