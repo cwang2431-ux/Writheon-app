@@ -438,3 +438,36 @@ LATEST VERIFIED PWA ARTIFACT
 - Independent archive verification: 22 files, 14 unique referenced assets all present, exact-brand maskable SVG and backup/storage modules included, no nested ZIP or development caches.
 
 Remaining production gates remain unchanged: live Cloudflare/Groq, security/auth, OS notifications, physical Android acceptance, cross-device sync, production print interiors/full-wrap PDF, complete QAC, Design Studio, multi-provider support and remaining blueprint departments.
+
+
+
+LATEST VERCEL-READY PWA PACKAGE ACCEPTANCE — 2026-12-27
+Exact tested source commit: 542dec700fce57d5f67eeb21c5c0704ec39cd0dd1ade5861b9a744accfc13147
+
+Both full CI workflows passed:
+- Push: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053399330
+- Pull request: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053403242
+
+Results in each:
+- 117 unit/architecture/export/gateway/queue/backup/storage/deployment-config/package tests passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart integration test passed.
+- 3 Chromium browser acceptance tests passed.
+- Portrait/landscape smoke test (844×390) found no horizontal document overflow.
+- Corrupt-storage recovery test passed.
+- EPUBCheck 5.4.0, qpdf/Poppler PDF proof, Worker/DO bundle and clean PWA package tests passed.
+
+DEPLOYMENT GUIDE INCLUDED IN PACKAGE
+- Updated scripts/package-pwa.sh to include DEPLOYMENT.md in the final PWA folder.
+- README now points to DEPLOYMENT.md and documents the exact maskable SVG and Vercel preview setup.
+- Vercel configuration remains in the repository root (not exposed as a runtime file): it builds the clean PWA folder only.
+- No Vercel account connected and no preview deployment created yet.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17952309728
+- Name: Writheon-PWA-542dec700fce57d5f67eeb21c5c0704ec39cd0dd1ade5861b9a744accfc13147
+- Size: 219,397 bytes
+- SHA-256: 9af1a17f3a5ca11b4f33b907b63ded1de1b4ae902bb130d612f9b825c0281734
+- Expires: 2027-01-26T03:56:43Z
+- Independent archive verification: ZIP integrity passed; 23 files; 14 unique referenced assets all present; DEPLOYMENT.md included; exact approved maskable artwork and backup/storage modules present; no nested ZIP or development caches.
+
+PR #3 remains open/draft/unmerged; main unchanged. Full product release remains NOT APPROVED pending live Cloudflare/Groq, production security, physical Android/OS notification acceptance, cross-device sync, production print output, full QAC, Design Studio and remaining blueprint work.
