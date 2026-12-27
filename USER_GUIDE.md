@@ -67,3 +67,8 @@ Open Book sections, edit or draft the recommended pages, and save each section. 
 ### Interior Design specification review
 
 Open Book Design and choose the trim size, binding/output product, paper and ink option, and design direction. Save the brief, then run **Interior Design review**. The report checks that all required settings use supported options, measures saved manuscript and section words, and gives a rough page range only. Review the production checklist, confirm the publisher's current product specifications yourself, and use the workflow confirmation to complete the stage. Any later change to the interior brief or source manuscript invalidates the previous review. Writheon does not yet typeset or paginate the interior in this review.
+
+
+### Pagination and Proofing review
+
+Run this after the Book Sections and Interior Design reviews are current. Use **Run Pagination and Proofing review** on Book Design. The report checks chapter titles and text, duplicate titles, unresolved placeholders and unusually long paragraphs. It also shows word counts and the rough page estimate inherited from Interior Design. Inspect the final exported proof yourself for page numbers, chapter starts, headers, blank pages, widows/orphans, tables, images, margins and cross-references, then confirm the stage. This review does not render pages or calculate actual pagination. Any later manuscript, section or interior-specification change invalidates the report and confirmation.
