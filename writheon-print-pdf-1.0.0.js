@@ -13,8 +13,8 @@
  const pdfString=s=>'('+ascii(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[\r\n]/g,' ')+')';
  function partsFor(p){
   const out=[{title:p.title||'Untitled book',body:'By '+(p.author||''),kind:'title'}];
-  const keys=['copyright','dedication','acknowledgements','foreword','preface','introduction','toc'];
-  const labels={copyright:'Copyright',dedication:'Dedication',acknowledgements:'Acknowledgements',foreword:'Foreword',preface:'Preface',introduction:'Introduction',toc:'Contents',conclusion:'Conclusion',epilogue:'Epilogue',appendix:'Appendix',glossary:'Glossary',answerKey:'Answer Key',references:'References',aboutAuthor:'About the Author'};
+  const keys=['titlePage','copyright','dedication','acknowledgements','foreword','preface','introduction','toc'];
+  const labels={titlePage:'Additional Title Page Text',copyright:'Copyright',dedication:'Dedication',acknowledgements:'Acknowledgements',foreword:'Foreword',preface:'Preface',introduction:'Introduction',toc:'Contents',conclusion:'Conclusion',epilogue:'Epilogue',appendix:'Appendix',glossary:'Glossary',answerKey:'Answer Key',references:'References',aboutAuthor:'About the Author'};
   keys.forEach(k=>{const v=p.sections?.[k];if(v?.body?.trim())out.push({title:labels[k],body:v.body,kind:'section'});});
   (p.chapters||[]).forEach((c,i)=>{if(c?.title||c?.body)out.push({title:c.title||'Chapter '+(i+1),body:c.body||'',kind:'chapter'});});
   ['conclusion','epilogue','appendix','glossary','answerKey','references','aboutAuthor'].forEach(k=>{const v=p.sections?.[k];if(v?.body?.trim())out.push({title:labels[k],body:v.body,kind:'section'});});
@@ -39,24 +39,28 @@
  function makeLayout(p,opts={}){
   const trim=TRIMS[p.design?.trim]||TRIMS['6 × 9 in'],width=trim[0]*PT,height=trim[1]*PT;
   const fontSize=Math.max(8,Math.min(14,Number(opts.fontSize||11))),leading=fontSize*1.45;
-  const base=Number(opts.marginInches||0.7)*PT,inside=Number(opts.gutterInches||0.375)*PT;
+  const outside=Number(opts.marginInches||0.7)*PT,inside=Number(opts.gutterInches||0.375)*PT;
+  const direction=String(opts.readingDirection||p.design?.readingDirection||'ltr').toLowerCase()==='rtl'?'rtl':'ltr';
+  const contentWidth=width-inside-outside;
+  if(contentWidth<=fontSize*8||height<=outside*2+leading*4)throw new Error('The selected margins leave insufficient printable area.');
   const parts=partsFor(p),pages=[];let page=null,y=0;
-  const newPage=()=>{page={lines:[],number:pages.length+1};pages.push(page);y=height-base;};
-  const add=(text,size=fontSize,indent=0,after=0)=>{if(!page)newPage();if(y<base+leading){newPage();}page.lines.push({text,size,x:(page.number%2?base:inside)+indent,y});y-=leading+after;};
+  const leftMargin=number=>{const odd=number%2===1;return direction==='rtl'?(odd?outside:inside):(odd?inside:outside);};
+  const newPage=()=>{page={lines:[],number:pages.length+1};pages.push(page);y=height-outside;};
+  const add=(text,size=fontSize,indent=0,after=0)=>{if(!page)newPage();if(y<outside+leading){newPage();}page.lines.push({text,size,x:leftMargin(page.number)+indent,y});y-=leading+after;};
   parts.forEach((part,index)=>{
    if(index>0)newPage();
-   const titleLines=splitLines(part.title,Math.max(12,Math.floor((width-2*base)/(fontSize*.52))));
+   const titleLines=splitLines(part.title,Math.max(12,Math.floor(contentWidth/(fontSize*.52))));
    titleLines.forEach((line,i)=>add(line,i===0?16:14,0, i===titleLines.length-1?18:0));
    if(part.kind==='title'){splitLines(part.body,70).forEach(line=>add(line,11,0,4));return;}
    const paras=String(part.body||'').split(/\n\s*\n/);
    paras.forEach(par=>{
-    const lines=splitLines(par,Math.max(16,Math.floor((width-base-inside)/(fontSize*.52))));
+    const lines=splitLines(par,Math.max(16,Math.floor(contentWidth/(fontSize*.52))));
     lines.forEach((line,i)=>add(line,fontSize,i===0?fontSize*1.2:0,i===lines.length-1?fontSize*.35:0));
     if(!lines.length)add('',fontSize,0,fontSize*.2);
    });
   });
-  pages.forEach(pg=>pg.lines.push({footer:'Page '+pg.number,x:base,y:base*.45,size:8}));
-  return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length};
+  pages.forEach(pg=>{const footer='Page '+pg.number;pg.lines.push({footer,x:(width-footer.length*2.2)/2,y:outside*.45,size:8});});
+  return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside}};
  }
  function buildPdf(layout,p){
   const objects=[];
