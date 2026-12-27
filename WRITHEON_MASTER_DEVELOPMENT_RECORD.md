@@ -325,3 +325,25 @@ Current source code, documentation and test checkpoints are preserved on `writhe
 This validates local source behavior and browser test scenarios. It does not prove physical Android acceptance, live Cloudflare push delivery, semantic manuscript quality, publisher compliance or print-production readiness.
 
 PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
+
+
+## 14. Book Director title/author dependency invalidation — 2026-12-27
+
+**Implementation and verification commits:**
+- `775d064c36fe34e5d4dd5233dd60c3160f2e0d93808974f104401d9ca310a277` — Book Director identity save now records title and author dependency changes.
+- `84c3ea06b01478ea3031bd291bfb61423274e2b2569926e285209a60f0fa450e` — initial mobile browser regression coverage.
+- `ddb89cc46bd2bc7b9e32469498e4d7639801b4cfe6ed5c704b877cedd545c048` — corrected the test to use the actual Book Director page and visible wizard steps.
+- `7b17669671da03e3435e5b74a838d872ebf2a83a1fd1bf5e3e0b70e76e6e4189` — aligned the dependency-ledger assertion with the two identity entries now correctly recorded.
+
+**Defect:** The full manuscript editor invalidated cover/quality/export dependencies when title or author changed, but Book Director's primary identity form did not. A user could therefore change book identity without invalidating downstream publishing work.
+
+**Correction:** Book Director now maintains a per-project identity baseline. Input autosaves preserve the baseline; a committed field change or wizard progression compares the current title/author against that baseline and records the appropriate `title` and/or `author` dependency invalidation. The baseline is then advanced to avoid duplicate invalidations on subsequent wizard steps. This preserves ordinary autosave without writing one dependency event per keystroke.
+
+**Verification on exact final code/test commit `7b17669671da03e3435e5b74a838d872ebf2a83a1fd1bf5e3e0b70e76e6e4189`:**
+- Push workflow [#1199](https://github.com/cwang243-ux/Writheon-app/actions/runs/52125250083): test job passed, including mobile browser smoke tests and PWA package build/upload. Isolated preview deployment was still running at the time this record was written.
+- Pull-request workflow [#1200](https://github.com/cwang243-ux/Writheon-app/actions/runs/52125253751): test job completed successfully, including mobile browser smoke tests and PWA package build/upload.
+- Regression coverage edits the Book Director title and author through their visible wizard steps and checks that both dependency records are created.
+
+The test history also caught and corrected two test-only issues: the first test attempt targeted a hidden field on the wrong page; the second expected three pending dependencies instead of five after the new title/author records were correctly added. The final exact commit passed both test workflows.
+
+PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
