@@ -252,7 +252,7 @@ db.trash=db.trash||[];
 function writeDatabaseSafely(){
   if(storageRecovery?.status==='unavailable')return false;
   if(storageRecovery?.status==='corrupt'&&!storageRecovery.copySaved&&!storageRecovery.downloaded)return false;
-  try{writeDatabaseSafely();return true;}catch(error){return false;}
+  try{localStorage.setItem(STORE,JSON.stringify(db));return true;}catch(error){return false;}
 }
 function renderStorageRecoveryNotice(){
   const notice=document.getElementById('storageRecoveryNotice');
