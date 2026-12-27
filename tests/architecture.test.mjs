@@ -106,8 +106,8 @@ test('release report result and interpretation counts stay consistent in both re
   assert.equal(Number(result[2]),0,'release report must record zero failed tests');
  }
  assert.equal(report,versioned,'both release report copies must remain identical');
- assert.match(readme,/runs 42 automated tests, including a 390×844 mobile-viewport browser smoke test/);
- assert.match(featureStatus,/42 automated tests passed in GitHub Actions run 1396/);
+ assert.match(readme,/runs 43 automated tests, including a 390×844 mobile-viewport browser smoke test/);
+ assert.match(featureStatus,/43 automated tests are now defined/);
 });
 
 test('new projects and prompt-created books do not invent an author identity',()=>{
