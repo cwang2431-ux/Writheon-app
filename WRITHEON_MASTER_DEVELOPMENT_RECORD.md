@@ -493,4 +493,9 @@ This is a stronger end-to-end acceptance check of the actual user-facing workflo
 - `cd84bedb88b3d9de494f04c2a9e46b40c0e1311f86797030c8f826ec557d499f` — replace direct attestation mutation with actual Continue.
 - `3d3a6506c6a9b0eb3b62934a6bebd3ce264e5ccd39845b3b9ce0570678399b35` — read the persisted stage after Continue.
 - `025b514a2e0ce1a24cb964b1a447f1c594c3dd4ba4d24c280f7f35f64612ab69` — assert progression to Interior Design.
-CI must pass on the updated test checkpoint before this stronger acceptance claim is considered verified. This does not change production-readiness status.
+**Verification:** Final test checkpoint `c9bf1f919a56ba548f078d461f03c2d282773f10fb51745338f41749dd79d5df` passed both workflows after this real-Continue browser test was added:
+- Push CI #52141113041: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52141113041 — success.
+- PR CI #52141118237: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52141118237 — success.
+- Both passed the mobile browser smoke tests and full test suite; the push workflow also successfully published the isolated GitHub Pages preview.
+
+This does not change production-readiness status.
