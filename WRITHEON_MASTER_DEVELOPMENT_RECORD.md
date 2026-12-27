@@ -361,3 +361,44 @@ Verification on the exact commit:
 - Push preview deployment was still running at the time this record was written.
 
 PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
+
+
+## 16. Shared QAC release-approval contract — 2026-12-27
+
+**Verified code checkpoint:** `63ce5ddbfd1a531a121dc3c5500bb10b52204b66a3ff4e1fee4db1eba7e7df20`.
+
+A status-contract defect was found across three independent workflow decisions. The WQAC engine emits `baseline-passed` for a clean structural baseline, while the Quality stage validator, completion gate and Next Department router had inconsistent expectations.
+
+The core now uses one shared predicate, `hasFullPlatformQacApproval(core)`, for all three decisions. It requires both:
+- `lastRun.status === 'baseline-passed'`
+- `fullPlatformValidation === true`
+
+This deliberately distinguishes a successful structural baseline from full platform-specific validation. A baseline by itself cannot approve the Quality stage, mark a project production-ready or trigger the final completion notification. The old, unsupported `passed` status is not accepted as a substitute.
+
+Regression tests cover the shared predicate, the Quality stage, the completion gate and the platform-validation blocker.
+
+## 17. Department event routing and manual-workspace classification — 2026-12-27
+
+**Verified code checkpoint:** `63ce5ddbfd1a531a121dc3c5500bb10b52204b66a3ff4e1fee4db1eba7e7df20`.
+
+The department event audit identified three distinct routing cases that must not be conflated:
+1. **Executable departments:** registered handlers that can be claimed and run by the queue.
+2. **Manual workspaces:** known departments whose work remains queued for the user and must never be counted as automatically executable.
+3. **Unknown consumers:** actors with neither a registered handler nor an explicit manual-workspace registration; these must not create orphan queue deliveries.
+
+The code now explicitly registers manual workspaces as `book-director`, `manuscript`, `design-studio` and `publishing`. Explicit event routes may target only registered handlers or these manual workspaces. Unknown event types fall back to Project Memory, while a dynamically registered handler can still receive its own event. Project Memory is not duplicated when it is already the actor.
+
+This preserves Manual/Hybrid/Automatic mode semantics: manual-workspace assignments remain queued and visible, while only executable handlers are offered Run controls or processed by the batch runner.
+
+Regression coverage now verifies:
+- Every explicit event consumer is either a registered handler or a registered manual workspace.
+- Unknown actors do not create unexecutable deliveries.
+- Runtime-registered handlers still receive and complete their events.
+- Manual workspace tasks remain queued across Manual, Hybrid and Automatic execution.
+- Retry and lease tests use an actual registered handler consumer.
+
+**Verification on the exact code checkpoint `63ce5ddbfd1a531a121dc3c5500bb10b52204b66a3ff4e1fee4db1eba7e7df20`:**
+- Push workflow [#52136028684](https://github.com/cwang243-ux/Writheon-app/actions/runs/52136028684): passed, including unit/architecture/export/gateway tests, Worker validation, local Durable Object lifecycle, EPUBCheck 5.4.0, independent PDF parser checks, mobile Chromium browser smoke tests and PWA package build/upload.
+- Pull-request workflow [#52136038195](https://github.com/cwang243-ux/Writheon-app/actions/runs/52136038195): passed with the same validation stages.
+
+PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
