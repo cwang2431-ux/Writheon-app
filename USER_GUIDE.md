@@ -62,3 +62,8 @@ For fiction projects, save each major character's core personality, flaws, motiv
 ### Book Sections structural review
 
 Open Book sections, edit or draft the recommended pages, and save each section. Use **Run review** to execute the registered structural review directly from the Book Sections page. The report shows recommended-section coverage, empty sections, briefs without drafts and unresolved author placeholders. Resolve blocking placeholders, review the checklist, and use the workflow's stage confirmation to confirm the front/back matter stage. Editing or clearing a saved section invalidates the old report and confirmation, so rerun the review. The report does not verify copyright law, ISBN validity, facts, citations, permissions or publisher compliance.
+
+
+### Interior Design specification review
+
+Open Book Design and choose the trim size, binding/output product, paper and ink option, and design direction. Save the brief, then run **Interior Design review**. The report checks that all required settings use supported options, measures saved manuscript and section words, and gives a rough page range only. Review the production checklist, confirm the publisher's current product specifications yourself, and use the workflow confirmation to complete the stage. Any later change to the interior brief or source manuscript invalidates the previous review. Writheon does not yet typeset or paginate the interior in this review.
