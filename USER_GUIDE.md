@@ -6,6 +6,19 @@ Open the hosted HTTPS Writheon site in Chrome on your Android phone. Wait for th
 ## Start and preserve projects
 Open the supplied `index.html` from the complete release folder or host the entire folder on an HTTPS static host. Keep all accompanying JavaScript, images, manifest and service-worker files together. The 1.5.0 upgrade uses the existing local project store key and adds fields without intentionally replacing earlier projects. Export a project backup before upgrading.
 
+## Storage recovery and backups
+
+Writheon stores projects in this browser on this device. Export JSON backups regularly and keep a copy somewhere outside the browser.
+
+If you see **Saved project data needs recovery**:
+1. Do not clear browser site data, uninstall Writheon or repeatedly reload.
+2. Select **Download original recovery data** and keep the resulting `writheon-storage-recovery.txt` file safe. It contains the exact raw saved database; if the JSON was damaged, this raw file may need repair and is not guaranteed to import directly.
+3. If you created new work during this open session, also select **Download current workspace backup**.
+4. Only after downloading the original recovery data, choose **Start with a fresh workspace** or import a known-good JSON backup.
+5. If browser storage is unavailable, download the current workspace backup before closing the tab. Writheon will warn that changes may remain in memory only.
+
+When possible, Writheon also stores a separate recovery copy in browser storage. It prevents writes from overwriting unreadable project data until the original raw data has been downloaded. Backup imports are structurally validated before replacing the current project database and are limited to 25 MB.
+
 ## Offline use
 After the app has been opened online once from a supported HTTPS origin and the service worker has installed, the app shell and 1.5.0 orchestration module can be cached for later offline access. Manual project creation, writing, editing, manual design canvas, locally available standards, project tracking and supported local exports do not require an AI connection. AI manuscript generation, Prompt-to-Publishing automation, AI artwork generation, online stock asset retrieval and cloud services require internet/provider access. Browser local storage is device/browser-specific; export backups regularly.
 
