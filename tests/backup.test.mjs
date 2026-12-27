@@ -54,6 +54,7 @@ test('prepares imports without replacing local provider credentials or gateway s
   assert.equal(prepared.integrations.gatewayToken, 'current-gateway-token');
   assert.equal(prepared.integrations.gatewayUrl, 'https://current.example');
   assert.equal(prepared.integrations.aiMode, 'worker');
+  assert.equal(prepared.ai.model, 'some-model');
   assert.equal(imported.ai.key, 'attacker-or-old-key');
 });
 
@@ -63,4 +64,10 @@ test('normalizes legacy string chapters and clears invalid active project refere
   assert.equal(prepared.active, null);
   assert.equal(prepared.projects[0].chapters[0].title, 'Chapter 1');
   assert.equal(prepared.projects[0].chapters[0].body, 'Legacy chapter text');
+});
+
+
+test('uses a safe default model when an older backup has no model setting', () => {
+  const prepared = backup.prepareBackupImport({ projects: [{ id: 'p', chapters: [] }] }, {});
+  assert.equal(prepared.ai.model, 'openai/gpt-oss-120b');
 });
