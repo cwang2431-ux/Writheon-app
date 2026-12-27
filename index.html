@@ -589,7 +589,7 @@ function registerWritheonPWA(){if(!FINAL_HOME_ICON_APPROVED){setInstallState('Wr
 function boot(){
  db.active=null;undoState={projectId:null,undo:[],redo:[],last:null,restoring:false};updateUndoButtons();
  db.integrations={aiMode:db.integrations?.aiMode||'worker',gatewayUrl:db.integrations?.gatewayUrl||'',gatewayToken:db.integrations?.gatewayToken||''};
- db.trash=(db.trash||[]).filter(x=>Date.now()-new Date(x.deletedAt).getTime()<30*24*60*60*1000);
+ db.trash=(Array.isArray(db.trash)?db.trash:[]).filter(x=>x&&x.deletedAt&&Date.now()-new Date(x.deletedAt).getTime()<30*24*60*60*1000);
  writeDatabaseSafely();refresh();renderProjects();renderHomeProjects();loadSettings();renderWorkflowBoard();initDeviceVoices();
  document.title='Writheon 1.5.0 — Write · Create · Publish';
  const status=document.getElementById('saveStatus');
