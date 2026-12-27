@@ -169,11 +169,11 @@ test('character and narrative changes invalidate all downstream review stages',(
  const graphMatch=coreSource.match(/const DEPENDENCY_GRAPH=(\{[\s\S]*?\n\});/);
  assert.ok(graphMatch,'dependency graph is present');
  const graph=vm.runInNewContext('('+graphMatch[1]+')');
- assert.deepEqual(Array.from(graph['character-bible']),['characters','manuscript','editing','quality','export']);
- assert.deepEqual(Array.from(graph['narrative-architecture']),['characters','manuscript','editing','quality','export']);
+ assert.deepEqual(Array.from(graph['character-bible']),['characters','manuscript','editing','interior','pagination','cover','quality','export']);
+ assert.deepEqual(Array.from(graph['narrative-architecture']),['characters','manuscript','editing','interior','pagination','cover','quality','export']);
  assert.match(coreSource,/w15MarkDependency\('character-bible',\{/);
  assert.match(coreSource,/w15MarkDependency\('narrative-architecture',\{/);
- const stages=['characters','manuscript','editing','quality','export'].map(id=>({id,status:'completed',userAttested:true}));
+ const stages=['characters','manuscript','editing','interior','pagination','cover','quality','export'].map(id=>({id,status:'completed',userAttested:true}));
  const project={core:{workflow15:{stages},registry:{dependencies:[],dependencySequence:0},departmentNetwork:{sequence:0,events:[]}}};
  const sandbox={window:{},Date,Math,JSON,String,Number,Array, p:()=>project,ensure:p=>{p.core.registry.dependencies??=[];p.core.departmentNetwork??={sequence:0,events:[]};return p;},now:()=> '2026-12-27T00:00:00.000Z',log:()=>{},persist15:()=>{},render:()=>{}};
  const markSource=coreSource.match(/window\.w15MarkDependency=function\(kind,detail\)\{[\s\S]*?\n\};/);
@@ -181,7 +181,7 @@ test('character and narrative changes invalidate all downstream review stages',(
  vm.runInNewContext(graphMatch[0]+'\n'+markSource[0],sandbox);
  const result=sandbox.window.w15MarkDependency('character-bible',{change:'test'});
  assert.equal(result.ok,true);
- assert.deepEqual(Array.from(result.affected),['characters','manuscript','editing','quality','export']);
+ assert.deepEqual(Array.from(result.affected),['characters','manuscript','editing','interior','pagination','cover','quality','export']);
  assert.ok(stages.every(stage=>stage.status==='needs-review'));
  assert.ok(stages.every(stage=>stage.userAttested===false || !['frontback','editing','interior','pagination','cover'].includes(stage.id)));
 });
