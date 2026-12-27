@@ -134,14 +134,14 @@ departmentHandlers['next-department']=function(event,pj){
  const routes={
   brief:{department:'Book Director',consumer:'book-director',mode:'manual-workspace'},
   plan:{department:'Book Director',consumer:'book-director',mode:'manual-workspace'},
-  characters:{department:'Character Development',consumer:'character-development',mode:'registered-handler'},
+  characters:{department:'Character Development and Narrative Architecture',consumer:'character-development',mode:'registered-handler',requiredHandlers:['character-development','narrative-architecture']},
   manuscript:{department:'Manuscript Studio',consumer:'manuscript',mode:'manual-workspace'},
   frontback:{department:'Book Sections',consumer:'book-sections',mode:'registered-handler'},
   editing:{department:'Editing and Continuity',consumer:'editing',mode:'registered-handler'},
   interior:{department:'Interior Design',consumer:'interior-design',mode:'registered-handler'},
   pagination:{department:'Pagination and Proofing',consumer:'pagination',mode:'registered-handler'},
   cover:{department:'Cover Design Studio',consumer:'cover-design',mode:'registered-handler'},
-  quality:{department:'Quality Control',consumer:'quality-control',mode:'registered-handler'},
+  quality:{department:'Quality Control and Sheriff',consumer:'quality-control',mode:'registered-handler',requiredHandlers:['quality-control','sheriff']},
   export:{department:'Export Department',consumer:'export',mode:'registered-handler'}
  };
  let target=routes[next.id]||{department:next.label,consumer:'project-memory',mode:'manual-workspace'};
