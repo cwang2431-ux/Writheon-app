@@ -47,3 +47,6 @@ Continue on `writheon-1.5.0-upload`, as previously designated. Treat `writheon-c
 2. Connect Vercel and create a separate preview while keeping `main` as the Production Branch.
 3. Run physical Android acceptance on the preview.
 4. Continue the blueprint gap audit and port only selected 1.6 capabilities after source review and regression tests.
+
+
+**1.6 documentation-count discrepancy:** the inspected `writheon-complete-build` README reports 117 tests and its release report reports 92, while the latest inspected GitHub Actions run logs show 151 tests (146 main suite + 1 Durable Object lifecycle + 4 browser). Reconcile those records before treating that branch as a release candidate.
