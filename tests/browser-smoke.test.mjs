@@ -296,17 +296,17 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(persistedEvent.deliveries.find(delivery=>delivery.consumer==='quality-control').status,'completed','consumer delivery lifecycle survives persistence');
     const qacPersistedEvent = await page.evaluate(id => w15GetDepartmentEvents(100).find(event => event.id === id),qacTask.id);
     assert.ok(qacPersistedEvent.deliveries.some(delivery=>delivery.consumer==='sheriff'&&delivery.status==='queued'),'other QAC-routed consumers retain independent queued work');
-    const failedEvent = await page.evaluate(() => w15EmitDepartmentEvent('design-saved','design-studio','Retry lifecycle smoke test'));
-    const failedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('design-studio','smoke-worker'),failedEvent.id);
+    const failedEvent = await page.evaluate(() => w15EmitDepartmentEvent('design-saved','cover-design','Retry lifecycle smoke test'));
+    const failedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('cover-design','smoke-worker'),failedEvent.id);
     assert.equal(failedClaim.claimedDelivery.status,'running','consumer claims its own delivery');
-    const failedResult = await page.evaluate(id => w15ResolveDepartmentEvent(id,'design-studio','smoke-worker','failed','simulated transient failure'),failedEvent.id);
+    const failedResult = await page.evaluate(id => w15ResolveDepartmentEvent(id,'cover-design','smoke-worker','failed','simulated transient failure'),failedEvent.id);
     assert.equal(failedResult.status,'failed','worker can report delivery failure');
-    const beforeRetryClaim = await page.evaluate(() => w15ClaimDepartmentEvent('design-studio','smoke-worker-2'));
+    const beforeRetryClaim = await page.evaluate(() => w15ClaimDepartmentEvent('cover-design','smoke-worker-2'));
     assert.notEqual(beforeRetryClaim?.id,failedEvent.id,'failed delivery is not silently retried');
-    await page.locator('#w15QueueSummary button').filter({hasText:'Retry design-studio'}).click();
+    await page.locator('#w15QueueSummary button').filter({hasText:'Retry cover-design'}).click();
     const retryResult = await page.evaluate(id => w15GetDepartmentEvents(100).find(event => event.id === id),failedEvent.id);
-    assert.equal(retryResult.deliveries.find(delivery=>delivery.consumer==='design-studio').status,'queued','visible retry control must explicitly re-queue the failed consumer delivery');
-    const retriedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('design-studio','smoke-worker-2'),failedEvent.id);
+    assert.equal(retryResult.deliveries.find(delivery=>delivery.consumer==='cover-design').status,'queued','visible retry control must explicitly re-queue the failed consumer delivery');
+    const retriedClaim = await page.evaluate(id => w15ClaimDepartmentEvent('cover-design','smoke-worker-2'),failedEvent.id);
     assert.equal(retriedClaim.id,failedEvent.id,'explicitly retried delivery can be claimed again');
     assert.equal(retriedClaim.claimedDelivery.attempts,2,'retry increments the consumer delivery attempt count');
 
