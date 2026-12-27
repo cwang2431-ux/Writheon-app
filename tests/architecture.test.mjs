@@ -142,9 +142,9 @@ test('startup uses the recovery loader and guards every main database write',()=
  const storageScript=html.indexOf('<script src="writheon-storage-1.0.0.js"></script>');
  const mainScript=html.indexOf('<script>');
  assert.ok(storageScript>=0&&storageScript<mainScript,'storage module must load before the main application script');
- assert.match(html,/WritheonStorage\\.loadDatabase/);
+ assert.match(html,/WritheonStorage\.loadDatabase/);
  assert.match(html,/function renderStorageRecoveryNotice/);
- const writes=[...html.matchAll(/localStorage\\.setItem\\(\\s*STORE\\s*,/g)];
+ const writes=[...html.matchAll(/localStorage\.setItem\(\s*STORE\s*,/g)];
  assert.equal(writes.length,1,'the only direct STORE write must be inside the guarded writer');
  assert.ok(writes[0].index>html.indexOf('function writeDatabaseSafely'));
 });
