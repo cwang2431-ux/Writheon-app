@@ -77,3 +77,18 @@ test('Wrangler config declares a SQLite-backed Durable Object migration', async 
   assert.match(config, /class_name = "WritheonTaskQueue"/);
   assert.match(config, /new_sqlite_classes = \[ "WritheonTaskQueue" \]/);
 });
+
+test('task lookup by idempotency key supports recovery when the submit response was interrupted', async () => {
+  const env = { GROQ_API_KEY: 'provider-secret', WRITHEON_GATEWAY_TOKEN: 'private-token', ALLOWED_ORIGINS: 'https://writheon.example' };
+  let forwardedPath = '';
+  env.TASK_QUEUE = { idFromName: name => name, get: () => ({ fetch: async request => {
+    forwardedPath = new URL(request.url).pathname;
+    return Response.json({ task: { id: '12345678-1234-1234-1234-123456789012', idempotencyKey: 'chapter-01-attempt-1', status: 'completed' } });
+  } }) };
+  const response = await worker.fetch(new Request('https://gateway.example/api/tasks/by-key/chapter-01-attempt-1', {
+    method: 'GET', headers: { Origin: 'https://writheon.example', 'X-Writheon-Token': 'private-token' }
+  }), env);
+  assert.equal(response.status, 200);
+  assert.equal(forwardedPath, '/by-key/chapter-01-attempt-1');
+  assert.equal((await response.json()).task.idempotencyKey, 'chapter-01-attempt-1');
+});
