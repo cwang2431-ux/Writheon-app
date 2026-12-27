@@ -84,7 +84,7 @@ export function retryDelayMs(attempt) {
 function publicTask(row, includeResult = false) {
   if (!row) return null;
   return {
-    id: row.id, type: row.type, status: row.status,
+    id: row.id, idempotencyKey: row.idempotency_key, type: row.type, status: row.status,
     attempts: row.attempts, maxAttempts: row.max_attempts,
     createdAt: row.created_at, updatedAt: row.updated_at,
     runAfter: row.run_after, leaseUntil: row.lease_until,
@@ -159,6 +159,12 @@ export class WritheonTaskQueue {
       if (!saved) return json({ error: { message: 'Task could not be persisted.' } }, 503);
       await this.ctx.storage.setAlarm(now + 1);
       return json({ task: publicTask(saved), deduplicated: saved.id !== id }, saved.id !== id ? 200 : 202);
+    }
+
+    const byKey = path.match(/^\\/by-key\\/([A-Za-z0-9._:-]{8,128})$/);
+    if (byKey && request.method === 'GET') {
+      const row = this.sql.exec('SELECT * FROM tasks WHERE idempotency_key = ?', byKey[1]).toArray()[0];
+      return row ? json({ task: publicTask(row, true) }, 200) : json({ error: { message: 'Task not found.' } }, 404);
     }
 
     const cancel = path.match(/^\/([A-Za-z0-9-]{8,64})\/cancel$/);
