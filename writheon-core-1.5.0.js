@@ -625,7 +625,7 @@ window.w15ResumeAutoDepartmentQueue=function(){
  }
  if(window.w15AutoRunPendingEventIds.size&&!window.w15QueueRunnerState.running)setTimeout(()=>window.w15DrainAutoDepartmentQueue(),0);
  if(nextLease<Infinity)window.w15AutoResumeTimer=setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),Math.max(1000,nextLease-Date.now()+100));
- return {ok:true,queuedEvents,nextLeaseAt:nextLease<Infinity?new Date(nextLease).toISOString():null};
+ let result={ok:true,queuedEvents,nextLeaseAt:nextLease<Infinity?new Date(nextLease).toISOString():null,pendingEventCount:window.w15AutoRunPendingEventIds.size};window.w15AutoResumeLastResult=result;return result;
 };
 window.w15SetExecutionMode=function(mode){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};
@@ -713,7 +713,7 @@ window.w15GetDependencyLedger=function(limit=50){
 };
 // Stage-specific explicit confirmation for qualitative manual steps.
 window.w15ConfirmStage=function(id){let pj=p();if(!pj)return;ensure(pj);let s=pj.core.workflow15.stages.find(x=>x.id===id);if(!s)return;if(id==='editing'){let check=stageCheck(pj,s);if(check.ok===false){notify('Editing review required',check.msg);return;}}s.userAttested=true;persist15();render()};
-function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function')setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}}
+function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 // Re-render after legacy project save, preserving the existing function contract.
 if(typeof window.persist==='function'){const oldPersist=window.persist;window.persist=function(){let out=oldPersist.apply(this,arguments);let pj=p();if(pj){ensure(pj);try{localStorage.setItem('writheon_foundation_v01',JSON.stringify(db))}catch(e){console.error('Writheon 1.5.0 core save failed',e)}if($('sysProjectTitle'))render()}return out}}
