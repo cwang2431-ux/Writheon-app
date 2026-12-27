@@ -105,3 +105,10 @@ User-started department batch runner — completion-branch addition
 - It reports completed, blocked, failed, skipped, remaining automated and remaining manual tasks; users can request a pause, which takes effect after the current handler returns.
 - Manual-workspace deliveries remain queued and are never represented as automatically completed. A per-event filter and task limit support bounded runs.
 - This is an in-session, user-started runner only. It does not continue after the app/browser closes, does not run as an Android background service and does not provide OS-level notifications or persistent background scheduling.
+
+
+Per-project execution modes — completion-branch addition
+- Each project stores Manual, Hybrid or Automatic execution mode; new projects default to Manual.
+- Manual mode runs registered tasks one at a time through their individual Run controls. Hybrid mode enables the user-started batch runner. Automatic mode starts registered handlers when new department events are queued while Writheon remains open.
+- All modes leave manual-workspace deliveries queued for the user. Automatic mode does not replay old queued work after a browser restart; the user can start a bounded batch run for backlog.
+- Automatic execution remains in-session only. It does not survive app closure or provide Android background services, persistent scheduling or OS notifications.
