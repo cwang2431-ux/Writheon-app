@@ -1,40 +1,56 @@
-/* Writheon print PDF proof engine 1.0.0.
- * Generates deterministic, text-only, single-page PDF proofs from saved manuscript
- * content. It deliberately reports production blockers: Type 1 base fonts are not
- * embedded, rich layout/assets are not represented, and no independent PDF preflight
- * is performed. Never label this output publisher-ready.
+/* Writheon print PDF proof engine 1.1.0.
+ * Deterministic text PDF proof. Uses the sanitized manuscript AST when available,
+ * preserving heading, paragraph, list, quotation, alignment and inline emphasis.
+ * Still proof-only: standard unembedded fonts, ASCII-only, no images/tables/footnotes,
+ * no independent PDF preflight and no publisher acceptance.
  */
 (function(root){
  'use strict';
- const PT=72, encoder=new TextEncoder();
+ const PT=72,encoder=new TextEncoder();
  const TRIMS={'6 × 9 in':[6,9],'5 × 8 in':[5,8],'5.5 × 8.5 in':[5.5,8.5],'7 × 10 in':[7,10],'8.5 × 11 in':[8.5,11]};
  const clean=s=>String(s??'').replace(/\r/g,'').replace(/[\t ]+/g,' ').trim();
  const ascii=s=>{const v=String(s??'').replace(/[\r\n]/g,' ');for(const ch of v){if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)throw new Error('This proof engine currently supports ASCII characters only. Unsupported character: '+ch);}return v;};
- const pdfString=s=>'('+ascii(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[\r\n]/g,' ')+')';
+ const pdfString=s=>'('+ascii(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')+')';
+ const plainRuns=s=>[{text:String(s??''),marks:{}}];
+ function semanticParts(p){
+  const n=root.WritheonManuscriptNormalizer;
+  if(!p.manuscriptHTML||!n||typeof n.normalize!=='function'||typeof n.blocks!=='function')return null;
+  const doc=n.normalize(p.manuscriptHTML),blocks=n.blocks(doc),out=[];
+  blocks.forEach(b=>{
+   if(b.attrs?.['data-book-title']!==undefined||b.attrs?.['data-book-author']!==undefined)return;
+   const runs=(b.runs||[]).filter(r=>r.text).map(r=>({text:r.text,marks:r.marks||{}}));
+   if(!runs.length&&b.type!=='break')return;
+   out.push({title:'',body:'',kind:b.type,runs,level:b.level||0,align:b.align||null});
+  });
+  return out.length?out:null;
+ }
  function partsFor(p){
   const out=[{title:p.title||'Untitled book',body:'By '+(p.author||''),kind:'title'}];
+  const semantic=semanticParts(p);
+  if(semantic){out.push(...semantic);return out;}
   const keys=['titlePage','copyright','dedication','acknowledgements','foreword','preface','introduction','toc'];
   const labels={titlePage:'Additional Title Page Text',copyright:'Copyright',dedication:'Dedication',acknowledgements:'Acknowledgements',foreword:'Foreword',preface:'Preface',introduction:'Introduction',toc:'Contents',conclusion:'Conclusion',epilogue:'Epilogue',appendix:'Appendix',glossary:'Glossary',answerKey:'Answer Key',references:'References',aboutAuthor:'About the Author'};
   keys.forEach(k=>{const v=p.sections?.[k];if(v?.body?.trim())out.push({title:labels[k],body:v.body,kind:'section'});});
   (p.chapters||[]).forEach((c,i)=>{if(c?.title||c?.body)out.push({title:c.title||'Chapter '+(i+1),body:c.body||'',kind:'chapter'});});
   ['conclusion','epilogue','appendix','glossary','answerKey','references','aboutAuthor'].forEach(k=>{const v=p.sections?.[k];if(v?.body?.trim())out.push({title:labels[k],body:v.body,kind:'section'});});
   if(p.sources?.length)out.push({title:'Sources and References',body:p.sources.map(s=>[s.author,s.title,s.publisher,s.date,s.url].filter(Boolean).join('. ')).join('\n'),kind:'section'});
-  if(out.length===1&&!String(out[0].body).trim())throw new Error('Add manuscript text before creating a print proof.');
   if(out.length===1&&!(p.chapters||[]).some(c=>String(c?.body||'').trim())&&!Object.values(p.sections||{}).some(v=>String(v?.body||'').trim()))throw new Error('Add manuscript text before creating a print proof.');
   return out;
  }
- function splitLines(text,maxChars){
-  const result=[];
-  String(text||'').split(/\n/).forEach(par=>{
-   const line=clean(par);if(!line){result.push('');return;}
-   let current='';
-   line.split(/\s+/).forEach(word=>{
-    if(word.length>maxChars){if(current){result.push(current);current='';}for(let i=0;i<word.length;i+=maxChars)result.push(word.slice(i,i+maxChars));return;}
-    if(!current)current=word;else if((current+' '+word).length<=maxChars)current+=' '+word;else{result.push(current);current=word;}
+ function wrapRuns(runs,maxChars){
+  const lines=[[]];let length=0;
+  const push=(text,marks)=>{if(!text)return;const last=lines[lines.length-1];const prev=last[last.length-1];if(prev&&JSON.stringify(prev.marks)===JSON.stringify(marks))prev.text+=text;else last.push({text,marks:{...marks}});};
+  (runs||[]).forEach(run=>{
+   const marks=run.marks||{},parts=String(run.text||'').split(/(\s+)/).filter(Boolean);
+   parts.forEach(token=>{
+    if(token.includes('\n')){token.split('\n').forEach((piece,i)=>{if(piece){if(length+piece.length>maxChars&&length){lines.push([]);length=0;}push(piece,marks);length+=piece.length;}if(i<token.split('\n').length-1){lines.push([]);length=0;}});return;}
+    if(/^\s+$/.test(token)){if(length&&length<maxChars){push(token,marks);length+=token.length;}return;}
+    if(length&&length+token.length>maxChars){lines.push([]);length=0;}
+    if(token.length>maxChars){for(let i=0;i<token.length;i+=maxChars){const part=token.slice(i,i+maxChars);if(length&&length+part.length>maxChars){lines.push([]);length=0;}push(part,marks);length+=part.length;if(i+maxChars<token.length){lines.push([]);length=0;}}}
+    else{push(token,marks);length+=token.length;}
    });
-   if(current)result.push(current);
   });
-  return result;
+  return lines.filter((line,i)=>line.length||i===0);
  }
  function makeLayout(p,opts={}){
   const trim=TRIMS[p.design?.trim]||TRIMS['6 × 9 in'],width=trim[0]*PT,height=trim[1]*PT;
@@ -46,44 +62,74 @@
   const parts=partsFor(p),pages=[];let page=null,y=0;
   const leftMargin=number=>{const odd=number%2===1;return direction==='rtl'?(odd?outside:inside):(odd?inside:outside);};
   const newPage=()=>{page={lines:[],number:pages.length+1};pages.push(page);y=height-outside;};
-  const add=(text,size=fontSize,indent=0,after=0)=>{if(!page)newPage();if(y<outside+leading){newPage();}page.lines.push({text,size,x:leftMargin(page.number)+indent,y});y-=leading+after;};
+  const addLine=(runs,size=fontSize,indent=0,after=0,align='left')=>{
+   if(!page)newPage();if(y<outside+leading)newPage();
+   const textLength=runs.reduce((n,r)=>n+r.text.length,0),approx=textLength*size*.52;
+   let x=leftMargin(page.number)+indent;
+   if(align==='center')x+=(contentWidth-indent-approx)/2;
+   if(align==='right')x+=contentWidth-indent-approx;
+   page.lines.push({runs:runs.map(r=>({text:r.text,marks:r.marks||{}})),x,y,size,align});
+   y-=leading+after;
+  };
   parts.forEach((part,index)=>{
-   if(index>0)newPage();
-   const titleLines=splitLines(part.title,Math.max(12,Math.floor(contentWidth/(fontSize*.52))));
-   titleLines.forEach((line,i)=>add(line,i===0?16:14,0, i===titleLines.length-1?18:0));
-   if(part.kind==='title'){splitLines(part.body,70).forEach(line=>add(line,11,0,4));return;}
-   const paras=String(part.body||'').split(/\n\s*\n/);
-   paras.forEach(par=>{
-    const lines=splitLines(par,Math.max(16,Math.floor(contentWidth/(fontSize*.52))));
-    lines.forEach((line,i)=>add(line,fontSize,i===0?fontSize*1.2:0,i===lines.length-1?fontSize*.35:0));
-    if(!lines.length)add('',fontSize,0,fontSize*.2);
-   });
+   if(index>0&&part.kind==='title')newPage();
+   if(part.kind==='title'||part.kind==='chapter'||part.kind==='section'){
+    if(index>0)newPage();
+    const titleLines=wrapRuns(plainRuns(part.title),Math.max(12,Math.floor(contentWidth/(fontSize*.52))));
+    titleLines.forEach((line,i)=>addLine(line,part.kind==='title'?16:14,0,i===titleLines.length-1?18:0,part.kind==='title'?'center':'left'));
+    if(part.kind==='title'){wrapRuns(plainRuns(part.body),70).forEach(line=>addLine(line,11,0,4,'center'));return;}
+   }
+   if(part.kind==='heading'){
+    const size=part.level===1?16:part.level===2?14:part.level===3?12:11;
+    wrapRuns(part.runs,Math.max(12,Math.floor(contentWidth/(size*.52)))).forEach((line,i)=>addLine(line,size,0,i===0?7:2,part.align||'left'));
+    return;
+   }
+   const isList=part.kind==='list-item',isQuote=part.kind==='blockquote',indent=isList?fontSize*1.5:isQuote?fontSize*2:0;
+   let runs=part.runs||plainRuns(part.body||'');
+   if(isList)runs=[{text:'- ',marks:{}},...runs];
+   const max=Math.max(12,Math.floor((contentWidth-indent)/(fontSize*.52)));
+   const lines=wrapRuns(runs,max);
+   lines.forEach((line,i)=>addLine(line,fontSize,indent,i===lines.length-1?fontSize*.35:0,isQuote?'left':part.align||'left'));
+   if(!lines.length)addLine([],fontSize,indent,fontSize*.2);
   });
   pages.forEach(pg=>{const footer='Page '+pg.number;pg.lines.push({footer,x:(width-footer.length*2.2)/2,y:outside*.45,size:8});});
-  return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside}};
+  return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside},richText:!!semanticParts(p)};
  }
  function buildPdf(layout,p){
-  const objects=[];
-  const add=s=>(objects.push(s),objects.length);
-  const catalogId=add(''),pagesId=add(''),fontId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const objects=[],add=s=>(objects.push(s),objects.length);
+  const catalogId=add(''),pagesId=add('');
+  const fontIds={
+   regular:add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),
+   bold:add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'),
+   italic:add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>'),
+   boldItalic:add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>')
+  };
   const pageIds=[];
   layout.pages.forEach(pg=>{
-   let stream='';pg.lines.forEach(line=>{
+   let stream='';
+   pg.lines.forEach(line=>{
     if(line.footer){stream+='BT /F1 '+line.size+' Tf '+line.x.toFixed(2)+' '+line.y.toFixed(2)+' Td '+pdfString(line.footer)+' Tj ET\n';return;}
-    stream+='BT /F1 '+line.size+' Tf '+line.x.toFixed(2)+' '+line.y.toFixed(2)+' Td '+pdfString(line.text)+' Tj ET\n';
+    let x=line.x;stream+='BT ';
+    line.runs.forEach(run=>{
+     const bold=!!run.marks.bold,italic=!!run.marks.italic,key=bold?(italic?'boldItalic':'bold'):(italic?'italic':'regular'),font=key==='regular'?'F1':key==='bold'?'F2':key==='italic'?'F3':'F4';
+     const txt=pdfString(run.text);
+     stream+='/'+font+' '+line.size+' Tf '+(x===line.x?line.x.toFixed(2)+' '+line.y.toFixed(2)+' Td ':'')+txt+' Tj ';
+     const width=run.text.length*line.size*.52;
+     if(run.marks.underline)stream+='ET '+x.toFixed(2)+' '+(line.y-1.5).toFixed(2)+' m '+(x+width).toFixed(2)+' '+(line.y-1.5).toFixed(2)+' l S BT ';
+     x+=width;
+    });
+    stream+='ET\n';
    });
-   const bytes=encoder.encode(stream),streamObj='<< /Length '+bytes.length+' >>\nstream\n'+stream+'endstream';
-   const contentId=add(streamObj);
-   const pageId=add('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 '+layout.widthPt+' '+layout.heightPt+'] /Resources << /Font << /F1 '+fontId+' 0 R >> >> /Contents '+contentId+' 0 R >>');
+   const bytes=encoder.encode(stream),contentId=add('<< /Length '+bytes.length+' >>\nstream\n'+stream+'endstream');
+   const pageId=add('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 '+layout.widthPt+' '+layout.heightPt+'] /Resources << /Font << /F1 '+fontIds.regular+' 0 R /F2 '+fontIds.bold+' 0 R /F3 '+fontIds.italic+' 0 R /F4 '+fontIds.boldItalic+' 0 R >> >> /Contents '+contentId+' 0 R >>');
    pageIds.push(pageId);
   });
   objects[pagesId-1]='<< /Type /Pages /Count '+pageIds.length+' /Kids ['+pageIds.map(id=>id+' 0 R').join(' ')+'] >>';
   objects[catalogId-1]='<< /Type /Catalog /Pages '+pagesId+' 0 R >>';
-  const infoId=add('<< /Title '+pdfString(p.title||'Writheon Print Proof')+' /Author '+pdfString(p.author||'')+' /Creator (Writheon Print Proof Engine 1.0.0) >>');
+  const infoId=add('<< /Title '+pdfString(p.title||'Writheon Print Proof')+' /Author '+pdfString(p.author||'')+' /Creator (Writheon Print Proof Engine 1.1.0) >>');
   let output='%PDF-1.4\n%Writheon\n',offsets=[0];
   objects.forEach((obj,i)=>{offsets.push(encoder.encode(output).length);output+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';});
-  const xref=encoder.encode(output).length;
-  output+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+  const xref=encoder.encode(output).length;output+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
   for(let i=1;i<offsets.length;i++)output+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
   output+='trailer\n<< /Size '+(objects.length+1)+' /Root '+catalogId+' 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
   return encoder.encode(output);
@@ -92,12 +138,12 @@
   if(!project||typeof project!=='object')throw new Error('Open a project before creating a print proof.');
   const layout=makeLayout(project,options),bytes=buildPdf(layout,project);
   const blockers=[
-   {code:'FONT_NOT_EMBEDDED',message:'The proof uses a standard PDF base font; licensed font embedding is not implemented.'},
-   {code:'TEXT_ONLY_LAYOUT',message:'Images, tables, footnotes, rich text styling and complex page composition are not included.'},
+   {code:'FONT_NOT_EMBEDDED',message:'The proof uses standard PDF base fonts; licensed font embedding is not implemented.'},
+   {code:'TEXT_ONLY_ASSETS',message:'Images, tables, footnotes, and complex page composition are not included.'},
    {code:'NO_INDEPENDENT_PREFLIGHT',message:'No independent PDF preflight, font audit or visual page inspection has been run.'},
    {code:'PUBLISHER_PROFILE_UNVERIFIED',message:'The selected trim size is not a verified, current publisher/product profile.'}
   ];
-  return {blob:new Blob([bytes],{type:'application/pdf'}),bytes,layout,report:{status:'proof-only',productionReady:false,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Helvetica (not embedded)',blockers}};
+  return {blob:new Blob([bytes],{type:'application/pdf'}),bytes,layout,report:{status:'proof-only',productionReady:false,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Helvetica standard base fonts (not embedded)',richTextPreserved:layout.richText,blockers}};
  }
  root.WritheonPrintPdf={create,makeLayout,_partsFor:partsFor};
 })(typeof globalThis!=='undefined'?globalThis:window);
