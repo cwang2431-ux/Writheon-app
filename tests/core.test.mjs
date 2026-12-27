@@ -251,3 +251,15 @@ test('quality workflow stage uses the shared full-platform QAC approval rule',()
  project.core.quality.fullPlatformValidation=false;
  assert.equal(check(project,stage).ok,false,'a structural baseline alone cannot complete the quality stage');
 });
+
+
+test('department event maps enqueue only registered executable consumers',()=>{
+ const match=coreSource.match(/function departmentConsumers\(type,actor\)\{let map=(\{[\s\S]*?\});return map\[type\]\|\|([^;]+);/);
+ assert.ok(match,'department consumer routing map exists');
+ const map=vm.runInNewContext('('+match[1]+')');
+ const registered=[...coreSource.matchAll(/departmentHandlers\[['"]([^'"]+)['"]\]\s*=/g)].map(item=>item[1]);
+ for(const [eventType,consumers] of Object.entries(map)){
+  for(const consumer of consumers) assert.ok(registered.includes(consumer),eventType+' must not queue unexecutable consumer '+consumer);
+ }
+ assert.equal(match[2],"['project-memory']",'unknown event types are recorded in shared memory without creating orphan queue tasks');
+});
