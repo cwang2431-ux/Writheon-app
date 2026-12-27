@@ -42,6 +42,13 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    await page.evaluate(() => showPage('promptStudio'));
+    await page.locator('#pTitle').fill('Dependency Title Test');
+    await page.locator('#pAuthor').fill('Dependency Author Test');
+    await page.locator('#pIdea').click();
+    const identityDependencies = await page.evaluate(() => project().core.registry.dependencies.filter(item=>['title','author'].includes(item.kind)).map(item=>({kind:item.kind,change:item.detail?.change})));
+    assert.deepEqual(identityDependencies.map(item=>item.kind).sort(),['author','title'],'Book Director title and author edits invalidate downstream publishing work');
+    assert.ok(identityDependencies.every(item=>item.change==='book-director-title-saved'||item.change==='book-director-author-saved'),'identity invalidation records the source edit');
     const pdfProof = await page.evaluate(() => {
       const result = WritheonPrintPdf.create({title:'Browser Proof',author:'Test Author',design:{trim:'6 × 9 in'},sections:{},chapters:[{title:'Chapter One',body:'A browser-generated PDF proof.'}]});
       return {type:result.blob.type,size:result.blob.size,productionReady:result.report.productionReady,pageCount:result.report.pageCount};
