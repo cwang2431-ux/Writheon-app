@@ -499,3 +499,35 @@ This is a stronger end-to-end acceptance check of the actual user-facing workflo
 - Both passed the mobile browser smoke tests and full test suite; the push workflow also successfully published the isolated GitHub Pages preview.
 
 This does not change production-readiness status.
+
+
+## 22. Enforce sequential author sign-off across Interior Design, Pagination and Cover Design — 2026-12-27
+
+**Audit finding:** Fresh upstream report fingerprints alone did not explicitly require the author to have completed and confirmed the preceding production stage. That left a gap between evidence freshness and workflow approval. A downstream department could be asked to run independently of the prior stage's author sign-off.
+
+**Corrections:**
+- Pagination department handler now records a blocking finding unless Interior Design is both `completed` and `userAttested === true`, in addition to requiring a fresh, non-blocking Interior Design report and Book Sections report.
+- Pagination workflow gate independently requires the confirmed Interior Design stage before accepting Pagination confirmation.
+- Pagination evidence fingerprint now includes Interior Design report fingerprint, stage status and author-attestation state. Revoking or invalidating Interior Design sign-off therefore makes prior Pagination evidence stale.
+- Cover Design department handler now records a blocking finding unless Pagination is both `completed` and `userAttested === true`.
+- Cover workflow gate independently requires confirmed Pagination before accepting Cover Design confirmation.
+- Cover evidence fingerprint now includes Pagination stage status and author-attestation state. Revoking or invalidating Pagination sign-off therefore makes prior Cover evidence stale.
+- Unit tests cover both gates, both fingerprint invalidation paths, and both independent handler guards.
+- Mobile browser smoke test now follows the correct recovery sequence after an upstream interior-specification change: rerun Interior Design, confirm Interior Design, rerun Pagination, then confirm Pagination. The prior test attempted to rerun Pagination before reconfirming Interior Design; the new handler correctly blocked it, and the test was corrected to follow the intended sequence.
+
+**Code and test commits:**
+- `c344f54297593eecddc4d56b5ed2eb0450d2ad355736aa83c8801abc487df5f0` — initial stage prerequisite and fingerprint changes.
+- `82e4a5f413cac10c5976741405b9f97c4788a97c88bbe8522c5dcae1d7729b7a` — corrected the cover fingerprint composition.
+- `6aa2651c6bff39b1751b71e06a7c109ed249feeb22cf748909cda5c79256f508` — unit and handler-guard regression tests.
+- `d3ae232e58d081233943b271c4e1433f227be387f0e51e04550afa7957cf16ac` — kept the browser fingerprint export separate from its function definition for test extraction.
+- `72fdbd5c5ee562b302577dcb7611bcd9b459854b507e3674b227101b42eaffbe` — updated the architecture assertion for the stricter Pagination gate.
+- `3329a0555449c1d2bfcd2cda6e04d58596947a124d9c232b2c45af9c17d6d573` — corrected browser recovery sequence to confirm Interior Design before regenerating Pagination.
+
+**Verification evidence:**
+- An earlier run at checkpoint `72fdbd5c` passed unit/architecture tests but exposed the browser test's old out-of-order re-review sequence. The test failure confirmed the new Pagination handler was enforcing the intended prerequisite.
+- Final code/test checkpoint `3329a0555449c1d2bfcd2cda6e04d58596947a124d9c232b2c45af9c17d6d573`:
+  - Push CI #52144386529: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52144386529 — success, including mobile browser smoke tests.
+  - PR CI #52144392068: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52144392068 — success, including mobile browser smoke tests.
+  - Push workflow also successfully published the isolated GitHub Pages preview.
+
+**Verification boundary:** These checks establish sequential workflow prerequisites, evidence invalidation and the tested browser recovery path. Pagination is still a structural report and manual proofing checklist, not actual page layout, page-number calculation or rendered PDF inspection. Cover review remains a front-cover composition review, not a print-wrap or publisher certification. Production readiness remains **NOT APPROVED**; PR #3 remains draft/open/unmerged and `main` remains unchanged.
