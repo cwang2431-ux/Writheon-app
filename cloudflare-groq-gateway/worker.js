@@ -207,10 +207,15 @@ export class WritheonTaskQueue {
 
   async processNextTask() {
     const now = Date.now();
-    this.sql.exec("UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,error='Execution lease expired after maximum attempts; provider outcome may be unknown.',outcome_unknown=1 WHERE status='running' AND lease_until<=? AND attempts>=max_attempts", now, now);
+    // A Worker may disappear after the provider accepted a request but before
+    // the result was committed. An expired running lease is therefore an
+    // ambiguous provider outcome, not proof that it is safe to submit again.
+    // Fail closed to avoid duplicate billable generations; the user can inspect
+    // provider usage and explicitly create a new task if appropriate.
+    this.sql.exec("UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,error='Execution lease expired; the provider may have processed this request. Check provider usage before manually retrying.',outcome_unknown=1 WHERE status='running' AND lease_until<=?", now, now);
     const row = this.sql.exec(
-      "SELECT * FROM tasks WHERE (status='queued' AND run_after<=?) OR (status='running' AND lease_until<=? AND attempts<max_attempts) ORDER BY created_at ASC LIMIT 1",
-      now, now
+      "SELECT * FROM tasks WHERE status='queued' AND run_after<=? ORDER BY created_at ASC LIMIT 1",
+      now
     ).toArray()[0];
     if (!row) { await this.scheduleNext(); return; }
 
