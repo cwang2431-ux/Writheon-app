@@ -81,7 +81,7 @@ export function retryDelayMs(attempt) {
   return Math.min(60000, 2000 * Math.pow(2, Math.max(0, Number(attempt) - 1)));
 }
 
-function publicTask(row) {
+function publicTask(row, includeResult = false) {
   if (!row) return null;
   return {
     id: row.id, type: row.type, status: row.status,
@@ -89,7 +89,7 @@ function publicTask(row) {
     createdAt: row.created_at, updatedAt: row.updated_at,
     runAfter: row.run_after, leaseUntil: row.lease_until,
     providerStatus: row.provider_status,
-    result: row.result, contentType: row.content_type,
+    result: includeResult ? row.result : null, contentType: row.content_type,
     error: row.error, outcomeUnknown: !!row.outcome_unknown
   };
 }
@@ -148,17 +148,17 @@ export class WritheonTaskQueue {
       try { body = await request.json(); } catch { return json({ error: { message: 'Task request must be valid JSON.' } }, 400); }
       const error = validateTaskSubmission(body);
       if (error) return json({ error: { message: error } }, 400);
-      const existing = this.sql.exec('SELECT * FROM tasks WHERE idempotency_key = ?', body.idempotencyKey).toArray()[0];
-      if (existing) return json({ task: publicTask(existing), deduplicated: true }, 200);
       const id = crypto.randomUUID();
       const maxAttempts = body.maxAttempts === undefined ? 3 : Number(body.maxAttempts);
       this.sql.exec(
-        'INSERT INTO tasks (id,idempotency_key,type,payload,status,attempts,max_attempts,created_at,updated_at,run_after) VALUES (?,?,?,?,?,?,?,?,?,?)',
+        'INSERT OR IGNORE INTO tasks (id,idempotency_key,type,payload,status,attempts,max_attempts,created_at,updated_at,run_after) VALUES (?,?,?,?,?,?,?,?,?,?)',
         id, body.idempotencyKey, body.type, JSON.stringify(body.payload), 'queued', 0, maxAttempts, now, now, now
       );
-      this.sql.exec('DELETE FROM tasks WHERE status IN (\'completed\',\'failed\',\'cancelled\') AND updated_at < ?', now - TASK_RETENTION_MS);
+      this.sql.exec("DELETE FROM tasks WHERE status IN ('completed','failed','cancelled') AND updated_at < ?", now - TASK_RETENTION_MS);
+      const saved = this.sql.exec('SELECT * FROM tasks WHERE idempotency_key = ?', body.idempotencyKey).toArray()[0];
+      if (!saved) return json({ error: { message: 'Task could not be persisted.' } }, 503);
       await this.ctx.storage.setAlarm(now + 1);
-      return json({ task: publicTask(this.row(id)), deduplicated: false }, 202);
+      return json({ task: publicTask(saved), deduplicated: saved.id !== id }, saved.id !== id ? 200 : 202);
     }
 
     const cancel = path.match(/^\\/([A-Za-z0-9-]{8,64})\\/cancel$/);
@@ -174,13 +174,13 @@ export class WritheonTaskQueue {
     const match = path.match(/^\\/([A-Za-z0-9-]{8,64})$/);
     if (match && request.method === 'GET') {
       const row = this.row(match[1]);
-      return row ? json({ task: publicTask(row) }, 200) : json({ error: { message: 'Task not found.' } }, 404);
+      return row ? json({ task: publicTask(row, true) }, 200) : json({ error: { message: 'Task not found.' } }, 404);
     }
     return json({ error: { message: 'Unknown task route or method.' } }, 404);
   }
 
   async scheduleNext() {
-    const next = this.sql.exec("SELECT MIN(run_after) AS next_at FROM tasks WHERE status='queued'").toArray()[0]?.next_at;
+    const next = this.sql.exec("SELECT MIN(CASE WHEN status='queued' THEN run_after WHEN status='running' THEN lease_until END) AS next_at FROM tasks WHERE status IN ('queued','running')").toArray()[0]?.next_at;
     if (next !== null && next !== undefined) await this.ctx.storage.setAlarm(Math.max(Date.now() + 1, next));
     else await this.ctx.storage.deleteAlarm();
   }
