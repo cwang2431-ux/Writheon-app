@@ -1,0 +1,189 @@
+# Writheon — Master Development Record
+
+**Purpose:** This is the durable, repository-held source of truth for Writheon requirements, approved decisions, architecture, implementation evidence, release gates and development continuity. Update it whenever a material requirement, decision, implementation, defect, correction, test result or release status changes. Keep proposals and unverified work separate from implemented/verified work. Do not rely on a single ChatGPT conversation as the project archive.
+
+**Repository:** `cwang2431-ux/Writheon-app`  
+**Working branch:** `writheon-complete-build`  
+**Pull request:** [#3](https://github.com/cwang2431-ux/Writheon-app/pull/3), open, draft, unmerged, targeting `main`.  
+**Production branch:** `main`; do not edit, merge into, or replace it without Karl's explicit approval and a complete release review.  
+**Current product line:** Writheon 1.6.x completion candidate.  
+**Last verified Pages deployment source:** commit `c3c5439b7074707673963de45dbf2a6c7fae4fd8b15f528c16d5bc1b15994360`, workflow run [#1054](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52058150521).  
+**Published preview URL:** https://cwang2431-ux.github.io/Writheon-app/
+
+---
+
+## 1. Product mission and non-negotiable principles
+
+Writheon is intended to be a comprehensive, AI-assisted writing, book-development, design, quality-control and publishing workspace. It is not merely a text editor, prompt wrapper, ebook converter or dashboard.
+
+The target product must support the complete journey from a user's initial idea or single prompt through planning, research, drafting, revision, book design, quality validation, export and publisher-specific preparation. It must support manual, AI-assisted and hybrid work, with the author retaining final control over consequential creative and publishing decisions.
+
+Binding principles:
+
+1. **Truthfulness:** never invent progress, research, citations, features, standards, tests, file contents or completion. A screen, button, prompt, schema field or queued task is not proof that a feature works.
+2. **Evidence-led release:** every required feature must have working behavior, persistence, correct handoffs, failure handling, documentation and appropriate automated/integration/device tests. Release claims must identify what was and was not tested.
+3. **No silent loss:** protect manuscripts, projects, revisions, assets and user settings. Preserve recoverable data before migrations, imports, resets or repairs. Never overwrite newer work with stale AI output.
+4. **One authoritative project record:** departments use shared project state and explicit interfaces/events. Do not create disconnected duplicate project databases or force repeated user entry.
+5. **Quality authority:** Quality Assurance and Control (QAC) governs quality gates. The Independent Watchdog/Sheriff separately audits QAC evidence and release claims. Neither can self-certify. Mandatory failures block progression; permitted exceptions require explicit informed user approval and remain visible.
+6. **Beginner-first usability:** the application must be understandable to a non-technical author. Explain jargon, show the next action, make status and errors clear, and avoid making the user manage technical implementation stages.
+7. **Offline-first:** all feasible manual/local capabilities must work offline after the first successful HTTPS load and app-shell cache. AI, new online research/assets and cloud services require connectivity.
+8. **No unapproved costs:** disclose provider, service, quota and cost implications. Never silently switch to a paid provider or trigger billable actions without the required user authorization.
+9. **Author control:** preserve user edits, version history, review gates and explicit approval for final publishing/submission. AI must not silently replace approved content.
+10. **Continuity:** retain all project decisions, test evidence, defects and checkpoints here and in the detailed architecture/feature documents.
+
+## 2. Target capabilities
+
+### 2.1 Book types and authoring intelligence
+
+Support fiction, nonfiction, educational books, workbooks, technical publications, reference/academic works and mathematics books through college level.
+
+Recommend structure, style, tone, presentation and workflow based on book type, purpose, audience and context; explain recommendations and permit overrides where standards allow.
+
+Fiction requires a detailed Character Bible: personality, temperament, values, strengths, flaws, motivations, fears, emotional needs, judgment/intelligence, communication style, relationships, boundaries, backstory, contradictions, habits and believable behavioral limits. Traits should be expressed consistently through dialogue, decisions, conflict and consequences.
+
+Narrative controls must support first person, third-person limited, omniscient and objective, alternating first person and deliberate hybrid POV; narrator, chapter/scene POV, tense and knowledge scope must be configurable. Prevent accidental POV switching and inconsistent character knowledge.
+
+Originality controls must reduce repeated explanations, recycled phrasing, filler, duplicate scenes/examples/metaphors and repetitive chapter structures. Simple local heuristics must never be described as plagiarism detection. Any similarity service must be real, disclosed and authorized.
+
+Research must be traceable. Never invent sources, citations, quotations, page numbers, factual claims or user-specific details. A source register is not proof that a claim is supported.
+
+Mathematics books require clear explanations, formulas, worked steps, exercises, answers, full solutions, common mistakes and assessments. Calculations, notation, units, diagrams and curriculum differences need independent validation. Scientific, legal, medical, financial and other specialist claims require suitable specialist checks.
+
+Front matter and back matter are structured sections. Do not fabricate dedications, acknowledgements, biographies, endorsements, copyright ownership, ISBNs or personal notes; use user-provided information or clearly marked placeholders.
+
+### 2.2 Writheon Brain and department organization
+
+The target architecture has a central Writheon Brain coordinating the original 15-department organization, workflow, shared context, task execution, capacity awareness, checkpoints, recovery and handoffs. It must not become a single point of failure; deterministic local services preserve essential operation when AI or network services are unavailable.
+
+Departments must have clear responsibilities, shared project context, task status, inputs/outputs, dependencies, human/automatic modes, error handling and evidence. Unregistered departments must remain visibly manual/blocked; never claim that an unimplemented department executed.
+
+The dependency/change-impact engine must invalidate only affected outputs when manuscript, sections, title, author, assets, trim, page count, binding, paper, platform or format changes. It must trigger appropriate recalculation and QAC reinspection.
+
+### 2.3 Manual, Hybrid and Automatic execution
+
+- **Manual:** users direct and approve stages and can run supported tasks individually; users do not have to write code or manage technical internals.
+- **Hybrid:** users can start bounded batch execution for eligible registered handlers and retain approval over manual/consequential stages.
+- **Automatic:** after an authorized prompt, eligible work begins without repeated stage management, uses checkpoints, reports truthful progress, pauses for required permission/input, safely retries or repairs where permitted, and resumes after interruption.
+
+The target includes persistent background execution where platform permissions allow, including app switching/screen-off behavior, task recovery, completion/error notifications and clear lifecycle states: queued, running, waiting for input/permission, blocked, failed, paused, completed. Browser-only in-session execution is not equivalent to persistent Android background execution. OS notification delivery and platform restrictions must be tested on real devices.
+
+### 2.4 Production and publishing
+
+Select publishing destination early; it drives downstream product choices. Target destinations include Amazon KDP, other supported publishers and independent/local printers with imported/custom specifications.
+
+Standards must be official-source-linked, versioned and separated by platform, product, format, locale, trim, binding, paper, ink/colour and options. Maintain separate general, academic, educational, fiction, editing, typography, interior, cover, digital, print, mathematics and science rules. Cached rules must disclose source and verification date and be flagged stale when freshness cannot be established.
+
+Production order: manuscript and front/back matter → editing/quality → final interior design and pagination → interior QC → cover geometry based on final page count → cover QC → export/preflight. Paperback spine width must use the actual finalized interior page count and selected publisher/paper/binding rule, not a rough word-count estimate.
+
+Separate deliverables are required for manuscript/interior and cover. Ebook, paperback and hardcover have distinct profiles and output requirements.
+
+Target output set includes editable manuscript files, ebook formats, production interior PDF, full-wrap paperback/hardcover cover PDF and relevant image assets. Production PDFs require real pagination, embedded licensed fonts, image placement/effective DPI, exact page boxes/margins/bleed/safe areas, page parity, structural preflight, visual page review and a versioned evidence report. A PNG-to-PDF conversion or browser print dialog is not print-production certification.
+
+Local printers must be able to supply/import their own specifications and templates. No generic global template or single DPI rule substitutes for product-specific validation.
+
+### 2.5 Design Studio
+
+Target Design Studio is automated, manual and hybrid. It includes layers/object selection, editable text and typography, image import/crop/resize/rotate/position/transparency, effects, shapes, illustrations, backgrounds, templates, undo/redo, version history, project saving, asset import and a source/licence-aware free stock/photo/graphic library. Users must be able to regenerate a whole design or selected elements and manually change any element.
+
+Stock assets require source, licence, attribution and commercial-use records. Free download does not imply commercial publishing permission. AI artwork must use an explicit provider/API integration with provider/model/cost disclosure; ChatGPT in-app image generation is not automatically a Writheon API capability.
+
+### 2.6 AI provider control and research
+
+Initial target providers: Groq and OpenAI, with extensible additional provider/model slots. Groq is the primary manuscript author. Writheon manages prompts, context, continuity, revisions, orchestration and checks. Do not silently switch models mid-chapter. On timeout/rate limit, checkpoint and pause/resume; any manuscript-author model change requires user approval and continuity checks.
+
+Credentials belong in secure backend secrets, not public frontend code or ordinary project backups. Provider capability, availability, quota, rate limit, cost, privacy and licensing must be visible. Failover for compatible non-manuscript tasks is allowed only when authorized. A gateway does not bypass provider quotas. ChatGPT subscriptions do not include API credits.
+
+### 2.7 Voice, guidance and UX
+
+User Guide voice and book narration voice are independent. Support device voice selection, playback/pause/resume/stop, speed/volume where supported, spoken department announcements, written fallback and dictation where browser permissions/support allow. User can select a preferred voice; never claim voice or OS behavior is supported until tested on target devices.
+
+Every stage needs clear Continue/Back behavior, validation, save, checkpoint, status and next-step guidance. Show completed/current/pending/blocked/needs-review states and percentage. Final completion messaging requires every applicable stage, required checks and QAC release approval. Download success messaging must occur only after file generation/save succeeds.
+
+The User Guide and FAQ are mandatory release artifacts and must match actual controls, workflows, settings, integrations, limits and troubleshooting.
+
+## 3. Approved brand direction
+
+Approved identity: integrated W/open-book emblem, deep royal/electric blue book pages, champagne/metallic gold W, horizontal Writheon wordmark and gold “Write • Create • Publish” tagline. Header emblem sits to the left of the wordmark, aligned as one lockup and clear of Undo/Redo. The same identity is used in responsive UI, PWA icon and maskable app icon. Do not replace the approved direction with unrelated branding without approval.
+
+## 4. Current implementation — verified or documented
+
+This section records the current branch foundation, not a claim that the full target is complete.
+
+- Existing local project store key `writheon_foundation_v01` is preserved by additive migration.
+- Local-first PWA, manifest, service worker, install path and approved brand assets are present.
+- Shared project core, workflow stages, dependency invalidation, event routing, task delivery ledger, leases, retries and registered handler API exist.
+- Manual, Hybrid and Automatic project execution modes exist. Current department batch/automatic runner is in-session; it does not itself continue after the browser closes.
+- Registered structural/report handlers exist for Quality Control, Sheriff, Publishing Standards, Export, next-department routing, Editing and Continuity, Character Development, Narrative Architecture, Book Sections, Interior Design, Pagination and Proofing, and Cover Design. These reports are structural/human-review aids, not semantic or publisher certification.
+- Writing Studio chapter-generation integration can submit/poll/recover personal Worker tasks and protect newer manuscript edits from stale task output. The SQLite Durable Object queue has local Wrangler restart/lifecycle tests. Production Worker deployment and live Groq execution have not been confirmed.
+- Manual Design Studio supports editable text layers, image import and front-cover PNG output; it is not a complete professional layered design system.
+- Editable DOCX and reflowable EPUB 3 exports exist. A controlled generated EPUB fixture passes official EPUBCheck 5.4.0 in CI. These are manuscript interchange exports, not publisher-certified interiors.
+- A text-based print PDF proof engine exists and is included in the PWA. It preserves some semantic manuscript structure and basic emphasis/list/quotation formatting. It remains proof-only: standard unembedded Helvetica, ASCII-only, no image/table/footnote/complex layout, no independent full preflight or visual page-by-page proof.
+- WQAC structural baseline and Sheriff reconciliation exist. They do not provide complete semantic, factual, originality/plagiarism, legal, math, science, accessibility or specialist validation. Production Readiness remains not approved.
+- Local project backup/restore and corrupt-storage recovery protections exist. Cross-device sync and conflict resolution do not.
+- GitHub Pages deployment workflow is integrated into CI. The deployment run #1054 passed both test and publish jobs and GitHub reported deployment success at the preview URL above. A successful Actions deployment is not a substitute for physical Android acceptance.
+
+## 5. Current verified engineering evidence
+
+Latest deployment workflow run at this checkpoint: [#1054](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52058150521), commit `c3c5439b7074707673963de45dbf2a6c7fae4fd8b15f528c16d5bc1b15994360`.
+
+Observed results:
+- Unit/architecture/export/gateway suite: 117 passed, 0 failed.
+- Local SQLite Durable Object lifecycle/restart test: 1 passed, 0 failed.
+- Chromium browser acceptance: 3 passed, 0 failed, including chapter-task recovery/stale-output protection, phone-sized boot/offline shell, and corrupt-storage recovery.
+- Official EPUBCheck 5.4.0 fixture: 0 fatals, 0 errors, 0 warnings, 0 infos.
+- qpdf/Poppler semantic PDF proof checks passed.
+- Wrangler Worker/Durable Object dry-run passed.
+- Clean PWA package build and upload passed; package script reported 14 referenced assets present.
+- GitHub Pages artifact upload and deploy action both succeeded; the deploy log reported the expected preview URL.
+
+Important distinction: these tests do not prove live Groq, production Worker security, physical Android, OS notifications, cross-device sync, complete print production, full QAC, full Design Studio or publisher acceptance.
+
+A further browser acceptance test was added on the working branch:
+- `tests/navigation-browser.test.mjs` opens all 19 primary navigation destinations, uses the actual Book Director navigation control to create a project, verifies local persistence and checks for uncaught browser errors.
+- The CI workflow was updated to run this test alongside existing browser acceptance.
+- Workflow run #1057 (head commit `cf6c70b9967d6d495e7f573d530284ff9e0bac61f93b61877952816571487aac`) was queued/in progress at the time this record was written. Its result must be checked and any failure fixed before this test is treated as passing.
+
+## 6. Outstanding mandatory release gates
+
+These are not optional polish items. Track each to implementation, evidence and acceptance:
+
+1. **Navigation and core workflow acceptance:** finish the all-navigation browser test; expand real user-path tests for project creation, planning, writing, save/reopen, revisions, sections, research, voice, design, QAC, backup/restore and exports. Resolve any dead or misleading controls.
+2. **Complete department orchestration:** audit all original 15 departments against the blueprint. Implement missing handlers, shared state contracts, dependencies, task outcomes, manual workspaces, automatic/hybrid handoffs, checkpoints, safe recovery and truthful progress.
+3. **Writheon Brain:** implement central coordination, project context, planning, task selection, capacity/availability awareness, dependency evaluation, checkpointing, pause/resume, recovery and escalation without creating a single point of failure.
+4. **Persistent execution and notifications:** extend beyond current in-session batch behavior and chapter-only server task queue. Validate persistent background work, user-visible lifecycle updates, notification delivery and safe cancellation on supported Android/browser platforms. Respect OS limitations and permissions.
+5. **Live Cloudflare/Groq:** deploy Worker only after the owner has configured the required GitHub secrets; validate CORS, authentication, secrets, task persistence, live provider call, errors, quota and cost behavior. Do not claim this is done without successful live tests. The existing browser-held personal token is extractable and the Worker is single-tenant personal-use only.
+6. **Production security and accounts:** replace personal-token assumptions before any public/multi-user service. Add real authentication/authorization, per-user isolation, quota/rate limits, abuse monitoring, secure credential handling and privacy controls.
+7. **OpenAI and multi-provider control centre:** implement provider adapters, capability registry, credentials/connection onboarding, model controls, status/quota/cost disclosures, authorized failover and user approval for manuscript-author model changes.
+8. **Cross-device sync and cloud asset/project storage:** implement secure sync, version/conflict handling and no-silent-overwrite behavior. Local backups remain required until sync is verified.
+9. **Production print interior:** implement semantic layout and real pagination; versioned product profiles; embedded/licensed fonts; Unicode; images/tables/footnotes; page parity, widow/orphan/keep rules; effective DPI and bleed; PDF structural preflight; visual proof of every page; evidence report and determinism. Keep current proof explicitly labelled proof-only until all gates pass.
+10. **Full-wrap cover production:** derive exact geometry from finalized interior page count and official platform template; validate spine, bleed, safe areas, barcode, font embedding, assets, colour and effective resolution; output separate print PDF and evidence.
+11. **Publisher standards catalogue:** expand and verify official-source profiles for all supported product variations and locales, including local printer imports; implement freshness/retrieval governance and regression tests.
+12. **Complete Design Studio:** finish layers, selection, transforms, crop, transparency, effects, typography, shapes, templates, undo/redo, history, asset management, licence records, offline behavior and explicit AI artwork provider integration.
+13. **Full QAC and independent Sheriff:** semantic, factual, source/citation, originality, legal, math, science, accessibility, technical, standards and file-level validators; separate independent audit; evidence integrity and exception governance. No heuristic may claim to prove plagiarism or truth.
+14. **Physical Android and desktop acceptance:** install from hosted HTTPS, test navigation/buttons, keyboard, storage, update behavior, offline, export/save flows, voice, notifications/background behavior, orientation, accessibility and recovery on actual supported devices/browsers.
+15. **Publisher/print acceptance:** validate actual generated files with current publisher previewers and/or print-shop checks. External acceptance must be recorded per product and edition.
+16. **Documentation and release packaging:** keep user guide, FAQ, setup/security docs, release notes, backup/restore instructions, known limitations and rollback artifacts aligned with the exact release.
+17. **Release governance:** audit PR #3's large divergence from `main` before any merge. Keep main unchanged until the entire diff is reviewed, release tests pass and Karl explicitly approves the merge.
+
+## 7. Development protocol and checkpoint rules
+
+- Work from `writheon-complete-build`; preserve all existing work. Never restart the app or replace the repository with a new scaffold.
+- Do not merge PR #3 or alter `main` without explicit approval.
+- For every change: inspect current source and relevant tests; make the smallest safe implementation; add regression coverage; run CI; inspect failures/logs; update this record, feature status, release report, changelog and user guide where relevant.
+- Distinguish local/unit tests, browser simulation, local integration, live provider, physical device and external publisher acceptance.
+- Never say a department, export, feature, deployment or release is complete based only on a visible control or successful build.
+- Keep a working rollback path and exact source commit/package evidence.
+- When blocked by an account secret, owner approval, physical device or external service, implement all safe preparatory work and record the exact remaining action. Do not ask Karl to repeat already-known context.
+- Update this master record in the same branch as material changes, and keep detailed technical specifications in their own files. This document is the concise authoritative index and handover record, not a replacement for test reports/specifications.
+
+## 8. Current immediate next actions
+
+1. Check workflow run #1057 for the new 19-destination navigation acceptance test.
+2. Fix any failure, then rerun the full push and pull-request workflows on the exact same head commit.
+3. Once navigation acceptance passes, expand core end-to-end browser acceptance and test every important primary control—not merely the pages.
+4. Build the missing department/Brain execution map against the original blueprint and implement in dependency order.
+5. Proceed through the outstanding release gates above, maintaining verified checkpoints and keeping production readiness **NOT APPROVED** until all mandatory gates pass.
+
+---
+
+**Status at record creation:** Writheon preview deployment succeeded. Product is an engineering completion candidate, not the final accepted product. PR #3 remains draft/open/unmerged; `main` remains unchanged. Production readiness remains **NOT APPROVED**.
