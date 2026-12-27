@@ -88,3 +88,5 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 ### Per-project Manual, Hybrid and Automatic execution modes
 - Added a saved per-project execution mode with Manual as the default, Hybrid for user-started batch execution and Automatic for newly queued registered handlers while the app remains open.
 - Kept manual-workspace tasks outside automatic execution and added startup recovery for persisted queued tasks and expired handler leases. Persistent background execution and OS notifications remain future work.
+
+- Added automatic-mode startup recovery for persisted queued tasks and expired five-minute worker leases.
