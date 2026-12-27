@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const workerSource = await readFile(new URL('../cloudflare-groq-gateway/worker.js', import.meta.url), 'utf8');
-const gatewaySource = await import('data:text/javascript;base64,' + Buffer.from(workerSource).toString('base64'));
+const gatewaySource = await import('../cloudflare-groq-gateway/worker.js');
 const worker = gatewaySource.default;
 const validPayload = { model: 'openai/gpt-oss-120b', messages: [{ role: 'user', content: 'Draft one paragraph.' }] };
 
