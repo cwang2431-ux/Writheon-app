@@ -602,7 +602,7 @@ window.w15RunReadyDepartmentQueue=async function(options={}){
  }
 };
 window.w15DrainAutoDepartmentQueue=async function(){
- let pj=p();if(!pj||pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);if(pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
  if(window.w15QueueRunnerState.running)return {ok:false,reason:'already-running'};
  let total={executed:0,completed:0,blocked:0,failed:0,skipped:0},cycles=0,last=null;
  while(pj.core.workflow15.executionMode==='automatic'&&window.w15AutoRunPendingEventIds.size&&cycles<10){
@@ -615,7 +615,7 @@ window.w15DrainAutoDepartmentQueue=async function(){
 };
 window.w15AutoResumeTimer=null;
 window.w15ResumeAutoDepartmentQueue=function(){
- let pj=p();if(!pj||pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);if(pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
  if(window.w15AutoResumeTimer){clearTimeout(window.w15AutoResumeTimer);window.w15AutoResumeTimer=null;}
  let nextLease=Infinity,queuedEvents=0,nowMs=Date.now();
  for(let event of window.w15GetDepartmentEvents(500)){
@@ -628,7 +628,7 @@ window.w15ResumeAutoDepartmentQueue=function(){
  let result={ok:true,queuedEvents,nextLeaseAt:nextLease<Infinity?new Date(nextLease).toISOString():null,pendingEventCount:window.w15AutoRunPendingEventIds.size};window.w15AutoResumeLastResult=result;return result;
 };
 window.w15SetExecutionMode=function(mode){
- let pj=p();if(!pj)return {ok:false,reason:'no-project'};
+ let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);
  if(!['manual','hybrid','automatic'].includes(mode))return {ok:false,reason:'invalid-mode'};
  pj.core.workflow15.executionMode=mode;
  if(mode!=='automatic'){window.w15AutoRunPendingEventIds.clear();if(window.w15AutoResumeTimer){clearTimeout(window.w15AutoResumeTimer);window.w15AutoResumeTimer=null;}if(window.w15QueueRunnerState.running)window.w15StopReadyDepartmentQueue();}
@@ -713,7 +713,7 @@ window.w15GetDependencyLedger=function(limit=50){
 };
 // Stage-specific explicit confirmation for qualitative manual steps.
 window.w15ConfirmStage=function(id){let pj=p();if(!pj)return;ensure(pj);let s=pj.core.workflow15.stages.find(x=>x.id===id);if(!s)return;if(id==='editing'){let check=stageCheck(pj,s);if(check.ok===false){notify('Editing review required',check.msg);return;}}s.userAttested=true;persist15();render()};
-function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}const oldActivate=window.activate;if(typeof oldActivate==='function'){window.activate=function(id){let result=oldActivate(id),activeProject=p();if(activeProject?.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}return result}}}
+function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}const oldActivate=window.activate;if(typeof oldActivate==='function'){window.activate=function(id){let result=oldActivate(id),activeProject=p();if(activeProject)ensure(activeProject);if(activeProject?.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}return result}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 // Re-render after legacy project save, preserving the existing function contract.
 if(typeof window.persist==='function'){const oldPersist=window.persist;window.persist=function(){let out=oldPersist.apply(this,arguments);let pj=p();if(pj){ensure(pj);try{localStorage.setItem('writheon_foundation_v01',JSON.stringify(db))}catch(e){console.error('Writheon 1.5.0 core save failed',e)}if($('sysProjectTitle'))render()}return out}}
