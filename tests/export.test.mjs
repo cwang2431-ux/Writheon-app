@@ -30,7 +30,7 @@ test('EPUB export creates an EPUB 3 package with required mimetype, navigation, 
   const bytes = new Uint8Array(await blob.arrayBuffer());
   assert.equal(new DataView(bytes.buffer).getUint32(0, true), 0x04034b50);
   const archiveText = new TextDecoder().decode(bytes);
-  for (const value of ['application/epub+zip','META-INF/container.xml','OEBPS/package.opf','OEBPS/nav.xhtml','OEBPS/text/chapter-1.xhtml','<spine>','xml:lang="en-US"','<dc:language>en-US</dc:language>','Chapter One']) assert.ok(archiveText.includes(value), 'EPUB contains '+value);
+  for (const value of ['application/epub+zip','META-INF/container.xml','OEBPS/package.opf','OEBPS/nav.xhtml','OEBPS/text/chapter-1.xhtml','<spine>','xml:lang="en-US"','<dc:language>en-US</dc:language>','<package xmlns="http://www.idpf.org/2007/opf" xmlns:dcterms="http://purl.org/dc/terms/" version="3.0" unique-identifier="bookid" xml:lang="en-US">','<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en-US">','Chapter One']) assert.ok(archiveText.includes(value), 'EPUB contains '+value);
 });
 
 test('document export rejects an empty manuscript instead of producing a misleading file', () => {
