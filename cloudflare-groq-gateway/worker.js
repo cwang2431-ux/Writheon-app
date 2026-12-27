@@ -354,6 +354,9 @@ export class WritheonTaskQueue {
     // Fail closed to avoid duplicate billable generations; the user can inspect
     // provider usage and explicitly create a new task if appropriate.
     this.sql.exec("UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,error='Execution lease expired; the provider may have processed this request. Check provider usage before manually retrying.',outcome_unknown=1 WHERE status='running' AND lease_until<=?", now, now);
+    // Reconcile immediately after terminal-state writes so an alarm eviction
+    // cannot leave a completed/failed task without its durable notification event.
+    await this.reconcileTerminalNotifications();
     const row = this.sql.exec(
       "SELECT * FROM tasks WHERE status='queued' AND run_after<=? ORDER BY created_at ASC LIMIT 1",
       now
@@ -396,6 +399,7 @@ export class WritheonTaskQueue {
         "UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,error=?,outcome_unknown=1 WHERE id=? AND status='running'",
         Date.now(), 'Provider connection ended before the outcome could be confirmed. Check provider usage before manually submitting again.', claimed.id
       );
+      await this.reconcileTerminalNotifications();
       await this.scheduleNext();
       return;
     } finally { clearTimeout(timeout); }
@@ -423,6 +427,7 @@ export class WritheonTaskQueue {
         );
       }
     }
+    await this.reconcileTerminalNotifications();
     await this.scheduleNext();
   }
 }
