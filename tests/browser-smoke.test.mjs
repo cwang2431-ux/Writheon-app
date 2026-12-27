@@ -201,7 +201,10 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='next-department')?.status==='completed',characterRouteTask.id);
     const readyCharacterHandoff = await page.evaluate(() => project().core.workflow15.nextDepartmentHandoff);
     assert.equal(readyCharacterHandoff.stageId,'characters','router selects the fiction Character stage after the saved plan');
-    assert.equal(readyCharacterHandoff.department,'Character Development','router points to the registered Character Development department');
+    assert.equal(readyCharacterHandoff.department,'Character Development and Narrative Architecture','router identifies both required fiction-stage departments');
+    assert.deepEqual(readyCharacterHandoff.requiredHandlers,['character-development','narrative-architecture'],'handoff exposes both required executable handlers');
+    assert.deepEqual(readyCharacterHandoff.missingHandlers,[],'both required handlers are registered');
+    assert.equal(readyCharacterHandoff.allHandlersRegistered,true,'compound handler availability is explicit');
     assert.equal(readyCharacterHandoff.readiness,'ready','fresh character and narrative reports satisfy the structural stage gate');
     const staleCharacterRouteTask = await page.evaluate(() => {
       project().characterBible.characters[0].personality='Changed after the last Character Development review.';
