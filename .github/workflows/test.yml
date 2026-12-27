@@ -107,7 +107,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run mobile browser smoke tests
-        run: node --test tests/browser-smoke.test.mjs
+        run: node --test tests/browser-smoke.test.mjs tests/background-task-browser.test.mjs
 
       - name: Package phone-ready Writheon release
         run: |
