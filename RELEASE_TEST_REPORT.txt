@@ -1,44 +1,38 @@
-WRITHEON 1.5.0 — RELEASE TEST REPORT
-Report date: 2026-12-26
+WRITHEON 1.6.0 COMPLETION BRANCH — RELEASE TEST REPORT
+Report date: 2026-12-27
 Repository: cwang2431-ux/Writheon-app
-Working branch: writheon-1.5.0-upload
+Branch: writheon-complete-build
+Verified commit: 4784d6192e480c4c6e02e59063d0215258d3d5ebbc0687bb420a8b36b32442a7
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52009229465
-Commit: 01c2f8ccef8199a70166220ad879d43a3fb8c2dcace1a71cf7b5b49dadc09273
-Result: 30 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
-Artifact ID: 17935706724 (expires 2027-01-25). SHA-256: 68f2a268d4a12d125cd93ad2329a6cb9eeed5cd0565b657e70bf2986142adf6a.
+Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52034539114
+Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52034543564
+Both runs completed successfully against the exact commit above.
+Unit, architecture, export and gateway suite: 68 passed, 0 failed.
+Chromium mobile-browser smoke suite: 1 passed, 0 failed.
+Packaging: completed successfully; artifact uploaded.
+Artifact ID: 17945439560
+Artifact name: Writheon-phone-package-4784d6192e480c4c6e02e59063d0215258d3d5ebbc0687bb420a8b36b32442a7
+Artifact size: 305,923 bytes
+SHA-256: 6c663d984c828d37cb68088c6f1bf5d3eb634b6b427d6a012ece015e5c083c36
+Artifact expiry: 2027-01-26T00:56:47Z
 
-COVERAGE
-- Legacy local project store key and additive schema migration.
-- Navigation access to System & Progress and Design Studio.
-- Offline cache version and orchestration module.
-- Structural QAC gating and KDP/other publisher starter-rule distinctions.
-- Workflow ordering and honest cover-export semantics.
-- Fiction Character Bible and narrative POV screen.
-- AI request authorization regression check.
-- Recovery from incomplete saved workflow state.
-- Secure Groq gateway route, origin, token and request validation.
-- Final Writheon W/open-book logo, PWA manifest and app icon.
-- Chromium browser smoke test at a 390×844 viewport:
-  * App loads and boots without uncaught page errors.
-  * Writheon header and dashboard show the approved symbol.
-  * Dashboard navigation works.
-  * Manifest and scalable app icon are retrievable.
-  * Service worker installs and the app shell reopens after the browser is put offline.
-- A new project is created, stored locally, and survives an offline reload.
-- Mobile layout is checked for horizontal overflow at the phone-sized viewport.
+TEST COVERAGE
+The 68-test suite covers project-store migration, workflow navigation and gating, QAC limitations, publisher starter-rule distinctions, Design Studio structure, manuscript revision invalidation, department event routing, lease/ownership controls, department handlers, export package validation, secure AI routing, recovery from incomplete workflow state, WQAC structural findings, and Cloudflare Worker request validation.
+The Chromium test at a 390×844 mobile viewport verifies app boot, approved branding, dashboard navigation, manifest and icon retrieval, service-worker installation, offline app-shell reload, and local project/cover state persistence as exercised by the test.
+The previously failing automatic-mode recovery path is now covered by the browser smoke test and passed on the verified commit above.
 
 NOT COMPLETED / NOT CERTIFIED
 - Physical Android installation and real-device acceptance.
-- Live GitHub Pages deployment of this branch; existing main deployment remains untouched.
-- Cloudflare Worker deployment, live Groq API, CORS and production security test.
-- OpenAI provider integration.
+- Production hosting/deployment of this branch; no production deployment is claimed.
+- Cloudflare Worker deployment, live Groq API, live CORS and production security validation.
+- OpenAI provider integration and multi-provider control centre.
 - Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
-- Complete and current publisher standards catalogue.
-- Production DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculation and PDF preflight.
-- Complete automated/hybrid department handoffs, durable cloud task queue and cross-device sync.
+- Complete, current publisher standards catalogue for every product/option/territory.
+- Production typeset interior PDF, print-wrap PDF, validated spine calculator, PDF preflight and full font/image embedding.
+- Full professional layered Design Studio and AI artwork generation.
+- Durable cloud job queue, cross-device sync, and Android background execution/OS notifications.
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 27 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The automated result is a verified development milestone, not final product acceptance. The 68 unit/architecture/export/gateway tests and one Chromium phone-sized browser test passed. The browser test is not a physical Android device test. DOCX/EPUB package validation does not certify publisher-ready typesetting. Local department reports are structural workflow evidence, not full semantic/factual/legal/originality review. Production readiness remains NOT APPROVED until the outstanding items above are implemented and independently verified.
