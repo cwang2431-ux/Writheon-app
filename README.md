@@ -29,7 +29,7 @@ The completion branch adds editable DOCX and reflowable EPUB 3 manuscript export
 
 ## What this build does not certify
 
-This is an incremental 1.5.0 application foundation with a phone-installable PWA shell, not completion of the full Writheon blueprint. The current QAC is a structural baseline, not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG, not a print-wrap PDF. Production-grade typesetting and publisher preflight, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, durable cloud tasks/sync and real-device/publisher acceptance tests remain unfinished.
+This is an incremental 1.5.0 application foundation with a phone-installable PWA shell, not completion of the full Writheon blueprint. The current QAC is a structural baseline, not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG, not a print-wrap PDF. Production-grade typesetting and publisher preflight, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, app-integrated background execution, cross-device sync and real-device/publisher acceptance tests remain unfinished.
 
 See `ARCHITECTURE_1.5.0.md`, `FEATURE_STATUS.txt`, `USER_GUIDE.md`, `THIRD_PARTY_SETUP.md`, `RELEASE_TEST_REPORT.txt` and `PRINT_PDF_PRODUCTION_SPEC.md` before relying on production outputs. The print PDF specification is a production acceptance plan. A limited text-only proof engine is implemented, but production typesetting, embedded fonts, image placement and independent PDF preflight are not implemented.
 
