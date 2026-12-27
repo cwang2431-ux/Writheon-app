@@ -427,3 +427,24 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 - `d5315e989da2430f816ed836cfb284ca07803aca776b80b7d2a62ea56cb537d5` — updated the architecture regression assertions for the explicit compound-stage labels and handler lists after the first CI attempt exposed the stale expectation.
 
 **Audit boundary:** This improves routing completeness; it does not turn the deterministic local handlers into semantic editors, factual researchers, specialist reviewers or production certification. Handler reports remain subject to their documented scope, human review and fresh-evidence gates. CI for this new checkpoint must pass before the correction is treated as verified. PR #3 remains draft/open/unmerged, `main` remains unchanged, and production readiness remains **NOT APPROVED**.
+
+
+## 19. Editing sign-off is now a hard prerequisite for Interior Design — 2026-12-27
+
+**Audit finding:** The workflow invalidated Interior Design after manuscript changes, but the Interior Design handler and stage gate did not require a current Editing and Continuity report or the author's editing-stage confirmation. A user could therefore run and confirm Interior Design without completing the preceding editing sign-off. The prior dependency graph alone was insufficient because it invalidated stale work but did not enforce the prerequisite at execution time.
+
+**Correction on `writheon-complete-build`:**
+- The Interior Design handler now refuses to generate a review until a fresh Editing and Continuity report matches the current manuscript, narrative plan, Character Bible and saved book sections.
+- The editing workflow stage must be marked completed and carry explicit `userAttested === true` before Interior Design can run.
+- The Interior Design stage gate independently enforces the same prerequisite, so an old Interior Design report cannot be used to bypass the editing sign-off.
+- The Interior Design evidence fingerprint now includes the editing report fingerprint and editing-stage status/attestation. A change or revoked sign-off makes the prior Interior Design evidence stale.
+- Exposed the existing editing fingerprint helper for direct regression checks.
+- Browser smoke coverage now runs a final Editing review after the latest upstream edits and records the author sign-off before the Interior Design test proceeds.
+
+**Verification added:** Architecture assertions cover the sign-off contract; mobile browser acceptance now exercises the prerequisite in workflow order. Changes are committed in:
+- `8a4c3e8122b237ebe62a71f38a61a53f574d839abb03826baec3e3be1b534332` — enforce Editing prerequisite in Interior Design handler, gate and evidence fingerprint.
+- `ff0522da2eae70b081924f63c24a7b190a924d0b2d967da01a3aef1407c3cf2c` — architecture contract assertions.
+- `b28d59ab20513cd3ef7a483f91ba2ba86de993197e16b98130290fbccae4138b` — browser acceptance workflow order and author sign-off.
+- `2722baa4c3c3514e6f8bb011c9f5dba8a2372a3d1a56a47a00d26c527f061783` — exposed the Editing evidence fingerprint for regression checks.
+
+**Audit boundary:** Editing remains a deterministic structural report and manual continuity checklist; it does not perform a semantic copyedit or prove correctness. Interior Design remains a specification review and rough page estimate, not typesetting or publisher certification. This correction enforces stage order and evidence freshness; it does not complete those specialist capabilities. CI must pass on the final checkpoint before this correction is treated as verified. PR #3 remains draft/open/unmerged, `main` remains unchanged, and production readiness remains **NOT APPROVED**.
