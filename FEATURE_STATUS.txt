@@ -70,3 +70,10 @@ Book Sections department — completion-branch addition
 - Section saves and clears now publish department events and invalidate the front/back stage plus downstream editing, interior, pagination, quality and export reviews.
 - The front/back stage requires a current Book Sections fingerprint, zero blocking placeholders and explicit author confirmation. Any subsequent section change revokes that confirmation.
 - The review is structural only; it does not verify copyright ownership, legal wording, ISBNs, factual claims, citations, permissions, pagination or publisher compliance.
+
+
+Interior Design department — completion-branch addition
+- Registered Interior Design handler validates saved trim size, binding/output product, paper/ink choice and design direction against the options available in Book Design.
+- Report includes saved manuscript/section word count, a clearly labelled rough page range, structural findings and a human production checklist.
+- Saving interior specifications publishes a department handoff and invalidates Interior Design, pagination, cover, quality and export stages. The stage requires a fresh matching report and explicit author confirmation.
+- This review does not typeset pages, calculate exact pagination, preflight margins/fonts/images or certify publisher compliance.
