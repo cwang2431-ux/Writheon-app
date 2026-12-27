@@ -7,10 +7,10 @@ This addendum supplements the cumulative Writheon Master Development Record reta
 
 ## Verified code and release evidence
 - Latest code commit verified by CI: `b6ad991e4f312b56315fc789daf77bef7d26392b988ba1b6b5291544d38f7f87`.
-- GitHub Actions run 1372 / ID `52159864961`: 41 tests passed, 0 failed.
-- Release artifact: `17996396376`.
-- Outer artifact SHA-256: `2857dc94e005e601e40f95ca281378e206e0329fff01e00b9b35b14a9eee386d`.
-- Nested phone package ZIP SHA-256: `dd2c6c68b15ed8ba4db86ea86973ac372b53c7cda42bb1ba85852995a32f2c03`.
+- GitHub Actions run 1396 / ID `52160864624`: 42 tests passed, 0 failed.
+- Release artifact: `17996835561` (one-layer clean PWA package, 201,009 bytes).
+- Artifact SHA-256: `7021416b6ffbd1d97e764baea12cc16c1a766348662c921c281b577c034974f3`.
+- The artifact ZIP passed integrity verification and contains only runtime PWA files and essential guides; no nested ZIP or test/dev files.
 - Both ZIP integrity checks passed.
 - Working branch is 114 commits ahead and 2 commits behind `main`. No merge/rebase/force-push or production deployment is authorized.
 
@@ -29,10 +29,10 @@ This addendum supplements the cumulative Writheon Master Development Record reta
 The successful run includes architecture, core, secure gateway, workflow-integrity, service-worker and browser smoke tests. The 390×844 browser test covers first-run interaction, UI-driven project creation, local persistence, offline shell reopening, backup export and restore after local data removal.
 
 ## Deployment and Android status
-- No isolated HTTPS preview has been deployed.
+- No isolated HTTPS preview has been deployed. Vercel configuration is prepared but the Vercel connector is not connected.
 - No `gh-pages` branch or deployment workflow was found on `main`; Pages settings are not available through the current GitHub integration.
 - Do not deploy the working branch to the existing Pages target because that could replace production.
-- A Render integration was suggested as a possible isolated static-host route; it requires the user's explicit connection/approval.
+- Vercel is the documented isolated preview route; the user must connect the Vercel integration and keep main as the Production Branch.
 - Physical Android installation and acceptance remain outstanding.
 
 ## Remaining major work
@@ -53,3 +53,9 @@ The successful run includes architecture, core, secure gateway, workflow-integri
 
 ## Release truth
 Writheon 1.5.0 is a tested foundation, not the completed blueprint. CI success does not prove physical Android compatibility, live provider security, full semantic QAC, print-production compliance or publisher acceptance.
+
+
+## Additional read-only branch audit — 2026-12-27
+A separate branch, `writheon-complete-build`, was inspected read-only. It is 710 commits ahead and 0 behind `main`, latest inspected commit `97e4f1b204538a81362ca7bd5f9a8bd8b2b1c9843fddc1f404b30b9c6240419f`. Its latest inspected CI run 52144783478 succeeded with 151 tests total (146 main-suite + 1 Durable Object lifecycle + 4 browser), official EPUBCheck 5.4.0 and independent qpdf/Poppler PDF proof checks. It includes DOCX/EPUB export, a text-only PDF proof engine, storage recovery, a Durable Object task queue and clean PWA packaging. It still has two hardcoded author defaults and duplicate AutoPilot progress calls; it has per-report fingerprints but not the global stage completion fingerprints implemented on the active 1.5.0 branch. No edits, merge or branch switch were made.
+
+**Critical deployment warning:** the 1.6 candidate's workflow labelled “Publish isolated Writheon preview website” calls `actions/deploy-pages@v4` with `preview:false` and resolves to the root Pages URL `https://cwang2431-ux.github.io/Writheon-app/`. This is not an isolated preview and could replace the existing production site. Do not rerun that job. The 1.6 branch's Vercel instructions describe the safer route, but the Vercel integration is not connected. Continue on `writheon-1.5.0-upload` as previously designated unless Karl explicitly authorizes a branch change.
