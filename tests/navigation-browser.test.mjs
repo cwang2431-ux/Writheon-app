@@ -81,6 +81,13 @@ test('every primary Writheon navigation destination opens without a browser runt
       );
     }
 
+    await page.locator('nav button[data-page="settings"]').click();
+    const connectionHelp = await page.locator('#integrationGatewayCard').innerText();
+    assert.match(connectionHelp, /server-side chapter-generation tasks/);
+    assert.match(connectionHelp, /not push notification delivery/);
+    assert.match(connectionHelp, /no cloud project storage or cross-device synchronization/);
+    assert.doesNotMatch(connectionHelp, /does not add cloud project storage, background jobs/);
+
     const saved = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem('writheon_foundation_v01'));
       return {
