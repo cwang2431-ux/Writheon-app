@@ -224,7 +224,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#w15QueueSummary .item').filter({hasText:'Change to manuscript requires downstream review'}).locator('button').filter({hasText:'Run dependency-manager'}).click();
     await page.waitForFunction(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='dependency-manager')?.status==='completed',dependencyEvent.id);
     const dependencyState = await page.evaluate(() => ({report:project().core.registry.dependencyEvaluation,stages:project().core.workflow15.stages.filter(stage=>['editing','interior','pagination','cover','quality','export'].includes(stage.id))}));
-    assert.equal(dependencyState.report.pendingChanges,3,'Dependency Manager retains the two earlier Character Bible and narrative invalidations alongside the new manuscript change');
+    assert.equal(dependencyState.report.pendingChanges,5,'Dependency Manager retains the earlier title, author, Character Bible and narrative invalidations alongside the new manuscript change');
     assert.equal(dependencyState.report.stageReviews.length,6,'Dependency Manager reports all invalidated stages for review');
     assert.ok(dependencyState.stages.every(stage=>stage.status==='needs-review'),'dependency changes never leave stale completed stages marked complete');
     assert.equal((await page.evaluate(() => w15MarkDependency('unknown-source',{}))).reason,'unknown-dependency','unknown dependency types are rejected rather than silently ignored');
