@@ -200,6 +200,7 @@ test('every declared dependency invalidation call maps to a registered dependenc
 test('final completion gate accepts the QAC engine successful baseline status',()=>{
  const notices=[];
  const completion=getCoreFunction('w15Completion',{
+  hasFullPlatformQacApproval:getCoreFunction('hasFullPlatformQacApproval'),
   activeStages:()=>[{id:'brief',status:'completed'},{id:'quality',status:'completed'}],
   notify:(title,message)=>notices.push({title,message}),
   log:()=>{},
@@ -217,6 +218,7 @@ test('final completion gate accepts the QAC engine successful baseline status',(
 test('final completion gate remains blocked until full platform validation exists',()=>{
  const notices=[];
  const completion=getCoreFunction('w15Completion',{
+  hasFullPlatformQacApproval:getCoreFunction('hasFullPlatformQacApproval'),
   activeStages:()=>[{id:'brief',status:'completed'}],
   notify:(title,message)=>notices.push({title,message}),
   log:()=>{},
