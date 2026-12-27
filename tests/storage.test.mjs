@@ -52,3 +52,11 @@ test('reports inaccessible browser storage separately from corrupt data', () => 
   assert.match(result.error, /Storage denied/);
   assert.equal(result.recoveryRaw, null);
 });
+
+test('normalizes numeric legacy project IDs and preserves the active project', () => {
+  const saved = { active: 42, projects: [{ id: 42, title: 'Legacy numeric ID', chapters: [] }] };
+  const result = storage.loadDatabase(JSON.stringify(saved), defaults);
+  assert.equal(result.status, 'loaded');
+  assert.equal(result.database.projects[0].id, '42');
+  assert.equal(result.database.active, '42');
+});
