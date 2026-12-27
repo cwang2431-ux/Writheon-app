@@ -27,6 +27,14 @@ test('corrupt local project storage is preserved, downloadable and never silentl
   const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',acceptDownloads:true});
   await context.addInitScript(value=>localStorage.setItem('writheon_foundation_v01',value),raw);
+  await context.addInitScript(()=>{
+    window.__writheonRecoveryDownloads=[];
+    const nativeClick=HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click=function(){
+      if(this.download)window.__writheonRecoveryDownloads.push({href:this.href,filename:this.download});
+      return nativeClick.call(this);
+    };
+  });
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -46,10 +54,11 @@ test('corrupt local project storage is preserved, downloadable and never silentl
     assert.equal(state.recoveryRaw,raw,'the original corrupt value is preserved byte-for-byte');
     assert.deepEqual(state.database.projects,[],'the app starts with a safe empty working database');
 
-    const downloadPromise=page.waitForEvent('download');
     await page.getByRole('button',{name:'Download original recovery data'}).click();
-    const download=await downloadPromise;
-    assert.match(download.suggestedFilename(),/writheon-storage-recovery-/);
+    const download=await page.evaluate(()=>window.__writheonRecoveryDownloads[0]||null);
+    assert.ok(download,'the recovery action creates and clicks a browser download link');
+    assert.match(download.href,/^blob:/,'the recovery file is delivered from a generated Blob URL');
+    assert.match(download.filename,/writheon-storage-recovery-/);
 
     page.once('dialog',dialog=>dialog.accept());
     await page.getByRole('button',{name:'Start with a fresh workspace'}).click();
