@@ -286,7 +286,7 @@ export default {
       let internalRequest;
       if (request.method === 'POST') {
         const contentType = request.headers.get('Content-Type') || '';
-        if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) return json({ error: { message: 'Content-Type must be application/json.' } }, 415, corsHeaders(origin));
+        if (!/^application\/json(?:\s*;|$)/i.test(contentType)) return json({ error: { message: 'Content-Type must be application/json.' } }, 415, corsHeaders(origin));
         const raw = await request.text();
         if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return json({ error: { message: 'Task request exceeds the 900 KB limit.' } }, 413, corsHeaders(origin));
         if (taskPath === '/') {
