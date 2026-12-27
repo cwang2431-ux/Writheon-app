@@ -237,3 +237,10 @@ The Sheriff handler independently checks the QAC project fingerprint, Production
 `w15RunReadyDepartmentQueue` sequentially scans queued deliveries in event order and executes only consumers for which a registered handler exists. It supports an optional event filter, bounded task limit, single-run lock, progress counters and a stop request that pauses after the current handler returns. It records completed, blocked, failed and skipped outcomes and reports remaining registered-handler and manual-workspace deliveries. Manual departments without handlers remain queued; the runner never marks them complete.
 
 The runner is explicitly in-session and user-started. It does not survive app/browser closure, provide Android background execution, schedule work persistently or issue operating-system notifications. Those require a separate native/background service and notification integration.
+
+
+## Per-project execution modes — completion-branch addition
+
+`core.workflow15.executionMode` stores `manual`, `hybrid` or `automatic` per project; new projects default to `manual`. Manual mode exposes individual handler Run controls. Hybrid mode enables the user-started sequential batch runner. Automatic mode adds newly published event IDs to an in-memory pending set and starts the registered-handler runner for those events while the app remains open. Manual-workspace deliveries are excluded in every mode. The batch runner retains task limits, progress counts, stop requests and explicit completion/blocked/failed outcomes.
+
+Automatic mode is not persistent background execution: pending event IDs are in memory, work does not survive browser/app closure, and old queued work is not automatically replayed after restart. A separate native background service, durable scheduler and OS notification integration are still required.
