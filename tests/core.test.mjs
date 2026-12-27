@@ -229,3 +229,13 @@ test('final completion gate remains blocked until full platform validation exist
  assert.equal(project.core.workflow15.completionNotified,false,'structural baseline alone cannot claim publication readiness');
  assert.ok(notices.some(item=>item.title==='Final approval pending'));
 });
+
+
+test('shared QAC release predicate requires the actual baseline status and full platform validation',()=>{
+ const approved=getCoreFunction('hasFullPlatformQacApproval');
+ assert.equal(approved({quality:{lastRun:{status:'baseline-passed'},fullPlatformValidation:true}}),true);
+ assert.equal(approved({quality:{lastRun:{status:'baseline-passed'},fullPlatformValidation:false}}),false,'structural baseline is not platform approval');
+ assert.equal(approved({quality:{lastRun:{status:'passed'},fullPlatformValidation:true}}),false,'unknown status must not be treated as the QAC engine success state');
+ assert.equal(approved({quality:{lastRun:{status:'needs-review'},fullPlatformValidation:true}}),false);
+ assert.equal(approved({}),false);
+});
