@@ -166,6 +166,11 @@ export class WritheonTaskQueue {
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const now = Date.now();
 
+    if (path === '/push/status' && request.method === 'GET') {
+      const subscriptions = this.sql.exec('SELECT COUNT(*) AS total FROM push_subscriptions').toArray()[0]?.total || 0;
+      const deliveries = this.sql.exec('SELECT status,COUNT(*) AS total FROM push_deliveries GROUP BY status').toArray().reduce((result,row)=>{result[row.status]=row.total;return result;},{});
+      return json({ configured:!!(this.env.VAPID_PUBLIC_KEY&&this.env.VAPID_PRIVATE_KEY&&this.env.VAPID_SUBJECT), subscriptions, deliveries },200);
+    }
     if (path === '/push/subscriptions' && request.method === 'GET') {
       const rows = this.sql.exec('SELECT id,expiration_time,created_at,updated_at FROM push_subscriptions ORDER BY created_at DESC').toArray();
       return json({ subscriptions: rows.map(row => ({ id:row.id, expirationTime:row.expiration_time, createdAt:row.created_at, updatedAt:row.updated_at })) }, 200);
@@ -432,7 +437,7 @@ export default {
       }
       return json({ publicKey:env.VAPID_PUBLIC_KEY, enabled:true },200,corsHeaders(origin));
     }
-    if (url.pathname === '/api/push/subscriptions' || url.pathname.startsWith('/api/push/subscriptions/')) {
+    if (url.pathname === '/api/push/status' || url.pathname === '/api/push/subscriptions' || url.pathname.startsWith('/api/push/subscriptions/')) {
       if (!env.TASK_QUEUE) return json({ error:{ message:'Persistent task storage is not configured.' } },503,corsHeaders(origin));
       if (!['GET','POST','DELETE'].includes(request.method)) return json({ error:{ message:'Method not allowed.' } },405,corsHeaders(origin));
       const subPath = url.pathname.slice('/api/push'.length) || '/';
