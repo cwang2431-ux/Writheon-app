@@ -42,7 +42,7 @@
   const lines=[[]];let length=0;
   const push=(text,marks)=>{if(!text)return;const last=lines[lines.length-1];const prev=last[last.length-1];if(prev&&JSON.stringify(prev.marks)===JSON.stringify(marks))prev.text+=text;else last.push({text,marks:{...marks}});};
   (runs||[]).forEach(run=>{
-   const marks=run.marks||{},parts=String(run.text||'').split(/(\s+)/).filter(Boolean);
+   const marks=run.marks||{},parts=String(run.text||'').replace(/\r/g,'').replace(/\t/g,' ').split(/(\s+)/).filter(Boolean);
    parts.forEach(token=>{
     if(token.includes('\n')){token.split('\n').forEach((piece,i)=>{if(piece){if(length+piece.length>maxChars&&length){lines.push([]);length=0;}push(piece,marks);length+=piece.length;}if(i<token.split('\n').length-1){lines.push([]);length=0;}});return;}
     if(/^\s+$/.test(token)){if(length&&length<maxChars){push(token,marks);length+=token.length;}return;}
