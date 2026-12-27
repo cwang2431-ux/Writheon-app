@@ -12,6 +12,15 @@ After the app has been opened online once from a supported HTTPS origin and the 
 ## System & Progress
 Open **System & Progress** with a project selected. The stage list shows current status and the available validation message. **Save stage & continue** checks the current stage, saves the project, records a workflow event and navigates to the next stage. Some qualitative stages require an explicit confirmation. Fiction projects include the character/narrative stage; non-fiction projects can omit it. The stage list is a workflow aid, not a claim that all production validation has been implemented.
 
+
+
+## Revision-linked stage evidence
+Each completed workflow stage is now recorded against a fingerprint of the relevant saved project inputs. If the manuscript, sections, publishing profile, design, cover, source register or other inputs relevant to a completed stage change, Writheon returns that stage to **Needs review**. Qualitative editing, front/back matter and pagination confirmations are linked to the exact content reviewed; a later relevant change requires a new confirmation.
+
+On the first opening of a project created before this correction, old completed-stage flags without revision-linked evidence are changed to **Needs review**. This changes workflow status only; it does not delete or rewrite the manuscript, chapters, sections, sources, settings or other project content. A one-time notice explains the migration. Export a JSON backup before upgrading.
+
+These fingerprints are local change-detection identifiers, not cryptographic proofs or a tamper-proof audit system. The local audit log is not tamper-proof against the device owner or browser developer tools.
+
 ## QAC and Sheriff
 Use **Run QAC checks** to run the existing deterministic structural baseline and store its report. The baseline does not independently verify all prose, factual, legal, mathematical, scientific, originality, accessibility or print-production claims. Use **Run independent Sheriff audit** to check consistency between the saved QAC evidence and available stage claims. The local audit is not tamper-proof and does not replace external independent review.
 
