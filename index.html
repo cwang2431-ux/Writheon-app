@@ -409,7 +409,41 @@ function loadVoicePreference(){let p=project(),v=p?.voice||{name:'default',style
 function pauseSpeech(){if('speechSynthesis' in window&&window.speechSynthesis.speaking){window.speechSynthesis.pause();speechStatus('Narration paused.','voiceStatus');}if(ttsAudio&&!ttsAudio.paused){ttsAudio.pause();speechStatus('Narration paused.','voiceStatus');}}
 function resumeSpeech(){if('speechSynthesis' in window&&window.speechSynthesis.paused){window.speechSynthesis.resume();speechStatus('Narration resumed.','voiceStatus');}if(ttsAudio&&ttsAudio.paused){ttsAudio.play().then(()=>speechStatus('Narration resumed.','voiceStatus')).catch(e=>speechStatus('Could not resume audio: '+e.message,'voiceStatus'));}}
 function exportJson(){let backup=JSON.parse(JSON.stringify(db));if(backup.ai)backup.ai.key='';if(backup.integrations)backup.integrations.gatewayToken='';download('writheon-backup.json',JSON.stringify(backup,null,2),'application/json')}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!Array.isArray(x.projects))throw Error('Invalid backup');let savedKey=db.ai?.key||'',savedIntegrations=db.integrations||{};db=x;db.ai=db.ai||{key:'',model:'openai/gpt-oss-120b'};if(!db.ai.key)db.ai.key=savedKey;db.integrations={...(db.integrations||{}),...savedIntegrations};db.integrations.aiMode=resolveAIMode(db.integrations,db.ai);db.integrations.gatewayUrl=db.integrations.gatewayUrl||'';if(!savedIntegrations.gatewayToken)db.integrations.gatewayToken='';persist();alert('Backup imported. Your existing local AI key was preserved if the backup did not contain one.')}catch(err){alert('Import failed: '+err.message)}};rd.readAsText(f)}
+function importBackup(e){
+  const input=e?.target, file=input?.files?.[0];
+  if(!file)return;
+  const resetInput=()=>{if(input)input.value='';};
+  if(file.size>25*1024*1024){alert('This backup is larger than the 25 MB import limit. Keep the original file and split or reduce the backup before importing.');resetInput();return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const imported=JSON.parse(reader.result);
+      if(!window.WritheonBackup)throw Error('The backup validation module did not load. Refresh Writheon and try again.');
+      const validation=window.WritheonBackup.validateBackup(imported);
+      if(!validation.valid)throw Error(validation.error);
+      if(db.projects.length&&!confirm('Importing this backup will replace '+db.projects.length+' existing project(s) on this device with '+imported.projects.length+' backup project(s). Export a backup of your current work first if you want to keep it. Continue?'))return;
+      if(document.getElementById('page-manuscript')&&!document.getElementById('page-manuscript').classList.contains('hidden'))showPage('home');
+      const candidate=window.WritheonBackup.prepareBackupImport(imported,db);
+      candidate.integrations.aiMode=resolveAIMode(candidate.integrations,candidate.ai);
+      candidate.savedAt=new Date().toISOString();
+      // Write the complete candidate before swapping the in-memory database.
+      // If browser storage is full or unavailable, the current projects remain loaded.
+      localStorage.setItem(STORE,JSON.stringify(candidate));
+      db=candidate;
+      undoState={projectId:null,undo:[],redo:[],last:null,restoring:false};
+      selectedChapter=0;
+      updateUndoButtons();
+      refresh();renderProjects();renderHomeProjects();renderWorkflowBoard();
+      const status=document.getElementById('saveStatus');
+      if(status)status.textContent='Backup imported · '+new Date(db.savedAt).toLocaleTimeString();
+      alert('Backup imported successfully. '+db.projects.length+' project(s) are now available. Your existing local AI key and personal gateway settings were kept on this device.');
+    }catch(err){alert('Import failed. Your current projects were not replaced. '+err.message);}
+    finally{resetInput();}
+  };
+  reader.onerror=()=>{alert('The backup file could not be read. Your current projects were not changed.');resetInput();};
+  reader.onabort=()=>resetInput();
+  reader.readAsText(file);
+}
 function clearAll(){if(!confirm('Permanently delete all Writheon projects and saved AI settings from this browser? Download a backup first.'))return;localStorage.removeItem(STORE);db={projects:[],active:null,ai:{key:'',model:'openai/gpt-oss-120b'}};persist();showPage('dashboard')}
 function narrateText(id){let text=document.getElementById(id)?.value||'';if(!text.trim()){document.getElementById('aiStatus').textContent='There is no chapter text to read. Select a chapter containing text first.';return;}speakText(text,'aiStatus')}
 function startNarration(){let source=document.getElementById('voiceSource').value,text='';if(source==='chapterBody'){let p=project(),i=Number(document.getElementById('voiceChapterSelect')?.value??p?.voice?.chapterIndex??selectedChapter);text=p?.chapters?.[i]?.body||'';}else if(source==='custom')text=document.getElementById('voiceCustom').value;else text=fullText();if(!text.trim()){document.getElementById('voiceStatus').textContent='There is no text to narrate. Select a chapter with text or choose another source.';return}speakText(text,'voiceStatus')}
@@ -535,4 +569,4 @@ boot();
 ['partBrief','partFacts','partBody'].forEach(id=>{let e=document.getElementById(id);if(e)e.addEventListener('input',()=>{let targetPart=selectedPart,snapshot={brief:document.getElementById('partBrief').value,facts:document.getElementById('partFacts').value,body:document.getElementById('partBody').value},version=(partSaveVersions.get(targetPart)||0)+1;partSaveVersions.set(targetPart,version);clearTimeout(partSaveTimers.get(targetPart));partSaveTimers.set(targetPart,setTimeout(()=>{if(partSaveVersions.get(targetPart)!==version)return;partSaveTimers.delete(targetPart);saveBookPart(true,targetPart,snapshot)},700))})});
 ['coverSubtitle','coverVisual','coverBack','coverBio','coverIsbn'].forEach(id=>{let e=document.getElementById(id);if(e)e.addEventListener('input',()=>{let p=project();if(!p)return;clearTimeout(coverSaveTimer);coverSaveTimer=setTimeout(()=>saveCoverSettings(),700)})});
 </script><script src="writheon-core-1.5.0.js"></script><script src="writheon-export-1.6.0.js"></script><script src="writheon-manuscript-normalizer-1.0.0.js"></script>
-<script src="writheon-print-pdf-1.0.0.js"></script></body></html>
+<script src="writheon-print-pdf-1.0.0.js"></script><script src="writheon-backup-1.0.0.js"></script></body></html>
