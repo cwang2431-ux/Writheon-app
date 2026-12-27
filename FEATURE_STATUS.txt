@@ -225,7 +225,7 @@ The text-extraction gate uses a dedicated whitespace-normalizing verifier to avo
 These CI results are Chromium browser simulation, not physical Android acceptance. EPUBCheck validates the controlled fixture, not every user manuscript or retailer acceptance. PR #3 remains draft and unmerged; main remains unchanged.
 
 
-PERSISTENT BACKGROUND TASK EXECUTOR — NEW SOURCE IMPLEMENTATION (CI/DEPLOYMENT PENDING)
+PERSISTENT BACKGROUND TASK EXECUTOR — SOURCE IMPLEMENTATION VERIFIED BY CI; DEPLOYMENT AND APP INTEGRATION PENDING
 - Added a SQLite-backed Cloudflare Durable Object task store and alarm-driven Groq chat-completion executor to the personal-use Worker.
 - Task records persist idempotency keys, queued/running/completed/failed/cancelled states, attempt counts, maximum attempts, run-after times, execution leases, provider status, saved response and sanitized error state.
 - Authenticated Worker routes added: POST /api/tasks, GET /api/tasks, GET /api/tasks/{taskId}, and POST /api/tasks/{taskId}/cancel. Cancellation is only supported before execution starts.
@@ -233,3 +233,8 @@ PERSISTENT BACKGROUND TASK EXECUTOR — NEW SOURCE IMPLEMENTATION (CI/DEPLOYMENT
 - Added validation tests for task payloads, retry backoff, authenticated route behavior, missing Durable Object binding and Wrangler migration configuration. CI now includes a Wrangler deployment dry-run bundle check.
 - IMPORTANT: the new queue is a single personal queue using the existing browser-held personal gateway token. It is not secure multi-user infrastructure. The Writheon writing interface does not yet submit or recover tasks through this API; no push/OS notifications are implemented. No Worker deployment or live provider execution is claimed. Treat this as a backend foundation pending CI and deployment verification.
 - Cloudflare free-tier limits are account-wide and may change. The current official documentation lists SQLite-backed Durable Objects on Workers Free with daily request, SQL read/write, duration and storage allowances; Workers Free also has a 10 ms CPU limit per invocation. Exceeding free limits can cause requests or storage operations to fail. Groq usage is separate and may be chargeable. See THIRD_PARTY_SETUP.md for current source links and limits.
+
+- Verification on source commit 62057cc47a652128efb7a760217a70da6b058e3571e06f0b6968fab3fa111fd6: both push run 52041899670 and pull-request run 52041906815 passed. The full automated suite reported 98 passed, 0 failed; Wrangler 4.86.0 dry-run successfully bundled the Worker and recognized the SQLite Durable Object binding; EPUBCheck, independent PDF checks, Chromium mobile smoke and package uploads also passed.
+- Push package artifact 17947799155: 339,992 bytes; SHA-256 110a982956d26b6f5f2b4e2ed8a07cfb134152e12cad40ec982c7d24efcce068; expires 2027-01-26T02:06:25Z.
+- Pull-request package artifact 17948453127: 339,984 bytes; SHA-256 646639e348c2207536210addba9c9bf3363bbd0879f9355d3b575c57f6bba368; expires 2027-01-26T02:06:19Z.
+- These results verify source tests and packaging, not a live Cloudflare deployment, live Groq request, app-level task recovery, push notifications or physical Android acceptance.
