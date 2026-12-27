@@ -193,6 +193,8 @@ export class WritheonTaskQueue {
       try { subscription = validatePushSubscription(body); } catch (error) { return json({ error:{ message:error.message } },400); }
       const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(subscription.endpoint)));
       const id = Array.from(digest.slice(0,16), byte => byte.toString(16).padStart(2,'0')).join('');
+      this.sql.exec("UPDATE push_deliveries SET status='expired',last_error='Subscription expired.',updated_at=? WHERE subscription_id IN (SELECT id FROM push_subscriptions WHERE expiration_time IS NOT NULL AND expiration_time<=?) AND status IN ('pending','retry','blocked')",now,now);
+      this.sql.exec('DELETE FROM push_subscriptions WHERE expiration_time IS NOT NULL AND expiration_time <= ?',now);
       const count = this.sql.exec('SELECT COUNT(*) AS total FROM push_subscriptions').toArray()[0]?.total || 0;
       const exists = this.sql.exec('SELECT id FROM push_subscriptions WHERE id=?',id).toArray()[0];
       if (!exists && count >= 5) return json({ error:{ message:'This personal Writheon deployment supports up to five push devices.' } },429);
@@ -271,6 +273,7 @@ export class WritheonTaskQueue {
     this.sql.exec("INSERT OR IGNORE INTO push_deliveries (id,event_id,subscription_id,status,attempts,next_at,created_at,updated_at) SELECT o.id || ':' || s.id,o.id,s.id,'pending',0,?,?,? FROM push_outbox o JOIN push_subscriptions s ON s.created_at<=o.created_at LEFT JOIN push_deliveries d ON d.event_id=o.id AND d.subscription_id=s.id WHERE d.id IS NULL",now,now,now);
     this.sql.exec('DELETE FROM push_deliveries WHERE created_at < ?',now-TASK_RETENTION_MS);
     this.sql.exec('DELETE FROM push_outbox WHERE created_at < ?',now-TASK_RETENTION_MS);
+    this.sql.exec("UPDATE push_deliveries SET status='expired',last_error='Subscription expired.',updated_at=? WHERE subscription_id IN (SELECT id FROM push_subscriptions WHERE expiration_time IS NOT NULL AND expiration_time<=?) AND status IN ('pending','retry','blocked')",now,now);
     this.sql.exec('DELETE FROM push_subscriptions WHERE expiration_time IS NOT NULL AND expiration_time <= ?',now);
   }
 
