@@ -64,3 +64,25 @@ The Export & Publish page now offers a "Download print PDF proof (not publisher-
 
 PRODUCTION LIMITATIONS — NOT COMPLETED
 This is an initial text-only proof generator, not the production interior pipeline. It uses unembedded Helvetica, supports ASCII text only, omits images/tables/footnotes/complex rich layout, and has no independent PDF preflight or visual proof inspection. It cannot be used as a publisher-ready interior. Licensed font embedding, semantic rich-text layout, image placement/effective DPI, widow/orphan and page parity controls, full preflight, rendered visual review, versioned publisher profiles and full-wrap cover generation remain outstanding.
+
+
+LATEST BRANCH-HEAD VERIFICATION — 2026-12-27
+Exact source commit: b124f491b56c8cbe5da3c013b2731bad1ac217510c428015aae507c2bc252b80
+Push workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52038840612
+Pull-request workflow: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52038843710
+Both workflows completed successfully on the exact source commit above.
+
+- Unit, architecture, export and gateway tests: 83 passed, 0 failed.
+- Official EPUBCheck 5.4.0: generated EPUB fixture reported no errors or warnings.
+- Chromium 390×844 mobile-browser smoke: 1 passed, 0 failed.
+- Phone package creation and artifact upload: successful.
+- Push-run package artifact ID: 17946849151.
+- Package size: 321,971 bytes.
+- SHA-256: bbf7eb117051bb37d6b933232737220e974cbde3cd7e2bcf371b4e5f685a7f43.
+- Expires: 2027-01-26T01:36:55Z.
+- Download: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52038840612
+
+The PDF regression suite additionally checks title-page section ordering, left-to-right and right-to-left mirrored binding gutters, and centred page-number placement. The browser smoke test includes in-browser PDF proof generation.
+
+INTERPRETATION AND LIMITS
+This automated result applies to the exact commit above. EPUBCheck validates the controlled generated fixture, not every possible user manuscript or retailer acceptance. The mobile test is a Chromium phone-sized simulation, not physical Android acceptance. The PDF is a text-only proof: unembedded Helvetica, ASCII-only, no images/tables/footnotes/rich formatting, no independent PDF preflight and no page-by-page visual inspection. It is not publisher-ready. Production readiness remains NOT APPROVED. PR #3 remains draft and unmerged; main remains unchanged.
