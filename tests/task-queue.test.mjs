@@ -139,7 +139,7 @@ test('expired running leases fail with unknown provider outcome instead of resub
         this.outbox.set(args[0],{id:args[0],taskId:args[1],status:args[2]});
         return { toArray: () => [] };
       }
-      if (sql.includes('INSERT OR IGNORE INTO push_deliveries') || sql.startsWith('DELETE FROM push_deliveries') || sql.startsWith('DELETE FROM push_outbox') || sql.startsWith('UPDATE push_deliveries')) {
+      if (sql.includes('INSERT OR IGNORE INTO push_deliveries') || sql.startsWith('DELETE FROM push_deliveries') || sql.startsWith('DELETE FROM push_outbox') || sql.startsWith('DELETE FROM push_subscriptions') || sql.startsWith('UPDATE push_deliveries')) {
         return { toArray: () => [] };
       }
       if (sql.includes("SELECT * FROM tasks WHERE status='queued' AND run_after<=?")) {
