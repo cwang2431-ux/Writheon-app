@@ -146,8 +146,12 @@ departmentHandlers['next-department']=function(event,pj){
  };
  let target=routes[next.id]||{department:next.label,consumer:'project-memory',mode:'manual-workspace'};
  let check=stageCheck(pj,next),registered=typeof departmentHandlers[target.consumer]==='function';
- let readiness=check.ok===false?'blocked-by-prerequisite':check.ok===null?'needs-user-confirmation':'ready';
- let record={at:now(),sourceEventId:event.id,sourceEventType:event.type,stageId:next.id,stageLabel:next.label,department:target.department,consumer:target.consumer,executionMode:target.mode,readiness,prerequisite:check.msg,handlerRegistered:registered,automaticExecution:false,message:registered?'A department handler is available, but it has not been automatically executed.':'Continue in the manual department workspace; automatic execution is not registered for this department.'};
+ let requiredHandlers=Array.isArray(target.requiredHandlers)?target.requiredHandlers:(target.mode==='registered-handler'?[target.consumer]:[]);
+ let handlerAvailability=requiredHandlers.map(consumer=>({consumer,registered:typeof departmentHandlers[consumer]==='function'}));
+ let missingHandlers=handlerAvailability.filter(item=>!item.registered).map(item=>item.consumer);
+ let allHandlersRegistered=missingHandlers.length===0;
+ let readiness=check.ok===false?'blocked-by-prerequisite':check.ok===null?'needs-user-confirmation':missingHandlers.length?'handler-unavailable':'ready';
+ let record={at:now(),sourceEventId:event.id,sourceEventType:event.type,stageId:next.id,stageLabel:next.label,department:target.department,consumer:target.consumer,executionMode:target.mode,readiness,prerequisite:check.msg,handlerRegistered:registered,requiredHandlers,handlerAvailability,missingHandlers,allHandlersRegistered,automaticExecution:false,message:requiredHandlers.length?(allHandlersRegistered?'All required department handlers are available, but they have not been automatically executed.':'Required department handler(s) are not registered: '+missingHandlers.join(', ')):registered?'A department handler is available, but it has not been automatically executed.':'Continue in the manual department workspace; automatic execution is not registered for this department.'};
  core.workflow15.nextDepartmentHandoff=record;
  return {status:'completed',message:'Next-department routing recommendation recorded for '+target.department+'. '+record.message,details:record};
 };
