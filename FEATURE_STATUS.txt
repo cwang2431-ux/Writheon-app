@@ -475,7 +475,7 @@ PR #3 remains open/draft/unmerged; main unchanged. Full product release remains 
 
 LATEST VERIFIED BRANCH-HEAD AUDIT — 2026-12-27
 Exact branch head: 1bcf5f01df3f37eeaff20652801f46f27eee48fcead965fafa9a142d1eb5d3c2
-Pull request: #3, open and draft; base main. The branch is 78 commits ahead and 2 commits behind main. Do not merge automatically; review the divergence and retain main as the production branch.
+Pull request: #3, open and draft; base main. GitHub compare currently reports 551 commits ahead of main and 0 behind (the PR has 551 commits). Do not merge automatically; review the divergence and retain main as the production branch.
 
 Current-head CI evidence (both workflows passed on the exact head):
 - Push run: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053674488
