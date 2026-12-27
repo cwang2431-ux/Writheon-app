@@ -419,3 +419,35 @@ LATEST VERIFIED PWA ARTIFACT
 - ZIP integrity passed; 22 root files; all 14 unique HTML/manifest/service-worker references resolve; exact-brand maskable SVG, backup and storage recovery modules included; no nested ZIP or development caches.
 
 Production acceptance remains NOT APPROVED pending live Cloudflare/Groq, production security/auth, OS notifications, physical Android acceptance, cross-device sync, production print interiors/full-wrap PDF, complete QAC, Design Studio, multi-provider support and remaining blueprint departments. PR #3 remains open/draft/unmerged; main remains unchanged.
+
+
+
+LATEST VERCEL-READY PACKAGE VERIFICATION — 2026-12-27
+Exact tested source commit: 542dec700fce57d5f67eeb21c5c0704ec39cd0dd1ade5861b9a744accfc13147
+
+Both workflows passed on the exact commit:
+- Push 52053399330: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053399330
+- PR 52053403242: https://github.com/cwang243-ux/Writheon-app/actions/runs/52053403242
+
+Both workflow suites:
+- 117 unit/architecture/export/gateway/queue/backup/storage/deployment-config/package tests passed, 0 failed.
+- 1 local SQLite Durable Object lifecycle/restart test passed.
+- 3 Chromium browser acceptance tests passed.
+- Portrait/landscape browser smoke includes 844×390 with no horizontal page overflow.
+- Corrupt local-storage recovery browser acceptance passed.
+- Official EPUBCheck 5.4.0 fixture passed without errors/warnings.
+- qpdf/Poppler PDF proof checks passed.
+- Cloudflare Worker/DO bundle validation and PWA package build passed.
+
+The clean PWA package now includes DEPLOYMENT.md as well as README, user guide, FAQ, Android install instructions and third-party setup notes. Vercel configuration builds the package into `dist/Writheon-PWA` and publishes only that folder. No account is connected and no public preview deployment has been performed.
+
+LATEST VERIFIED PWA ARTIFACT
+- Artifact ID: 17952309728
+- Name: Writheon-PWA-542dec700fce57d5f67eeb21c5c0704ec39cd0dd1ade5861b9a744accfc13147
+- Size: 219,397 bytes
+- SHA-256: 9af1a17f3a5ca11b4f33b907b63ded1de1b4ae902bb130d612f9b825c0281734
+- Expires: 2027-01-26T03:56:43Z
+- ZIP integrity passed; 23 root files; all 14 unique HTML/manifest/service-worker references resolve; DEPLOYMENT.md included; exact-brand maskable SVG, backup and storage recovery modules present; no nested ZIP or development caches.
+- Service-worker cache: writheon-shell-1.6.7.
+
+Production approval remains blocked by the remaining external and blueprint gates. PR #3 remains open/draft/unmerged; main remains unchanged.
