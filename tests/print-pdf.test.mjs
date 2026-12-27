@@ -81,6 +81,7 @@ test('uses saved semantic manuscript HTML and preserves headings, emphasis, list
  const result=engine.create(rich);
  const pdf=new TextDecoder('latin1').decode(result.bytes);
  assert.equal(result.report.richTextPreserved,true);
+ assert.equal(result.layout.pages.length,2,'the semantic article boundary begins a new page');
  assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.bold))));
  assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.italic))));
  assert.match(pdf,/Helvetica-Bold/);
