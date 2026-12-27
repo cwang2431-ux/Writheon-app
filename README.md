@@ -17,7 +17,7 @@ The final visual identity is the integrated W/open-book emblem: deep royal-blue 
 
 ## Data preservation
 
-Projects are stored in the browser on the device where they were created. They do not automatically sync to another phone or computer. Export project backups regularly and keep a copy outside the browser. Backup imports validate project IDs and chapter data, ask before replacing existing projects, write the candidate backup before switching the active database, and preserve the AI key and personal gateway settings already stored on the device rather than importing credentials from a backup. The 1.5.0 upgrade preserves the legacy local project key `writheon_foundation_v01`; still export a backup before changing versions or browsers.
+Projects are stored in the browser on the device where they were created. They do not automatically sync to another phone or computer. Export project backups regularly and keep a copy outside the browser. Backup imports validate project IDs and chapter data, ask before replacing existing projects, write the candidate backup before switching the active database, and preserve the AI key and personal gateway settings already stored on the device rather than importing credentials from a backup. If Writheon detects unreadable local project data, it preserves the original raw data for download and pauses writes if it cannot create a recovery copy. The 1.5.0 upgrade preserves the legacy local project key `writheon_foundation_v01`; still export a backup before changing versions or browsers.
 
 ## AI connection
 
