@@ -238,3 +238,53 @@ PERSISTENT BACKGROUND TASK EXECUTOR — SOURCE IMPLEMENTATION VERIFIED BY CI; DE
 - Push package artifact 17947799155: 339,992 bytes; SHA-256 110a982956d26b6f5f2b4e2ed8a07cfb134152e12cad40ec982c7d24efcce068; expires 2027-01-26T02:06:25Z.
 - Pull-request package artifact 17948453127: 339,984 bytes; SHA-256 646639e348c2207536210addba9c9bf3363bbd0879f9355d3b575c57f6bba368; expires 2027-01-26T02:06:19Z.
 - These results verify source tests and packaging, not a live Cloudflare deployment, live Groq request, app-level task recovery, push notifications or physical Android acceptance.
+
+
+
+LATEST VERIFIED PWA PACKAGE AND BACKGROUND TASK SAFETY — 2026-12-27
+Exact source commit: b82bd961c3824bb6e19ecd1c653f199ea019fad9f25ff31f9dd9b9dc6e7bb1f3
+
+Both full CI workflows passed on this exact source commit:
+- Push: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52048937540
+- Pull request: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52048941104
+- Unit, architecture, export, gateway, queue and PWA-package suite: 102 passed, 0 failed in each workflow.
+- Wrangler Worker/SQLite Durable Object bundle validation: passed.
+- Local SQLite Durable Object task lifecycle, including Wrangler process restart and persisted task lookup: passed.
+- Official EPUBCheck 5.4.0 fixture: passed with no errors or warnings.
+- Independent qpdf/Poppler semantic PDF proof checks: passed.
+- Chromium 390×844 mobile browser and background-task recovery smoke tests: passed.
+- Clean PWA release folder build and GitHub artifact upload: passed.
+
+Verified PWA artifact:
+- Artifact ID: 17950749231
+- Name: Writheon-PWA-b82bd961c3824bb6e19ecd1c653f199ea019fad9f25ff31f9dd9b9dc6e7bb1f3
+- Size: 257,127 bytes
+- SHA-256: 2ee9cd06645108c811a45fcce245f1a1a91f67bb9e37ce83ec373f4baf019d6a
+- Expires: 2027-01-26T03:13:28Z
+- Artifact contents were downloaded and independently inspected: 20 files at archive root, 12 unique manifest/HTML/service-worker references with no missing assets, no nested ZIP, no .wrangler/.git/tests/.github directories, and valid ZIP integrity. This is a directly deployable PWA folder, not an APK.
+
+PWA RELEASE PACKAGING DEFECT — FIXED
+- Earlier CI packaged the entire repository into a ZIP, then uploaded that ZIP as a GitHub Actions artifact, resulting in a ZIP-inside-a-ZIP with development/cache files.
+- Added scripts/package-pwa.sh to stage only runtime app files, manifest/service-worker assets, install instructions, user docs and deployable gateway source/config.
+- CI now uploads the staged directory directly. GitHub's artifact archive is the only ZIP layer.
+- Added tests/pwa-package.test.mjs to verify the manifest, HTML script references, service-worker assets, gateway files, installation instructions and exclusions. The asset verifier requires referenced paths to be actual files, not directories.
+- The package includes INSTALL-ON-ANDROID.txt. Writheon is a PWA, not an APK: it must be hosted on HTTPS and installed through Android Chrome; opening index.html from a phone's file manager is not a supported installation path.
+
+PERSISTENT CHAPTER TASK EXECUTION — CURRENT SOURCE STATUS
+- The Writing Studio chapter-generation path submits authenticated tasks to the personal Worker queue, polls task status, saves idempotency/recovery metadata, and can recover results when the project is reopened.
+- Browser acceptance coverage verifies normal recovery, uncertain submission lookup by idempotency key, and protection against overwriting newer manual chapter edits.
+- The SQLite Durable Object local integration test verifies task creation, duplicate submission/idempotency, listing, cancellation and task persistence across a Wrangler process restart.
+- The queue now arms a lease-expiry recovery alarm before making the provider request. If a Worker interruption leaves a running task with an expired lease, it is marked failed with outcome_unknown=1 and is not resubmitted.
+- Only explicit HTTP 429 provider rate-limit rejections are automatically retried with bounded backoff. HTTP 5xx responses, network failures and expired running leases are treated as potentially ambiguous provider outcomes and are not automatically retried, reducing duplicate billable generation risk.
+- Historical lines above that state the writing interface is not wired to task submission/recovery, or that 5xx responses are automatically retried, are superseded by this verified source checkpoint.
+
+REMAINING EXTERNAL AND PRODUCT RELEASE GATES
+- Worker is not deployed to Cloudflare; no live Groq execution or production security test has been performed.
+- Browser-held personal gateway token remains extractable; the Worker is single-tenant personal-use infrastructure, not secure multi-user authentication.
+- No Android OS push/notification delivery; users must reopen Writheon or check the task inbox.
+- Physical Android installation and acceptance are not performed.
+- Project data remains local to the browser/device; no cloud project sync or conflict-safe cross-device merge.
+- Full production print interior PDF, embedded fonts, images/tables/footnotes, print-wrap cover PDF, spine calculation and professional preflight remain outstanding.
+- QAC and Sheriff remain structural/department evidence, not complete semantic, factual, originality, legal, scientific, accessibility or publisher acceptance.
+- Full professional layered Design Studio, OpenAI/multi-provider integration and all remaining blueprint departments are not complete.
+- PR #3 remains open, draft and unmerged; main remains unchanged. Production readiness remains NOT APPROVED.
