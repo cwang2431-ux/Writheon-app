@@ -99,21 +99,31 @@ self.addEventListener('fetch', event => {
   );
 });
 
+function notificationTarget(value) {
+  const scope = new URL(self.registration.scope);
+  let requested;
+  try { requested = new URL(typeof value === 'string' ? value : './', scope); }
+  catch { return scope.href; }
+  // A PWA may be hosted below the origin root (for example GitHub Pages).
+  // Keep notification navigation inside the registered app scope.
+  if (requested.origin !== scope.origin || !requested.pathname.startsWith(scope.pathname)) return scope.href;
+  return requested.href;
+}
+
 self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; }
   catch (error) { payload = { body: event.data ? event.data.text() : '' }; }
   const title = String(payload.title || 'Writheon update').slice(0, 120);
-  const options = { body:String(payload.body || 'A Writheon task has an update.').slice(0,500), tag:String(payload.tag || payload.id || 'writheon-update').slice(0,120), renotify:false, data:{url:typeof payload.url==='string'&&payload.url.startsWith('/')?payload.url:'./'} };
+  const options = { body:String(payload.body || 'A Writheon task has an update.').slice(0,500), tag:String(payload.tag || payload.id || 'writheon-update').slice(0,120), renotify:false, data:{url:notificationTarget(payload.url)} };
   event.waitUntil(self.registration.showNotification(title, options));
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const requested = new URL(event.notification.data?.url || './', self.location.origin);
-  const target = requested.origin === self.location.origin ? requested.href : new URL('./', self.location.origin).href;
+  const target = notificationTarget(event.notification.data?.url);
   event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients => {
     for (const client of clients) {
-      if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+      if (client.url.startsWith(self.registration.scope) && 'focus' in client) {
         await client.focus();
         if ('navigate' in client && client.url !== target) await client.navigate(target);
         return;
