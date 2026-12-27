@@ -44,6 +44,29 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    await page.locator('nav button[data-page="export"]').click();
+    const backupDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button',{name:'Download project backup (.json)'}).click();
+    const backupDownload = await backupDownloadPromise;
+    const backupPath = await backupDownload.path();
+    assert.ok(backupPath,'project backup download completed');
+    const exportedBackup = JSON.parse(fs.readFileSync(backupPath,'utf8'));
+    assert.equal(exportedBackup.projects.length,1,'backup contains the saved project');
+    assert.equal(exportedBackup.projects[0].title,'Untitled project');
+    await page.evaluate(() => localStorage.removeItem('writheon_foundation_v01'));
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#page-home').isVisible(),true,'app reopens after local project data is cleared');
+    if (await page.locator('#guidePanel').isVisible()) {
+      await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
+    }
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#homeImport').setInputFiles(backupPath);
+    await page.waitForFunction(() => {
+      const restored = JSON.parse(localStorage.getItem('writheon_foundation_v01') || 'null');
+      return Array.isArray(restored?.projects) && restored.projects.length === 1;
+    });
+    const restoredBackup = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
+    assert.equal(restoredBackup.projects[0].title,'Untitled project','backup restores the original project after local data loss');
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
