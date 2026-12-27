@@ -122,3 +122,10 @@ Independent EPUB conformance validation — completion-branch addition
 - Latest verified source commit eb67ae3c79be58402bcfcdbc63a5d6437eb4946fd27fdaaac6c5d88f90277e20 passed EPUBCheck using EPUB 3.4 rules: 0 fatals, 0 errors, 0 warnings and 0 infos.
 - Push workflow 52036927651 and pull-request workflow 52036931385 both passed; 74 automated tests and one 390×844 Chromium smoke test also passed.
 - This is independent validation of the generated CI fixture. Every user-generated EPUB still needs to be run through the validator; no retailer acceptance or production-publishing certification is claimed.
+
+
+Print PDF production architecture — specification added, implementation outstanding
+- Added PRINT_PDF_PRODUCTION_SPEC.md defining the semantic manuscript tree, versioned platform/product profile, pagination/layout engine, PDF writer, structural preflight, visual proof and evidence-report stages.
+- Captured the current source-linked KDP paperback requirements for single-page PDF output, trim/bleed, page-count-dependent gutter, minimum type size, embedded fonts/images, image resolution, page numbering and prohibited file features.
+- Defined a separate full-wrap cover pipeline that depends on final actual interior pagination and the current publisher template.
+- This is a design/acceptance specification only. No production PDF renderer, print-wrap generator, or PDF preflight engine has been implemented or certified.
