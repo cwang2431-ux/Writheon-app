@@ -532,6 +532,21 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.ok(sheriffReport.issues.some(issue=>issue.includes('Full platform-specific validation is not implemented')),'Sheriff explains why publication clearance remains unavailable');
     assert.match(await page.locator('#w15AuditSummary').textContent(),/Production readiness/,'System & Progress exposes the cross-department readiness report');
 
+    const manualWorkspaceEvent = await page.evaluate(() => w15EmitDepartmentEvent('manual-workspace-task','book-director','Leave this Book Director task for manual work'));
+    const autoRunResult = await page.evaluate(async id => await w15RunReadyDepartmentQueue({eventId:id,maxTasks:5}),manualWorkspaceEvent.id);
+    assert.equal(autoRunResult.executed,1,'batch runner executes the registered Project Memory handler for this event');
+    assert.equal(autoRunResult.completed,1,'registered handler completed successfully');
+    assert.equal(autoRunResult.queuedManual,1,'Book Director manual-workspace task remains queued');
+    assert.equal(autoRunResult.queuedAutomated,0,'no registered handler task remains queued for this event');
+    const runnerDeliveryState = await page.evaluate(id => {
+      const event=w15GetDepartmentEvents(100).find(item=>item.id===id);
+      return {projectMemory:event.deliveries.find(item=>item.consumer==='project-memory')?.status,bookDirector:event.deliveries.find(item=>item.consumer==='book-director')?.status,running:w15QueueRunnerState.running,status:document.getElementById('w15AutoRunStatus').textContent};
+    },manualWorkspaceEvent.id);
+    assert.equal(runnerDeliveryState.projectMemory,'completed','runner records the actual registered handler completion');
+    assert.equal(runnerDeliveryState.bookDirector,'queued','runner never pretends to execute the manual Book Director workspace');
+    assert.equal(runnerDeliveryState.running,false,'runner reports that the in-session batch has stopped');
+    assert.match(runnerDeliveryState.status,/manual-workspace task\(s\) remain queued/,'runner explains what remains for the user');
+
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
     assert.ok(manifest.icons.some(icon => icon.src === './writheon-app-icon.svg'));
