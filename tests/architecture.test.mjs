@@ -330,6 +330,7 @@ test('QAC and Sheriff reconcile cross-department evidence without claiming publi
  assert.match(core,/MISSING_UPSTREAM_REVIEW/);
  assert.match(core,/STALE_UPSTREAM_REVIEW/);
  assert.match(core,/FULL_PLATFORM_VALIDATION_NOT_IMPLEMENTED/);
+ assert.match(core,/result\.ok!==true/);
  assert.match(core,/departmentHandlers\['quality-control'\]=function\(event,pj\)/);
  assert.match(core,/let readiness=buildProductionReadinessReport\(pj,event\.id\)/);
  assert.match(core,/departmentHandlers\['sheriff'\]=function\(event,pj\)/);
