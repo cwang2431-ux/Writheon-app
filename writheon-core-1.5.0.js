@@ -552,6 +552,7 @@ window.w15ResolveDepartmentEvent=function(eventId,consumer,workerId,outcome,mess
  syncDepartmentEventStatus(event);event.updatedAt=delivery.updatedAt;persist15();render();return {ok:true,status:delivery.status,eventStatus:event.status};
 };
 window.w15RunDepartmentDelivery=async function(eventId,consumer,workerId='writheon-local-worker'){let pj=p();if(!pj)return {ok:false,reason:'no-project'};let claim=window.w15ClaimDepartmentEvent(consumer,workerId,eventId);if(!claim)return {ok:false,reason:'not-claimable'};let handler=departmentHandlers[String(consumer||'')];if(typeof handler!=='function'){let blocked=window.w15ResolveDepartmentEvent(eventId,consumer,workerId,'blocked','No execution handler is registered for this department.',{requiresImplementation:true});return {...blocked,reason:'handler-not-registered'};}try{let result=await handler(claim,pj)||{};let status=['completed','blocked','failed'].includes(result.status)?result.status:'blocked';let resolved=window.w15ResolveDepartmentEvent(eventId,consumer,workerId,status,String(result.message||'Department handler returned no explanation.'),result.details||{});persist15();render();return {...resolved,consumer,eventId,message:String(result.message||''),details:result.details||{}};}catch(error){let message=String(error?.message||error||'Department handler failed');let failed=window.w15ResolveDepartmentEvent(eventId,consumer,workerId,'failed',message,{handlerException:true});persist15();render();return {...failed,reason:'handler-exception',message};}};
+function departmentDeliveryClaimable(delivery){return delivery?.status==='queued'||(delivery?.status==='running'&&delivery.leaseUntil&&Date.parse(delivery.leaseUntil)<=Date.now());}
 window.w15QueueRunnerState={running:false,stopRequested:false,executed:0,completed:0,blocked:0,failed:0,skipped:0,currentTask:null};
 window.w15AutoRunPendingEventIds=window.w15AutoRunPendingEventIds||new Set();
 window.w15StopReadyDepartmentQueue=function(){let state=window.w15QueueRunnerState;if(!state?.running)return {ok:false,reason:'not-running'};state.stopRequested=true;let el=document.getElementById('w15AutoRunStatus');if(el)el.textContent='Stop requested. The current department task will finish before the runner pauses.';return {ok:true,stopRequested:true};};
@@ -562,7 +563,7 @@ window.w15RunReadyDepartmentQueue=async function(options={}){
  if(state.running)return {ok:false,reason:'already-running'};
  Object.assign(state,{running:true,stopRequested:false,executed:0,completed:0,blocked:0,failed:0,skipped:0,currentTask:null});
  let attempted=new Set();
- const queueCounts=()=>{let automated=0,manual=0;for(let event of window.w15GetDepartmentEvents(500)){if(eventFilters&&!eventFilters.has(event.id))continue;for(let delivery of event.deliveries||[]){if(delivery.status!=='queued')continue;if(window.w15HasDepartmentHandler(delivery.consumer))automated++;else manual++;}}return {automated,manual};};
+ const queueCounts=()=>{let automated=0,manual=0;for(let event of window.w15GetDepartmentEvents(500)){if(eventFilters&&!eventFilters.has(event.id))continue;for(let delivery of event.deliveries||[]){if(!departmentDeliveryClaimable(delivery))continue;if(window.w15HasDepartmentHandler(delivery.consumer))automated++;else if(delivery.status==='queued')manual++;}}return {automated,manual};};
  const updateStatus=message=>{let el=document.getElementById('w15AutoRunStatus');if(el)el.textContent=message;let run=document.getElementById('w15AutoRunButton'),stop=document.getElementById('w15AutoRunStop');if(run)run.disabled=state.running||pj.core.workflow15.executionMode==='manual';if(stop)stop.disabled=!state.running;};
  updateStatus('Department task runner started. Manual-workspace tasks will remain queued.');
  try{
@@ -572,7 +573,7 @@ window.w15RunReadyDepartmentQueue=async function(options={}){
     if(eventFilters&&!eventFilters.has(event.id))continue;
     for(let delivery of event.deliveries||[]){
      let key=event.id+'|'+delivery.consumer;
-     if(delivery.status==='queued'&&window.w15HasDepartmentHandler(delivery.consumer)&&!attempted.has(key)){next={eventId:event.id,consumer:delivery.consumer,message:event.message,key};break;}
+     if(departmentDeliveryClaimable(delivery)&&window.w15HasDepartmentHandler(delivery.consumer)&&!attempted.has(key)){next={eventId:event.id,consumer:delivery.consumer,message:event.message,key};break;}
     }
     if(next)break;
    }
@@ -588,7 +589,7 @@ window.w15RunReadyDepartmentQueue=async function(options={}){
    updateStatus('Processed '+state.executed+' task(s): '+state.completed+' completed, '+state.blocked+' blocked, '+state.failed+' failed. Current: '+next.consumer+'.');
   }
   if(automaticRun&&eventFilters){
-   for(let id of eventFilters){let event=window.w15GetDepartmentEvents(500).find(item=>item.id===id),queued=event?.deliveries?.some(delivery=>delivery.status==='queued'&&window.w15HasDepartmentHandler(delivery.consumer));if(!queued)window.w15AutoRunPendingEventIds.delete(id);}
+   for(let id of eventFilters){let event=window.w15GetDepartmentEvents(500).find(item=>item.id===id),queued=event?.deliveries?.some(delivery=>departmentDeliveryClaimable(delivery)&&window.w15HasDepartmentHandler(delivery.consumer));if(!queued)window.w15AutoRunPendingEventIds.delete(id);}
   }
   let remaining=queueCounts(),stopped=state.stopRequested,limitReached=state.executed>=maxTasks&&remaining.automated>0;
   let summary='Task run '+(stopped?'paused':limitReached?'reached its task limit':'finished')+': '+state.completed+' completed, '+state.blocked+' blocked, '+state.failed+' failed, '+state.skipped+' skipped. '+remaining.automated+' registered task(s) remain queued; '+remaining.manual+' manual-workspace task(s) remain queued.';
@@ -612,11 +613,25 @@ window.w15DrainAutoDepartmentQueue=async function(){
  }
  return {...total,ok:true,cycles,pendingEvents:window.w15AutoRunPendingEventIds.size,last};
 };
+window.w15AutoResumeTimer=null;
+window.w15ResumeAutoDepartmentQueue=function(){
+ let pj=p();if(!pj||pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
+ if(window.w15AutoResumeTimer){clearTimeout(window.w15AutoResumeTimer);window.w15AutoResumeTimer=null;}
+ let nextLease=Infinity,queuedEvents=0,nowMs=Date.now();
+ for(let event of window.w15GetDepartmentEvents(500)){
+  let claimable=(event.deliveries||[]).some(delivery=>window.w15HasDepartmentHandler(delivery.consumer)&&departmentDeliveryClaimable(delivery));
+  if(claimable){window.w15AutoRunPendingEventIds.add(event.id);queuedEvents++;}
+  else for(let delivery of event.deliveries||[])if(delivery.status==='running'&&delivery.leaseUntil&&Date.parse(delivery.leaseUntil)>nowMs&&window.w15HasDepartmentHandler(delivery.consumer))nextLease=Math.min(nextLease,Date.parse(delivery.leaseUntil));
+ }
+ if(window.w15AutoRunPendingEventIds.size&&!window.w15QueueRunnerState.running)setTimeout(()=>window.w15DrainAutoDepartmentQueue(),0);
+ else if(nextLease<Infinity)window.w15AutoResumeTimer=setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),Math.max(1000,nextLease-Date.now()+100));
+ return {ok:true,queuedEvents,nextLeaseAt:nextLease<Infinity?new Date(nextLease).toISOString():null};
+};
 window.w15SetExecutionMode=function(mode){
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};
  if(!['manual','hybrid','automatic'].includes(mode))return {ok:false,reason:'invalid-mode'};
  pj.core.workflow15.executionMode=mode;
- if(mode!=='automatic'){window.w15AutoRunPendingEventIds.clear();if(window.w15QueueRunnerState.running)window.w15StopReadyDepartmentQueue();}
+ if(mode!=='automatic'){window.w15AutoRunPendingEventIds.clear();if(window.w15AutoResumeTimer){clearTimeout(window.w15AutoResumeTimer);window.w15AutoResumeTimer=null;}if(window.w15QueueRunnerState.running)window.w15StopReadyDepartmentQueue();}
  persist15();render();
  if(mode==='automatic')window.w15AutoRunPendingEventIds.clear();
  return {ok:true,mode};
@@ -698,7 +713,7 @@ window.w15GetDependencyLedger=function(limit=50){
 };
 // Stage-specific explicit confirmation for qualitative manual steps.
 window.w15ConfirmStage=function(id){let pj=p();if(!pj)return;ensure(pj);let s=pj.core.workflow15.stages.find(x=>x.id===id);if(!s)return;if(id==='editing'){let check=stageCheck(pj,s);if(check.ok===false){notify('Editing review required',check.msg);return;}}s.userAttested=true;persist15();render()};
-function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render()}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}}
+function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function')setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 // Re-render after legacy project save, preserving the existing function contract.
 if(typeof window.persist==='function'){const oldPersist=window.persist;window.persist=function(){let out=oldPersist.apply(this,arguments);let pj=p();if(pj){ensure(pj);try{localStorage.setItem('writheon_foundation_v01',JSON.stringify(db))}catch(e){console.error('Writheon 1.5.0 core save failed',e)}if($('sysProjectTitle'))render()}return out}}
