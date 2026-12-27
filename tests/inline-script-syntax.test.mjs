@@ -9,6 +9,7 @@ test('all inline application scripts parse before the browser loads Writheon',()
     .filter(match=>!/\bsrc=/i.test(match[0].slice(0,match[0].indexOf('>'))));
   assert.ok(scripts.length>0,'at least one inline application script is present');
   scripts.forEach((match,index)=>{
-    assert.doesNotThrow(()=>new vm.Script(match[1],{filename:'index.html:inline-script-'+index}),'inline script '+index+' must be valid JavaScript');
+    try { new vm.Script(match[1],{filename:'index.html:inline-script-'+index}); }
+    catch(error) { assert.fail('inline script '+index+' failed to parse: '+error.stack); }
   });
 });
