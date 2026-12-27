@@ -45,3 +45,8 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added Vercel preview configuration that keeps `main` as the production branch and publishes only the clean PWA folder; no deployment occurs until the Vercel connection is authorized.
 
 - Added a static UI wiring regression test covering all 140 authored button elements; every button must have an inline action handler or be explicitly disabled. This is structural coverage, not proof that every action has passed end-to-end device testing.
+
+- Added validated local storage loading and recovery. Corrupt raw project data is preserved separately and must be downloaded before the app overwrites the main database; storage-unavailable states are surfaced to the user.
+- Backup imports now validate project and chapter structure, enforce a 25 MB size limit, preserve existing local AI/gateway settings where absent, and restore the previous in-memory workspace if persistence fails.
+- Added a phone-sized browser recovery test and unit tests for valid, empty, corrupt, inaccessible and legacy project storage, including numeric legacy IDs.
+- Saved prompt-template controls now handle browser storage exceptions without crashing.
