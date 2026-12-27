@@ -25,6 +25,14 @@ This is an additive upgrade from 1.4.0. It preserves the original local project 
 - Full offline project backup scheduler, cross-device sync, conflict resolution, cloud storage, secure OpenAI provider integration, multi-provider router and durable server task queue.
 - Real Android/mobile/browser acceptance tests, deployed Worker tests, live provider calls, KDP upload/previewer tests and print-shop validation.
 
+## Local storage recovery and backup validation
+
+The PWA loads its main project database through `writheon-storage-1.0.0.js`. The loader distinguishes empty, valid, corrupt and inaccessible storage; validates the project collection and chapter records; normalizes legacy string chapters and numeric project IDs; and preserves the original raw string when the saved database cannot be parsed. The UI attempts to store a separate recovery copy and offers a download of the exact raw data.
+
+All writes to the main project database are routed through `writeDatabaseSafely()`. Writes are paused when storage is inaccessible or the database is corrupt until the user downloads the raw recovery data. The user can then import a structurally validated backup or explicitly start a fresh workspace. The current workspace can also be exported separately. Prompt-template storage reads/writes are guarded against browser storage exceptions.
+
+Backup imports use the same structural loader, reject invalid project/chapter records and files larger than 25 MB, preserve the current local AI key/gateway settings where the backup does not contain them, and restore the previous in-memory workspace if the save fails. Recovery copies and backups remain browser/device-local; this is not cloud sync or a substitute for regular external backups.
+
 ## Offline behavior
 Manual workflows remain available from the local app shell and local browser storage. AI generation and online asset retrieval require connectivity. Offline caching requires Writheon to have been opened online once from an HTTPS origin with service-worker support. Browser storage can be cleared by the user or browser; regular project backups remain necessary.
 
