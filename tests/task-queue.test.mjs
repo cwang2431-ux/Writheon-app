@@ -34,6 +34,7 @@ test('durable queue class and SQLite schema are present in the Worker module', (
   assert.match(workerSource, /attempts<max_attempts/);
   assert.match(workerSource, /outcome_unknown=1/);
   assert.match(workerSource, /setAlarm\(Date\.now\(\) \+ 30000\)/);
+  assert.match(workerSource, /setAlarm\(leaseUntil\)/);
 });
 
 test('background task endpoint requires authentication and rejects invalid submissions', async () => {
@@ -155,4 +156,17 @@ test('expired running leases fail with unknown provider outcome instead of resub
   assert.equal(row.status, 'failed');
   assert.equal(row.outcome_unknown, 1);
   assert.match(row.error, /provider may have processed this request/i);
+});
+
+
+test('only explicit provider rate-limit rejections are automatically retried', () => {
+  assert.equal(gatewaySource.shouldRetryProviderResponse(429, 1, 3), true);
+  assert.equal(gatewaySource.shouldRetryProviderResponse(429, 3, 3), false);
+  assert.equal(gatewaySource.shouldRetryProviderResponse(500, 1, 3), false);
+  assert.equal(gatewaySource.shouldRetryProviderResponse(503, 1, 3), false);
+  assert.equal(gatewaySource.shouldRetryProviderResponse(401, 1, 3), false);
+  assert.equal(gatewaySource.providerOutcomeUnknown(500), true);
+  assert.equal(gatewaySource.providerOutcomeUnknown(503), true);
+  assert.equal(gatewaySource.providerOutcomeUnknown(429), false);
+  assert.equal(gatewaySource.providerOutcomeUnknown(401), false);
 });
