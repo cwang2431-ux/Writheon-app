@@ -45,7 +45,10 @@ jobs:
           node-version: 20
 
       - name: Run unit, architecture, export and gateway tests
-        run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/print-pdf.test.mjs tests/manuscript-normalizer.test.mjs tests/worker.test.mjs
+        run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/print-pdf.test.mjs tests/manuscript-normalizer.test.mjs tests/worker.test.mjs tests/task-queue.test.mjs
+
+      - name: Validate Cloudflare Worker and Durable Object bundle
+        run: npx --yes wrangler@4 deploy --dry-run --config cloudflare-groq-gateway/wrangler.toml
 
       - name: Set up Java for official EPUBCheck
         uses: actions/setup-java@v5
