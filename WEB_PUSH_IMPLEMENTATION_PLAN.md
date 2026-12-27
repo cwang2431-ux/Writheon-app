@@ -82,6 +82,7 @@ Implemented setup guide: `cloudflare-groq-gateway/WEB_PUSH_SETUP.md`. The local-
 ### Worker/API tests
 - Implemented and passing: authenticated origin/token boundary, public-key response privacy, subscription endpoint allowlist and subscription registration forwarding.
 - Implemented and passing in local Wrangler: subscription storage survives Worker process restart; terminal cancellation creates durable delivery records; user unsubscribe removes the server-side subscription.
+- Implemented and passing in the task-queue regression test: an expired running lease is persisted as a failed/unknown outcome and reconciled into the notification outbox before its recovery alarm is cleared.
 - Implemented and passing in unit tests: 2xx sender response, redirect disabled, cryptographic payload, VAPID header, bounded payload and endpoint validation.
 - Remaining integration coverage: exercise live push-service 404/410/429/5xx/timeout outcomes against a deployed Worker and verify bounded retries across actual Durable Object restarts.
 
@@ -99,7 +100,7 @@ Implemented on `writheon-complete-build` and verified by CI:
 - Authenticated `GET /api/push/vapid-public-key`, `GET /api/push/status`, `GET/POST /api/push/subscriptions` and `DELETE /api/push/subscriptions/{id}` routes.
 - VAPID configuration validation, including public/private key-pair verification.
 - Durable SQLite subscription, outbox and delivery tables in the existing `WritheonTaskQueue` Durable Object.
-- Reconciliation of terminal completed/failed/cancelled tasks into generic privacy-minimal notification events.
+- Reconciliation of terminal completed/failed/cancelled tasks into generic privacy-minimal notification events, run immediately after terminal state writes and before recovery alarms are cleared; repeated reconciliation repairs interrupted outbox fan-out.
 - RFC 8291 encrypted push sender and RFC 8292 VAPID authorization; strict push-service hostname allowlist and redirects disabled.
 - Bounded retries, permanent-failure handling, 404/410 subscription cleanup, stale-record cleanup and delivery-state reporting.
 - Local-only VAPID key generator and Cloudflare setup guide.
