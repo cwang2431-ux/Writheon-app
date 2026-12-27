@@ -602,22 +602,27 @@ window.w15RunReadyDepartmentQueue=async function(options={}){
  }
 };
 window.w15AutoDrainPromise=window.w15AutoDrainPromise||null;
+window.w15AutoDrainLastResult=null;
 window.w15DrainAutoDepartmentQueue=async function(){
  if(window.w15AutoDrainPromise)return window.w15AutoDrainPromise;
  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);if(pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
- if(window.w15QueueRunnerState.running)return {ok:false,reason:'already-running'};
  const drainPromise=(async()=>{
- 
-  let pj=p();if(!pj)return {ok:false,reason:'no-project'};ensure(pj);if(pj.core.workflow15.executionMode!=='automatic')return {ok:false,reason:'automatic-mode-not-selected'};
-  if(window.w15QueueRunnerState.running)return {ok:false,reason:'already-running'};
-  let total={executed:0,completed:0,blocked:0,failed:0,skipped:0},cycles=0,last=null;
+  let total={executed:0,completed:0,blocked:0,failed:0,skipped:0},cycles=0,last=null,busyWaits=0;
   while(pj.core.workflow15.executionMode==='automatic'&&window.w15AutoRunPendingEventIds.size&&cycles<10){
-   let ids=[...window.w15AutoRunPendingEventIds];last=await window.w15RunReadyDepartmentQueue({eventIds:ids,maxTasks:30,automatic:true});
+   if(window.w15QueueRunnerState.running){
+    if(busyWaits++>=200){last={ok:false,reason:'runner-busy-timeout'};break;}
+    await new Promise(resolve=>setTimeout(resolve,25));
+    continue;
+   }
+   let ids=[...window.w15AutoRunPendingEventIds];
+   last=await window.w15RunReadyDepartmentQueue({eventIds:ids,maxTasks:100,automatic:true});
+   if(!last.ok&&last.reason==='already-running')continue;
    if(!last.ok||last.stopped||last.executed===0)break;
    for(let key of ['executed','completed','blocked','failed','skipped'])total[key]+=last[key]||0;
    cycles++;
   }
-  return {...total,ok:true,cycles,pendingEvents:window.w15AutoRunPendingEventIds.size,last};
+  window.w15AutoDrainLastResult={...total,ok:!!last?.ok,cycles,pendingEvents:window.w15AutoRunPendingEventIds.size,last};
+  return window.w15AutoDrainLastResult;
  })();
  window.w15AutoDrainPromise=drainPromise;
  try{return await drainPromise;}finally{if(window.w15AutoDrainPromise===drainPromise)window.w15AutoDrainPromise=null;}
