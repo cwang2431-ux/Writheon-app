@@ -104,7 +104,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.6\.2/);
+ assert.match(sw,/writheon-shell-1\.6\.3/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
