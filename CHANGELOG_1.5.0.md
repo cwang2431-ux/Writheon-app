@@ -43,3 +43,5 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 
 - Added a clean PWA packager and one-layer GitHub Actions artifact. The package includes only runtime assets and essential guides, validates manifest/service-worker references, excludes tests and temporary branding assets, and includes Android installation instructions.
 - Added Vercel preview configuration that keeps `main` as the production branch and publishes only the clean PWA folder; no deployment occurs until the Vercel connection is authorized.
+
+- Added a static UI wiring regression test covering all 140 authored button elements; every button must have an inline action handler or be explicitly disabled. This is structural coverage, not proof that every action has passed end-to-end device testing.
