@@ -517,12 +517,12 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.evaluate(() => showPage('design'));
     await page.locator('#page-design button').filter({hasText:'Run Interior Design review'}).click();
     await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='interior-design-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='interior-design')?.status==='completed'));
+    await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
+    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='interior').status),'completed','fresh Interior Design review permits reconfirmation before downstream proofing');
     await page.locator('#page-design button').filter({hasText:'Run Pagination and Proofing review'}).click();
     await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='pagination-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='pagination')?.status==='completed'));
     await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
-    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='interior').status),'completed','fresh Interior Design review permits reconfirmation');
-    await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
-    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='pagination').status),'completed','fresh Pagination and Proofing review permits reconfirmation');
+    assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='pagination').status),'completed','fresh Pagination and Proofing review permits reconfirmation after Interior Design sign-off');
 
     await page.evaluate(() => showPage('cover'));
     await page.locator('#coverEdition').selectOption({label:'Paperback'});
