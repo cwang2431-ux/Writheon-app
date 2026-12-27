@@ -480,3 +480,17 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 - The push workflow also completed the isolated GitHub Pages preview deployment successfully.
 
 **Verification boundary:** This confirms the current regression correction and test pipeline only. It does not establish production readiness, live Worker/Groq configuration, physical Android background behavior, full semantic specialist review or publisher acceptance. No production approval is implied.
+
+
+## 21. Browser acceptance now uses the real Editing Continue control — 2026-12-27
+
+The prior browser test established the Editing state by directly setting `status` and `userAttested`. That proved the Interior Design prerequisite but did not prove the author's actual Continue action could complete Editing. The test now prepares earlier stages, runs the final fresh Editing report, invokes the real `w15Continue()` control with the confirmation dialog accepted, rereads the persisted stage after the workflow's state reconstruction, and asserts:
+- Editing is saved as `completed`.
+- Editing carries `userAttested === true`.
+- The next incomplete stage is Interior Design.
+
+This is a stronger end-to-end acceptance check of the actual user-facing workflow. Test changes are in:
+- `cd84bedb88b3d9de494f04c2a9e46b40c0e1311f86797030c8f826ec557d499f` — replace direct attestation mutation with actual Continue.
+- `3d3a6506c6a9b0eb3b62934a6bebd3ce264e5ccd39845b3b9ce0570678399b35` — read the persisted stage after Continue.
+- `025b514a2e0ce1a24cb964b1a447f1c594c3dd4ba4d24c280f7f35f64612ab69` — assert progression to Interior Design.
+CI must pass on the updated test checkpoint before this stronger acceptance claim is considered verified. This does not change production-readiness status.
