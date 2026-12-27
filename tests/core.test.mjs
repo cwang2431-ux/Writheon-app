@@ -185,3 +185,13 @@ test('character and narrative changes invalidate all downstream review stages',(
  assert.ok(stages.every(stage=>stage.status==='needs-review'));
  assert.ok(stages.every(stage=>stage.userAttested===false || !['frontback','editing','interior','pagination','cover'].includes(stage.id)));
 });
+
+
+test('every declared dependency invalidation call maps to a registered dependency graph key',()=>{
+ const graphMatch=coreSource.match(/const DEPENDENCY_GRAPH=(\{[\s\S]*?\n\});/);
+ assert.ok(graphMatch,'dependency graph is present');
+ const graph=vm.runInNewContext('('+graphMatch[1]+')');
+ const callKinds=[...source.matchAll(/w15MarkDependency\(['"]([^'"]+)['"]/g),...coreSource.matchAll(/w15MarkDependency\(['"]([^'"]+)['"]/g)].map(match=>match[1]);
+ assert.ok(callKinds.length>0,'dependency invalidation call sites are present');
+ for(const kind of callKinds) assert.ok(Array.isArray(graph[kind]),'dependency type '+kind+' must have an explicit downstream graph');
+});
