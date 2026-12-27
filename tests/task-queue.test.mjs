@@ -135,6 +135,7 @@ test('expired running leases fail with unknown provider outcome instead of resub
       if (sql.includes("SELECT * FROM tasks WHERE status='queued' AND run_after<=?")) {
         return { toArray: () => this.rows.filter(item => item.status === 'queued' && item.run_after <= args[0]).slice(0, 1) };
       }
+      if (sql.includes('SELECT MIN(next_at) AS next_at FROM push_deliveries')) return { toArray: () => [{ next_at: null }] };
       if (sql.includes("SELECT MIN(CASE WHEN status='queued' THEN run_after WHEN status='running' THEN lease_until END)")) {
         const active = this.rows.filter(item => item.status === 'queued' || item.status === 'running');
         return { toArray: () => [{ next_at: active.length ? Math.min(...active.map(item => item.status === 'queued' ? item.run_after : item.lease_until)) : null }] };
