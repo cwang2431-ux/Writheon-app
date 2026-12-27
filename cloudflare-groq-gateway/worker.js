@@ -231,7 +231,7 @@ export class WritheonTaskQueue {
 
     const leaseUntil = now + TASK_TIMEOUT_MS + 5000;
     this.sql.exec(
-      "UPDATE tasks SET status='running',attempts=attempts+1,updated_at=?,lease_until=?,error=NULL WHERE id=? AND (status='queued' OR (status='running' AND lease_until<=? AND attempts<max_attempts))",
+      "UPDATE tasks SET status='running',attempts=attempts+1,updated_at=?,lease_until=?,error=NULL WHERE id=? AND status='queued' AND run_after<=?",
       now, leaseUntil, row.id, now
     );
     const claimed = this.row(row.id);
