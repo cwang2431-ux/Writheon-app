@@ -9,6 +9,8 @@ IMPLEMENTED IN SOURCE
 - Working home-screen backup import with file-read error handling and same-file re-selection.
 - New projects no longer assume Karl Wong or any other author identity; existing author fields are preserved.
 - Duplicate AutoPilot chapter-progress report removed.
+- Clean one-layer PWA packaging script copies only runtime assets and essential guides, validates all referenced assets, and adds Android installation instructions.
+- Vercel preview configuration keeps main as the production branch and publishes only the clean PWA folder.
 - Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
@@ -30,6 +32,6 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 41 automated tests passed in GitHub Actions run 1372; the package artifact and nested release ZIP passed integrity checks, including the Chromium mobile-sized/offline smoke test.
+- 42 automated tests are now defined; clean PWA packaging regression test awaits CI verification, including the Chromium mobile-sized/offline smoke test.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
