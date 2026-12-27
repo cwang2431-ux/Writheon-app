@@ -19,7 +19,7 @@ test('release packager creates a directly deployable PWA folder without reposito
       'writheon-core-1.5.0.js','writheon-export-1.6.0.js',
       'writheon-manuscript-normalizer-1.0.0.js','writheon-print-pdf-1.0.0.js',
       'writheon-icon-192.png','writheon-icon-512.png',
-      'writheon-icon-maskable.svg','INSTALL-ON-ANDROID.txt'
+      'writheon-icon-maskable.svg','INSTALL-ON-ANDROID.txt','DEPLOYMENT.md'
     ]) assert.ok(names.includes(file), 'Missing release file: ' + file);
 
     assert.ok(!names.includes('.wrangler'));
@@ -48,6 +48,7 @@ test('release packager creates a directly deployable PWA folder without reposito
       assert.ok((await stat(join(output,file))).isFile(), 'Missing PWA asset: '+file);
     }
     assert.match(await readFile(join(output,'INSTALL-ON-ANDROID.txt'),'utf8'),/HTTPS/);
+    assert.match(await readFile(join(output,'DEPLOYMENT.md'),'utf8'),/Preview Deployment/);
   } finally {
     await rm(destination,{recursive:true,force:true});
   }
