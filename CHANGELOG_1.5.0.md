@@ -72,3 +72,9 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a registered Cover Design review handler for saved front-cover artwork, image type, composition dimensions, title/author text and current print-production evidence.
 - Connected cover settings and manual composition saves to cover-stage dependency invalidation and explicit author confirmation.
 - Added a rights/resolution/print-template checklist and browser coverage for the print evidence gate; the review explicitly does not certify a full-wrap cover.
+
+
+### Cross-department QAC and Sheriff reconciliation
+- Added a Production Readiness report that aggregates upstream department freshness, blocking findings, publishing-standard metadata and completed-stage evidence.
+- Updated Quality Control and Sheriff to independently reconcile QAC and Production Readiness fingerprints.
+- Kept full platform validation explicitly unavailable and publication clearance not approved until the remaining semantic, factual, legal, originality, technical and live publisher checks exist.
