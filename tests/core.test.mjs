@@ -195,3 +195,37 @@ test('every declared dependency invalidation call maps to a registered dependenc
  assert.ok(callKinds.length>0,'dependency invalidation call sites are present');
  for(const kind of callKinds) assert.ok(Array.isArray(graph[kind]),'dependency type '+kind+' must have an explicit downstream graph');
 });
+
+
+test('final completion gate accepts the QAC engine successful baseline status',()=>{
+ const notices=[];
+ const completion=getCoreFunction('w15Completion',{
+  activeStages:()=>[{id:'brief',status:'completed'},{id:'quality',status:'completed'}],
+  notify:(title,message)=>notices.push({title,message}),
+  log:()=>{},
+  persist15:()=>{},
+  render:()=>{},
+  now:()=> '2026-12-27T00:00:00.000Z'
+ });
+ const project={core:{quality:{lastRun:{status:'baseline-passed'},fullPlatformValidation:true},workflow15:{completionNotified:false}}};
+ completion(project);
+ assert.equal(project.core.workflow15.completionNotified,true,'baseline-passed is the successful status emitted by buildWQACReport');
+ assert.equal(project.core.workflow15.completedAt,'2026-12-27T00:00:00.000Z');
+ assert.ok(notices.some(item=>item.title==='Project completed'),'successful final gate announces completion');
+});
+
+test('final completion gate remains blocked until full platform validation exists',()=>{
+ const notices=[];
+ const completion=getCoreFunction('w15Completion',{
+  activeStages:()=>[{id:'brief',status:'completed'}],
+  notify:(title,message)=>notices.push({title,message}),
+  log:()=>{},
+  persist15:()=>{},
+  render:()=>{},
+  now:()=> '2026-12-27T00:00:00.000Z'
+ });
+ const project={core:{quality:{lastRun:{status:'baseline-passed'},fullPlatformValidation:false},workflow15:{completionNotified:false}}};
+ completion(project);
+ assert.equal(project.core.workflow15.completionNotified,false,'structural baseline alone cannot claim publication readiness');
+ assert.ok(notices.some(item=>item.title==='Final approval pending'));
+});
