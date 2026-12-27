@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 const source=await readFile(new URL('../writheon-print-pdf-1.0.0.js',import.meta.url),'utf8');
+const normalizerSource=await readFile(new URL('../writheon-manuscript-normalizer-1.0.0.js',import.meta.url),'utf8');
 const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,Blob});
+vm.runInContext(normalizerSource,context);
 vm.runInContext(source,context);
 const engine=context.WritheonPrintPdf;
 const project={title:'Print Proof Example',author:'A. Writer',design:{trim:'6 × 9 in'},sections:{dedication:{body:'For the readers.'}},chapters:[{title:'Opening Chapter',body:'A first paragraph with enough words to wrap across a line.\n\nA second paragraph.'},{title:'Next Chapter',body:'The next chapter starts on a new page.'}]};
@@ -72,4 +74,23 @@ test('mirrors the binding gutter correctly for left-to-right and right-to-left b
  assert.equal(firstText(rtl.pages[1]).x,28.8,'RTL verso page places gutter on the left');
  const footer=ltr.pages[0].lines.find(line=>line.footer);
  assert.ok(Math.abs(footer.x+footer.footer.length*2.2/2-216)<0.01,'page number is horizontally centred');
+});
+
+test('uses saved semantic manuscript HTML and preserves headings, emphasis, lists and quotations',()=>{
+ const rich={...project,sections:{},chapters:[],manuscriptHTML:'<article><h1 data-book-title="true">Print Proof Example</h1><p data-book-author="true">By A. Writer</p><article><h2>Chapter One</h2><p>A <strong>bold</strong> word and <em>italic</em> word.</p><ul><li>First item</li></ul><blockquote><p>Quoted passage.</p></blockquote></article></article>'};
+ const result=engine.create(rich);
+ const pdf=new TextDecoder('latin1').decode(result.bytes);
+ assert.equal(result.report.richTextPreserved,true);
+ assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.bold))));
+ assert.ok(result.layout.pages.some(page=>page.lines.some(line=>line.runs?.some(run=>run.marks.italic))));
+ assert.match(pdf,/Helvetica-Bold/);
+ assert.match(pdf,/Helvetica-Oblique/);
+ assert.match(pdf,/Chapter One/);
+ assert.match(pdf,/First item/);
+ assert.match(pdf,/Quoted passage/);
+});
+test('falls back to project chapter and section text when saved semantic HTML is absent',()=>{
+ const result=engine.create({...project,manuscriptHTML:''});
+ assert.equal(result.report.richTextPreserved,false);
+ assert.match(new TextDecoder('latin1').decode(result.bytes),/Opening Chapter/);
 });
