@@ -204,3 +204,28 @@ IMPORTANT LIMITATIONS
 - Network failures are marked outcome-unknown and not retried automatically to avoid silently duplicating potentially billable requests. Provider HTTP 429/5xx retries are bounded; duplicate provider work/cost remains possible if a provider processes a request but returns a retryable server error.
 - Cloudflare Free limits are account-wide and can cause requests or storage operations to fail when exceeded. Groq API usage is separate and may incur provider charges. See THIRD_PARTY_SETUP.md for official current pricing/limit links.
 - No Worker deployment or live provider integration is claimed. Production readiness remains NOT APPROVED.
+
+LATEST DOCUMENTATION-HEAD CI CONFIRMATION — 2026-12-27
+Documentation head: 35c0d3bd67bc3f969266a41cb23f9ceb641d99815d9f3837538be4c6d55836d0
+The three commits after tested code commit 62057cc47a652128efb7a760217a70da6b058e3571e06f0b6968fab3fa111fd6 changed only FEATURE_STATUS.txt, README.md and RELEASE_TEST_REPORT.txt; GitHub comparison confirms no application or Worker source changes.
+
+Both latest-head workflows completed successfully:
+- Push: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52042190922
+- Pull request: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52042196266
+- Unit/architecture/export/gateway/task-queue suite: 98 passed, 0 failed.
+- Wrangler 4.86.0 dry-run: successful; SQLite Durable Object binding recognized.
+- EPUBCheck 5.4.0 fixture, independent qpdf/Poppler PDF checks, Chromium 390×844 smoke, package build/upload: passed.
+
+Latest documentation-head push artifact:
+- ID: 17949335262
+- Size: 341,802 bytes
+- SHA-256: e1aac64f5afc6790e27c31be0ade921ae4fefb486ab0d47091e82dae652a1d3f
+- Expires: 2027-01-26T02:09:05Z
+
+Latest documentation-head pull-request artifact:
+- ID: 17948508315
+- Size: 341,833 bytes
+- SHA-256: c4330018c4603bb00042a3b989f71e063e509592ccbd873794e2daa7cde2cf08
+- Expires: 2027-01-26T02:09:04Z
+
+The verified application/Worker source remains commit 62057cc47a652128efb7a760217a70da6b058e3571e06f0b6968fab3fa111fd6. Documentation-head CI confirms the documentation-only changes did not break the package or automated checks. No live Worker deployment, provider request, app-level background-task recovery, physical Android acceptance or production publishing certification is claimed.
