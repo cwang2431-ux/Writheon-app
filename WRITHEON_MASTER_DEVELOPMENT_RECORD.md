@@ -456,3 +456,20 @@ The stage gate already required both Character/Narrative reports, and QAC/Sherif
 - `6fe347739a34477eee390a2fa716be075e76d138bc7dd8c620385f2f69d5343d` — extended browser diagnostics to capture the stage's post-Continue attestation, current gate result and visible system message, because the gate was ready before confirmation but the stage remained pending afterward.
 
 **Audit boundary:** Editing remains a deterministic structural report and manual continuity checklist; it does not perform a semantic copyedit or prove correctness. Interior Design remains a specification review and rough page estimate, not typesetting or publisher certification. This correction enforces stage order and evidence freshness; it does not complete those specialist capabilities. CI must pass on the final checkpoint before this correction is treated as verified. PR #3 remains draft/open/unmerged, `main` remains unchanged, and production readiness remains **NOT APPROVED**.
+
+
+## 20. Fix stage-reference invalidation during Interior Design confirmation — 2026-12-27
+
+**Root cause established from browser evidence:** The Interior Design stage gate and its evidence fingerprint called `activeStages(pj)`. That helper calls `ensure(pj)`, which reconstructs the workflow-stage array. During `w15Continue`, the selected stage object was captured before validation; validation then rebuilt the array, leaving `mark()` holding a detached object. The app could display “Saved and registered” while the project’s actual Interior Design stage remained pending. This is an application state-management defect, not a browser-only test problem.
+
+**Correction:**
+- Interior Design stage-gate and fingerprint lookups now read the existing `pj.core.workflow15.stages` array directly instead of invoking the mutating `activeStages()` helper.
+- The department handler may still use `activeStages()` when no in-flight stage object is being completed; the critical confirmation path no longer replaces the stage collection during validation.
+- Added architecture guards to prevent these two lookups from regressing to `activeStages()`.
+- Browser test diagnostics now capture the current gate, stage attestation, next incomplete stage and system message after Continue.
+
+**Commits:**
+- `0bee039919a670f618a683ebe0537673471febdc021cca79279af089835bcd47` — direct stage lookups in Interior Design gate and fingerprint.
+- `aa75d040c74d14af1e4fb79ae4f03aa34c6c8c57c7fdf596b100d87522e7b287` — architecture regression guards.
+
+**Verification boundary:** The prior browser failure proved the stale-reference behavior; this fix must pass the new unit/architecture and mobile browser CI before acceptance. No production approval is implied.
