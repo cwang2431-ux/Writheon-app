@@ -247,3 +247,17 @@ Automatic mode is not persistent background execution: pending event IDs are in 
 
 
 Automatic startup recovery scans the persisted department event ledger for queued registered-handler deliveries. It also recognizes running deliveries whose five-minute lease has expired and reclaims them; if a lease is still active, an in-session timer rechecks after expiry. This is crash/reopen recovery, not background execution while the app is closed.
+
+
+
+## Persistent chapter-task execution — 1.6.0 completion-branch addition
+
+The Writing Studio chapter-generation path can use the personal Cloudflare Worker queue when Worker mode is configured. Before submission, Writheon saves a per-project task record containing an idempotency key, project/chapter identity, operation, source fingerprint and selection boundaries. The browser submits a validated chat-completion task, records the server task ID, polls status while the page is open, and stores the provider result. If the page closes, the server-side Durable Object alarm can continue eligible work; when the project is reopened, Writheon checks the saved task and applies the result only if the original chapter fingerprint still matches. If the manuscript changed, the generated result is retained for manual review and does not overwrite newer writing.
+
+The Worker uses a SQLite-backed `WritheonTaskQueue` Durable Object. Task records include idempotency key, status, attempt count, maximum attempts, run-after time, execution lease, provider response status, result, error and an `outcome_unknown` flag. Duplicate submissions with the same key return the original task. The queue supports task listing, result lookup and cancellation while a task is still queued.
+
+A recovery alarm is scheduled immediately after a task is claimed and before the provider request begins. If the Worker is evicted and the running lease expires, the queue marks the task failed with an unknown provider outcome. It does not submit the request again. Only an explicit HTTP 429 rate-limit rejection is automatically retried with bounded backoff. HTTP 5xx responses, network failures and expired leases are treated as potentially ambiguous because the provider may have processed a billable generation before the client lost confirmation. This deliberately prefers a visible manual review over silently duplicating a generation.
+
+The personal-use gateway token remains in browser storage and can be extracted by the browser owner. The Worker is single-tenant and must not be exposed as a public multi-user backend. It has no per-user authentication, authorization, durable per-user quotas, abuse controls or OS push-notification service. There is no live Cloudflare deployment or live Groq acceptance result recorded in this source checkpoint. Users must reopen Writheon or check the task inbox to receive completed output; Android OS notifications are not implemented.
+
+The local Wrangler integration test verifies SQLite task creation, idempotency, listing, queued cancellation and task-record persistence across a Wrangler process restart. The browser acceptance tests verify app-side recovery, uncertain submission lookup by idempotency key and protection against stale output overwriting a newer chapter edit. These tests do not replace live provider testing, physical Android acceptance or production security review.
