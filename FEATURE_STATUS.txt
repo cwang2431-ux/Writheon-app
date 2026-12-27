@@ -98,3 +98,10 @@ Cross-department QAC and Sheriff evidence reconciliation — completion-branch a
 - The Production Readiness report records stale/missing upstream reports, blocking findings, completed-stage evidence mismatches and a publication-clearance decision.
 - Sheriff independently checks the Production Readiness fingerprint, QAC freshness, upstream blockers, stage evidence and the full-platform-validation limitation.
 - Full semantic, factual, legal, originality, technical-preflight and live publisher-rule validation is still not implemented. The report explicitly keeps publication clearance at not-approved; neither QAC nor Sheriff can declare the book production-ready.
+
+
+User-started department batch runner — completion-branch addition
+- System & Progress now includes a batch runner that sequentially executes queued deliveries only when a registered department handler exists.
+- It reports completed, blocked, failed, skipped, remaining automated and remaining manual tasks; users can request a pause, which takes effect after the current handler returns.
+- Manual-workspace deliveries remain queued and are never represented as automatically completed. A per-event filter and task limit support bounded runs.
+- This is an in-session, user-started runner only. It does not continue after the app/browser closes, does not run as an Android background service and does not provide OS-level notifications or persistent background scheduling.
