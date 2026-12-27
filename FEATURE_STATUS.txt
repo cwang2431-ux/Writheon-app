@@ -129,3 +129,22 @@ Print PDF production architecture — specification added, implementation outsta
 - Captured the current source-linked KDP paperback requirements for single-page PDF output, trim/bleed, page-count-dependent gutter, minimum type size, embedded fonts/images, image resolution, page numbering and prohibited file features.
 - Defined a separate full-wrap cover pipeline that depends on final actual interior pagination and the current publisher template.
 - This is a design/acceptance specification only. No production PDF renderer, print-wrap generator, or PDF preflight engine has been implemented or certified.
+
+
+PRINT PDF PROOF ENGINE — NEW, VERIFIED IN CI (2026-12-27)
+- Added writheon-print-pdf-1.0.0.js and integrated a clearly labelled "Download print PDF proof (not publisher-ready)" action into Export & Publish.
+- The engine creates a deterministic PDF 1.4 document, paginates the saved title/author, saved front/back sections, chapters and source list, applies the selected supported trim dimensions, wraps text, starts each manuscript part on a new page, and adds page numbers.
+- The PDF proof is generated locally in the browser and is included in the offline service-worker shell (cache version 1.6.3).
+- Added tests for PDF structure, page tree, trim dimensions, page count, line wrapping, empty manuscript rejection, unsupported character rejection, PDF Blob output, production-blocker reporting, and cross-reference offsets.
+- Added mobile-browser smoke coverage that generates a PDF proof inside Chromium at 390×844.
+- Explicit limitations: proof output is text-only; uses a standard unembedded Helvetica base font; accepts ASCII text only; does not embed licensed fonts or manuscript images; does not support rich tables/footnotes/complex layout; and has not undergone independent PDF preflight or publisher-preview acceptance. It is not a production interior and cannot be labelled publisher-ready.
+- Production PDF engine, font embedding, full semantic layout, image resolution, independent PDF preflight, visual proofing and publisher acceptance remain outstanding.
+
+LATEST VERIFIED CI — SOURCE COMMIT 5447f69fa28c0f6ad402dcdcdef4c924c86fd471e24d6ff515b600747571e0a9
+- Push workflow 52038239615: success.
+- Unit/architecture/export/gateway suite: 81 passed, 0 failed.
+- Official EPUBCheck 5.4.0 fixture: 0 fatals, 0 errors, 0 warnings, 0 infos.
+- Chromium phone-sized browser smoke test: 1 passed, 0 failed.
+- Phone package artifact 17947525710 uploaded; 319,722 bytes; SHA-256 386ada673c2dc540f4036c2c5e12691df3cfe3bdd5382d17a05c3541e89dd0c3; expires 2027-01-26.
+- The push workflow verified the exact source commit above. Pull-request workflow was still running when this status note was prepared.
+- This verifies automated proof generation and application behavior, not physical Android acceptance, font embedding, PDF production preflight or publisher acceptance.
