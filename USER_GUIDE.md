@@ -72,3 +72,8 @@ Open Book Design and choose the trim size, binding/output product, paper and ink
 ### Pagination and Proofing review
 
 Run this after the Book Sections and Interior Design reviews are current. Use **Run Pagination and Proofing review** on Book Design. The report checks chapter titles and text, duplicate titles, unresolved placeholders and unusually long paragraphs. It also shows word counts and the rough page estimate inherited from Interior Design. Inspect the final exported proof yourself for page numbers, chapter starts, headers, blank pages, widows/orphans, tables, images, margins and cross-references, then confirm the stage. This review does not render pages or calculate actual pagination. Any later manuscript, section or interior-specification change invalidates the report and confirmation.
+
+
+### Cover Design review
+
+Save the cover publishing profile and copy in Cover Studio. In Manual Cover Composer, set the title and author, compose the front cover and save the editable design. Return to Cover Studio and run **Cover Design review**. For print editions, the review requires current Interior Design and Pagination reports. It checks that a front-cover PNG and title/author information are saved, then provides a manual checklist for image rights, legibility, safe areas, bleed, ISBN, barcode, spine and the current publisher template. Confirm the stage only after inspecting the actual artwork and current publisher requirements. The review does not produce or certify a full-wrap print cover.
