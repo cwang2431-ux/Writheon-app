@@ -7,9 +7,9 @@ This addendum supplements the cumulative Writheon Master Development Record reta
 
 ## Verified code and release evidence
 - Latest code commit verified by CI: `c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be`.
-- GitHub Actions run 1459 / ID `52163091614`: 54 tests passed, 0 failed.
-- Release artifact: `17997082900` (205,181 bytes; 90-day retention). (one-layer clean PWA package, 201,009 bytes).
-- Artifact SHA-256: `0c96a11d4cd6a118eac4275e6bb1ad0409416a60e096508806fb79717bfaf09b`.
+- GitHub Actions run 1470 / ID `52163382555`: 54 tests passed, 0 failed.
+- Release artifact: `17997069607` (205,181 bytes; 90-day retention). (one-layer clean PWA package, 201,009 bytes).
+- Artifact SHA-256: `bac12d746e8883fed9495d072858a7d04d8600e89c0bfaf1e4335284c240ae51`.
 - The artifact ZIP passed integrity verification and contains only runtime PWA files and essential guides, including the storage recovery module; no nested ZIP or test/dev files.
 - Both ZIP integrity checks passed.
 - Working branch is 114 commits ahead and 2 commits behind `main`. No merge/rebase/force-push or production deployment is authorized.
