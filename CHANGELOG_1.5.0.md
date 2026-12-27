@@ -78,3 +78,8 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a Production Readiness report that aggregates upstream department freshness, blocking findings, publishing-standard metadata and completed-stage evidence.
 - Updated Quality Control and Sheriff to independently reconcile QAC and Production Readiness fingerprints.
 - Kept full platform validation explicitly unavailable and publication clearance not approved until the remaining semantic, factual, legal, originality, technical and live publisher checks exist.
+
+
+### User-started department batch runner
+- Added a bounded sequential runner for queued deliveries with registered handlers, including progress, stop request, per-event filtering and outcome counts.
+- Kept manual-workspace tasks queued and explicitly documented that the runner is in-session, not a persistent background service.
