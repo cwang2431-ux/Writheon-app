@@ -585,10 +585,15 @@ async function enableWritheonPush(){
   let subscription=await manager.getSubscription();
   if(subscription){
    const existingKey=subscription.options?.applicationServerKey;
-   if(!existingKey){await subscription.unsubscribe();subscription=null;}
-   else{
+   let keyChanged=!existingKey;
+   if(existingKey){
     const current=new Uint8Array(existingKey),next=new Uint8Array(applicationServerKey);
-    if(current.length!==next.length||current.some((value,index)=>value!==next[index])){await subscription.unsubscribe();subscription=null;}
+    keyChanged=current.length!==next.length||current.some((value,index)=>value!==next[index]);
+   }
+   if(keyChanged){
+    const previousId=localStorage.getItem('writheon-push-subscription-id');
+    if(previousId)await pushGatewayFetch('/api/push/subscriptions/'+encodeURIComponent(previousId),'DELETE');
+    await subscription.unsubscribe();subscription=null;localStorage.removeItem('writheon-push-subscription-id');
    }
   }
   if(!subscription)subscription=await manager.subscribe({userVisibleOnly:true,applicationServerKey});
