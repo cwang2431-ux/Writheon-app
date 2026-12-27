@@ -83,10 +83,13 @@ test('workflow ensure safely repairs a project with a missing stages array', () 
 });
 
 
-test('department event routing records cross-team consumers for manuscript and publishing changes',()=>{
+test('department event routing targets executable teams while dependencies track manuscript changes',()=>{
  const route=getCoreFunction('departmentConsumers');
  assert.ok(route('stage-completed','workflow-engine').includes('next-department'));
- assert.ok(route('character-saved','character-development').includes('manuscript'));
+ assert.ok(route('character-saved','character-development').includes('character-development'));
+ assert.ok(route('character-saved','character-development').includes('narrative-architecture'));
+ assert.ok(!route('character-saved','character-development').includes('manuscript'),'manuscript editing is a workflow dependency, not an executable event consumer');
+ assert.ok(route('character-deleted','character-development').includes('editing'));
  assert.ok(route('publishing-profile-saved','publishing-standards').includes('export'));
  assert.ok(route('qac-run','QAC').includes('sheriff'));
 });
