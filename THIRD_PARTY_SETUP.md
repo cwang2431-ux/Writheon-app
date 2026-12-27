@@ -2,7 +2,7 @@
 
 ## Groq personal-use gateway
 
-The completion branch includes a personal Cloudflare Worker gateway and a manual GitHub Actions deployment workflow at **Actions → Deploy Writheon Groq Gateway → Run workflow**. The Worker keeps the Groq provider key in Cloudflare's server-side secret store. It is intended for one owner's personal Writheon installation; it is not a production multi-user service and does not provide per-user accounts, cross-device project sync, or full quota/abuse controls. A SQLite-backed Durable Object task executor has now been added to the source branch, but it is not yet deployed, live-tested, or connected to the Writheon app interface.
+The completion branch includes a personal Cloudflare Worker gateway and a manual GitHub Actions deployment workflow at **Actions → Deploy Writheon Groq Gateway → Run workflow**. The Worker keeps the Groq provider key in Cloudflare's server-side secret store. It is intended for one owner's personal Writheon installation; it is not a production multi-user service and does not provide per-user accounts, cross-device project sync, or full quota/abuse controls. A SQLite-backed Durable Object task executor is implemented and the Writing Studio chapter-generation interface is connected to submit, poll, cancel queued work, and recover results after the project is reopened. The executor is not yet deployed or live-tested against a real Groq account.
 
 The CORS allowlist is configured for the existing Writheon Pages origin: `https://cwang2431-ux.github.io`. The live site itself is not changed by deploying the Worker.
 
@@ -46,9 +46,9 @@ The authenticated Worker API is:
 - `GET /api/tasks/{taskId}` — retrieve one task and its saved result.
 - `POST /api/tasks/{taskId}/cancel` — cancel a task only while it is still queued. A running provider request cannot yet be cancelled.
 
-The executor retries HTTP 429 and 5xx responses with bounded exponential backoff. If the network fails after a request may have reached the provider, the task is marked failed with an uncertain outcome rather than automatically resubmitted; this avoids silently duplicating a potentially billable generation. Duplicate submissions with the same idempotency key return the existing task.
+The executor retries explicit HTTP 429 rate-limit rejections with bounded exponential backoff. HTTP 5xx responses, network failures and expired running leases are treated as potentially ambiguous provider outcomes and are not automatically resubmitted, to avoid silently duplicating a potentially billable generation. A recovery alarm is armed before the provider request; if the Worker is evicted, the expired lease is later marked failed with an unknown outcome. Duplicate submissions with the same idempotency key return the existing task.
 
-**Important current boundaries:** this is a single personal queue protected by the existing personal gateway token, not per-user authentication. The browser-held token remains extractable. The app's chapter-writing interface has not yet been wired to submit/poll these tasks, and there is no push/OS notification delivery yet. Therefore this is a backend implementation milestone, not proof that the app can already resume every writing task after closure. Do not expose it publicly or treat it as production multi-user infrastructure.
+**Important current boundaries:** this is a single personal queue protected by the existing personal gateway token, not per-user authentication. The browser-held token remains extractable. The chapter-writing interface has automated browser recovery tests, and the local SQLite Durable Object test verifies persistence across a Wrangler process restart, but the production Worker has not been deployed and live provider execution has not been tested. There is no push/OS notification delivery yet; the user must reopen Writheon or check the task inbox to receive completed output. Do not expose it publicly or treat it as production multi-user infrastructure.
 
 ### Cloudflare free-plan limits and cost boundary
 
