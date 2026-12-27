@@ -44,3 +44,9 @@ test('decodes common and numeric HTML entities without interpreting decoded mark
  const blocks=normalizer.blocks(doc);
  assert.equal(blocks[0].runs.map(r=>r.text).join(''),'A & B — \' <safe>');
 });
+
+test('retains article boundaries so print layout can begin each section on a new page',()=>{
+ const doc=normalizer.normalize('<article><p>First section</p></article><article><p>Second section</p></article>');
+ const blocks=normalizer.blocks(doc);
+ assert.deepEqual(Array.from(blocks,b=>b.type),['section-start','paragraph','section-start','paragraph']);
+});
