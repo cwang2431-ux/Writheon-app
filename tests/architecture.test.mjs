@@ -153,6 +153,6 @@ test('saved prompt controls handle unavailable browser storage without crashing'
  const saveStart=html.indexOf('function savePromptTemplate()'),saveEnd=html.indexOf('function loadSavedPrompt()',saveStart);
  const loadStart=saveEnd,loadEnd=html.indexOf('let guideLastText=',loadStart);
  assert.ok(saveStart>=0&&saveEnd>saveStart&&loadEnd>loadStart);
- assert.match(html.slice(saveStart,saveEnd),/try\\{/);
- assert.match(html.slice(loadStart,loadEnd),/catch\\(error\\)/);
+ assert.match(html.slice(saveStart,saveEnd),/try\{/);
+ assert.match(html.slice(loadStart,loadEnd),/catch\(error\)/);
 });
