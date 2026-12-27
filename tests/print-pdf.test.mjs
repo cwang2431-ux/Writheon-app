@@ -55,3 +55,21 @@ test('PDF cross-reference offsets point to the exact object headers',()=>{
   assert.ok(text.slice(offset).startsWith(id+' 0 obj\n'),'xref entry '+id+' resolves to its PDF object');
  }
 });
+
+test('preserves the additional title-page section before copyright and dedication',()=>{
+ const parts=engine._partsFor({...project,sections:{titlePage:{body:'Edition note'},copyright:{body:'Copyright 2026'},dedication:{body:'For the readers.'}}});
+ assert.deepEqual(parts.slice(1,4).map(part=>part.title),['Additional Title Page Text','Copyright','Dedication']);
+});
+test('mirrors the binding gutter correctly for left-to-right and right-to-left books',()=>{
+ const ltr=engine.makeLayout(project,{marginInches:0.7,gutterInches:0.4,readingDirection:'ltr'});
+ const rtl=engine.makeLayout(project,{marginInches:0.7,gutterInches:0.4,readingDirection:'rtl'});
+ const firstText=page=>page.lines.find(line=>!line.footer);
+ assert.equal(ltr.readingDirection,'ltr');
+ assert.equal(rtl.readingDirection,'rtl');
+ assert.equal(firstText(ltr.pages[0]).x,28.8,'LTR recto page places gutter on the left');
+ assert.equal(firstText(ltr.pages[1]).x,50.4,'LTR verso page places gutter on the right');
+ assert.equal(firstText(rtl.pages[0]).x,50.4,'RTL recto page places gutter on the right');
+ assert.equal(firstText(rtl.pages[1]).x,28.8,'RTL verso page places gutter on the left');
+ const footer=ltr.pages[0].lines.find(line=>line.footer);
+ assert.ok(Math.abs(footer.x+footer.footer.length*2.2-216)<0.01,'page number is horizontally centred');
+});
