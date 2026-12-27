@@ -40,3 +40,6 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Removed hardcoded author defaults from new and prompt-created projects; existing author fields are unchanged.
 - Removed the duplicate AutoPilot chapter-progress report.
 - Added workflow-integrity and service-worker regression suites, plus UI-driven project creation and backup export/restore coverage.
+
+- Added a clean PWA packager and one-layer GitHub Actions artifact. The package includes only runtime assets and essential guides, validates manifest/service-worker references, excludes tests and temporary branding assets, and includes Android installation instructions.
+- Added Vercel preview configuration that keeps `main` as the production branch and publishes only the clean PWA folder; no deployment occurs until the Vercel connection is authorized.
