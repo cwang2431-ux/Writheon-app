@@ -102,6 +102,8 @@ test('chapter AI tasks continue server-side and recover safely after Writheon is
       const p = state.projects.find(x => x.id === state.active);
       return !!p?.core?.backgroundTasks?.[0]?.taskId;
     },null,{timeout:10000});
+    // Simulate the app closing before it could save the server task ID; recovery must use the idempotency key.
+    await page.evaluate(() => { const p=project(); const task=p.core.backgroundTasks[0]; task.taskId=null; task.status='submission-uncertain'; persist(); });
     await page.close();
     await new Promise(resolve => setTimeout(resolve,900));
     assert.equal(tasks.get(key).status,'completed','the server task completes after the writing page is closed');
