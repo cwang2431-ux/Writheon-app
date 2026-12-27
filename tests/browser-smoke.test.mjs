@@ -438,7 +438,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
       stage.status='pending';stage.userAttested=false;
       window.confirm=()=>true;
       w15Continue();
-      return {report:p.core.editing.lastReview,stage:{status:stage.status,userAttested:stage.userAttested},next:p.core.workflow15.stages.find(item=>item.status!=='completed')?.id};
+      const savedStage=p.core.workflow15.stages.find(item=>item.id==='editing');
+      return {report:p.core.editing.lastReview,stage:{status:savedStage.status,userAttested:savedStage.userAttested},next:p.core.workflow15.stages.find(item=>item.status!=='completed')?.id};
     });
     assert.equal(finalEditingState.report.fingerprint,await page.evaluate(() => w15EditingFingerprint(project())),'final Editing report matches the latest manuscript, sections and narrative controls');
     assert.equal(finalEditingState.stage.status,'completed','editing sign-off is explicitly recorded before Interior Design');
