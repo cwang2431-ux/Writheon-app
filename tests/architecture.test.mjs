@@ -289,7 +289,7 @@ test('Interior Design department checks saved specifications and gates confirmat
  assert.match(core,/case'interior':\{/);
  assert.match(core,/editingEvidence:\{reportFingerprint:pj\.core\?\.editing\?\.lastReview\?\.fingerprint\|\|null,stageStatus:editingStage\?\.status\|\|'missing',userAttested:!!editingStage\?\.userAttested\}/);
  assert.match(core,/requiresEditingSignoff:true/);
- assert.match(core,/if\(s\.id==='interior'\)\{let editingStage=activeStages\(pj\)\.find\(stage=>stage\.id==='editing'\)/);
+ assert.match(core,/case'interior':\{let editingStage=activeStages\(pj\)\.find\(stage=>stage\.id==='editing'\)/);
  assert.match(core,/'interior-specification':\['interior','pagination','cover','quality','export'\]/);
  assert.match(core,/interior:{department:'Interior Design',consumer:'interior-design',mode:'registered-handler'\}/);
  assert.match(core,/interior-design-review-requested/);
