@@ -272,3 +272,19 @@ test('Book Sections department checks recommended coverage, unresolved placehold
  assert.match(html,/clearTimeout\(partSaveTimers\.get\(selectedPart\)\)/);
  assert.match(html,/requestBookSectionsReview/);
 });
+
+test('Interior Design department checks saved specifications and gates confirmation on fresh evidence',()=>{
+ assert.match(core,/departmentHandlers\['interior-design'\]=function\(event,pj\)/);
+ assert.match(core,/function interiorDesignFingerprint\(pj\)/);
+ assert.match(core,/MISSING_INTERIOR_SPECIFICATION/);
+ assert.match(core,/UNSUPPORTED_INTERIOR_SPECIFICATION/);
+ assert.match(core,/case'interior':\{/);
+ assert.match(core,/if\(s\.id==='interior'\)\{let report=pj\.core\?\.interiorDesign/);
+ assert.match(core,/interior-specification:\['interior','pagination','cover','quality','export'\]/);
+ assert.match(core,/interior:{department:'Interior Design',consumer:'interior-design',mode:'registered-handler'\}/);
+ assert.match(core,/interior-design-review-requested/);
+ assert.match(html,/w15MarkDependency\('interior-specification'/);
+ assert.match(html,/w15EmitDepartmentEvent\('interior-specification-saved'/);
+ assert.match(html,/requestInteriorDesignReview/);
+ assert.match(html,/w15InteriorDesignFingerprint/);
+});
