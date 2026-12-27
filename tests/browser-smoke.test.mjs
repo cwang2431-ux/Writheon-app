@@ -37,7 +37,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#page-home').isVisible(),true);
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
-    await page.evaluate(() => newProject());
+    await page.getByRole('button',{name:/Create new project/}).click();
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
@@ -55,7 +55,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
     assert.match(workerSource,/writheon-shell-1\.5\.4/,'service-worker cache version is bumped for the new update experience');
-    await page.evaluate(() => showPage('dashboard'));
+    await page.locator('nav button[data-page="dashboard"]').click();
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
