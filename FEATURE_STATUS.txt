@@ -10,7 +10,7 @@ IMPLEMENTED IN SOURCE
 - Manual cover composer: image import, orientation/dimensions, fit, background, editable text layers with individual text/position/size/colour/alignment, protected title/subtitle/author layers, save composition and PNG export. This is not yet a full professional design system.
 - Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.6.2 includes the app shell, orchestration and export modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
+- Service-worker cache version 1.6.3 includes the app shell, orchestration, DOCX/EPUB export and print-PDF proof modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval, offline-shell reload and editable cover-layer save/reopen checks.
 - Dependency-free editable DOCX export with title page, saved front/back matter, chapters, source list, paragraph styles and selected trim page dimensions.
@@ -148,3 +148,14 @@ LATEST VERIFIED CI — SOURCE COMMIT 5447f69fa28c0f6ad402dcdcdef4c924c86fd471e24
 - Phone package artifact 17947525710 uploaded; 319,722 bytes; SHA-256 386ada673c2dc540f4036c2c5e12691df3cfe3bdd5382d17a05c3541e89dd0c3; expires 2027-01-26.
 - The push workflow verified the exact source commit above. Pull-request workflow was still running when this status note was prepared.
 - This verifies automated proof generation and application behavior, not physical Android acceptance, font embedding, PDF production preflight or publisher acceptance.
+
+
+LATEST VERIFIED BRANCH-HEAD CHECK — 2026-12-27
+- Source commit: b124f491b56c8cbe5da3c013b2731bad1ac217510c428015aae507c2bc252b80.
+- Push workflow 52038840612 and pull-request workflow 52038843710 both completed successfully against this exact commit.
+- Unit, architecture, export and gateway suite: 83 passed, 0 failed.
+- Official EPUBCheck 5.4.0 generated fixture: 0 errors and 0 warnings.
+- Chromium phone-sized browser smoke: 1 passed, 0 failed at 390×844. This is browser simulation, not physical Android acceptance.
+- Phone package artifact 17946849151: 321,971 bytes; SHA-256 bbf7eb117051bb37d6b933232737220e974cbde3cd7e2bcf371b4e5f685a7f43; expires 2027-01-26T01:36:55Z.
+- Print PDF proof engine tests include title-page section ordering, LTR/RTL mirrored binding gutter, and centred page-number placement. The engine remains text-only, ASCII-only, uses unembedded Helvetica and has no independent PDF preflight or visual page inspection. It is not publisher-ready.
+- Production readiness remains NOT APPROVED. No physical Android, live-provider, production deployment, full publisher acceptance or print-production certification is claimed.
