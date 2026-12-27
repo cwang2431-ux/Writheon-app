@@ -60,3 +60,9 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a registered structural review handler for trim, binding, paper/ink and design-direction specifications.
 - Added a manuscript-length estimate explicitly labelled as rough, plus a production checklist and report freshness fingerprint.
 - Connected saved design specifications to dependency invalidation and added a fresh-report plus author-confirmation gate for Interior Design.
+
+
+### Pagination and Proofing department
+- Added a registered proofing-readiness handler gated by fresh Book Sections and Interior Design reports.
+- Added chapter structure, empty text, duplicate title, placeholder and long-paragraph checks plus a manual proofing checklist.
+- Added report freshness and explicit author-confirmation gates, with downstream invalidation from manuscript, section and interior specification changes.
