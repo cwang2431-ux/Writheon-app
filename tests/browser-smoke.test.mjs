@@ -486,7 +486,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(interiorSignoffState.interiorGate.ok,null,"Interior Design is awaiting only the author's confirmation: "+JSON.stringify(interiorSignoffState.interiorGate));
     assert.equal(interiorSignoffState.firstIncomplete,'interior','Interior Design is the next incomplete stage after editing sign-off');
     await page.evaluate(() => {window.confirm=()=>true;w15Continue();});
-    const interiorCompletionState = await page.evaluate(() => ({status:project().core.workflow15.stages.find(item=>item.id==='interior').status,next:project().core.workflow15.stages.find(item=>item.status!=='completed')?.id}));
+    const interiorCompletionState = await page.evaluate(() => {const stage=project().core.workflow15.stages.find(item=>item.id==='interior');return {status:stage.status,userAttested:stage.userAttested,next:project().core.workflow15.stages.find(item=>item.status!=='completed')?.id,gate:w15CheckStage('interior'),message:document.getElementById('sysMessage')?.textContent||''};});
     assert.equal(interiorCompletionState.status,'completed','author confirmation completes the reviewed Interior Design stage: '+JSON.stringify(interiorCompletionState));
     await page.locator('#page-design button').filter({hasText:'Run Pagination and Proofing review'}).click();
     await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='pagination-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='pagination')?.status==='completed'));
