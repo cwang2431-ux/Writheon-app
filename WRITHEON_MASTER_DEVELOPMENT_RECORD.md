@@ -347,3 +347,17 @@ PR #3 remains draft/open/unmerged. `main` remains untouched. Production readines
 The test history also caught and corrected two test-only issues: the first test attempt targeted a hidden field on the wrong page; the second expected three pending dependencies instead of five after the new title/author records were correctly added. The final exact commit passed both test workflows.
 
 PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
+
+
+## 15. Dependency-graph callsite coverage — 2026-12-27
+
+**Test commit:** `2301e981523918fea55ebead3d2becb43a7c7cc0bb0acef2f38e54cc5e9cdac2`.
+
+Added a regression guard that extracts all explicit `w15MarkDependency(...)` call types from `index.html` and `writheon-core-1.5.0.js`, then asserts that each one has a corresponding entry in `DEPENDENCY_GRAPH`. This catches future changes that emit an invalidation type without defining downstream impact.
+
+Verification on the exact commit:
+- Push workflow [#1203](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52125621582): test job passed, including unit/architecture/export/gateway tests, Worker bundle, local Durable Object lifecycle, EPUBCheck, PDF parser, mobile Chromium browser tests and PWA package build/upload.
+- Pull-request workflow [#1204](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52125627778): test job passed, including the same test/build stages.
+- Push preview deployment was still running at the time this record was written.
+
+PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
