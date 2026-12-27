@@ -233,3 +233,56 @@ A new `WEB_PUSH_IMPLEMENTATION_PLAN.md` records the secure implementation contra
 Immediate next implementation work: build and independently test the Web Push cryptographic module first, then wire authenticated subscription storage and the durable outbox/sender into the existing Cloudflare Durable Object. Keep the user-facing UI honest until a real subscribed device confirms closed-app delivery.
 
 PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
+
+
+## 11. Web Push implementation checkpoint — 2026-12-27
+
+**Latest verified source commit:** `b40f0174b6ce3cf98ccb730ff3e77c61d0e3cf9f6da4949a20c969140476bcb1`  
+**Branch:** `writheon-complete-build`  
+**PR #3:** open, draft, unmerged; target `main`.  
+**Main:** untouched.
+
+### Verified CI
+
+- Push workflow [#52077378927](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52077378927): passed.
+- Pull-request workflow [#52077384873](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52077384873): passed.
+- Both workflows ran against exact commit `b40f0174b6ce3cf98ccb730ff3e77c61d0e3cf9f6da4949a20c969140476bcb1`.
+- Unit/architecture/export/gateway suite: **133 passed, 0 failed**.
+- Cloudflare Worker dry-run bundle validation: passed.
+- Local Wrangler SQLite Durable Object test: passed, including subscription registration, status reporting, terminal-task outbox creation, persistence across process restart and unsubscribe.
+- Official EPUBCheck 5.4.0 fixture: passed.
+- Independent PDF parser checks: passed.
+- Mobile Chromium browser smoke suite: passed.
+- Clean PWA package build and artifact upload: passed. Artifact size 226,976 bytes.
+- New parser-level inline-script regression test found and prevented a malformed Settings URL-validation expression from reaching release. The expression was corrected; parser and browser smoke tests now pass.
+
+### Implemented Web Push scope
+
+- `cloudflare-groq-gateway/web-push.js`: RFC 8291 `aes128gcm` encryption, RFC 8292 VAPID ES256 JWT, key/endpoint validation, encrypted sender with timeout and redirects disabled.
+- `cloudflare-groq-gateway/worker.js`: authenticated VAPID public-key, subscription and status routes; SQLite Durable Object subscription storage, outbox and delivery ledger; task-terminal reconciliation; bounded retry/backoff; 404/410 cleanup; generic payloads; privacy-safe status counts.
+- `index.html`: Settings controls for enabling/disabling the current device and viewing server/device/delivery state.
+- `service-worker.js`: shell cache version advanced to `writheon-shell-1.6.9` to deliver the updated PWA Settings UI.
+- `scripts/generate-vapid-keys.mjs`: local-only P-256/PKCS#8 VAPID generator; emits keys to stdout and writes no files.
+- `cloudflare-groq-gateway/WEB_PUSH_SETUP.md`: Cloudflare secret setup, device registration, key rotation and physical-device acceptance procedure.
+- `WEB_PUSH_IMPLEMENTATION_PLAN.md`: updated implementation and acceptance status.
+
+Push payloads contain only generic task status text and an opaque event identifier. Manuscript text, prompts, AI output, book titles and author data are not included. The personal deployment is limited to five device subscriptions. The gateway token remains personal-use authentication only and is not safe multi-user authentication.
+
+### Exact remaining Web Push gates
+
+1. Karl must configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` as Cloudflare Worker secrets using the instructions in `cloudflare-groq-gateway/WEB_PUSH_SETUP.md`. Do not send private key material in ChatGPT or commit it.
+2. Deploy the updated Worker to the actual Cloudflare account and verify the authenticated VAPID/status endpoints against the live origin.
+3. Register a physical Android Chrome device and complete the real closed-app completion/failure notification tests, including tap-to-open and disable/unsubscribe.
+4. Record live push-service responses, expiry/retry behavior and device/OS limitations. Local mocks and Chromium browser smoke tests do not prove actual OS delivery.
+
+**Current claim boundary:** the cryptographic sender, API, durable subscription/outbox lifecycle and UI wiring are implemented and CI-verified. Real deployed push delivery and physical Android closed-app acceptance are **not yet proven**. Do not claim that Writheon currently delivers closed-app notifications until those gates pass.
+
+### Next development priorities
+
+- Complete live Worker/Groq and Web Push deployment/acceptance without exposing secrets.
+- Continue full end-to-end workflow acceptance across project creation, writing, recovery, design, QAC/Sheriff, backup/restore and exports.
+- Complete semantic/factual/publishing QAC and independent Sheriff; production PDF/print layout and full-wrap cover; Design Studio; secure cross-device sync; full Brain/15-department orchestration; Android physical acceptance; publisher acceptance.
+- Maintain the established offline-first behavior and honest task lifecycle states. Do not substitute registration or UI presence for verified department capability.
+- Review the large PR #3 diff before any merge. No merge or change to `main` without Karl's explicit approval.
+
+**Production readiness remains NOT APPROVED.**
