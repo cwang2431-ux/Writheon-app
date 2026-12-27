@@ -109,13 +109,13 @@
    let stream='';
    pg.lines.forEach(line=>{
     if(line.footer){stream+='BT /F1 '+line.size+' Tf '+line.x.toFixed(2)+' '+line.y.toFixed(2)+' Td '+pdfString(line.footer)+' Tj ET\n';return;}
-    let x=line.x;stream+='BT ';
+    let x=line.x,underlines=[];stream+='BT ';
     line.runs.forEach(run=>{
      const bold=!!run.marks.bold,italic=!!run.marks.italic,key=bold?(italic?'boldItalic':'bold'):(italic?'italic':'regular'),font=key==='regular'?'F1':key==='bold'?'F2':key==='italic'?'F3':'F4';
      const txt=pdfString(run.text);
      stream+='/'+font+' '+line.size+' Tf '+(x===line.x?line.x.toFixed(2)+' '+line.y.toFixed(2)+' Td ':'')+txt+' Tj ';
      const width=run.text.length*line.size*.52;
-     if(run.marks.underline)stream+='ET '+x.toFixed(2)+' '+(line.y-1.5).toFixed(2)+' m '+(x+width).toFixed(2)+' '+(line.y-1.5).toFixed(2)+' l S BT ';
+     if(run.marks.underline)underlines.push([x,width,line.y-1.5]);
      x+=width;
     });
     stream+='ET\n';
