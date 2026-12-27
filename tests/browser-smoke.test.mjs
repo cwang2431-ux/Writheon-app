@@ -610,11 +610,13 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.evaluate(() => showPage('dashboard'));
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
+    const resumeProjectId = await page.evaluate(() => project().id);
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null,{timeout:10000});
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => typeof w15GetDepartmentEvents==='function'&&typeof w15ResumeAutoDepartmentQueue==='function');
     assert.match(await page.title(),/Writheon/);
+    await page.evaluate(id => activate(id),resumeProjectId);
     await page.waitForFunction(id => {if(typeof w15GetDepartmentEvents!=='function')return false;const event=w15GetDepartmentEvents(100).find(item=>item.id===id);return event?.deliveries.find(delivery=>delivery.consumer==='project-memory')?.status==='completed';},resumeEvent.id,{timeout:8000}).catch(()=>null);
     const resumedDeliveryState = await page.evaluate(id => {const event=w15GetDepartmentEvents(500).find(item=>item.id===id);return {projectMemory:event?.deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,bookDirector:event?.deliveries.find(delivery=>delivery.consumer==='book-director')?.status,mode:project()?.core.workflow15.executionMode,started:window.w15AutoResumeStartedAt||null,lastScan:window.w15AutoResumeLastResult||null,pending:[...(window.w15AutoRunPendingEventIds||[])],runner:window.w15QueueRunnerState};},resumeEvent.id);
     assert.equal(resumedDeliveryState.projectMemory,'completed','Automatic mode resumes persisted registered-handler work after the app is reopened. Recovery diagnostics: '+JSON.stringify(resumedDeliveryState));
