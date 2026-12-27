@@ -5,13 +5,14 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { randomUUID } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'};
 
 test('chapter AI tasks continue server-side and recover safely after Writheon is reopened', async () => {
   const tasks = new Map();
-  let resolveCreated;
+  let resolveCreated, resolveNextTask = null;
   const created = new Promise(resolve => { resolveCreated = resolve; });
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -37,17 +38,19 @@ test('chapter AI tasks continue server-side and recover safely after Writheon is
     if (url.pathname === '/api/tasks' && request.method() === 'POST') {
       const body = request.postDataJSON();
       const task = {
-        id: crypto.randomUUID(), idempotencyKey:body.idempotencyKey, type:body.type,
+        id: randomUUID(), idempotencyKey:body.idempotencyKey, type:body.type,
         status:'queued', attempts:0, maxAttempts:body.maxAttempts || 3,
         createdAt:Date.now(), updatedAt:Date.now(), providerStatus:null,
         result:null, contentType:'application/json', error:null, outcomeUnknown:false
       };
       tasks.set(task.idempotencyKey, task);
-      resolveCreated(task.idempotencyKey);
+      if(resolveCreated){resolveCreated(task.idempotencyKey);resolveCreated=null;}
+      if(resolveNextTask){resolveNextTask(task.idempotencyKey);resolveNextTask=null;}
+      const resultText = tasks.size===1 ? 'Recovered chapter text from the durable task executor.' : 'Late background result must not replace the manual edit.';
       setTimeout(() => {
         task.status = 'completed';
         task.providerStatus = 200;
-        task.result = JSON.stringify({choices:[{message:{content:'Recovered chapter text from the durable task executor.'}}]});
+        task.result = JSON.stringify({choices:[{message:{content:resultText}}]});
         task.updatedAt = Date.now();
       }, 650);
       await route.fulfill({status:202,headers:{...cors,'Content-Type':'application/json'},body:JSON.stringify({task,deduplicated:false})});
@@ -126,19 +129,10 @@ test('chapter AI tasks continue server-side and recover safely after Writheon is
     await reopened.close();
 
     // A second task verifies that a newer manual edit is never overwritten by late AI output.
-    let resolveSecond;
-    const secondCreated = new Promise(resolve => { resolveSecond = resolve; });
-    await context.route('https://gateway.test/api/tasks', async route => {
-      if(route.request().method()!=='POST') return route.continue();
-      const body=route.request().postDataJSON();
-      const task={id:crypto.randomUUID(),idempotencyKey:body.idempotencyKey,type:body.type,status:'queued',attempts:0,maxAttempts:3,createdAt:Date.now(),updatedAt:Date.now(),providerStatus:null,result:null,contentType:'application/json',error:null,outcomeUnknown:false};
-      tasks.set(task.idempotencyKey,task);resolveSecond(task.idempotencyKey);
-      setTimeout(()=>{task.status='completed';task.providerStatus=200;task.result=JSON.stringify({choices:[{message:{content:'Late background result must not replace the manual edit.'}}]});task.updatedAt=Date.now();},650);
-      await route.fulfill({status:202,headers:{'Access-Control-Allow-Origin':'http://localhost:'+address.port,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'content-type, x-writheon-token','Content-Type':'application/json'},body:JSON.stringify({task})});
-    });
+    const secondCreated = new Promise(resolve => { resolveNextTask = resolve; });
     const secondPage=await context.newPage();
     await secondPage.goto('http://localhost:'+address.port+'/',{waitUntil:'networkidle'});
-    await secondPage.evaluate(id=>{db.active=id;selectedChapter=0;persist();showPage('writer');document.getElementById('aiInstruction').value='Generate another chapter revision.';},{projectId});
+    await secondPage.evaluate(id=>{db.active=id;selectedChapter=0;persist();showPage('writer');document.getElementById('aiInstruction').value='Generate another chapter revision.';},projectId);
     await secondPage.evaluate(()=>{void runAI();return true;});
     const secondKey=await Promise.race([secondCreated,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Second task was not submitted.')),10000))]);
     await secondPage.waitForFunction(()=>{const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const p=state.projects.find(x=>x.id===state.active);return !!p?.core?.backgroundTasks?.find(t=>t.idempotencyKey);},null,{timeout:10000});
