@@ -47,7 +47,7 @@ jobs:
           node-version: 22.19.0
 
       - name: Run unit, architecture, export and gateway tests
-        run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/print-pdf.test.mjs tests/manuscript-normalizer.test.mjs tests/worker.test.mjs tests/task-queue.test.mjs tests/pwa-package.test.mjs tests/backup.test.mjs tests/storage.test.mjs tests/deploy-config.test.mjs tests/notifications.test.mjs tests/web-push-crypto.test.mjs tests/vapid-keygen.test.mjs
+        run: node --test tests/architecture.test.mjs tests/core.test.mjs tests/export.test.mjs tests/print-pdf.test.mjs tests/manuscript-normalizer.test.mjs tests/worker.test.mjs tests/task-queue.test.mjs tests/pwa-package.test.mjs tests/backup.test.mjs tests/storage.test.mjs tests/deploy-config.test.mjs tests/notifications.test.mjs tests/web-push-crypto.test.mjs tests/vapid-keygen.test.mjs tests/inline-script-syntax.test.mjs
 
       - name: Validate Cloudflare Worker and Durable Object bundle
         run: npx --yes wrangler@4.177.0 deploy --dry-run --config cloudflare-groq-gateway/wrangler.toml
