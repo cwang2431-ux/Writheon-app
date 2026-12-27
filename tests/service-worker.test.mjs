@@ -8,9 +8,10 @@ const source = await readFile(new URL('../service-worker.js', import.meta.url), 
 function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheNames = [] } = {}) {
   const handlers = {};
   const deleted = [];
+  const added = [];
   const appCache = {
     match: async request => request === './index.html' ? new Response('cached app shell') : undefined,
-    addAll: async () => {},
+    addAll: async files => { added.push(...files); },
     put: async () => {}
   };
   const caches = {
@@ -25,11 +26,11 @@ function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheN
     addEventListener: (name, callback) => { handlers[name] = callback; }
   };
   vm.runInNewContext(source, { self, caches, fetch: fetchImpl, URL, Response, Promise });
-  return { handlers, deleted };
+  return { handlers, deleted, added };
 }
 
 test('activation deletes only older Writheon caches and preserves unrelated app caches', async () => {
-  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.4'] });
+  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.5'] });
   let pending;
   handlers.activate({ waitUntil: promise => { pending = promise; } });
   await pending;
@@ -58,4 +59,13 @@ test('offline navigation may use the cached index.html fallback', async () => {
   const response = await pending;
   assert.equal(response.status, 200);
   assert.equal(await response.text(), 'cached app shell');
+});
+
+
+test('install pre-caches the storage recovery module with the app shell', async () => {
+  const { handlers, added } = setup();
+  let pending;
+  handlers.install({ waitUntil: promise => { pending = promise; } });
+  await pending;
+  assert.ok(added.includes('./writheon-storage-1.0.0.js'));
 });
