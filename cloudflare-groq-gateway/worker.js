@@ -74,6 +74,8 @@ export function validateTaskSubmission(body) {
   if (error) return error;
   const maxAttempts = body.maxAttempts === undefined ? 3 : Number(body.maxAttempts);
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 4) return 'maxAttempts must be an integer from 1 to 4.';
+  const delayMs = body.delayMs === undefined ? 0 : Number(body.delayMs);
+  if (!Number.isInteger(delayMs) || delayMs < 0 || delayMs > 300000) return 'delayMs must be an integer from 0 to 300000.';
   return '';
 }
 
@@ -150,15 +152,17 @@ export class WritheonTaskQueue {
       if (error) return json({ error: { message: error } }, 400);
       const id = crypto.randomUUID();
       const maxAttempts = body.maxAttempts === undefined ? 3 : Number(body.maxAttempts);
+      const delayMs = body.delayMs === undefined ? 0 : Number(body.delayMs);
       this.sql.exec(
         'INSERT OR IGNORE INTO tasks (id,idempotency_key,type,payload,status,attempts,max_attempts,created_at,updated_at,run_after) VALUES (?,?,?,?,?,?,?,?,?,?)',
-        id, body.idempotencyKey, body.type, JSON.stringify(body.payload), 'queued', 0, maxAttempts, now, now, now
+        id, body.idempotencyKey, body.type, JSON.stringify(body.payload), 'queued', 0, maxAttempts, now, now, now + delayMs
       );
       this.sql.exec("DELETE FROM tasks WHERE status IN ('completed','failed','cancelled') AND updated_at < ?", now - TASK_RETENTION_MS);
       const saved = this.sql.exec('SELECT * FROM tasks WHERE idempotency_key = ?', body.idempotencyKey).toArray()[0];
       if (!saved) return json({ error: { message: 'Task could not be persisted.' } }, 503);
-      await this.ctx.storage.setAlarm(now + 1);
-      return json({ task: publicTask(saved), deduplicated: saved.id !== id }, saved.id !== id ? 200 : 202);
+      if (saved.id !== id) { await this.scheduleNext(); return json({ task: publicTask(saved), deduplicated: true }, 200); }
+      await this.ctx.storage.setAlarm(now + Math.max(1, delayMs));
+      return json({ task: publicTask(saved), deduplicated: false }, 202);
     }
 
     const byKey = path.match(/^\/by-key\/([A-Za-z0-9._:-]{8,128})$/);
