@@ -50,6 +50,9 @@ jobs:
       - name: Validate Cloudflare Worker and Durable Object bundle
         run: npx --yes wrangler@4 deploy --dry-run --config cloudflare-groq-gateway/wrangler.toml
 
+      - name: Exercise SQLite Durable Object task lifecycle in local Wrangler runtime
+        run: node --test tests/durable-object-local.test.mjs
+
       - name: Set up Java for official EPUBCheck
         uses: actions/setup-java@v5
         with:
