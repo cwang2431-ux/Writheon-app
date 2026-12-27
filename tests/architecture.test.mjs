@@ -14,7 +14,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.5\.4/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/);
+ assert.match(sw,/writheon-shell-1\.5\.5/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -78,7 +78,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.5\.4/);
+ assert.match(sw,/writheon-shell-1\.5\.5/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
@@ -136,4 +136,15 @@ test('every authored button has an action handler or is explicitly disabled',()=
  const buttons=[...html.matchAll(/<button\b([^>]*)>/gi)].map(match=>match[1]);
  const unhandled=buttons.filter(attrs=>!/\bonclick\s*=/.test(attrs)&&!(/\bdisabled\b/.test(attrs)));
  assert.deepEqual(unhandled,[]);
+});
+
+test('startup uses the recovery loader and guards every main database write',()=>{
+ const storageScript=html.indexOf('<script src="writheon-storage-1.0.0.js"></script>');
+ const mainScript=html.indexOf('<script>');
+ assert.ok(storageScript>=0&&storageScript<mainScript,'storage module must load before the main application script');
+ assert.match(html,/WritheonStorage\\.loadDatabase/);
+ assert.match(html,/function renderStorageRecoveryNotice/);
+ const writes=[...html.matchAll(/localStorage\\.setItem\\(\\s*STORE\\s*,/g)];
+ assert.equal(writes.length,1,'the only direct STORE write must be inside the guarded writer');
+ assert.ok(writes[0].index>html.indexOf('function writeDatabaseSafely'));
 });
