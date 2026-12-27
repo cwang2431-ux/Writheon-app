@@ -410,7 +410,7 @@ function pauseSpeech(){if('speechSynthesis' in window&&window.speechSynthesis.sp
 function resumeSpeech(){if('speechSynthesis' in window&&window.speechSynthesis.paused){window.speechSynthesis.resume();speechStatus('Narration resumed.','voiceStatus');}if(ttsAudio&&ttsAudio.paused){ttsAudio.play().then(()=>speechStatus('Narration resumed.','voiceStatus')).catch(e=>speechStatus('Could not resume audio: '+e.message,'voiceStatus'));}}
 function exportJson(){let backup=JSON.parse(JSON.stringify(db));if(backup.ai)backup.ai.key='';if(backup.integrations)backup.integrations.gatewayToken='';download('writheon-backup.json',JSON.stringify(backup,null,2),'application/json')}
 function importBackup(e){
-  const input=e?.target, file=input?.files?.[0];
+  const input=e?.target||e, file=input?.files?.[0];
   if(!file)return;
   const resetInput=()=>{if(input)input.value='';};
   if(file.size>25*1024*1024){alert('This backup is larger than the 25 MB import limit. Keep the original file and split or reduce the backup before importing.');resetInput();return;}
