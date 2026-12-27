@@ -264,5 +264,14 @@ test('department event maps enqueue only registered executable consumers',()=>{
  for(const [eventType,consumers] of Object.entries(map)){
   for(const consumer of consumers) assert.ok(registered.includes(consumer),eventType+' must not queue unexecutable consumer '+consumer);
  }
- assert.equal(match[2],"['project-memory']",'unknown event types are recorded in shared memory without creating orphan queue tasks');
+ assert.match(match[2],/departmentHandlers\[consumer\]/,'fallback routing checks whether the actor has a registered executable handler');
+});
+
+
+test('unknown event types enqueue a registered actor handler but never an unregistered actor',()=>{
+ const handlers=Object.create(null);handlers['runtime-department']=async()=>({status:'completed'});
+ const route=getCoreFunction('departmentConsumers',{departmentHandlers:handlers});
+ assert.deepEqual(Array.from(route('runtime-custom-event','runtime-department')),['runtime-department','project-memory']);
+ assert.deepEqual(Array.from(route('runtime-custom-event','unregistered-department')),['project-memory']);
+ assert.deepEqual(Array.from(route('runtime-custom-event','project-memory')),['project-memory'],'project memory is never duplicated');
 });
