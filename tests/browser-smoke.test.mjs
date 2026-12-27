@@ -639,6 +639,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#page-home').isVisible(),true);
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
+    await page.setViewportSize({width:844,height:390});
+    const landscapeLayout=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+    assert.ok(landscapeLayout.document<=landscapeLayout.viewport+1,'landscape layout has no horizontal page overflow: '+JSON.stringify(landscapeLayout));
     assert.deepEqual(pageErrors,[]);
   } finally {
     await context.close();
