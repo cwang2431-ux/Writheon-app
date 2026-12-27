@@ -54,6 +54,7 @@
   function walk(node,context={}){
    if(node.type==='text'){if(node.value.trim())out.push({type:'paragraph',runs:[{text:node.value,marks:{}}]});return;}
    const tag=node.tag,style=node.attrs?.style||{},next={...context};
+   if(tag==='ARTICLE'){out.push({type:'section-start',attrs:node.attrs||{},runs:[]});node.children.forEach(child=>walk(child,next));return;}
    if(tag==='STRONG'||tag==='B')next.bold=true;
    if(tag==='EM'||tag==='I')next.italic=true;
    if(tag==='U'||style['text-decoration']==='underline')next.underline=true;
