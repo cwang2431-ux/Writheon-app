@@ -88,6 +88,13 @@ test('every primary Writheon navigation destination opens without a browser runt
     assert.match(settingsHelp, /does not provide cloud project storage or cross-device synchronization/);
     assert.doesNotMatch(settingsHelp, /does not add cloud project storage, background jobs/);
 
+    await page.locator('nav button[data-page="promptStudio"]').click();
+    const autoPilotHelp = await page.locator('#page-promptStudio').innerText();
+    assert.match(autoPilotHelp, /plan-to-chapter AutoPilot sequence runs in this browser session/);
+    assert.match(autoPilotHelp, /eligible Writing Studio chapter-generation tasks can execute server-side/);
+    assert.match(autoPilotHelp, /does not run the full AutoPilot workflow in the cloud/);
+    assert.match(autoPilotHelp, /or deliver Android push notifications/);
+
     const saved = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem('writheon_foundation_v01'));
       return {
@@ -98,7 +105,7 @@ test('every primary Writheon navigation destination opens without a browser runt
     });
     assert.equal(saved.projectCount, 1, 'Book Director creates and saves the initial project');
     assert.ok(saved.activeProject, 'the new project becomes the active project');
-    assert.equal(saved.activePage, 'faq', 'the last visited workspace is recorded');
+    assert.equal(saved.activePage, 'promptStudio', 'the last visited workspace is recorded');
 
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
