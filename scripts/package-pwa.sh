@@ -24,7 +24,7 @@ RUNTIME_FILES=(
   writheon-symbol.svg
   writheon-icon-192.png
   writheon-icon-512.png
-  writheon-icon-maskable-512.png
+  writheon-icon-maskable.svg
 )
 
 for file in "${RUNTIME_FILES[@]}"; do
