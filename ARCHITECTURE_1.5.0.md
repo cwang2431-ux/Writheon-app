@@ -261,3 +261,17 @@ A recovery alarm is scheduled immediately after a task is claimed and before the
 The personal-use gateway token remains in browser storage and can be extracted by the browser owner. The Worker is single-tenant and must not be exposed as a public multi-user backend. It has no per-user authentication, authorization, durable per-user quotas, abuse controls or OS push-notification service. There is no live Cloudflare deployment or live Groq acceptance result recorded in this source checkpoint. Users must reopen Writheon or check the task inbox to receive completed output; Android OS notifications are not implemented.
 
 The local Wrangler integration test verifies SQLite task creation, idempotency, listing, queued cancellation and task-record persistence across a Wrangler process restart. The browser acceptance tests verify app-side recovery, uncertain submission lookup by idempotency key and protection against stale output overwriting a newer chapter edit. These tests do not replace live provider testing, physical Android acceptance or production security review.
+
+
+
+## Local database recovery and backup import — 1.6.0 completion-branch addition
+
+The browser database is loaded through `writheon-storage-1.0.0.js` before the main application script. The loader distinguishes empty storage, valid saved data, malformed/structurally invalid data and inaccessible browser storage. It normalizes legacy string chapters and default fields while retaining valid project content. It does not silently parse-fail into an unannounced blank workspace.
+
+When the stored database is corrupt, the app keeps the exact original raw value in memory and attempts to preserve it under a separate recovery key. If that copy succeeds, the app can initialize a safe working database without losing the original. If the copy fails, `writeDatabaseSafely()` pauses writes to the original key until the user downloads the recovery data or imports a replacement backup. A visible recovery notice exposes the download and requires explicit confirmation before starting fresh. Stored recovery copies can be discovered after a reload and downloaded before dismissal. If browser storage itself cannot be accessed, the app warns that it is memory-only and does not claim local saves succeeded.
+
+Backup import is handled by `writheon-backup-1.0.0.js`. It validates the top-level project collection, unique project IDs, chapter structures and configured limits; normalizes legacy string chapters; and resets an invalid active-project reference. It prepares a candidate database without mutating the current one. Local AI credentials and personal gateway configuration are retained from the current device and are never accepted from the imported backup. Existing projects are replaced only after user confirmation and a successful browser-storage write of the candidate.
+
+The browser acceptance test intentionally seeds malformed project data, verifies that Writheon starts without crashing, checks that the exact original value is preserved, exercises the recovery Blob download action, and confirms that the recovery key is removed only after explicit fresh-workspace confirmation. Unit tests cover empty/valid/corrupt/inaccessible storage and backup structure/credential preservation.
+
+These protections improve local data integrity but do not provide cloud backup, cross-device sync, conflict-free merging, filesystem-level durability or recovery from browser profile deletion/device loss. Users must continue exporting backups outside the browser.
