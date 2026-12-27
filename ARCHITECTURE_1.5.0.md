@@ -202,3 +202,10 @@ The fiction Character stage gate now requires both reports to match current fing
 The registered `book-sections` handler fingerprints project identity and normalized saved section briefs, facts and bodies. It evaluates recommended front/back matter coverage, counts saved words, flags recommended sections without content and briefs without drafts, and blocks unresolved `[AUTHOR TO COMPLETE]`, TODO, TBD, TK and INSERT placeholders. It saves a `review-required` report with an author checklist and explicit scope limitations.
 
 Book section saves and clears publish department events and mark the `frontback` dependency. This invalidates the front/back attestation and downstream editing, interior, pagination, QAC and export stages. The front/back stage requires a fresh report matching the current fingerprint, zero blocking placeholders and explicit author confirmation. This is not legal, factual, ISBN, citation, permissions or publisher-rule certification.
+
+
+## Interior Design department — completion-branch addition
+
+The registered `interior-design` handler validates the saved Book Design trim, binding/output product, interior ink/paper and design direction against supported UI values. Its fingerprint includes project identity, language, word target, saved design specifications, publishing profile, all chapter titles/bodies and normalized book sections. The report includes saved word counts, a rough 250–300-words-per-page estimate, structural findings and a human production checklist. The estimate is explicitly not pagination.
+
+Saving changed interior specifications publishes `interior-specification-saved` and marks the `interior-specification` dependency, invalidating Interior Design, pagination, cover, QAC and export stages. The Interior Design stage requires a fresh matching report, no blocking specification gaps and explicit author confirmation. The review does not typeset pages, calculate exact page counts, preflight margins/fonts/images or certify publisher rules.
