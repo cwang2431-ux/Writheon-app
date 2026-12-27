@@ -22,9 +22,10 @@ test('System & Progress and manual Design Studio are reachable from navigation',
 test('offline cache includes the 1.5.0 orchestration module',()=>{
  assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/); assert.match(sw,/writheon-manuscript-normalizer-1\.0\.0\.js/); assert.match(html,/writheon-manuscript-normalizer-1\.0\.0\.js/);
 });
-test('QAC gate does not treat a structural baseline as full platform approval',()=>{
- assert.match(core,/fullPlatformValidation===true/);
- assert.match(core,/status==='passed'/);
+test('QAC release gates share one rule and do not treat a structural baseline as full platform approval',()=>{
+ assert.match(core,/function hasFullPlatformQacApproval\(core\)/);
+ assert.match(core,/q\?\.status==='baseline-passed'&&core\?\.quality\?\.fullPlatformValidation===true/);
+ assert.equal((core.match(/hasFullPlatformQacApproval\(/g)||[]).length>=4,true,'quality stage, completion gate, and next-department router use the shared rule');
  assert.match(core,/structural baseline/);
 });
 test('KDP starter registry distinguishes ebook, paperback and hardcover',()=>{
