@@ -44,7 +44,7 @@ Durable handover record. Continue the existing Writheon project on the designate
 - Do not port the branch wholesale. If selected later, reconcile its advanced modules with the 1.5.0 fixes and tests deliberately.
 
 ## Remaining work
-1. Confirm the documentation-updated branch head also passes all 42 tests.
+1. Confirm the documentation-updated branch head also passes all 43 tests.
 2. Obtain the user's Vercel connection/approval and create an isolated preview; keep `main` as production.
 3. Install and test on physical Android: online load, install, reopen, offline, project create/edit/save, backup export/import, update flow, touch and responsive layout.
 4. Continue the complete requirement audit against the original 1.0.0 source, the master record and historical 1.4 docs. Historical 1.1–1.3 source archives have not yet been located.
