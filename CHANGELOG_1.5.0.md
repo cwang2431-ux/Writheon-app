@@ -54,3 +54,9 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a registered structural review handler for recommended section coverage, saved-word counts, empty sections and unresolved author placeholders.
 - Connected section saves and clears to department events and downstream dependency invalidation.
 - Added current-report and explicit author-confirmation gates for front/back matter, with browser coverage for blocked placeholders and revoked confirmation after edits.
+
+
+### Interior Design department
+- Added a registered structural review handler for trim, binding, paper/ink and design-direction specifications.
+- Added a manuscript-length estimate explicitly labelled as rough, plus a production checklist and report freshness fingerprint.
+- Connected saved design specifications to dependency invalidation and added a fresh-report plus author-confirmation gate for Interior Design.
