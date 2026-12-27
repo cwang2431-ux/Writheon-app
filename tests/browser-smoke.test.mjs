@@ -573,7 +573,14 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const automaticDeliveryState = await page.evaluate(id => {const event=w15GetDepartmentEvents(100).find(item=>item.id===id);return {projectMemory:event.deliveries.find(item=>item.consumer==='project-memory')?.status,bookDirector:event.deliveries.find(item=>item.consumer==='book-director')?.status};},automaticEvent.id);
     assert.equal(automaticDeliveryState.projectMemory,'completed','automatic mode executes registered handlers when a new event is queued');
     assert.equal(automaticDeliveryState.bookDirector,'queued','automatic mode still leaves manual workspace tasks for the user');
-    await page.evaluate(() => w15SetExecutionMode('manual'));
+    await page.evaluate(() => w15SetExecutionMode('hybrid'));
+    const resumeEvent = await page.evaluate(() => w15EmitDepartmentEvent('manual-workspace-task','book-director','Resume this automatic task after reopening Writheon'));
+    await page.waitForTimeout(100);
+    const beforeResume = await page.evaluate(id => w15GetDepartmentEvents(100).find(item=>item.id===id).deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,resumeEvent.id);
+    assert.equal(beforeResume,'queued','hybrid mode leaves the selected task queued until the user starts a batch');
+    await page.evaluate(() => w15SetExecutionMode('automatic'));
+    const beforeRestart = await page.evaluate(id => w15GetDepartmentEvents(100).find(item=>item.id===id).deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,resumeEvent.id);
+    assert.equal(beforeRestart,'queued','switching modes does not silently auto-run an existing hybrid queue');
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
@@ -608,6 +615,11 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await context.setOffline(true);
     await page.reload({waitUntil:'domcontentloaded'});
     assert.match(await page.title(),/Writheon/);
+    await page.waitForFunction(id => {const event=w15GetDepartmentEvents(100).find(item=>item.id===id);return event?.deliveries.find(delivery=>delivery.consumer==='project-memory')?.status==='completed';},resumeEvent.id,{timeout:20000});
+    const resumedDeliveryState = await page.evaluate(id => {const event=w15GetDepartmentEvents(100).find(item=>item.id===id);return {projectMemory:event.deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,bookDirector:event.deliveries.find(delivery=>delivery.consumer==='book-director')?.status,mode:project().core.workflow15.executionMode};},resumeEvent.id);
+    assert.equal(resumedDeliveryState.projectMemory,'completed','Automatic mode resumes persisted registered-handler work after the app is reopened');
+    assert.equal(resumedDeliveryState.bookDirector,'queued','automatic recovery leaves manual-workspace tasks queued');
+    assert.equal(resumedDeliveryState.mode,'automatic','project execution mode survives offline reload');
     assert.equal(await page.locator('#page-home').isVisible(),true);
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
