@@ -10,13 +10,14 @@ IMPLEMENTED IN SOURCE
 - Manual cover composer: image import, orientation/dimensions, fit, background, editable text layers with individual text/position/size/colour/alignment, protected title/subtitle/author layers, save composition and PNG export. This is not yet a full professional design system.
 - Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.6.1 includes the app shell, orchestration and export modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
+- Service-worker cache version 1.6.2 includes the app shell, orchestration and export modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval, offline-shell reload and editable cover-layer save/reopen checks.
 - Dependency-free editable DOCX export with title page, saved front/back matter, chapters, source list, paragraph styles and selected trim page dimensions.
 - Dependency-free reflowable EPUB 3 export with mimetype, package metadata, navigation, spine, XHTML content and stylesheet.
 - DOCX/EPUB exports are manuscript interchange files; not publisher-certified print interiors.
 - WQAC structural baseline expanded to flag unresolved drafting placeholders, repeated long paragraphs, duplicate chapter titles and incomplete source records; these findings still require human review and do not constitute semantic or plagiarism validation.
+- Personal-use Cloudflare Groq gateway keeps the provider key server-side, validates JSON content type, model identifiers, message roles/counts and byte-size limits, rejects unsupported streaming, applies a 60-second provider timeout and sanitises network/timeout errors. It has an exact-origin allowlist and restricted route allowlist. The browser-held personal token is extractable and is not multi-user authentication; no durable per-user rate limiting or quota enforcement is provided.
 
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
@@ -24,9 +25,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB typesetting, embedded licensed fonts/images, pagination and full interior typesetting.
-- Durable sequenced department event queue creates an independent delivery for every routed consumer, with consumer-specific worker ownership, renewable five-minute leases, stale-worker recovery, explicit completed/blocked/failed acknowledgements and explicit retry. Audit events use the same delivery ledger and link back to their audit records. System & Progress displays per-consumer queue counts, delivery states, worker ownership and retry controls.
-- Registered department-handler API and targeted delivery runner; a built-in project-memory handler records routed events in a bounded shared-project inbox. QAC events are routed to project memory. Handler exceptions become failed/retryable deliveries; missing handlers are explicitly blocked rather than silently marked complete. This is a local execution primitive, not an autonomous scheduler or background service. The runner awaits asynchronous handlers and preserves completed/blocked/failed outcomes, including thrown async exceptions. System & Progress exposes a Run control only for departments with a registered handler. Execution remains manually invoked in the browser. The runner awaits asynchronous handlers and preserves completed/blocked/failed outcomes, including thrown async exceptions. It remains manually invoked in the browser.
-- OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
+- OpenAI provider, multi-provider control centre, persistent cloud jobs and cross-device sync.
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
