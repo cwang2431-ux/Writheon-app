@@ -8,7 +8,7 @@ This is an additive upgrade from 1.4.0. It preserves the original local project 
 - Offline-first workflow stage register, global Continue action, progress display, stage validation, local completion gate and export notifications.
 - Manual publishing-profile save without AI and built-in Offline FAQ page.
 - Manual Character Bible and narrative POV/tense controls; saved context is passed into manuscript prompts.
-- Basic dependency invalidation API for title/author, page-count and platform changes.
+- Revision-linked stage evidence for the current workflow stages: explicit input snapshots and fingerprints cover project brief, plan, Character Bible, manuscript, front/back matter, editing, interior, pagination, cover, QAC and export inputs. Relevant changes return completed stages to Needs review; qualitative attestations are linked to the content reviewed.
 - Cached, source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules.
 - QAC handoff to the existing deterministic structural baseline, with evidence saved in project state.
 - Separate local Sheriff consistency audit of available QAC evidence and stage claims. This is not tamper-proof against the device owner or browser developer tools.
@@ -32,10 +32,10 @@ Manual workflows remain available from the local app shell and local browser sto
 Cached standards are data, not AI instructions. Each rule stores platform, product, area, text, official source URL and verification date. Production rules must be versioned, reviewed, tested and released deliberately. A cached rule does not prove it is still current. If the app cannot verify freshness, it must disclose that limitation.
 
 ## Completion semantics
-The workflow tracker combines objective checks with explicit user attestations for qualitative work. Completion is not proof of publisher acceptance. The current WQAC engine is a structural baseline only. Final production readiness must not be claimed until all required specialist and file-level validators are implemented and pass.
+The workflow tracker combines objective checks with explicit user attestations for qualitative work. Each completed stage stores a revision-linked fingerprint of its relevant project inputs. When those inputs change, the stage is returned to Needs review. On the first upgrade, legacy completion flags without evidence are downgraded once; project content is preserved and the user is notified. Fingerprints are change-detection identifiers, not cryptographic proofs. Stage completion events are written to the project-core audit log, which remains browser-local and is not tamper-proof. Completion is not proof of publisher acceptance. The current WQAC engine is a structural baseline only. Final production readiness must not be claimed until all required specialist and file-level validators are implemented and pass.
 
 ## Upgrade safety
-The existing project storage key and legacy project fields are preserved. Export a JSON backup before upgrading. Keep prior ZIP releases as rollback artifacts.
+The existing project storage key and legacy project fields are preserved. Export a JSON backup before upgrading. Keep prior ZIP releases as rollback artifacts. The first revision-evidence migration changes unverified legacy stage statuses to Needs review but preserves manuscript and project content.
 
 ## Consolidated Writheon requirements carried forward from prior discussions
 The following are binding design requirements for the full target architecture. Items not listed under “Implemented in this build” above remain planned or not certified; this list is retained so the roadmap does not silently omit them.
