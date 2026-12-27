@@ -5,7 +5,8 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const js = source.match(/<script[^>]*>([\s\S]*?)<\/script>/i)?.[1] || '';
+const inlineScript = [...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].find(match => !/\bsrc\s*=/i.test(match[1]));
+const js = inlineScript?.[2] || '';
 
 function getFunction(name, extra={}) {
   const line = js.split('\n').find(x => x.startsWith(`function ${name}(`));
