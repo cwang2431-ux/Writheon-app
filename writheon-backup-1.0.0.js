@@ -53,6 +53,9 @@
 
     // Credentials and personal gateway configuration are never imported from a backup.
     candidate.ai.key = typeof current?.ai?.key === 'string' ? current.ai.key : '';
+    candidate.ai.model = typeof candidate.ai.model === 'string' && candidate.ai.model.trim()
+      ? candidate.ai.model
+      : (typeof current?.ai?.model === 'string' && current.ai.model.trim() ? current.ai.model : 'openai/gpt-oss-120b');
     candidate.integrations.gatewayToken = typeof current?.integrations?.gatewayToken === 'string'
       ? current.integrations.gatewayToken : '';
     candidate.integrations.gatewayUrl = typeof current?.integrations?.gatewayUrl === 'string'
