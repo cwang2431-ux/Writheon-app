@@ -83,6 +83,16 @@ export function retryDelayMs(attempt) {
   return Math.min(60000, 2000 * Math.pow(2, Math.max(0, Number(attempt) - 1)));
 }
 
+export function shouldRetryProviderResponse(status, attempts, maxAttempts) {
+  // A 429 is an explicit rate-limit rejection. A 5xx response can occur after
+  // provider-side work has started, so retrying it could duplicate a billable run.
+  return Number(status) === 429 && Number(attempts) < Number(maxAttempts);
+}
+
+export function providerOutcomeUnknown(status) {
+  return Number(status) >= 500;
+}
+
 function publicTask(row, includeResult = false) {
   if (!row) return null;
   return {
@@ -227,6 +237,11 @@ export class WritheonTaskQueue {
     const claimed = this.row(row.id);
     if (!claimed || claimed.status !== 'running' || claimed.lease_until !== leaseUntil) { await this.scheduleNext(); return; }
 
+    // Keep a recovery alarm armed while the provider request is in flight.
+    // If the Worker is evicted after submission, the expired lease is examined
+    // later and marked outcome-unknown instead of being submitted a second time.
+    await this.ctx.storage.setAlarm(leaseUntil);
+
     let response;
     let responseText = '';
     const controller = new AbortController();
@@ -261,7 +276,7 @@ export class WritheonTaskQueue {
         finishedAt, response.status, responseText, response.headers?.get('Content-Type') || 'application/json', claimed.id
       );
     } else {
-      const retryable = (response.status === 429 || response.status >= 500) && claimed.attempts < claimed.max_attempts;
+      const retryable = shouldRetryProviderResponse(response.status, claimed.attempts, claimed.max_attempts);
       let providerMessage = 'AI provider returned HTTP ' + response.status + '.';
       try { const parsed = JSON.parse(responseText); providerMessage = String(parsed?.error?.message || providerMessage).slice(0, 1000); } catch {}
       if (retryable) {
@@ -272,8 +287,8 @@ export class WritheonTaskQueue {
         );
       } else {
         this.sql.exec(
-          "UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,provider_status=?,error=?,outcome_unknown=0 WHERE id=? AND status='running'",
-          finishedAt, response.status, providerMessage, claimed.id
+          "UPDATE tasks SET status='failed',updated_at=?,lease_until=NULL,provider_status=?,error=?,outcome_unknown=? WHERE id=? AND status='running'",
+          finishedAt, response.status, providerMessage, providerOutcomeUnknown(response.status) ? 1 : 0, claimed.id
         );
       }
     }
