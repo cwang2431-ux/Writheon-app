@@ -444,6 +444,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(finalEditingState.report.fingerprint,await page.evaluate(() => w15EditingFingerprint(project())),'final Editing report matches the latest manuscript, sections and narrative controls');
     assert.equal(finalEditingState.stage.status,'completed','editing sign-off is explicitly recorded before Interior Design');
     assert.equal(finalEditingState.stage.userAttested,true,'author editing confirmation is required before Interior Design');
+    assert.equal(finalEditingState.next,'interior','the actual Continue action advances from Editing to Interior Design');
 
     await page.evaluate(() => showPage('design'));
     await page.locator('#trim').selectOption({label:'6 × 9 in'});
