@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+const source=await readFile(new URL('../writheon-print-pdf-1.0.0.js',import.meta.url),'utf8');
+const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,Blob});
+vm.runInContext(source,context);
+const engine=context.WritheonPrintPdf;
+const project={title:'Print Proof Example',author:'A. Writer',design:{trim:'6 × 9 in'},sections:{dedication:{body:'For the readers.'}},chapters:[{title:'Opening Chapter',body:'A first paragraph with enough words to wrap across a line.\n\nA second paragraph.'},{title:'Next Chapter',body:'The next chapter starts on a new page.'}]};
+test('creates a readable PDF 1.4 document with valid page tree and cross-reference table',()=>{
+ const result=engine.create(project);
+ const text=new TextDecoder('latin1').decode(result.bytes);
+ assert.match(text,/^%PDF-1\.4/);
+ assert.match(text,/\/Type \/Catalog/);
+ assert.match(text,/\/Type \/Pages \/Count 4/);
+ assert.match(text,/xref\n0 /);
+ assert.match(text,/startxref\n\d+\n%%EOF$/);
+ assert.match(text,/Print Proof Example/);
+ assert.match(text,/Opening Chapter/);
+});
+test('paginates manuscript sections and chapter boundaries into physical trim-sized pages',()=>{
+ const result=engine.create(project);
+ assert.equal(result.report.pageCount,4);
+ assert.deepEqual(Array.from(result.report.mediaBoxPt),[432,648]);
+ assert.equal(result.report.status,'proof-only');
+ assert.equal(result.report.productionReady,false);
+ assert.ok(result.report.blockers.some(x=>x.code==='FONT_NOT_EMBEDDED'));
+});
+test('wraps long text and creates additional pages instead of silently clipping it',()=>{
+ const long=Array.from({length:180},(_,i)=>'Paragraph '+i+' contains a substantial amount of manuscript text for pagination.').join('\n\n');
+ const result=engine.create({...project,sections:{},chapters:[{title:'Long chapter',body:long}]});
+ assert.ok(result.report.pageCount>4);
+});
+test('rejects empty manuscripts and unsupported glyphs rather than silently corrupting output',()=>{
+ assert.throws(()=>engine.create({title:'Empty',author:'A',chapters:[],sections:{}}),/Add manuscript text/);
+ assert.throws(()=>engine.create({...project,chapters:[{title:'Unicode',body:'Unsupported 漢字'}],sections:{}}),/WinAnsi characters only/);
+});
+test('creates an application/pdf Blob and reports publisher-readiness blockers',()=>{
+ const result=engine.create(project);
+ assert.equal(result.blob.type,'application/pdf');
+ assert.equal(result.report.productionReady,false);
+ assert.ok(result.report.blockers.length>=4);
+});
