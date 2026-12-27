@@ -1,3 +1,7 @@
+# Server-only secrets configured with `wrangler secret put`:
+# GROQ_API_KEY, WRITHEON_GATEWAY_TOKEN, VAPID_PUBLIC_KEY,
+# VAPID_PRIVATE_KEY (PKCS#8 base64url), and VAPID_SUBJECT.
+# Never put private VAPID material in this file or browser storage.
 name = "writheon-groq-gateway"
 main = "worker.js"
 compatibility_date = "2026-12-23"
