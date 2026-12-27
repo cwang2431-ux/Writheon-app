@@ -39,7 +39,7 @@ async function hasValidVapidConfiguration(env) {
     if (!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},publicKey,signature,challenge)) return false;
     const subject = env.VAPID_SUBJECT;
     if (typeof subject !== 'string') return false;
-    if (subject.startsWith('mailto:')) return subject.length > 7 && !/\\s/.test(subject);
+    if (subject.startsWith('mailto:')) return subject.length > 7 && subject.trim() === subject && !subject.includes(' ');
     if (subject.startsWith('https://')) return new URL(subject).protocol === 'https:';
     return false;
   } catch { return false; }
