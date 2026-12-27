@@ -66,7 +66,7 @@ test('workflow ensure safely repairs a project with a missing stages array', () 
     VERSION:'1.5.0',
     STAGES:[{id:'brief',label:'Brief',page:'brief',kind:'brief'}],
     RULES:[],
-    now:()=> '2026-12-26T00:00:00.000Z'
+    now:()=> '2026-12-26T00:00:00.000Z',reconcileStages:()=>{}
   });
   const project = { core:{ workflow15:{ current:'brief' } } };
   ensure(project);
@@ -77,7 +77,7 @@ test('workflow ensure safely repairs a project with a missing stages array', () 
 
 test('activeStages reads the nested workflow record and initializes a new project safely',()=>{
  const stages=[{id:'brief',label:'Brief',page:'brief',kind:'brief'},{id:'characters',label:'Characters',page:'characters',kind:'characters'}];
- const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z'});
+ const ensure=getCoreFunction('ensure',{VERSION:'1.5.0',STAGES:stages,RULES:[],now:()=> '2026-12-26T00:00:00.000Z',reconcileStages:()=>{}});
  const activeStages=getCoreFunction('activeStages',{ensure,STAGES:stages});
  const project={type:'Nonfiction book',idea:''};
  const active=activeStages(project);
