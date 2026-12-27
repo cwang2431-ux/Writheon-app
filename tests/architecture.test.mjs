@@ -303,3 +303,21 @@ test('Pagination and Proofing requires current upstream reviews and records a ma
  assert.match(html,/w15PaginationFingerprint/);
  assert.match(html,/paginationReviewSummary/);
 });
+
+test('Cover Design department requires saved artwork and current print-production evidence',()=>{
+ assert.match(core,/departmentHandlers\['cover-design'\]=function\(event,pj\)/);
+ assert.match(core,/function coverDesignFingerprint\(pj\)/);
+ assert.match(core,/MISSING_COVER_ARTWORK/);
+ assert.match(core,/PAGINATION_REVIEW_NOT_CURRENT/);
+ assert.match(core,/INTERIOR_REVIEW_NOT_CURRENT/);
+ assert.match(core,/case'cover':\{/);
+ assert.match(core,/if\(s\.id==='cover'\)\{let report=pj\.core\?\.coverDesign/);
+ assert.match(core,/cover:{department:'Cover Design Studio',consumer:'cover-design',mode:'registered-handler'\}/);
+ assert.match(core,/cover-design-review-requested/);
+ assert.match(core,/'cover-artwork':\['cover','quality','export'\]/);
+ assert.match(core,/'cover-specification':\['cover','quality','export'\]/);
+ assert.match(html,/w15MarkDependency\('cover-specification'/);
+ assert.match(html,/w15EmitDepartmentEvent\('cover-specification-saved'/);
+ assert.match(html,/requestCoverDesignReview/);
+ assert.match(html,/w15CoverDesignFingerprint/);
+});
