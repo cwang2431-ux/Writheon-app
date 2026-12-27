@@ -25,7 +25,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB typesetting, embedded licensed fonts/images, pagination and full interior typesetting.
-- OpenAI provider, multi-provider control centre, persistent cloud jobs and cross-device sync.
+- OpenAI provider, multi-provider control centre, app-integrated persistent cloud jobs and cross-device sync. (A backend-only Durable Object task executor has been added; app integration and deployment remain outstanding.)
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
@@ -223,3 +223,13 @@ The PDF checks verify structural readability, expected page geometry and text ex
 The text-extraction gate uses a dedicated whitespace-normalizing verifier to avoid false failures when Poppler wraps extracted text across lines. The earlier CI failure was in the brittle shell phrase comparison, not qpdf's PDF structural check; the corrected independent gate now passes on both workflows.
 
 These CI results are Chromium browser simulation, not physical Android acceptance. EPUBCheck validates the controlled fixture, not every user manuscript or retailer acceptance. PR #3 remains draft and unmerged; main remains unchanged.
+
+
+PERSISTENT BACKGROUND TASK EXECUTOR — NEW SOURCE IMPLEMENTATION (CI/DEPLOYMENT PENDING)
+- Added a SQLite-backed Cloudflare Durable Object task store and alarm-driven Groq chat-completion executor to the personal-use Worker.
+- Task records persist idempotency keys, queued/running/completed/failed/cancelled states, attempt counts, maximum attempts, run-after times, execution leases, provider status, saved response and sanitized error state.
+- Authenticated Worker routes added: POST /api/tasks, GET /api/tasks, GET /api/tasks/{taskId}, and POST /api/tasks/{taskId}/cancel. Cancellation is only supported before execution starts.
+- Duplicate submissions using the same idempotency key return the original task. HTTP 429 and 5xx responses receive bounded exponential retry. Ambiguous network failures are not automatically retried because the provider may already have processed a billable request.
+- Added validation tests for task payloads, retry backoff, authenticated route behavior, missing Durable Object binding and Wrangler migration configuration. CI now includes a Wrangler deployment dry-run bundle check.
+- IMPORTANT: the new queue is a single personal queue using the existing browser-held personal gateway token. It is not secure multi-user infrastructure. The Writheon writing interface does not yet submit or recover tasks through this API; no push/OS notifications are implemented. No Worker deployment or live provider execution is claimed. Treat this as a backend foundation pending CI and deployment verification.
+- Cloudflare free-tier limits are account-wide and may change. The current official documentation lists SQLite-backed Durable Objects on Workers Free with daily request, SQL read/write, duration and storage allowances; Workers Free also has a 10 ms CPU limit per invocation. Exceeding free limits can cause requests or storage operations to fail. Groq usage is separate and may be chargeable. See THIRD_PARTY_SETUP.md for current source links and limits.
