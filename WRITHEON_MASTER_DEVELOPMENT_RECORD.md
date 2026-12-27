@@ -303,3 +303,25 @@ Verification:
 - This verifies the source and local lifecycle; it still does not prove live Cloudflare push-service delivery or physical-device closed-app notification acceptance.
 
 Current source code, documentation and test checkpoints are preserved on `writheon-complete-build`. PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
+
+
+## 13. Character and narrative dependency invalidation — 2026-12-27
+
+**Implementation commits:**
+- `4b1dd2479f9e5e5f208acdbbb417508e8b674da233acd5fc83a218c96c0fb095` — added Character Bible and narrative-architecture dependency types and wired profile save/delete and narrative-control save events to the shared dependency ledger.
+- `c78019123c0c1a7142f44aacd997a586c21572a8541d06868c4cfebbbb895f08` — expanded those dependencies to invalidate the full downstream production chain.
+- `61e9490b1d8a480a391b35fe0d96056be84b357872c9ea86a405aff8ca2485b8` — added direct regression coverage for dependency graph and completed-stage invalidation.
+- `8bbef72c1114af206959b33930ba6e186c63a9db458a800049a94f412aa835af` — corrected the browser smoke-test ledger expectation to account for the two additional, valid character/narrative dependency records.
+
+**Defect:** Character profile saves/deletes and narrative-control saves published department events, but did not create dependency-ledger entries. Consequently, downstream completed stages could remain marked complete after their source character or narrative constraints changed.
+
+**Correction:** Character Bible and narrative architecture changes now invalidate Character Development, Manuscript, Editing, Interior Design, Pagination, Cover Design, QAC and Export. Existing completed stages in that chain are moved to `needs-review`; prior confirmations are cleared for the affected qualitative review stages. Each change is retained in the shared dependency ledger and department event network.
+
+**Verification on exact final code/test commit `8bbef72c1114af206959b33930ba6e186c63a9db458a800049a94f412aa835af`:**
+- Push workflow [#1189](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52124251287): test job passed, including unit/architecture/export/gateway tests, Worker bundle, local Durable Object lifecycle, EPUBCheck 5.4.0, independent PDF parser, mobile Chromium smoke tests and PWA package build/upload. Preview deployment was still running at the time this record was written.
+- Pull-request workflow [#1190](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52124256251): completed successfully, including all the same test/build stages.
+- The browser smoke test initially exposed an outdated expectation for the dependency ledger count. The expectation was corrected to include the two new Character Bible and narrative records; the final exact commit passed both workflows.
+
+This validates local source behavior and browser test scenarios. It does not prove physical Android acceptance, live Cloudflare push delivery, semantic manuscript quality, publisher compliance or print-production readiness.
+
+PR #3 remains draft/open/unmerged. `main` remains untouched. Production readiness remains **NOT APPROVED**.
