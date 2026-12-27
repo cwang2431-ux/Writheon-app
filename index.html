@@ -296,6 +296,7 @@ function renderStorageRecoveryNotice(){
   heading.textContent='Saved project data needs recovery';
   message.textContent=storageRecovery.copySaved?'Writheon could not read the saved project database. A raw recovery copy was preserved in this browser. Download the original data before starting a fresh workspace.':'Writheon could not read the saved project database and could not save a recovery copy in this browser. Download the raw data before continuing; do not clear browser data.';
   addButton('Download original recovery data',downloadStorageRecovery);
+  addButton('Download current workspace backup',()=>exportJson());
   addButton('Start with a fresh workspace',startFreshAfterRecovery,!storageRecovery.downloaded);
  }else if(storageRecovery.status==='unavailable'){
   heading.textContent='Browser storage is unavailable';
@@ -484,11 +485,13 @@ function importBackup(e){
  rd.onload=()=>{
   const previous=db;
   try{
-   let x=JSON.parse(rd.result);if(!Array.isArray(x.projects))throw Error('Invalid backup: projects must be a list.');
-   let savedKey=db.ai?.key||'',savedIntegrations=db.integrations||{};
+   const validation=window.WritheonStorage.loadDatabase(String(rd.result),()=>({projects:[],active:null,trash:[],ai:{key:'',model:'openai/gpt-oss-120b'},integrations:{}}));
+   if(validation.status!=='loaded')throw Error('Invalid backup: '+(validation.error||'the file does not contain a valid project database.'));
+   let x=validation.database,savedKey=db.ai?.key||'',savedIntegrations=db.integrations||{};
    db=x;db.ai=db.ai||{key:'',model:'openai/gpt-oss-120b'};if(!db.ai.key)db.ai.key=savedKey;
    db.integrations={...(db.integrations||{}),...savedIntegrations};db.integrations.aiMode=db.integrations.aiMode||'worker';db.integrations.gatewayUrl=db.integrations.gatewayUrl||'';if(!savedIntegrations.gatewayToken)db.integrations.gatewayToken='';
    if(!persist()){db=previous;throw Error('Writheon could not save the imported backup. Your previous in-memory workspace has been restored. Check browser storage and try again.');}
+   if(storageRecovery?.status==='corrupt'&&storageRecovery.downloaded){if(storageRecovery.recoveryKey){try{localStorage.removeItem(storageRecovery.recoveryKey)}catch(error){}}storageRecovery=null;renderStorageRecoveryNotice();}
    clearInput();alert('Backup imported. Your existing local AI key was preserved if the backup did not contain one.');
   }catch(err){db=previous;clearInput();alert('Import failed: '+err.message);}
  };
