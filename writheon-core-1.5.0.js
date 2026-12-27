@@ -686,8 +686,8 @@ function loadDesign(){let pj=p();if(!pj)return;ensure(pj);let d=pj.core.designSt
 const DEPENDENCY_GRAPH={
  'page-count':['interior','pagination','cover','quality','export'],
  manuscript:['editing','interior','pagination','cover','quality','export'],
- 'character-bible':['characters','manuscript','editing','quality','export'],
- 'narrative-architecture':['characters','manuscript','editing','quality','export'],
+ 'character-bible':['characters','manuscript','editing','interior','pagination','cover','quality','export'],
+ 'narrative-architecture':['characters','manuscript','editing','interior','pagination','cover','quality','export'],
  title:['cover','quality','export'],
  author:['cover','quality','export'],
  platform:['interior','cover','quality','export'],
