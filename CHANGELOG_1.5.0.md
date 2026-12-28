@@ -50,3 +50,5 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Backup imports now validate project and chapter structure, enforce a 25 MB size limit, preserve existing local AI/gateway settings where absent, and restore the previous in-memory workspace if persistence fails.
 - Added a phone-sized browser recovery test and unit tests for valid, empty, corrupt, inaccessible and legacy project storage, including numeric legacy IDs.
 - Saved prompt-template controls now handle browser storage exceptions without crashing.
+
+- Added editable DOCX and reflowable EPUB 3 manuscript exports with pre-download structural and CRC integrity verification. The export engine is included in the clean PWA package and offline app-shell cache. These are manuscript exports, not certified print interiors.
