@@ -24,7 +24,7 @@ IMPLEMENTED IN SOURCE
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
 - Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.5.6 includes the app icon, 1.5.0 orchestration module and DOCX/EPUB export engine.
+- Service-worker cache version 1.5.7 includes the app icon, 1.5.0 orchestration module, DOCX/EPUB export engine and notification manager.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.
 
