@@ -7,9 +7,9 @@ This addendum supplements the cumulative Writheon Master Development Record reta
 
 ## Verified code and release evidence
 - Latest code commit verified by CI: `c044741541334e2c11a7ca138f6c49b12e5a6180679309d820b1e2cbed6781be`.
-- GitHub Actions run 1470 / ID `52163382555`: 54 tests passed, 0 failed.
-- Release artifact: `17997069607` (205,181 bytes; 90-day retention). (one-layer clean PWA package, 201,009 bytes).
-- Artifact SHA-256: `bac12d746e8883fed9495d072858a7d04d8600e89c0bfaf1e4335284c240ae51`.
+- GitHub Actions run 1479 / ID `52163593833`: 54 tests passed, 0 failed.
+- Release artifact: `17998005702` (205,181 bytes; 90-day retention). (one-layer clean PWA package, 201,009 bytes).
+- Artifact SHA-256: `214d9a1b221a50bf83c81079d0b6cd053ce71e724d5ff12957f308ea09523b25`.
 - The artifact ZIP passed integrity verification and contains only runtime PWA files and essential guides, including the storage recovery module; no nested ZIP or test/dev files.
 - Both ZIP integrity checks passed.
 - Working branch is 114 commits ahead and 2 commits behind `main`. No merge/rebase/force-push or production deployment is authorized.
@@ -68,7 +68,7 @@ A static scan found 140 authored button elements in the active 1.5.0 UI. All hav
 ## Storage recovery and backup validation — 2026-12-27
 The active 1.5.0 branch now loads its project database through `writheon-storage-1.0.0.js`. It distinguishes empty, valid, corrupt and inaccessible storage, normalizes legacy string chapters and numeric IDs, and preserves the exact raw corrupt value. The main database writer pauses on corrupt/unavailable storage; the user must download the original raw data before starting fresh. The recovery notice also offers a separate current-workspace backup. Backup imports are structurally validated, limited to 25 MB and preserve current local AI/gateway settings where absent. Prompt-template storage operations catch browser storage exceptions.
 
-GitHub Actions run 1445 passed 54/54 tests, including seven storage unit tests, a phone-sized browser recovery test, guarded-writer static checks, and service-worker precache coverage. The one-layer artifact 17997510685 includes the new storage module. This is browser-local recovery, not cloud sync or guaranteed repair of arbitrary corrupted data.
+GitHub Actions run 1479 passed 54/54 tests, including seven storage unit tests, a phone-sized browser recovery test, guarded-writer static checks, and service-worker precache coverage. The one-layer artifact 17998005702 includes the new storage module. This is browser-local recovery, not cloud sync or guaranteed repair of arbitrary corrupted data.
 
 
 **1.6 documentation-count discrepancy:** the inspected `writheon-complete-build` README reports 117 tests and its release report reports 92, while the latest inspected GitHub Actions run logs show 151 tests (146 main suite + 1 Durable Object lifecycle + 4 browser). Reconcile those records before treating that branch as a release candidate.
