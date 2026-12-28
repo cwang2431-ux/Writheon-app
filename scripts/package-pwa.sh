@@ -15,6 +15,7 @@ RUNTIME_FILES=(
   writheon-core-1.5.0.js
   writheon-export-1.6.0.js
   writheon-storage-1.0.0.js
+  writheon-notifications-1.0.0.js
   writheon-logo.svg
   writheon-symbol.svg
   writheon-app-icon.svg
