@@ -31,4 +31,4 @@ See `ARCHITECTURE_1.5.0.md`, `FEATURE_STATUS.txt`, `USER_GUIDE.md`, `THIRD_PARTY
 
 ## Development checks
 
-The GitHub Actions workflow installs Chromium and runs 61 automated tests. Run 1514 also passed official EPUBCheck 5.4.0 validation and built a clean one-layer PWA package. The 390×844 browser smoke test covers application boot, first-run guide interaction, project creation and persistence, DOCX/EPUB/JSON downloads, backup restore, offline-shell reopening and corrupted-storage recovery. This emulates a phone-sized browser; it does not replace acceptance testing on a physical Android device.
+The GitHub Actions workflow installs Chromium and runs 61 automated tests, including a 390×844 mobile-viewport browser smoke test. Run 1514 also passed official EPUBCheck 5.4.0 validation and built a clean one-layer PWA package. The 390×844 browser smoke test covers application boot, first-run guide interaction, project creation and persistence, DOCX/EPUB/JSON downloads, backup restore, offline-shell reopening and corrupted-storage recovery. This emulates a phone-sized browser; it does not replace acceptance testing on a physical Android device.
