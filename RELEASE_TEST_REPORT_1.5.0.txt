@@ -4,10 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52224954959
-Tested source commit: 474727cd1061ddd1422a1b8b6f4eceaf29755f57ed094324110e3f97c63b1f7c
-Result: 61 tests passed, 0 failed. Official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload also passed.
-Artifact ID: 18020743804. Size: 212,018 bytes. SHA-256: 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b. Artifact downloaded and independently ZIP-tested; 18 runtime/documentation files at archive root.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52231526131
+Tested source commit: 6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9
+Result: 79 tests passed, 0 failed. Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, local Durable Object persistence across a Wrangler restart, background task browser recovery, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA build and artifact upload all passed.
+Artifact ID: 18024770929. Size: 232,778 bytes. SHA-256: f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964. Artifact downloaded and independently ZIP-tested; 21 deployable files at archive root, including the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -19,6 +19,9 @@ COVERAGE
 - AI request authorization regression check.
 - Recovery from incomplete saved workflow state.
 - Secure Groq gateway route, origin, token and request validation.
+- Background task queue: idempotency, task validation, bounded 429 retry, ambiguous provider outcome/lease handling, task recovery by idempotency key and queued-only cancellation.
+- Browser recovery scenario: task completes after Writer page closes, result is recovered after reopening, and newer manual edits are not overwritten.
+- Local Wrangler SQLite Durable Object task records survive a process restart; Worker bundle passes Wrangler dry-run.
 - Final Writheon W/open-book logo, PWA manifest, SVG icon and 192px/512px/maskable PNG install icons; all icon assets are verified as present and served.
 - Chromium browser smoke test at a 390×844 viewport:
   * App loads and boots without uncaught page errors.
@@ -50,8 +53,8 @@ NOT COMPLETED / NOT CERTIFIED
 - Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
 - Complete and current publisher standards catalogue.
 - Certified print-ready DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculation and PDF preflight.
-- Complete automated/hybrid department handoffs, durable cloud task queue and cross-device sync.
+- Complete automated/hybrid department handoffs, live Worker/Groq deployment, frontend push-subscription/OS notification integration and cross-device sync.
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 61 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. Official EPUBCheck 5.4.0 fixture validation and clean PWA packaging also passed. The one-layer GitHub PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 18 deployable app files and essential guides, with no nested repository ZIP or test suite. Artifact SHA-256: 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. No production deployment, physical Android acceptance, live provider validation or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 79 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. Official EPUBCheck 5.4.0 fixture validation and clean PWA packaging also passed. The one-layer GitHub PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 21 deployable app/backend files and essential guides, with no nested repository ZIP or test suite. Artifact SHA-256: f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. No production website or Worker deployment, physical Android acceptance, live Groq provider execution, OS push delivery or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
