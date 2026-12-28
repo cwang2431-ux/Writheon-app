@@ -22,7 +22,7 @@ This is the current durable handover. Continue the existing project; do not rest
 1. Integrated a dependency-free DOCX/EPUB 3 manuscript export engine into the active 1.5.0 app.
 2. Added Export & Publish controls for editable Word (.docx) and reflowable ebook (.epub) downloads.
 3. Added pre-download package validation, including required package parts and CRC integrity checks.
-4. Added the export engine to the service-worker shell cache and clean PWA runtime package; cache version is now `writheon-shell-1.5.6`.
+4. Added the export engine to the service-worker shell cache and clean PWA runtime package; cache version is now `writheon-shell-1.5.7`, including the local notification manager.
 5. Added unit tests, architecture checks, browser download tests and an EPUBCheck fixture generator.
 6. Added official EPUBCheck 5.4.0 validation to GitHub Actions.
 7. Fixed the malformed `async async function` export-handler declaration that prevented the browser app from parsing.
