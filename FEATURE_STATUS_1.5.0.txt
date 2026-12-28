@@ -34,4 +34,4 @@ NOT IMPLEMENTED / NOT CERTIFIED
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 54 automated tests passed in GitHub Actions run 1470; one-layer PWA artifact ZIP verified (SHA-256 bac12d746e8883fed9495d072858a7d04d8600e89c0bfaf1e4335284c240ae51). The one-layer PWA artifact ZIP SHA-256 and integrity were verified; it contains only deployable app files and essential guides. No live third-party or real-device validation is claimed by this status file.
+- 54 automated tests passed in GitHub Actions run 1479; one-layer PWA artifact ZIP verified (SHA-256 214d9a1b221a50bf83c81079d0b6cd053ce71e724d5ff12957f308ea09523b25). The one-layer PWA artifact ZIP SHA-256 and integrity were verified; it contains only deployable app files and essential guides. No live third-party or real-device validation is claimed by this status file.
