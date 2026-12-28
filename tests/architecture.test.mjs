@@ -167,3 +167,27 @@ test('DOCX and EPUB export controls load the verified manuscript export engine',
  assert.match(sw,/writheon-shell-1\.5\.6/);
  assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/);
 });
+
+
+test('persistent chapter tasks are wired to the Writer without changing direct-provider behavior',()=>{
+ assert.match(html,/id="backgroundTaskInbox"/);
+ assert.match(html,/function backgroundTaskEndpoint\(\)/);
+ assert.match(html,/async function brainQueuedFetch\(/);
+ assert.match(html,/async function resumePendingBackgroundTasks\(/);
+ assert.match(html,/async function cancelBackgroundTask\(/);
+ assert.match(html,/taskContext\?\.kind==='chapter-writing'/);
+ assert.match(html,/p\.core\.backgroundTasks=p\.core\.backgroundTasks\|\|\[\]/);
+ assert.match(html,/completed-review-required/);
+ assert.match(html,/did not overwrite newer writing/);
+});
+test('background task Worker uses authenticated SQLite Durable Object persistence and safe retry semantics',()=>{
+ const worker=fs.readFileSync(new URL('../cloudflare-groq-gateway/worker.js',import.meta.url),'utf8');
+ const config=fs.readFileSync(new URL('../cloudflare-groq-gateway/wrangler.toml',import.meta.url),'utf8');
+ assert.match(worker,/export class WritheonTaskQueue/);
+ assert.match(worker,/CREATE TABLE IF NOT EXISTS tasks/);
+ assert.match(worker,/idempotency_key TEXT NOT NULL UNIQUE/);
+ assert.match(worker,/request\.headers\.get\('X-Writheon-Token'\) !== env\.WRITHEON_GATEWAY_TOKEN/);
+ assert.match(worker,/provider may have processed this request/);
+ assert.match(config,/name = "TASK_QUEUE"/);
+ assert.match(config,/new_sqlite_classes = \[ "WritheonTaskQueue" \]/);
+});
