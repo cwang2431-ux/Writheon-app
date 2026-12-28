@@ -65,3 +65,20 @@ A completed stage is tied to the saved inputs it checked. If a relevant manuscri
 ## Can Writheon export Word and ebook files?
 
 Yes. The Export & Publish screen can generate an editable DOCX manuscript and a reflowable EPUB 3 manuscript. Writheon checks the generated package structure and integrity before downloading it. These are manuscript interchange files, not publisher-certified print interiors; always inspect the file in your target editor/reader and follow the publisher's current requirements. The print PDF and full-wrap cover pipelines remain separate and are not certified by these exports.
+
+
+## Can Writheon finish a chapter after I close the app?
+
+The Writer now supports a server-side background task queue when the personal Cloudflare Worker and SQLite Durable Object are deployed and connected. Reopen the Writer page and choose **Check background tasks** to recover the result. The Worker code is tested locally in CI, but it has not yet been deployed to a live account or tested against a real Groq account. No operating-system push notification is delivered yet.
+
+## Will a late AI result overwrite edits I make while it is running?
+
+No. Writheon compares the saved chapter with the submitted version. If it changed, the AI result is kept separately for review instead of replacing the newer text.
+
+## Can I cancel a background task?
+
+Only while it is queued. A running provider request cannot be cancelled in this release. Ambiguous provider outcomes are not automatically resubmitted because that could create duplicate charges.
+
+## Where are background task prompts and results stored?
+
+The request and result are stored in Cloudflare Durable Object storage so the result can be recovered after the app closes. The current cleanup policy targets terminal records older than 30 days. Do not send confidential manuscript content unless you accept the relevant Cloudflare and Groq processing and retention terms. The personal gateway is not a public multi-user service.
