@@ -1,9 +1,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-const source = await readFile(new URL('../cloudflare-groq-gateway/worker.js', import.meta.url), 'utf8');
-const { default: worker } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+import worker from '../cloudflare-groq-gateway/worker.js';
 const env = { GROQ_API_KEY: 'server-secret-not-in-browser', WRITHEON_GATEWAY_TOKEN: 'personal-token', ALLOWED_ORIGINS: 'https://writheon.example' };
 test('rejects origins not on the allowlist', async () => {
   const r = await worker.fetch(new Request('https://worker.example/api/groq/openai/v1/models', { headers: { Origin: 'https://attacker.example', 'X-Writheon-Token': 'personal-token' } }), env);
