@@ -60,3 +60,8 @@ Writheon is designed for different authors and must not assume a particular pers
 
 ## Why did a stage return to Needs review after I edited the book?
 A completed stage is tied to the saved inputs it checked. If a relevant manuscript, section, publishing, design, cover or source input changes, Writheon asks you to review that stage again. This prevents an old completion status from silently applying to changed content.
+
+
+## Can Writheon export Word and ebook files?
+
+Yes. The Export & Publish screen can generate an editable DOCX manuscript and a reflowable EPUB 3 manuscript. Writheon checks the generated package structure and integrity before downloading it. These are manuscript interchange files, not publisher-certified print interiors; always inspect the file in your target editor/reader and follow the publisher's current requirements. The print PDF and full-wrap cover pipelines remain separate and are not certified by these exports.
