@@ -57,7 +57,7 @@ This is the current durable handover. Continue the existing project; do not rest
 3. Continue the full requirement audit against the original blueprint and historical 1.0–1.4 sources; do not mark undocumented or untested requirements complete.
 4. Continue source/dependency traceability, specialist QAC, semantic/factual/originality/legal/science checks and independent Sheriff evidence.
 5. Complete production interior PDF/typesetting, full-wrap cover PDF, spine calculations, font embedding, publisher-specific preflight and print-shop acceptance.
-6. Complete frontend push-subscription/OS notification integration; obtain explicit deployment approval and live-test the Worker against a real Groq account. Cross-device project sync remains separate work.
+6. Obtain explicit deployment approval; configure VAPID secrets if closed-app alerts are wanted; live-test Worker/Groq and Android push delivery. Cross-device project sync remains separate work.
 7. Obtain publisher/print-shop acceptance before making production-readiness claims.
 
 ## Truthful release statement
