@@ -82,3 +82,12 @@ Only while it is queued. A running provider request cannot be cancelled in this 
 ## Where are background task prompts and results stored?
 
 The request and result are stored in Cloudflare Durable Object storage so the result can be recovered after the app closes. The current cleanup policy targets terminal records older than 30 days. Do not send confidential manuscript content unless you accept the relevant Cloudflare and Groq processing and retention terms. The personal gateway is not a public multi-user service.
+
+
+## Can Writheon send a notification after a background chapter task finishes?
+
+Yes, the Settings page now supports browser notification permission and Web Push device registration. Closed-app delivery requires the personal Cloudflare Worker to be deployed with all three VAPID secrets and the device to be registered under **Settings → Progress notifications**. This delivery path has not yet been verified on a live Worker or physical Android device. Without VAPID configuration, reopen Writheon and use **Check background tasks**.
+
+## Do I need VAPID keys for background chapter generation?
+
+No. The Durable Object task queue works without VAPID. VAPID public/private keys and a valid subject are required only for closed-app Web Push notifications. Generate a matching pair locally with the included `scripts/generate-vapid-keys.mjs` utility; keep the private key in Worker secret storage only.
