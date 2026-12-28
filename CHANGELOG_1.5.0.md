@@ -52,3 +52,11 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Saved prompt-template controls now handle browser storage exceptions without crashing.
 
 - Added editable DOCX and reflowable EPUB 3 manuscript exports with pre-download structural and CRC integrity verification. The export engine is included in the clean PWA package and offline app-shell cache. These are manuscript exports, not certified print interiors.
+
+
+## DOCX/EPUB manuscript export and verification — 2026-12-28
+- Added editable DOCX and reflowable EPUB 3 manuscript exports using the dependency-free export engine. The app verifies package structure and CRC integrity before download; the engine is included in the offline shell and clean PWA package.
+- Fixed the async export-handler declaration and aligned browser smoke tests with the current service-worker cache. Browser tests now exercise actual DOCX and EPUB downloads, project backup/restore and storage recovery.
+- GitHub Actions run 1514 passed 61/61 automated tests, official EPUBCheck 5.4.0 fixture validation, and clean PWA packaging.
+- Verified artifact 18020743804 (212,018 bytes), SHA-256 `82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b`; ZIP integrity passed. This artifact has not been deployed.
+- These are editable/reflowable manuscript exports, not certified print interiors or publisher-ready typesetting.
