@@ -50,14 +50,14 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const docxDownloadPromise = page.waitForEvent('download');
     await page.getByRole('button',{name:'Download editable Word document (.docx)'}).click();
     const docxDownload = await docxDownloadPromise;
-    assert.match(docxDownload.suggestedFilename(),/\\.docx$/);
+    assert.match(docxDownload.suggestedFilename(),/\.docx$/);
     const docxPath = await docxDownload.path();
     assert.ok(docxPath,'DOCX download completed');
     assert.equal(fs.readFileSync(docxPath).readUInt32LE(0),0x04034b50,'DOCX is a ZIP-based Office package');
     const epubDownloadPromise = page.waitForEvent('download');
     await page.getByRole('button',{name:'Download reflowable ebook (.epub)'}).click();
     const epubDownload = await epubDownloadPromise;
-    assert.match(epubDownload.suggestedFilename(),/\\.epub$/);
+    assert.match(epubDownload.suggestedFilename(),/\.epub$/);
     const epubPath = await epubDownload.path();
     assert.ok(epubPath,'EPUB download completed');
     assert.equal(fs.readFileSync(epubPath).readUInt32LE(0),0x04034b50,'EPUB is a ZIP-based ebook package');
