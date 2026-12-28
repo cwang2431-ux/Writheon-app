@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
 
-function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheNames = [] } = {}) {
+function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheNames = [], clientList = [] } = {}) {
   const handlers = {};
   const deleted = [];
   const added = [];
@@ -19,14 +19,17 @@ function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheN
     keys: async () => cacheNames,
     delete: async key => { deleted.push(key); return true; }
   };
+  const shown = [];
+  const opened = [];
   const self = {
     location: { origin: 'https://writheon.example' },
-    clients: { claim: async () => {} },
+    registration: { scope:'https://writheon.example/app/', showNotification:async (title,options)=>{shown.push({title,options});} },
+    clients: { claim: async () => {}, matchAll:async()=>clientList, openWindow:async url=>{opened.push(url);} },
     skipWaiting: async () => {},
     addEventListener: (name, callback) => { handlers[name] = callback; }
   };
   vm.runInNewContext(source, { self, caches, fetch: fetchImpl, URL, Response, Promise });
-  return { handlers, deleted, added };
+  return { handlers, deleted, added, shown, opened };
 }
 
 test('activation deletes only older Writheon caches and preserves unrelated app caches', async () => {
@@ -69,4 +72,27 @@ test('install pre-caches the storage recovery module with the app shell', async 
   await pending;
   assert.ok(added.includes('./writheon-storage-1.0.0.js'));
   assert.ok(added.includes('./writheon-notifications-1.0.0.js'));
+});
+
+
+test('push events show a notification and constrain navigation to the installed app scope',async()=>{
+ const {handlers,shown}=setup();
+ let pending;
+ handlers.push({data:{json:()=>({title:'Chapter ready',body:'Review the recovered chapter.',url:'https://evil.example/phishing'})},waitUntil:promise=>{pending=promise;}});
+ await pending;
+ assert.equal(shown.length,1);
+ assert.equal(shown[0].title,'Chapter ready');
+ assert.equal(shown[0].options.data.url,'https://writheon.example/app/');
+});
+test('notification clicks focus an existing Writheon window and keep its destination in scope',async()=>{
+ let focused=false,navigated='';
+ const client={url:'https://writheon.example/app/index.html',focus:async()=>{focused=true;},navigate:async url=>{navigated=url;}};
+ const {handlers,opened}=setup({clientList:[client]});
+ let pending,closed=false;
+ handlers.notificationclick({notification:{data:{url:'https://evil.example/'},close:()=>{closed=true;}},waitUntil:promise=>{pending=promise;}});
+ await pending;
+ assert.equal(closed,true);
+ assert.equal(focused,true);
+ assert.equal(navigated,'https://writheon.example/app/');
+ assert.deepEqual(opened,[]);
 });
