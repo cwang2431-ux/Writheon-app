@@ -156,3 +156,14 @@ test('saved prompt controls handle unavailable browser storage without crashing'
  assert.match(html.slice(saveStart,saveEnd),/try\{/);
  assert.match(html.slice(loadStart,loadEnd),/catch\(error\)/);
 });
+
+test('DOCX and EPUB export controls load the verified manuscript export engine',()=>{
+ assert.match(html,/onclick="exportDocx\(\)"/);
+ assert.match(html,/onclick="exportEpub\(\)"/);
+ assert.match(html,/<script src="writheon-export-1\.6\.0\.js"><\/script>/);
+ assert.match(html,/async function exportValidatedDocument\(format\)/);
+ assert.match(html,/verifyPackage\(blob,format\)/);
+ const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
+ assert.match(sw,/writheon-shell-1\.5\.6/);
+ assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/);
+});
