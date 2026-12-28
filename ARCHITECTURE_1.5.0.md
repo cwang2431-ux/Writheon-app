@@ -116,7 +116,7 @@ The Writer's chapter-generation flow now submits eligible requests to this queue
 
 Retry policy is intentionally conservative: explicit HTTP 429 responses may be retried with bounded exponential backoff. Network failures, HTTP 5xx responses and expired execution leases are treated as ambiguous provider outcomes and are not automatically resubmitted, reducing duplicate-generation charges. Task records and results are retained in Cloudflare Durable Object storage; the current cleanup policy targets terminal tasks older than 30 days.
 
-The Worker includes optional Web Push cryptographic and delivery support, but the current Writheon frontend does not register push subscriptions or deliver operating-system notifications. Users must reopen Writheon or select **Check background tasks** to retrieve completed output.
+The frontend now includes local notification history, browser permission controls, device subscription registration/removal and status checks. The service worker handles push events and constrains notification-click navigation to the installed PWA scope. The Worker sends generic completion/failure alerts through its VAPID-backed push outbox. Actual closed-app delivery requires VAPID secrets and a registered device; live Cloudflare and physical Android delivery have not yet been verified. Without VAPID, users must reopen Writheon or select **Check background tasks**.
 
 ### Verification and deployment boundary
 
