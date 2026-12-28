@@ -30,11 +30,11 @@ function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheN
 }
 
 test('activation deletes only older Writheon caches and preserves unrelated app caches', async () => {
-  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.6'] });
+  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.6', 'writheon-shell-1.5.7'] });
   let pending;
   handlers.activate({ waitUntil: promise => { pending = promise; } });
   await pending;
-  assert.deepEqual(deleted, ['writheon-shell-1.4.0']);
+  assert.deepEqual(deleted, ['writheon-shell-1.4.0','writheon-shell-1.5.6']);
 });
 
 test('offline image requests do not receive the HTML app-shell fallback', async () => {
@@ -68,4 +68,5 @@ test('install pre-caches the storage recovery module with the app shell', async 
   handlers.install({ waitUntil: promise => { pending = promise; } });
   await pending;
   assert.ok(added.includes('./writheon-storage-1.0.0.js'));
+  assert.ok(added.includes('./writheon-notifications-1.0.0.js'));
 });
