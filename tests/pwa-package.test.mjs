@@ -25,6 +25,8 @@ test('release packager creates a clean, directly deployable PWA folder', async (
     assert.ok(!names.includes('.git'));
     assert.ok(!names.includes('writheon-temporary-emblem.svg'));
     assert.ok(!names.includes('writheon-temporary-lockup.svg'));
+    const gatewayFiles = await readdir(join(output,'cloudflare-groq-gateway'));
+    for (const file of ['worker.js','web-push.js','wrangler.toml']) assert.ok(gatewayFiles.includes(file),'Missing gateway release file: '+file);
 
     const manifest = JSON.parse(await readFile(join(output, 'manifest.webmanifest'), 'utf8'));
     assert.equal(manifest.display, 'standalone');
