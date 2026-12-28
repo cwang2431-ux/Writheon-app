@@ -16,7 +16,7 @@ IMPLEMENTED IN SOURCE
 - Saved prompt controls now handle browser storage exceptions without crashing.
 - Export & Publish now offers editable DOCX and reflowable EPUB 3 manuscript files using a dependency-free export engine. Generated packages pass structural, required-part and CRC integrity checks before download. The engine is cached offline and included in the clean PWA package.
 - Persistent chapter-task queue integrated: Cloudflare Worker + SQLite Durable Object, idempotent submissions, bounded 429 retry, lease/unknown-outcome safeguards, status polling, recovery after reopening and queued-only cancellation. Newer manual chapter edits are protected from late task results.
-- Optional Web Push cryptography/delivery code is included in the Worker; the frontend does not yet register push subscriptions or deliver OS notifications.
+- Web Push integration is wired end-to-end in source: local notification history, browser permission controls, device subscription registration/removal, VAPID status checks and scoped service-worker push/click handling. Actual delivery requires VAPID secrets and live Worker/device acceptance; not yet live-tested.
 - Vercel preview configuration keeps main as the production branch and publishes only the clean PWA folder.
 - Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
@@ -35,12 +35,12 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Certified publisher-ready DOCX/EPUB exports, full interior typesetting and production interior PDF.
 - Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider and secure multi-provider control centre; live Worker deployment, live Groq account execution, OS push notifications and cross-device project sync.
+- OpenAI provider and secure multi-provider control centre; live Worker deployment, live Groq account execution, live OS push delivery and cross-device project sync.
 - Real physical Android acceptance, production Worker deployment, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
 - 79 automated tests passed in GitHub Actions run 1566 (ID 52232224792); Wrangler 4.177.0 Worker/SQLite Durable Object dry-run passed; the Playwright background-task test verified task completion after closing the Writer, recovery after reopening, and protection of both saved and unsaved newer manual edits; the local Wrangler test verified SQLite task persistence across a process restart. Official EPUBCheck 5.4.0 fixture validation reported zero errors and zero warnings. The clean PWA package built and uploaded successfully.
 - Verified source artifact 18025365419: 233,428 bytes, SHA-256 `cb2a38af7808e2fb33810de61d37bf07b77756a2c0eb534b7329b2a171b3c8a5`; independently downloaded, SHA-256 matched, and `unzip -t` reported no errors. It contains 21 files, including the frontend, Worker, Web Push dependency and Wrangler Durable Object configuration.
-- No production Worker deployment, live Groq account execution, OS push subscription, physical Android acceptance or production website deployment is claimed.
+- No production Worker deployment, live Groq account execution, live OS push delivery, physical Android acceptance or production website deployment is claimed.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
