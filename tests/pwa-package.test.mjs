@@ -43,6 +43,7 @@ test('release packager creates a clean, directly deployable PWA folder', async (
       assert.ok((await stat(join(output, file))).isFile(), 'Missing PWA asset: ' + file);
     }
     assert.match(await readFile(join(output, 'INSTALL-ON-ANDROID.txt'), 'utf8'), /HTTPS/);
+    assert.match(await readFile(join(output, 'INSTALL-ON-ANDROID.txt'), 'utf8'), /Enable this device for background push/);
     const vercel = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
     assert.equal(vercel.buildCommand, 'bash scripts/package-pwa.sh');
     assert.equal(vercel.outputDirectory, 'dist/Writheon-PWA');
