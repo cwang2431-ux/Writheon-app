@@ -16,9 +16,9 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 
 ## Current CI and artifact evidence
 - Source commit: `fc345e09c763f050d580e77566368490d1052b48d7a4efe33d346d58d40c317e`.
-- GitHub Actions run 1566 / ID `52232224792`: **79/79 tests passed**; Wrangler 4.177.0 Worker/DO dry-run, local SQLite Durable Object restart persistence, background-task browser recovery, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA packaging and artifact upload all passed.
-- Artifact ID: `18025365419`; size: 233,428 bytes.
-- SHA-256: `cb2a38af7808e2fb33810de61d37bf07b77756a2c0eb534b7329b2a171b3c8a5`.
+- GitHub Actions run 1610 / ID `52233529554`: **88/88 tests passed**; Wrangler 4.177.0 Worker/DO dry-run, local SQLite Durable Object restart persistence, background-task browser recovery, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA packaging and artifact upload all passed.
+- Artifact ID: `18024143714`; size: 240,302 bytes.
+- SHA-256: `71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604`.
 - Artifact independently downloaded and verified against the digest; ZIP integrity check reported no errors.
 - Archive contains 21 deployable files at the root, including the Worker, Web Push dependency and Wrangler configuration, without a nested ZIP or development/test files.
 
@@ -27,7 +27,7 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 - Integrated Writer chapter generation in personal Worker mode with task submit, polling, idempotency-key recovery, queued-only cancellation and reconnect/reopen result recovery. Direct mode remains foreground-only.
 - Added chapter-source fingerprint protection; a late AI result is preserved for review if the original chapter has changed or moved, and does not overwrite newer user writing.
 - Added conservative retry semantics: bounded retry only for explicit HTTP 429; network failures, HTTP 5xx and expired leases are treated as potentially ambiguous outcomes and not automatically resubmitted.
-- Added Web Push cryptography, local notification history, permission controls, device registration/removal, VAPID status checks and service-worker push/click handling. Live delivery remains conditional on VAPID secrets and physical-device acceptance.
+- Added Web Push cryptography, local notification history, permission controls, device registration/removal, VAPID status checks and service-worker push/click handling. Playwright verifies registration/removal; unit tests verify local history, VAPID key generation and scope-safe notification handling. Live delivery remains conditional on VAPID secrets and physical-device acceptance.
 - Automated evidence includes task queue unit tests, browser close/reopen recovery, newer-edit protection and a local Wrangler SQLite persistence test across process restart.
 - Task prompts/results are stored in Cloudflare Durable Object storage for recovery; the cleanup policy targets terminal records older than 30 days. This personal token-based gateway is single-owner only, not a public multi-user backend.
 
