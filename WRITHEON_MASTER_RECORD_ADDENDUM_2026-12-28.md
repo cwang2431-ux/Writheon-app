@@ -16,7 +16,7 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 
 ## Current CI and artifact evidence
 - Source commit: `6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9`.
-- GitHub Actions run 1514 / ID `52224954959`: **61/61 tests passed**; EPUBCheck 5.4.0 validation, clean PWA packaging and artifact upload also passed.
+- GitHub Actions run 1547 / ID `52231526131`: **79/79 tests passed**; Wrangler 4.177.0 Worker/DO dry-run, local SQLite Durable Object restart persistence, background-task browser recovery, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA packaging and artifact upload all passed.
 - Artifact ID: `18024770929`; size: 232,778 bytes.
 - SHA-256: `f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964`.
 - Artifact independently downloaded and verified against the digest; ZIP integrity check reported no errors.
