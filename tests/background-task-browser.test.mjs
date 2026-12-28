@@ -139,7 +139,7 @@ test('chapter AI tasks continue server-side and recover safely after Writheon is
     const secondKey=await Promise.race([secondCreated,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Second task was not submitted.')),10000))]);
     await secondPage.evaluate(key=>{window.__testSecondTaskKey=key;},secondKey);
     await secondPage.waitForFunction(()=>{const state=JSON.parse(localStorage.getItem('writheon_foundation_v01'));const p=state.projects.find(x=>x.id===state.active);return !!p?.core?.backgroundTasks?.find(t=>t.idempotencyKey===window.__testSecondTaskKey&&t.taskId);},null,{timeout:10000});
-    const unsavedGuard=await secondPage.evaluate(()=>{let p=project(),chapter=p.chapters[0];let expected=backgroundTaskSourceHash(chapter.title+'\\n'+(chapter.outline||'')+'\\n'+chapter.body);document.getElementById('chapterBody').value='Unsaved editor text changed while the task was running.';let guard=!backgroundTaskSourceMatches(p,0,chapter,expected);document.getElementById('chapterBody').value='New manual text written after the AI request started.';saveChapter();persist();return guard;});
+    const unsavedGuard=await secondPage.evaluate(()=>{let p=project(),chapter=p.chapters[0];let expected=backgroundTaskSourceHash(chapter.title+'\n'+(chapter.outline||'')+'\n'+chapter.body);document.getElementById('chapterBody').value='Unsaved editor text changed while the task was running.';let guard=!backgroundTaskSourceMatches(p,0,chapter,expected);document.getElementById('chapterBody').value='New manual text written after the AI request started.';saveChapter();persist();return guard;});
     await secondPage.close();
     await new Promise(resolve=>setTimeout(resolve,900));
     const finalPage=await context.newPage();
