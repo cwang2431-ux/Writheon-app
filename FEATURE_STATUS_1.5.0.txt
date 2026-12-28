@@ -22,6 +22,8 @@ IMPLEMENTED IN SOURCE
 - New project author fields are blank until the user supplies the correct author; existing projects are unchanged.
 - Duplicate AutoPilot chapter-progress report removed.
 - Editable DOCX and reflowable EPUB 3 manuscript exports added, with structural/CRC verification before download; official EPUBCheck 5.4.0 fixture validation passes.
+- Persistent chapter task queue integrated with SQLite-backed Cloudflare Durable Object; idempotent submit/recovery, queued-only cancel, bounded 429 retry and unknown-outcome safeguards; chapter-change protection prevents late AI output overwriting manual edits.
+- Worker includes Web Push cryptography/delivery support, but the current frontend does not register push subscriptions or send OS notifications.
 
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
@@ -30,9 +32,9 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB exports and full interior typesetting.
 - Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
-- Real-device Android, browser, live API, live KDP/print-shop acceptance tests.
+- OpenAI provider, secure multi-provider control centre, live Worker deployment/live Groq execution, OS push notifications and cross-device project sync.
+- Physical Android acceptance, production Worker/live Groq execution, OS push and live KDP/print-shop acceptance tests.
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 61 automated tests passed in GitHub Actions run 1514 (ID 52224954959); official EPUBCheck 5.4.0 validation and clean PWA packaging also passed. Artifact 18020743804 (212,018 bytes), SHA-256 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b; ZIP integrity independently verified. The package contains 18 deployable runtime/documentation files. No live third-party, production deployment or physical Android validation is claimed.
+- 79 automated tests passed in GitHub Actions run 1547 (ID 52231526131); Wrangler Worker/DO dry-run, local SQLite Durable Object restart test, background-task browser recovery test, official EPUBCheck 5.4.0 (zero errors/warnings), clean PWA build and artifact upload passed. Artifact 18024770929 (232,778 bytes), SHA-256 f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964; downloaded and ZIP-tested independently. The package contains 21 files, including Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
