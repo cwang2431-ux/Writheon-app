@@ -68,6 +68,10 @@ separately configured AI provider/gateway.
 PROJECT DATA IS LOCAL TO THE BROWSER/DEVICE. Export backups regularly.
 This package does not include a deployed AI backend or provider API key.
 See THIRD_PARTY_SETUP.md before configuring an AI connection.
+
+OPTIONAL NOTIFICATIONS
+
+After the personal Worker is deployed with all three VAPID secrets, open Writheon > Settings > Progress notifications. Allow browser notifications, then select Enable this device for background push. Check the displayed status. Push delivery has not yet been physically verified on Android and depends on browser/Android notification settings, battery restrictions and network availability. If it is not configured, reopen Writheon and check background tasks manually.
 EOF
 
 # Fail the build if any runtime asset referenced by the app, service worker
