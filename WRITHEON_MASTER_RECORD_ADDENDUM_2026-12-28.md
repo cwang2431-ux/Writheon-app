@@ -9,7 +9,7 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 - Integrated dependency-free manuscript export engine: `writheon-export-1.6.0.js`.
 - Export & Publish exposes editable DOCX and reflowable EPUB 3 manuscript downloads.
 - Before download, the app validates package structure, required parts and CRC integrity.
-- Export engine is included in the service-worker shell cache and clean PWA package. Shell cache version: `writheon-shell-1.5.6`.
+- Export engine is included in the service-worker shell cache and clean PWA package. Shell cache version: `writheon-shell-1.5.7`; includes the notification manager and Web Push handlers.
 - Browser tests exercise actual DOCX and EPUB downloads and verify their ZIP signatures and filename extensions.
 - Official EPUBCheck 5.4.0 is installed in CI and validates a generated EPUB fixture.
 - Scope warning: these are manuscript interchange exports, not certified print interiors, publisher-ready typesetting or guaranteed platform acceptance.
