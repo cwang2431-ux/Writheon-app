@@ -6,16 +6,16 @@ This is the current durable handover. Continue the existing project; do not rest
 ## Active source and verification baseline
 - Repository: `cwang2431-ux/Writheon-app`
 - Controlled working branch: `writheon-1.5.0-upload`
-- Source commit tested successfully: `474727cd1061ddd1422a1b8b6f4eceaf29755f57ed094324110e3f97c63b1f7c`
+- Source commit tested successfully: `6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9`
 - GitHub Actions workflow: Writheon 1.5.0 Tests
-- Successful run: **1514**, run ID `52224954959`
-- Result: **61/61 automated tests passed**, zero failures.
-- Additional CI checks: official EPUBCheck **5.4.0** fixture validation passed; clean PWA folder build passed; artifact upload passed.
-- Artifact ID: `18020743804`
-- Artifact name: `Writheon-PWA-474727cd1061ddd1422a1b8b6f4eceaf29755f57ed094324110e3f97c63b1f7c`
-- Artifact size: **212,018 bytes**
-- Artifact SHA-256: `82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b`
-- Artifact was downloaded into the working environment and independently verified: SHA-256 matched GitHub's digest; `unzip -t` reported no errors. It contains 18 runtime/documentation files at archive root, with no nested ZIP, tests or development workflow files.
+- Successful run: **1547**, run ID `52231526131`
+- Result: **79/79 automated tests passed**, zero failures.
+- Additional CI checks: Wrangler 4.177.0 Worker/SQLite Durable Object dry-run passed; local Wrangler test verified Durable Object task persistence across a process restart; Playwright verified chapter-task completion after closing/reopening Writheon and protection of newer manual edits; official EPUBCheck **5.4.0** fixture validation reported zero errors/warnings; clean PWA folder build and artifact upload passed.
+- Artifact ID: `18024770929`
+- Artifact name: `Writheon-PWA-6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9`
+- Artifact size: **232,778 bytes**
+- Artifact SHA-256: `f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964`
+- Artifact was downloaded into the working environment and independently verified: SHA-256 matched GitHub's digest; `unzip -t` reported no errors. It contains 21 deployable files at archive root, including frontend files, the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration; no nested ZIP, tests or development workflow files.
 - Documentation-only commits were subsequently added to this branch to update the README, feature status, changelog and requirement evidence. The source commit above is the exact commit represented by the verified artifact. Check the latest branch head and CI run before further source changes.
 
 ## Work completed in this continuation
@@ -57,4 +57,4 @@ This is the current durable handover. Continue the existing project; do not rest
 7. Obtain publisher/print-shop acceptance before making production-readiness claims.
 
 ## Truthful release statement
-The active 1.5.0 source commit listed above passed 61 automated tests, official EPUBCheck 5.4.0 fixture validation and clean PWA packaging. The artifact is independently verified. Writheon is still an incremental foundation, not completion of the full blueprint, not a certified print-production system, and not yet accepted on a physical Android device or deployed to production.
+The active 1.5.0 source commit listed above passed 79 automated tests, Wrangler Worker/DO validation, local Durable Object restart persistence, background-task browser recovery, official EPUBCheck 5.4.0 fixture validation and clean PWA packaging. The artifact is independently verified. Writheon is still an incremental foundation, not completion of the full blueprint, not a certified print-production system, and not yet accepted on a physical Android device or deployed to production.
