@@ -1,13 +1,13 @@
 WRITHEON 1.5.0 — RELEASE TEST REPORT
-Report date: 2026-12-27
+Report date: 2026-12-28
 Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52163382555
-Commit: 0bbdc83cf032d716ac7975925e0bfff9bfdc121932f2ac14197a72561401806b
-Result: 54 tests passed, 0 failed. The release ZIP was packaged and uploaded as a GitHub Actions artifact.
-Artifact ID: 17997069607 (expires 2027-03-27T19:58:52Z). Size: 205,181 bytes. SHA-256: bac12d746e8883fed9495d072858a7d04d8600e89c0bfaf1e4335284c240ae51.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52224954959
+Tested source commit: 474727cd1061ddd1422a1b8b6f4eceaf29755f57ed094324110e3f97c63b1f7c
+Result: 61 tests passed, 0 failed. Official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload also passed.
+Artifact ID: 18020743804. Size: 212,018 bytes. SHA-256: 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b. Artifact downloaded and independently ZIP-tested; 18 runtime/documentation files at archive root.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -35,6 +35,8 @@ COVERAGE
 - Service-worker tests cover cache cleanup boundaries, offline image fallback behavior and cached navigation fallback.
 - New-project author defaults and duplicate AutoPilot progress reporting have regression coverage.
 - Clean PWA package test verifies the artifact contains only deployable runtime files and essential guides, all referenced assets exist, temporary branding and tests are excluded, Android installation instructions are present, and the Vercel preview config keeps main as production.
+- DOCX/EPUB browser-download tests verify actual file downloads, filename extensions and ZIP signatures. Package integrity tests validate required parts and CRC checks. Official EPUBCheck 5.4.0 validates the generated EPUB fixture in CI.
+- DOCX/EPUB are editable/reflowable manuscript interchange exports, not certified print interiors or publisher-ready typesetting.
 - Button-wiring static audit covers all 140 authored button elements: every button has an inline action handler or is explicitly disabled. This is a structural wiring check, not end-to-end acceptance of every action.
 - Seven storage-loader unit tests cover empty, valid, corrupt, structurally invalid, legacy chapter strings, unavailable browser storage and numeric legacy project IDs.
 - Phone-sized browser test verifies corrupt database data is not overwritten before raw recovery download; after download, the user can explicitly save a fresh workspace.
@@ -47,9 +49,9 @@ NOT COMPLETED / NOT CERTIFIED
 - OpenAI provider integration.
 - Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
 - Complete and current publisher standards catalogue.
-- Production DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculation and PDF preflight.
+- Certified print-ready DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculation and PDF preflight.
 - Complete automated/hybrid department handoffs, durable cloud task queue and cross-device sync.
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 54 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. The one-layer GitHub PWA artifact passed ZIP integrity checks and contains only deployable app files plus essential guides; it has no nested repository ZIP or test suite. Artifact SHA-256: 5dad53146985c10d7aca93c712a345fa0db11951db2bc81cdff3f39e79421261. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 61 passing tests verify the current code paths and a Chromium phone-sized/offline browser scenario. Official EPUBCheck 5.4.0 fixture validation and clean PWA packaging also passed. The one-layer GitHub PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 18 deployable app files and essential guides, with no nested repository ZIP or test suite. Artifact SHA-256: 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. No production deployment, physical Android acceptance, live provider validation or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
