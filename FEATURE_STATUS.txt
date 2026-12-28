@@ -22,7 +22,7 @@ IMPLEMENTED IN SOURCE
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
 - Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.5.4 includes the app icon and 1.5.0 orchestration module.
+- Service-worker cache version 1.5.6 includes the app icon, 1.5.0 orchestration module and DOCX/EPUB export engine.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.
 
@@ -31,12 +31,12 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full publisher-specific standards for every product variation and every supported platform.
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
-- Production-grade DOCX/EPUB exports and full interior typesetting.
+- Certified publisher-ready DOCX/EPUB exports, full interior typesetting and production interior PDF.
 - Complete end-to-end automated/hybrid department handoffs.
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 54 automated tests passed in GitHub Actions run 1479; clean one-layer PWA artifact verified (SHA-256 214d9a1b221a50bf83c81079d0b6cd053ce71e724d5ff12957f308ea09523b25), including the Chromium mobile-sized/offline smoke test.
+- - 61 automated tests passed in GitHub Actions run 1514 (ID 52224954959); official EPUBCheck 5.4.0 fixture validation and clean PWA packaging also passed. Artifact 18020743804 (212,018 bytes) SHA-256: 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b. The ZIP passed independent integrity verification. DOCX/EPUB browser downloads and storage-recovery flows are covered. No production deployment or physical Android acceptance is claimed.
 - No physical Android device test or live provider test is claimed.
 - The application is not yet certified for production publishing or full blueprint completion.
