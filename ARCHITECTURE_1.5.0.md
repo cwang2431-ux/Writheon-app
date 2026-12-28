@@ -33,6 +33,10 @@ All writes to the main project database are routed through `writeDatabaseSafely(
 
 Backup imports use the same structural loader, reject invalid project/chapter records and files larger than 25 MB, preserve the current local AI key/gateway settings where the backup does not contain them, and restore the previous in-memory workspace if the save fails. Recovery copies and backups remain browser/device-local; this is not cloud sync or a substitute for regular external backups.
 
+## Editable manuscript exports
+
+The PWA loads `writheon-export-1.6.0.js` after the application shell. The module creates editable DOCX and reflowable EPUB 3 packages from the current project title, author, front/back matter, chapters and source list. The UI validates the generated package (required entries, manifest/spine/navigation structure and ZIP CRC checks) before initiating the download. The module is included in the clean release package and service-worker app shell cache version 1.5.6. These files are manuscript interchange outputs, not publisher-certified print interiors or proof of retailer acceptance.
+
 ## Offline behavior
 Manual workflows remain available from the local app shell and local browser storage. AI generation and online asset retrieval require connectivity. Offline caching requires Writheon to have been opened online once from an HTTPS origin with service-worker support. Browser storage can be cleared by the user or browser; regular project backups remain necessary.
 
