@@ -14,13 +14,22 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 - Official EPUBCheck 5.4.0 is installed in CI and validates a generated EPUB fixture.
 - Scope warning: these are manuscript interchange exports, not certified print interiors, publisher-ready typesetting or guaranteed platform acceptance.
 
-## Exact CI and artifact evidence
-- Source commit: `474727cd1061ddd1422a1b8b6f4eceaf29755f57ed094324110e3f97c63b1f7c`.
+## Current CI and artifact evidence
+- Source commit: `6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9`.
 - GitHub Actions run 1514 / ID `52224954959`: **61/61 tests passed**; EPUBCheck 5.4.0 validation, clean PWA packaging and artifact upload also passed.
-- Artifact ID: `18020743804`; size: 212,018 bytes.
-- SHA-256: `82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b`.
+- Artifact ID: `18024770929`; size: 232,778 bytes.
+- SHA-256: `f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964`.
 - Artifact independently downloaded and verified against the digest; ZIP integrity check reported no errors.
-- Archive contains 18 runtime/documentation files at the root, without a nested ZIP or development/test files.
+- Archive contains 21 deployable files at the root, including the Worker, Web Push dependency and Wrangler configuration, without a nested ZIP or development/test files.
+
+## Persistent background task executor
+- Ported the Cloudflare Worker class `WritheonTaskQueue`, backed by SQLite Durable Object storage and alarms, with authenticated task routes and a Wrangler migration.
+- Integrated Writer chapter generation in personal Worker mode with task submit, polling, idempotency-key recovery, queued-only cancellation and reconnect/reopen result recovery. Direct mode remains foreground-only.
+- Added chapter-source fingerprint protection; a late AI result is preserved for review if the original chapter has changed or moved, and does not overwrite newer user writing.
+- Added conservative retry semantics: bounded retry only for explicit HTTP 429; network failures, HTTP 5xx and expired leases are treated as potentially ambiguous outcomes and not automatically resubmitted.
+- Added Web Push cryptographic and server delivery primitives. The frontend does not yet register push subscriptions or send OS notifications.
+- Automated evidence includes task queue unit tests, browser close/reopen recovery, newer-edit protection and a local Wrangler SQLite persistence test across process restart.
+- Task prompts/results are stored in Cloudflare Durable Object storage for recovery; the cleanup policy targets terminal records older than 30 days. This personal token-based gateway is single-owner only, not a public multi-user backend.
 
 ## Corrective defects resolved
 1. Removed an extra `async` token in the export handler that prevented browser script parsing.
@@ -30,7 +39,7 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 5. Corrected doubled shell line-continuation characters in the EPUBCheck download command.
 
 ## Deployment and acceptance status
-- No production deployment was performed.
+- No production website or Worker deployment was performed.
 - No isolated HTTPS preview has been deployed.
 - No physical Android acceptance, live AI-provider validation, live Cloudflare Worker validation, Web Push delivery, publisher acceptance or print-shop acceptance is claimed.
 - The separate `writheon-complete-build` candidate remains divergent and must not be merged or deployed wholesale. Its Pages workflow is unsafe as an isolated-preview workflow because it deploys with `preview:false` to the repository root Pages URL.
@@ -39,6 +48,6 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 1. Verify the latest active-branch head and CI after documentation-only updates.
 2. Obtain authorized isolated HTTPS preview hosting, then perform physical Android acceptance.
 3. Continue the original blueprint and historical-source gap audit.
-4. Build the missing durable background execution, checkpoints, retries, notifications and reconnect/resume workflow with a secure server-side design.
+4. Complete frontend push-subscription/OS notification integration; obtain explicit approval for Worker deployment; test live Groq execution and Cloudflare account limits.
 5. Complete semantic/specialist QAC, source traceability, production typesetting and print preflight.
 6. Maintain evidence-linked requirement status; do not claim full completion based on static checks or a single CI fixture.
