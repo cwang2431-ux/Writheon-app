@@ -54,3 +54,14 @@ For fiction projects, open **Character & Narrative** before drafting. Save each 
 
 ## Offline FAQ
 Open **Offline FAQ** from the navigation for built-in answers about offline operation, publishing profile setup, Continue, completion gates, cover image quality, standards freshness and project backups.
+
+
+## Background chapter tasks
+
+When Writheon is configured for the deployed personal Worker gateway, **Generate with connected AI** submits chapter-writing requests to a server-side queue. The Worker can continue processing after you close the browser or PWA. Your project database remains on the device; only the request payload and result needed for the background task are stored by the Worker.
+
+Open the Writer page again and use **Check background tasks** to retrieve the latest status. Writheon checks automatically when the Writer page opens. Completed output is applied only if the chapter still matches the version that was submitted. If you edited or moved the chapter while generation was running, Writheon keeps the AI result separately for review instead of overwriting your newer writing.
+
+A queued task can be cancelled. A running provider request cannot be cancelled in this release. Explicit provider rate-limit responses may be retried automatically; an interrupted or ambiguous provider outcome is not automatically resubmitted because doing so could create a duplicate charge. Review an outcome-unknown task and check provider usage before manually retrying.
+
+This feature requires a deployed Cloudflare Worker with its SQLite Durable Object migration, a Groq API key stored as a Worker secret, and the separate personal gateway token saved in Writheon Settings. It is not active until that deployment and connection test succeed. It is a single-owner personal-use service, not a multi-user backend. The gateway stores task prompts and results in Cloudflare storage for recovery; review the Cloudflare and Groq privacy/retention terms before sending confidential material. No phone push notification is delivered yet, so reopen Writheon to check for results. See `THIRD_PARTY_SETUP.md` for setup and limitations.
