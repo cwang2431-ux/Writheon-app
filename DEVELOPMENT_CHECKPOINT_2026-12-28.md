@@ -6,16 +6,16 @@ This is the current durable handover. Continue the existing project; do not rest
 ## Active source and verification baseline
 - Repository: `cwang2431-ux/Writheon-app`
 - Controlled working branch: `writheon-1.5.0-upload`
-- Source commit tested successfully: `fc345e09c763f050d580e77566368490d1052b48d7a4efe33d346d58d40c317e`
+- Source commit tested successfully: `45badfcd7a5c2ac73f0700a9915500dd55ed7f1cab9b33554a9e77d9c9d65197`
 - GitHub Actions workflow: Writheon 1.5.0 Tests
-- Successful run: **1566**, run ID `52232224792`
-- Result: **79/79 automated tests passed**, zero failures.
+- Successful run: **1610**, run ID `52233529554`
+- Result: **88/88 automated tests passed**, zero failures.
 - Additional CI checks: Wrangler 4.177.0 Worker/SQLite Durable Object dry-run passed; local Wrangler test verified Durable Object task persistence across a process restart; Playwright verified chapter-task completion after closing/reopening Writheon and protection of both saved and unsaved newer manual edits; official EPUBCheck **5.4.0** fixture validation reported zero errors/warnings; clean PWA folder build and artifact upload passed.
-- Artifact ID: `18025365419`
-- Artifact name: `Writheon-PWA-fc345e09c763f050d580e77566368490d1052b48d7a4efe33d346d58d40c317e`
-- Artifact size: **233,428 bytes**
-- Artifact SHA-256: `cb2a38af7808e2fb33810de61d37bf07b77756a2c0eb534b7329b2a171b3c8a5`
-- Artifact was downloaded into the working environment and independently verified: SHA-256 matched GitHub's digest; `unzip -t` reported no errors. It contains 21 deployable files at archive root, including frontend files, the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration; no nested ZIP, tests or development workflow files.
+- Artifact ID: `18024143714`
+- Artifact name: `Writheon-PWA-45badfcd7a5c2ac73f0700a9915500dd55ed7f1cab9b33554a9e77d9c9d65197`
+- Artifact size: **240,302 bytes**
+- Artifact SHA-256: `71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604`
+- Artifact was downloaded into the working environment and independently verified: SHA-256 matched GitHub's digest; `unzip -t` reported no errors. It contains 23 deployable files at archive root, including frontend files, the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration; no nested ZIP, tests or development workflow files.
 - Documentation-only commits were subsequently added to this branch to update the README, feature status, changelog and requirement evidence. The source commit above is the exact commit represented by the verified artifact. Check the latest branch head and CI run before further source changes.
 
 ## Work completed in this continuation
