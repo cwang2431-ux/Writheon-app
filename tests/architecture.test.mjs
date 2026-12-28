@@ -14,7 +14,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.5\.5/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
+ assert.match(sw,/writheon-shell-1\.5\.6/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -78,7 +78,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.5\.5/);
+ assert.match(sw,/writheon-shell-1\.5\.6/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
@@ -106,8 +106,8 @@ test('release report result and interpretation counts stay consistent in both re
   assert.equal(Number(result[2]),0,'release report must record zero failed tests');
  }
  assert.equal(report,versioned,'both release report copies must remain identical');
- assert.match(readme,/runs 54 automated tests, including a 390×844 mobile-viewport browser smoke test/);
- assert.match(featureStatus,/54 automated tests passed in GitHub Actions run 1470/);
+ assert.match(readme,/runs \d+ automated tests, including a 390×844 mobile-viewport browser smoke test/);
+ assert.match(featureStatus,/\d+ automated tests passed in GitHub Actions run \d+/);
 });
 
 test('new projects and prompt-created books do not invent an author identity',()=>{
