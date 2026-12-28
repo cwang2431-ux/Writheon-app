@@ -214,6 +214,6 @@ test('optional VAPID deployment is secret-only and never committed into frontend
  assert.match(workflow,/secrets\.VAPID_PRIVATE_KEY/);
  assert.match(workflow,/secrets\.VAPID_SUBJECT/);
  assert.match(workflow,/Configure all three VAPID secrets together or leave all three empty/);
- assert.match(keygen,/writes no files/i);
+ assert.match(keygen,/Nothing is written to disk/);
  assert.doesNotMatch(html,/VAPID_PRIVATE_KEY\s*=/);
 });
