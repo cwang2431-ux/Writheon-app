@@ -16,7 +16,7 @@ test('release packager creates a clean, directly deployable PWA folder', async (
     const names = await readdir(output);
     for (const file of [
       'index.html', 'manifest.webmanifest', 'service-worker.js',
-      'writheon-core-1.5.0.js', 'writheon-storage-1.0.0.js', 'writheon-logo.svg', 'writheon-symbol.svg',
+      'writheon-core-1.5.0.js','writheon-export-1.6.0.js', 'writheon-storage-1.0.0.js', 'writheon-logo.svg', 'writheon-symbol.svg',
       'writheon-app-icon.svg', 'writheon-icon-192.png', 'writheon-icon-512.png',
       'writheon-icon-maskable-512.png', 'INSTALL-ON-ANDROID.txt', 'README.md'
     ]) assert.ok(names.includes(file), 'Missing release file: ' + file);
