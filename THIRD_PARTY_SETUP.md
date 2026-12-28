@@ -33,14 +33,21 @@ The Worker uses bounded retries only for explicit HTTP 429 rate-limit rejections
 
 The repository includes a **Deploy Writheon Personal Groq Gateway** workflow file on the controlled development branch. It deploys only the Cloudflare Worker and Durable Object migration; it does not deploy or replace the Writheon website. GitHub requires a `workflow_dispatch` workflow to exist on the repository's default branch before it can be manually run from the Actions UI. The default production branch has deliberately not been changed or modified, so this workflow is not yet available as a clickable Actions job. Do not merge it into `main` merely to enable deployment without first authorizing that change.
 
-Before running it, add these five repository secrets under **Settings → Secrets and variables → Actions**:
+Before running it, add these five required repository secrets under **Settings → Secrets and variables → Actions**:
 - `CLOUDFLARE_API_TOKEN` — a Cloudflare API token permitted to deploy Workers and Durable Objects.
 - `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID.
 - `GROQ_API_KEY` — your Groq provider API key.
 - `WRITHEON_GATEWAY_TOKEN` — a separate, long, random personal access token. Do not reuse the Groq key.
 - `WRITHEON_ALLOWED_ORIGIN` — the exact HTTPS website origin, such as `https://example.com`, with no path or trailing slash.
 
-Once the workflow has been promoted to the default branch with approval, it can be run from GitHub Actions. Until then, the equivalent deployment must be run manually with Wrangler from the active branch: install/use Node.js and Wrangler 4.177.0, set the exact `ALLOWED_ORIGINS` in `cloudflare-groq-gateway/wrangler.toml`, authenticate with `wrangler login`, deploy with `wrangler deploy --config cloudflare-groq-gateway/wrangler.toml`, then add the two secrets with `wrangler secret put GROQ_API_KEY` and `wrangler secret put WRITHEON_GATEWAY_TOKEN` (use the same config path). Do not paste secrets into commands that are saved in shell history; pipe them from a secure prompt. After deployment, copy the HTTPS Worker URL. In Writheon Settings, enter that URL and the same personal gateway token, save the settings, and run the AI connection test.
+For closed-app Web Push, also add these three optional secrets:
+- `VAPID_PUBLIC_KEY` — base64url-encoded P-256 public point.
+- `VAPID_PRIVATE_KEY` — base64url-encoded PKCS#8 private key. Keep this secret only in Cloudflare/GitHub secret storage.
+- `VAPID_SUBJECT` — a valid `mailto:` contact or HTTPS contact URL.
+
+Generate a matching key pair locally with Node.js 22 or newer using `node scripts/generate-vapid-keys.mjs mailto:you@example.com` (replace the example with a contact address you control). The script prints the three values and writes no key files. Add the values as GitHub Actions secrets; never commit them or paste the private key into Writheon Settings. If all three VAPID secrets are omitted, background chapter tasks still work but Web Push remains disabled. The deployment workflow rejects a partially configured VAPID set.
+
+Once the workflow has been promoted to the default branch with approval, it can be run from GitHub Actions. Until then, the equivalent deployment must be run manually with Wrangler from the active branch: install/use Node.js and Wrangler 4.177.0, set the exact `ALLOWED_ORIGINS` in `cloudflare-groq-gateway/wrangler.toml`, authenticate with `wrangler login`, deploy with `wrangler deploy --config cloudflare-groq-gateway/wrangler.toml`, then add the two secrets with `wrangler secret put GROQ_API_KEY` and `wrangler secret put WRITHEON_GATEWAY_TOKEN` (use the same config path). Do not paste secrets into commands that are saved in shell history; pipe them from a secure prompt. After deployment, copy the HTTPS Worker URL. In Writheon Settings, enter that URL and the same personal gateway token, save the settings, and run the AI connection test. If VAPID is configured, open **Settings → Progress notifications**, allow browser notifications, then select **Enable this device for background push**. Use **Refresh status** to confirm registration. The Worker supports up to five registered devices. You can disable this device from the same section.
 
 Do not add any of these secrets to source files, screenshots, issues, project backups or the public repository. The workflow does not run automatically and does not publish the frontend.
 
@@ -50,6 +57,6 @@ Background task payloads include the prompt and relevant chapter context sent to
 
 This is a single-owner personal-use queue protected by a browser-held gateway token. That token can be extracted by the browser owner or same-origin scripts. It is not per-user authentication, not safe as a public multi-user backend and not a substitute for user accounts, authorisation, quotas or abuse controls. Do not share the configured personal token.
 
-The Worker has not yet been deployed to a live Cloudflare account or tested against a real Groq account. CI validates the Worker bundle and runs a local Wrangler Durable Object persistence/restart test; these checks do not prove production deployment or live provider execution. The app does not currently deliver operating-system push notifications; reopen Writheon and use **Check background tasks** to retrieve results. Manuscripts remain browser/device-local; this queue is not cross-device project sync.
+The Worker has not yet been deployed to a live Cloudflare account or tested against a real Groq account. CI validates the Worker bundle and runs a local Wrangler Durable Object persistence/restart test; these checks do not prove production deployment or live provider execution. The frontend now includes local notification history, permission controls, Web Push subscription registration and service-worker push display/click handling. Closed-app delivery still requires all three VAPID secrets and device registration, and has not yet been live-tested on a physical Android device. Without VAPID configuration, reopen Writheon and use **Check background tasks** to retrieve results. Manuscripts remain browser/device-local; this queue is not cross-device project sync.
 
 Cloudflare and Groq usage may be subject to account limits or charges. Check current account terms and pricing before deployment; this code does not guarantee a free service.
