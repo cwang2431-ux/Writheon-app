@@ -30,7 +30,7 @@ This is the first evidence-based audit baseline for the existing 1.5.0 branch. I
 | PUB-02 | Current sourced standards by platform/product/options | Cached starter rules for selected KDP, IngramSpark and Lulu products; source links and manual verification policy | Partial | Complete platform/locale/trim/paper/ink/binding catalogue, freshness checks and official-source review |
 | PUB-03 | Full layer-based Design Studio | Manual front-cover canvas supports image import, sizing, fit/background/text and PNG export | Partial | Layers, object selection, masks, typography, effects, templates, undo/redo, licensed asset library and AI artwork |
 | PUB-04 | Full print-wrap PDF and spine calculation | Current canvas exports front-cover PNG only; source explicitly disclaims print-wrap output | Not implemented | Full-wrap engine, exact product spine calculations, barcode/safe zones, bleed and preflight |
-| PUB-05 | Production DOCX/EPUB/interior PDF | TXT, RTF, HTML and browser print/save-PDF paths exist; docs state these are not certified production exports | Partial / not certified | Deterministic DOCX/EPUB/PDF exporters, font embedding, pagination, metadata, validation and publisher tests |
+| PUB-05 | Production DOCX/EPUB/interior PDF | Editable DOCX and reflowable EPUB 3 manuscript exporters are implemented; browser download smoke tests pass; package structure/CRC checks pass; official EPUBCheck 5.4.0 fixture validation passes in CI run 1514 | Partial / not certified | Full print-interior typesetting, pagination/layout fidelity, font embedding, publisher-specific metadata/preflight and KDP/print-shop acceptance remain outstanding |
 | PUB-06 | Separate validated interior and cover deliverables | UI has manuscript exports and a separate front-cover PNG; full production files absent | Partial | Correct distinct production outputs with manifest and cross-file consistency validation |
 | PUB-07 | Automated/hybrid Prompt-to-Publishing handoffs | Guided workflow and AI-assisted writing paths exist; full department handoffs are explicitly unfinished | Partial | End-to-end task orchestration, artifacts, handoff contracts, retries and approval gates |
 | OFF-01 | Offline app shell and PWA install assets | Service worker, manifest, SVG/PNG icons; Chromium mobile-sized offline reload test passes | Implemented + automated evidence | Physical Android Chrome installation and repeat offline acceptance |
@@ -108,3 +108,11 @@ The branch `writheon-complete-build` is a separate candidate, 710 commits ahead 
 
 | DEP-03 | Prevent candidate preview from replacing production Pages site | Candidate branch `writheon-complete-build` deployment logs prove `preview:false` and successful publication of commit `97e4f1b...` to the repository root Pages URL. | Hazard confirmed; no further deployment authorized | Verify current Pages content and disable/replace unsafe deployment workflow only after explicit deployment approval; use isolated Vercel preview |
 | GOV-01 | Preserve branch lineage and production boundary | Compare API reports active 1.5.0 and candidate 1.6 branches diverged (712 ahead / 226 behind). | Audit corrected | Keep branches separate; review selective ports with dependency, author-default and test evidence |
+
+
+## Verification update — 2026-12-28
+- Active branch `writheon-1.5.0-upload`, tested source commit `474727cd1061ddd1422a1b8b6f4eceaf29755f57ed094324110e3f97c63b1f7c`.
+- GitHub Actions run 1514 / ID `52224954959`: 61/61 automated tests passed; official EPUBCheck 5.4.0 fixture validation passed; clean PWA packaging and artifact upload passed.
+- Artifact 18020743804: 212,018 bytes, SHA-256 `82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b`; independently downloaded and verified with `unzip -t`. It contains 18 runtime/documentation files.
+- DOCX and EPUB are manuscript interchange exports with package-integrity validation. They are not certified print interiors or publisher-ready typesetting.
+- No production deployment, physical Android acceptance, live provider validation or publisher/print-shop acceptance is claimed.
