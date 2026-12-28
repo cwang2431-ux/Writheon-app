@@ -27,7 +27,7 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 - Integrated Writer chapter generation in personal Worker mode with task submit, polling, idempotency-key recovery, queued-only cancellation and reconnect/reopen result recovery. Direct mode remains foreground-only.
 - Added chapter-source fingerprint protection; a late AI result is preserved for review if the original chapter has changed or moved, and does not overwrite newer user writing.
 - Added conservative retry semantics: bounded retry only for explicit HTTP 429; network failures, HTTP 5xx and expired leases are treated as potentially ambiguous outcomes and not automatically resubmitted.
-- Added Web Push cryptographic and server delivery primitives. The frontend does not yet register push subscriptions or send OS notifications.
+- Added Web Push cryptography, local notification history, permission controls, device registration/removal, VAPID status checks and service-worker push/click handling. Live delivery remains conditional on VAPID secrets and physical-device acceptance.
 - Automated evidence includes task queue unit tests, browser close/reopen recovery, newer-edit protection and a local Wrangler SQLite persistence test across process restart.
 - Task prompts/results are stored in Cloudflare Durable Object storage for recovery; the cleanup policy targets terminal records older than 30 days. This personal token-based gateway is single-owner only, not a public multi-user backend.
 
@@ -48,6 +48,6 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 1. Verify the latest active-branch head and CI after documentation-only updates.
 2. Obtain authorized isolated HTTPS preview hosting, then perform physical Android acceptance.
 3. Continue the original blueprint and historical-source gap audit.
-4. Complete frontend push-subscription/OS notification integration; obtain explicit approval for Worker deployment; test live Groq execution and Cloudflare account limits.
+4. Obtain explicit approval for Worker deployment; configure VAPID secrets and live-test Android push; test live Groq execution and Cloudflare account limits.
 5. Complete semantic/specialist QAC, source traceability, production typesetting and print preflight.
 6. Maintain evidence-linked requirement status; do not claim full completion based on static checks or a single CI fixture.
