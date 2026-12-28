@@ -22,7 +22,7 @@ This is an additive upgrade from 1.4.0. It preserves the original local project 
 - Full print production engine for DOCX/EPUB/PDF, complete paperback/hardcover full-wrap PDF, KDP-specific page-count/paper spine calculator and PDF preflight.
 - Exhaustive current standards catalogue for every product/locale/trim/ink/paper/binding combination and every supported platform. The included KDP registry is an initial cached baseline; it must be expanded and re-verified against official platform documentation before claiming complete compliance.
 - Full automated and hybrid Prompt-to-Publishing handoffs across all departments.
-- Full offline project backup scheduler, cross-device sync, conflict resolution, cloud storage, secure OpenAI provider integration, multi-provider router and durable server task queue.
+- Full offline project backup scheduler, cross-device sync, conflict resolution, cloud storage, secure OpenAI provider integration, multi-provider router and production-deployed durable server task queue and cross-device sync.
 - Real Android/mobile/browser acceptance tests, deployed Worker tests, live provider calls, KDP upload/previewer tests and print-shop validation.
 
 ## Local storage recovery and backup validation
@@ -106,3 +106,20 @@ The following are binding design requirements for the full target architecture. 
 
 ## Release governance
 A feature is not complete because a screen, button, prompt or schema field exists. It must have working logic, persisted data, correct handoffs, error handling, guide/FAQ documentation, automated tests, integration tests, offline tests where applicable and evidence reviewed by QAC and the Sheriff. The 1.5.0 build is an incremental foundation; it does not satisfy the entire target blueprint yet.
+
+
+## Persistent background chapter task executor — implementation status
+
+The active branch now includes a personal-use Cloudflare Worker Durable Object class, `WritheonTaskQueue`, backed by SQLite storage and Durable Object alarms. The authenticated Worker API validates and stores Groq chat-completion task submissions, uses idempotency keys, records status/attempts/leases/provider outcomes, returns results for recovery, and supports cancellation only while queued.
+
+The Writer's chapter-generation flow now submits eligible requests to this queue in Worker mode. It stores a local task reference and chapter revision fingerprint, polls the task while open, and checks for pending tasks when the Writer page is reopened. Results are applied only when the original chapter still matches the submitted version. If the user changed the chapter or its position, the output is preserved for manual review and does not overwrite newer text. Direct-provider mode retains the existing foreground request path.
+
+Retry policy is intentionally conservative: explicit HTTP 429 responses may be retried with bounded exponential backoff. Network failures, HTTP 5xx responses and expired execution leases are treated as ambiguous provider outcomes and are not automatically resubmitted, reducing duplicate-generation charges. Task records and results are retained in Cloudflare Durable Object storage; the current cleanup policy targets terminal tasks older than 30 days.
+
+The Worker includes optional Web Push cryptographic and delivery support, but the current Writheon frontend does not register push subscriptions or deliver operating-system notifications. Users must reopen Writheon or select **Check background tasks** to retrieve completed output.
+
+### Verification and deployment boundary
+
+CI validates the Worker/SQLite Durable Object bundle and runs unit tests for task validation, idempotency, retry behavior, lease recovery and Web Push cryptography. A local Wrangler test exercises SQLite task persistence across a Worker process restart. A Playwright browser test simulates task completion after the Writer page closes, reopens the app, verifies result recovery, and confirms that newer manual edits are not overwritten.
+
+These are local/automated checks. They do not prove a live Cloudflare deployment, production Durable Object operation, real Groq account access, physical Android acceptance or cross-device project sync. The Worker is single-tenant personal-use only and the browser-held gateway token is extractable; it is not suitable for public multi-user use. Task prompts and results are stored in Cloudflare for recovery. See `THIRD_PARTY_SETUP.md` for the required secrets, privacy warning and deployment procedure.
