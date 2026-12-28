@@ -14,7 +14,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.5\.6/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
+ assert.match(sw,/writheon-shell-1\.5\.7/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -78,7 +78,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.5\.6/);
+ assert.match(sw,/writheon-shell-1\.5\.7/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
@@ -164,7 +164,7 @@ test('DOCX and EPUB export controls load the verified manuscript export engine',
  assert.match(html,/async function exportValidatedDocument\(format\)/);
  assert.match(html,/verifyPackage\(blob,format\)/);
  const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
- assert.match(sw,/writheon-shell-1\.5\.6/);
+ assert.match(sw,/writheon-shell-1\.5\.7/);
  assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/);
 });
 
@@ -190,4 +190,18 @@ test('background task Worker uses authenticated SQLite Durable Object persistenc
  assert.match(worker,/provider may have processed this request/);
  assert.match(config,/name = "TASK_QUEUE"/);
  assert.match(config,/new_sqlite_classes = \[ "WritheonTaskQueue" \]/);
+});
+
+
+test('Web Push controls and local notification history are wired into Settings',()=>{
+ assert.match(html,/<script src="writheon-notifications-1\.0\.0\.js"><\/script>/);
+ assert.match(html,/id="notificationHistory"/);
+ assert.match(html,/async function enableWritheonPush\(/);
+ assert.match(html,/async function disableWritheonPush\(/);
+ assert.match(html,/async function refreshWritheonPushStatus\(/);
+ assert.match(html,/\/api\/push\/vapid-public-key/);
+ assert.match(html,/WritheonNotifications\.notify/);
+ const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
+ assert.match(sw,/addEventListener\('push'/);
+ assert.match(sw,/addEventListener\('notificationclick'/);
 });
