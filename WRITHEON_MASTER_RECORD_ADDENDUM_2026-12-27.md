@@ -72,3 +72,13 @@ GitHub Actions run 1479 passed 54/54 tests, including seven storage unit tests, 
 
 
 **1.6 documentation-count discrepancy:** the inspected `writheon-complete-build` README reports 117 tests and its release report reports 92, while the latest inspected GitHub Actions run logs show 151 tests (146 main suite + 1 Durable Object lifecycle + 4 browser). Reconcile those records before treating that branch as a release candidate.
+
+
+## Separate 1.6 candidate — deployment and divergence audit (2026-12-27)
+- Current candidate ref: `writheon-complete-build`, commit `97e4f1b204538a81362ca7bd5f9a8bd8b2b1c9843fddc1f404b30b9c6240419f`.
+- A fresh GitHub compare against active `writheon-1.5.0-upload` reports the branches have **diverged**: candidate is 712 commits ahead and 226 commits behind the active branch. Earlier checkpoint language saying 710 ahead / 0 behind is stale. Do not merge, rebase, force-push, or port wholesale.
+- Candidate CI run 52144783478 succeeded: main test suite 146/146, local Durable Object lifecycle 1/1, and mobile Chromium browser suite 4/4 (151 tests total). The candidate README says 117 tests and its release report says 74; those records are stale and must be reconciled before candidate release claims.
+- **Confirmed deployment hazard:** the candidate workflow job named “Publish isolated Writheon preview website” completed successfully and its logs show `actions/deploy-pages@v4` with `preview: false`, creating a Pages deployment for commit `97e4f1b...` at `https://cwang2431-ux.github.io/Writheon-app/`. That is the repository's root Pages URL, not an isolated preview. The job may have replaced the content served at that address. Do not rerun this workflow or assume the current live page still contains 1.5.0. The current live content could not be independently fetched in this review.
+- Candidate 1.6 has useful selective-port candidates: DOCX/EPUB export, text-only PDF proof engine, manuscript normalization, background chapter-task queue, SQLite Durable Object lifecycle/recovery, notification outbox and Web Push. These remain separate candidate code; do not claim they're in active 1.5.0.
+- Candidate gateway is explicitly personal-use only. Its browser-held gateway token is extractable and is not multi-user authentication. Worker secrets must remain server-side; live Worker/Groq/VAPID configuration and real-device push delivery remain unverified.
+- The active 1.5.0 line remains the controlled working branch. Its latest code/tested commit `4d9dc29...` passed run 1479 (54/54); subsequent commits in this branch only update audit/checkpoint documentation. Artifact 17998005702 was independently SHA-256 checked and passed ZIP integrity testing.
