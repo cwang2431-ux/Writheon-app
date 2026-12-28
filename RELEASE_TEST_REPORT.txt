@@ -4,10 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52232224792
-Tested source commit: fc345e09c763f050d580e77566368490d1052b48d7a4efe33d346d58d40c317e
-Result: 79 tests passed, 0 failed. Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, local Durable Object persistence across a Wrangler restart, background task browser recovery including saved/unsaved edit protection, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA build and artifact upload all passed.
-Artifact ID: 18025365419. Size: 233,428 bytes. SHA-256: cb2a38af7808e2fb33810de61d37bf07b77756a2c0eb534b7329b2a171b3c8a5. Artifact downloaded and independently ZIP-tested; 21 deployable files at archive root, including the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52233529554
+Tested source commit: 45badfcd7a5c2ac73f0700a9915500dd55ed7f1cab9b33554a9e77d9c9d65197
+Result: 88 tests passed, 0 failed. Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, local Durable Object persistence across a Wrangler restart, background task browser recovery including saved/unsaved edit protection, Web Push device registration/removal browser test, service-worker push/click scope tests, VAPID key generation, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA build and artifact upload all passed.
+Artifact ID: 18024143714. Size: 240,302 bytes. SHA-256: 71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604. Artifact downloaded and independently ZIP-tested; 23 deployable files at archive root, including the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
@@ -20,7 +20,8 @@ COVERAGE
 - Recovery from incomplete saved workflow state.
 - Secure Groq gateway route, origin, token and request validation.
 - Background task queue: idempotency, task validation, bounded 429 retry, ambiguous provider outcome/lease handling, task recovery by idempotency key and queued-only cancellation.
-- Browser recovery scenario: task completes after Writer page closes, result is recovered after reopening, and newer manual edits are not overwritten.
+- Browser recovery scenario: task completes after Writer page closes, result is recovered after reopening, and saved/unsaved manual edits are not overwritten.
+- Web Push browser registration/removal scenario; service-worker push display and safe click-navigation tests; VAPID key generation/validation.
 - Local Wrangler SQLite Durable Object task records survive a process restart; Worker bundle passes Wrangler dry-run.
 - Final Writheon W/open-book logo, PWA manifest, SVG icon and 192px/512px/maskable PNG install icons; all icon assets are verified as present and served.
 - Chromium browser smoke test at a 390×844 viewport:
@@ -53,7 +54,7 @@ NOT COMPLETED / NOT CERTIFIED
 - Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
 - Complete and current publisher standards catalogue.
 - Certified print-ready DOCX/EPUB/interior PDF, full print-wrap PDF, spine calculation and PDF preflight.
-- Complete automated/hybrid department handoffs, live Worker/Groq deployment, frontend push-subscription/OS notification integration and cross-device sync.
+- Complete automated/hybrid department handoffs, live Worker/Groq deployment, real closed-app push delivery and physical Android acceptance, and cross-device sync.
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
