@@ -29,6 +29,10 @@ This is the current durable handover. Continue the existing project; do not rest
 8. Corrected Playwright filename assertions, the guide wait timeout signature and the browser test's service-worker cache expectation.
 9. Corrected shell line continuations in the EPUBCheck download step.
 10. Updated README, feature-status files, changelog and the requirement traceability matrix with the verified evidence.
+11. Ported the personal-use Cloudflare Worker Durable Object queue, Web Push cryptography module and Wrangler SQLite migration to the active branch.
+12. Integrated Writer chapter-task submit/poll/recovery/cancel flow with idempotency keys and local task records; added a source fingerprint guard so late results never overwrite newer manual writing.
+13. Added Worker unit tests, Web Push cryptography tests, a local SQLite Durable Object process-restart test, and a browser test for background completion after app closure and safe result recovery.
+14. Added a manual Worker-only deployment workflow file and documented that GitHub's Actions UI requires a workflow_dispatch definition on the default branch; no deployment was run.
 
 ## Export scope and limitations
 - DOCX and EPUB are editable/reflowable **manuscript interchange exports**.
@@ -44,7 +48,7 @@ This is the current durable handover. Continue the existing project; do not rest
 
 ## Separate candidate branch
 - `writheon-complete-build` remains separate and divergent from the active 1.5.0 branch (last confirmed compare: 712 commits ahead and 226 behind active).
-- Do not merge/rebase/force-push or port it wholesale. Candidate background-task queue, Durable Object lifecycle, Web Push and PDF proof work remain unverified on the active branch.
+- Do not merge/rebase/force-push or port it wholesale. Candidate background-task queue, Durable Object lifecycle and Web Push primitives were selectively ported and locally verified on the active branch. Candidate PDF proof work remains unported.
 - Candidate gateway uses a browser-held personal token and is not multi-user safe. Live Worker/Groq/VAPID configuration and push delivery have not been proven.
 
 ## Remaining work — ordered
@@ -53,7 +57,7 @@ This is the current durable handover. Continue the existing project; do not rest
 3. Continue the full requirement audit against the original blueprint and historical 1.0–1.4 sources; do not mark undocumented or untested requirements complete.
 4. Continue source/dependency traceability, specialist QAC, semantic/factual/originality/legal/science checks and independent Sheriff evidence.
 5. Complete production interior PDF/typesetting, full-wrap cover PDF, spine calculations, font embedding, publisher-specific preflight and print-shop acceptance.
-6. Continue end-to-end automated/hybrid department handoffs, secure provider control, durable cloud tasks, pause/resume, notifications and cross-device sync.
+6. Complete frontend push-subscription/OS notification integration; obtain explicit deployment approval and live-test the Worker against a real Groq account. Cross-device project sync remains separate work.
 7. Obtain publisher/print-shop acceptance before making production-readiness claims.
 
 ## Truthful release statement
