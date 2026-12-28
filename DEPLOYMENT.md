@@ -23,3 +23,12 @@ A Vercel preview deployment is separate from the production deployment when the 
 ## AI backend is separate
 
 This deploys only the PWA. It does not deploy the Cloudflare Worker, configure a Groq API key, or provide user authentication. Never add provider secrets to frontend environment variables or browser code. Follow `THIRD_PARTY_SETUP.md` for the personal-use gateway setup and its limitations.
+
+
+## Deploying the personal AI gateway (separate from the PWA)
+
+The optional background chapter queue requires the Cloudflare Worker and SQLite Durable Object. The repository includes the manual GitHub Actions workflow **Deploy Writheon Personal Groq Gateway**. It deploys only the Worker backend; it does not publish the frontend or touch the existing GitHub Pages root site.
+
+Configure these GitHub Actions repository secrets before running it: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GROQ_API_KEY`, `WRITHEON_GATEWAY_TOKEN` (a separate long random token), and `WRITHEON_ALLOWED_ORIGIN` (the exact HTTPS origin without a path). Then run the workflow manually from the active development branch. Follow `THIRD_PARTY_SETUP.md` for the remaining Writheon Settings connection and security limitations.
+
+Do not deploy the Worker until you are ready to provide the required account secrets. The backend is single-owner personal-use only and has not yet been live-tested. The website and backend deployment are independent.
