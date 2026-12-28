@@ -30,7 +30,7 @@ function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheN
 }
 
 test('activation deletes only older Writheon caches and preserves unrelated app caches', async () => {
-  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.5'] });
+  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.6'] });
   let pending;
   handlers.activate({ waitUntil: promise => { pending = promise; } });
   await pending;
