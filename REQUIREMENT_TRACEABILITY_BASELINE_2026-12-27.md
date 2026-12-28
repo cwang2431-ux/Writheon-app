@@ -116,3 +116,17 @@ The branch `writheon-complete-build` is a separate candidate, 710 commits ahead 
 - Artifact 18020743804: 212,018 bytes, SHA-256 `82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b`; independently downloaded and verified with `unzip -t`. It contains 18 runtime/documentation files.
 - DOCX and EPUB are manuscript interchange exports with package-integrity validation. They are not certified print interiors or publisher-ready typesetting.
 - No production deployment, physical Android acceptance, live provider validation or publisher/print-shop acceptance is claimed.
+
+
+## Background task implementation and verification — 2026-12-28
+
+| Requirement | Evidence in active branch | Status / boundary |
+|---|---|---|
+| Persistent server-side chapter execution | Cloudflare Worker `WritheonTaskQueue` class with SQLite Durable Object binding and migration; task records, alarms, leases and result persistence. | Implemented in source; Wrangler dry-run and local process-restart persistence test passed. Not deployed to live Cloudflare. |
+| Safe task submission and recovery | Idempotency key, submit response recovery by key, task polling, bounded HTTP 429 retry, ambiguous-outcome handling, queued-only cancellation. | Implemented and unit-tested; no automatic resubmission on network/5xx/expired-lease ambiguity. |
+| Resume after closing Writer | Browser test verifies server task completes after Writer page closes, then recovers when Writheon is reopened. | Automated browser evidence passed. Real-device Android acceptance remains outstanding. |
+| Protect newer manuscript edits | Chapter source fingerprint and chapter-position guard; changed chapter receives `completed-review-required` result rather than overwrite. | Browser test verifies the newer manual text is preserved and late AI output remains reviewable. |
+| Notifications | Worker contains Web Push cryptography and delivery primitives. | Frontend push subscription and OS notification delivery are not integrated; user must reopen Writer or select Check background tasks. |
+| Deployment and security | Manual Worker-only workflow file; exact-origin allowlist and personal gateway token; secrets remain server-side for Groq key. | Not deployed. Browser-held personal token is extractable; single-owner personal-use only, not public/multi-user safe. |
+
+Verification: GitHub Actions run 1547 / ID `52231526131`, tested source commit `6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9`, 79/79 tests passed. Wrangler 4.177.0 dry-run, local SQLite Durable Object restart test, background-task browser recovery, EPUBCheck 5.4.0 (zero errors/warnings), clean PWA build and artifact upload passed. Artifact 18024770929: 232,778 bytes, SHA-256 `f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964`; independently downloaded and ZIP-tested.
