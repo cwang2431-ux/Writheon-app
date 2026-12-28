@@ -25,6 +25,8 @@ test('release packager creates a clean, directly deployable PWA folder', async (
     assert.ok(!names.includes('.git'));
     assert.ok(!names.includes('writheon-temporary-emblem.svg'));
     assert.ok(!names.includes('writheon-temporary-lockup.svg'));
+    const scriptsFiles = await readdir(join(output,'scripts'));
+    assert.ok(scriptsFiles.includes('generate-vapid-keys.mjs'),'Missing local VAPID key generator.');
     const gatewayFiles = await readdir(join(output,'cloudflare-groq-gateway'));
     for (const file of ['worker.js','web-push.js','wrangler.toml']) assert.ok(gatewayFiles.includes(file),'Missing gateway release file: '+file);
 
