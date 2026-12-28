@@ -205,3 +205,15 @@ test('Web Push controls and local notification history are wired into Settings',
  assert.match(sw,/addEventListener\('push'/);
  assert.match(sw,/addEventListener\('notificationclick'/);
 });
+
+
+test('optional VAPID deployment is secret-only and never committed into frontend code',()=>{
+ const workflow=fs.readFileSync(new URL('../.github/workflows/deploy-personal-groq-gateway.yml',import.meta.url),'utf8');
+ const keygen=fs.readFileSync(new URL('../scripts/generate-vapid-keys.mjs',import.meta.url),'utf8');
+ assert.match(workflow,/secrets\.VAPID_PUBLIC_KEY/);
+ assert.match(workflow,/secrets\.VAPID_PRIVATE_KEY/);
+ assert.match(workflow,/secrets\.VAPID_SUBJECT/);
+ assert.match(workflow,/Configure all three VAPID secrets together or leave all three empty/);
+ assert.match(keygen,/writes no files/i);
+ assert.doesNotMatch(html,/VAPID_PRIVATE_KEY\s*=/);
+});
