@@ -65,3 +65,12 @@ Open the Writer page again and use **Check background tasks** to retrieve the la
 A queued task can be cancelled. A running provider request cannot be cancelled in this release. Explicit provider rate-limit responses may be retried automatically; an interrupted or ambiguous provider outcome is not automatically resubmitted because doing so could create a duplicate charge. Review an outcome-unknown task and check provider usage before manually retrying.
 
 This feature requires a deployed Cloudflare Worker with its SQLite Durable Object migration, a Groq API key stored as a Worker secret, and the separate personal gateway token saved in Writheon Settings. It is not active until that deployment and connection test succeed. It is a single-owner personal-use service, not a multi-user backend. The gateway stores task prompts and results in Cloudflare storage for recovery; review the Cloudflare and Groq privacy/retention terms before sending confidential material. If the Worker has all three VAPID secrets configured and this device is registered under Settings → Progress notifications, it can send a generic push alert when a task finishes. This delivery path has not yet been live-tested on a physical Android device. Until it is configured, reopen Writheon to check for results. See `THIRD_PARTY_SETUP.md` for setup and limitations.
+
+
+## Progress and background notifications
+
+Open **Settings → Progress notifications** to review local notification history and browser permission. **Allow browser notifications** asks the browser for permission; Writheon does not request it automatically. Local history is stored on this device.
+
+To receive closed-app alerts for background chapter tasks, the personal Cloudflare Worker must also have valid VAPID public/private keys and a VAPID subject configured, and this device must be registered. In Settings, choose **Enable this device for background push** and confirm that the status reports the device registered and VAPID configuration ready. The Worker supports up to five devices per personal deployment. Use **Disable this device** to remove the subscription.
+
+Push delivery is not guaranteed: browser permission, Android notification settings, battery restrictions, network availability and push-service behavior can affect delivery. This feature has not yet been accepted on a physical Android device. If push is unavailable, reopen Writheon and use **Check background tasks**. Never paste the VAPID private key into Writheon Settings; it belongs only in the Worker secret store.
