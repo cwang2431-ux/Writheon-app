@@ -35,7 +35,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
     assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
     assert.equal(await page.locator('#page-home').isVisible(),true);
-    await page.waitForFunction(() => { const guide=document.getElementById('guidePanel'); return !!guide && !guide.classList.contains('hidden'); },{timeout:5000}).catch(() => {});
+    await page.waitForFunction(() => { const guide=document.getElementById('guidePanel'); return !!guide && !guide.classList.contains('hidden'); }, null, {timeout:5000}).catch(() => {});
     assert.equal(await page.locator('#guidePanel').isVisible(),true,'first-run welcome guide is shown; page errors: '+pageErrors.join(' | '));
     await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#guidePanel').isVisible(),false,'welcome guide can be dismissed');
