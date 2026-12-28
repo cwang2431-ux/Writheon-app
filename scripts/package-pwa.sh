@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${1:-$ROOT/dist/Writheon-PWA}"
 
 rm -rf "$DEST"
-mkdir -p "$DEST"
+mkdir -p "$DEST/cloudflare-groq-gateway"
 
 # Only files required to run the PWA are copied into the deployable folder.
 RUNTIME_FILES=(
@@ -38,6 +38,12 @@ DOC_FILES=(
 
 for file in "${DOC_FILES[@]}"; do
   test -s "$ROOT/$file" && cp "$ROOT/$file" "$DEST/$file"
+done
+
+# Deployable backend source and Durable Object configuration (no secrets).
+for file in worker.js web-push.js wrangler.toml; do
+  test -s "$ROOT/cloudflare-groq-gateway/$file" || { echo "Missing gateway file: $file" >&2; exit 1; }
+  cp "$ROOT/cloudflare-groq-gateway/$file" "$DEST/cloudflare-groq-gateway/$file"
 done
 
 cat > "$DEST/INSTALL-ON-ANDROID.txt" <<'EOF'
