@@ -14,6 +14,7 @@ IMPLEMENTED IN SOURCE
 - Main project database writes are guarded; corrupt data is not overwritten until the raw recovery file is downloaded. The recovery notice offers separate raw-data and current-workspace downloads.
 - Backup imports are structurally validated before replacement, limited to 25 MB, preserve current local AI/gateway settings when absent from the backup, and restore the previous in-memory state if saving fails.
 - Saved prompt controls now handle browser storage exceptions without crashing.
+- Export & Publish now offers editable DOCX and reflowable EPUB 3 manuscript files using a dependency-free export engine. Generated packages pass structural, required-part and CRC integrity checks before download. The engine is cached offline and included in the clean PWA package.
 - Vercel preview configuration keeps main as the production branch and publishes only the clean PWA folder.
 - Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
