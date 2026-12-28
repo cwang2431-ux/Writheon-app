@@ -60,3 +60,12 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - GitHub Actions run 1514 passed 61/61 automated tests, official EPUBCheck 5.4.0 fixture validation, and clean PWA packaging.
 - Verified artifact 18020743804 (212,018 bytes), SHA-256 `82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b`; ZIP integrity passed. This artifact has not been deployed.
 - These are editable/reflowable manuscript exports, not certified print interiors or publisher-ready typesetting.
+
+## Persistent background chapter tasks — 2026-12-28
+- Ported the SQLite-backed Cloudflare Durable Object task executor and its Worker API to the controlled 1.5.0 branch.
+- Connected the Writer's chapter-generation flow to submit, poll, recover and cancel queued tasks in personal Worker mode. Direct-provider mode retains foreground execution.
+- Added idempotent submission recovery, bounded 429 retries, lease-based interruption detection and an outcome-unknown state to avoid unsafe automatic duplicate submissions.
+- Added chapter revision protection: a late task result cannot overwrite newer user writing; it is preserved for review.
+- Added Web Push cryptography and delivery support in the Worker, but the frontend does not yet register push subscriptions or deliver OS notifications.
+- Added unit, browser recovery, Web Push cryptography and local SQLite Durable Object restart tests. Added Wrangler dry-run validation to CI.
+- Backend deployment is separate and manual. No live Cloudflare Worker or real Groq execution is claimed; the queue remains single-owner personal-use only.
