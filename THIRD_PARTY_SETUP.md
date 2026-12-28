@@ -31,7 +31,7 @@ The Worker uses bounded retries only for explicit HTTP 429 rate-limit rejections
 
 ### Deployment is separate from the website
 
-The repository includes a manual **Deploy Writheon Personal Groq Gateway** workflow. It deploys only the Cloudflare Worker and Durable Object migration; it does not deploy or replace the Writheon website.
+The repository includes a **Deploy Writheon Personal Groq Gateway** workflow file on the controlled development branch. It deploys only the Cloudflare Worker and Durable Object migration; it does not deploy or replace the Writheon website. GitHub requires a `workflow_dispatch` workflow to exist on the repository's default branch before it can be manually run from the Actions UI. The default production branch has deliberately not been changed or modified, so this workflow is not yet available as a clickable Actions job. Do not merge it into `main` merely to enable deployment without first authorizing that change.
 
 Before running it, add these five repository secrets under **Settings → Secrets and variables → Actions**:
 - `CLOUDFLARE_API_TOKEN` — a Cloudflare API token permitted to deploy Workers and Durable Objects.
@@ -40,7 +40,7 @@ Before running it, add these five repository secrets under **Settings → Secret
 - `WRITHEON_GATEWAY_TOKEN` — a separate, long, random personal access token. Do not reuse the Groq key.
 - `WRITHEON_ALLOWED_ORIGIN` — the exact HTTPS website origin, such as `https://example.com`, with no path or trailing slash.
 
-Then open GitHub **Actions → Deploy Writheon Personal Groq Gateway → Run workflow** and select the active development branch. Wait for a successful deployment and copy the Worker URL from the deployment log. In Writheon Settings, enter that HTTPS Worker URL and the same personal gateway token, save the settings, and run the AI connection test.
+Once the workflow has been promoted to the default branch with approval, it can be run from GitHub Actions. Until then, the equivalent deployment must be run manually with Wrangler from the active branch: install/use Node.js and Wrangler 4.177.0, set the exact `ALLOWED_ORIGINS` in `cloudflare-groq-gateway/wrangler.toml`, authenticate with `wrangler login`, deploy with `wrangler deploy --config cloudflare-groq-gateway/wrangler.toml`, then add the two secrets with `wrangler secret put GROQ_API_KEY` and `wrangler secret put WRITHEON_GATEWAY_TOKEN` (use the same config path). Do not paste secrets into commands that are saved in shell history; pipe them from a secure prompt. After deployment, copy the HTTPS Worker URL. In Writheon Settings, enter that URL and the same personal gateway token, save the settings, and run the AI connection test.
 
 Do not add any of these secrets to source files, screenshots, issues, project backups or the public repository. The workflow does not run automatically and does not publish the frontend.
 
