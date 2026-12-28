@@ -17,10 +17,11 @@ IMPLEMENTED IN SOURCE
 - QAC report handoff and local Sheriff consistency audit.
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
 - Final brand system: integrated W/open-book emblem, deep-blue book, champagne-gold W, Writheon wordmark and gold tagline; separate scalable app icon.
-- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.2.
+- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.6.
 - Updated service-worker cache includes 1.5.0 module.
 - New project author fields are blank until the user supplies the correct author; existing projects are unchanged.
 - Duplicate AutoPilot chapter-progress report removed.
+- Editable DOCX and reflowable EPUB 3 manuscript exports added, with structural/CRC verification before download; official EPUBCheck 5.4.0 fixture validation passes.
 
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
@@ -34,4 +35,4 @@ NOT IMPLEMENTED / NOT CERTIFIED
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 54 automated tests passed in GitHub Actions run 1479; one-layer PWA artifact ZIP verified (SHA-256 214d9a1b221a50bf83c81079d0b6cd053ce71e724d5ff12957f308ea09523b25). The one-layer PWA artifact ZIP SHA-256 and integrity were verified; it contains only deployable app files and essential guides. No live third-party or real-device validation is claimed by this status file.
+- 61 automated tests passed in GitHub Actions run 1514 (ID 52224954959); official EPUBCheck 5.4.0 validation and clean PWA packaging also passed. Artifact 18020743804 (212,018 bytes), SHA-256 82782e0db5370f71b86baac7d5da8ebee035754e03982a1b947c09ab674ea69b; ZIP integrity independently verified. The package contains 18 deployable runtime/documentation files. No live third-party, production deployment or physical Android validation is claimed.
