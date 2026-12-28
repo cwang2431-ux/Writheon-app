@@ -6,13 +6,13 @@ Durable handover record. Continue the existing Writheon project on the designate
 ## Active development baseline
 - Repository: cwang2431-ux/Writheon-app
 - Active branch: writheon-1.5.0-upload
-- Latest branch head/package commit verified by CI: 0bbdc83cf032d716ac7975925e0bfff9bfdc121932f2ac14197a72561401806b
+- Latest branch head/package commit verified by CI: 4d9dc29b61158a02f911316e1dee15806a05beaf82e7b288225db691fdef5bf0
 - Last substantive code commit: 108da637a1090e2a447d9134da50dad7fdde41455c492d820a5ea7d23bab036e
 - GitHub Actions run 1413 / ID 52161338934: 43 tests passed, 0 failed.
-- Release artifact: 17997069607
-- Artifact name: Writheon-PWA-0bbdc83cf032d716ac7975925e0bfff9bfdc121932f2ac14197a72561401806b
+- Release artifact: 17998005702
+- Artifact name: Writheon-PWA-4d9dc29b61158a02f911316e1dee15806a05beaf82e7b288225db691fdef5bf0
 - Artifact size: 205,181 bytes; retention: 90 days.
-- Artifact SHA-256: bac12d746e8883fed9495d072858a7d04d8600e89c0bfaf1e4335284c240ae51
+- Artifact SHA-256: 214d9a1b221a50bf83c81079d0b6cd053ce71e724d5ff12957f308ea09523b25
 - The ZIP passed integrity verification. It contains a single clean PWA folder at archive root; no nested repository ZIP, tests or GitHub workflows.
 
 ## Verified corrective work
@@ -29,7 +29,7 @@ Durable handover record. Continue the existing Writheon project on the designate
 11. Vercel preview configuration publishes only `dist/Writheon-PWA`; deployment instructions require keeping `main` as the Production Branch and using `writheon-1.5.0-upload` only as a Preview Deployment. No Vercel deployment has occurred.
 
 ## Verified test coverage
-43 tests passed, 0 failed in run 1413. Coverage includes architecture, core workflow, secure gateway, workflow-integrity, service-worker, browser smoke and clean PWA packaging. The 390×844 Chromium test covers first-run guide interaction, visible UI project creation/navigation, local persistence, offline app-shell reopening, backup export and restore after local data removal. The packaging test verifies one-layer PWA files, required asset references, no test/dev files, Android installation instructions and safe Vercel preview configuration.
+54 tests passed, 0 failed in run 1479. Coverage includes architecture, core workflow, secure gateway, workflow-integrity, service-worker, browser smoke and clean PWA packaging. The 390×844 Chromium test covers first-run guide interaction, visible UI project creation/navigation, local persistence, offline app-shell reopening, backup export and restore after local data removal. The packaging test verifies one-layer PWA files, required asset references, no test/dev files, Android installation instructions and safe Vercel preview configuration.
 
 ## Release/production branch protection
 - The active branch remains separate from main. No merge, rebase, force-push or production deployment is authorized.
@@ -45,7 +45,7 @@ Durable handover record. Continue the existing Writheon project on the designate
 - Do not port the branch wholesale. If selected later, reconcile its advanced modules with the 1.5.0 fixes and tests deliberately.
 
 ## Remaining work
-1. Confirm the documentation-updated branch head also passes all 43 tests.
+1. Completed: documentation-updated branch head passes all 54 tests (run 1479).
 2. Obtain the user's Vercel connection/approval and create an isolated preview; keep `main` as production.
 3. Install and test on physical Android: online load, install, reopen, offline, project create/edit/save, backup export/import, update flow, touch and responsive layout.
 4. Continue the complete requirement audit against the original 1.0.0 source, the master record and historical 1.4 docs. Historical 1.1–1.3 source archives have not yet been located.
@@ -56,3 +56,9 @@ Durable handover record. Continue the existing Writheon project on the designate
 
 ## Release truth
 The 1.5.0 branch is a tested foundation with a clean deployable PWA package. It is not the completed Writheon blueprint. CI success does not prove physical Android compatibility, live provider security, full semantic QAC, print-production compliance or publisher acceptance.
+
+
+## Continuation verification — 2026-12-27 20:01 UTC
+The latest documentation-updated branch head `4d9dc29b61158a02f911316e1dee15806a05beaf82e7b288225db691fdef5bf0` passed GitHub Actions run 1479 (ID `52163593833`): 54 tests passed, 0 failed; Chromium mobile-sized/offline smoke test passed; clean PWA package built and uploaded. Artifact `17998005702`, 205,181 bytes, SHA-256 `214d9a1b221a50bf83c81079d0b6cd053ce71e724d5ff12957f308ea09523b25`. The archive was downloaded into the active workspace, SHA-256 independently recomputed, and `unzip -t` reported no errors. It contains 17 root-level runtime/documentation files, including `writheon-storage-1.0.0.js`; no nested archive.
+
+The 1.5.0 application remains a tested foundation, not a finished publishing platform. The separate 1.6 candidate remains read-only and is not approved for deployment or merge.
