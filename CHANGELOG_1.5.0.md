@@ -66,6 +66,15 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Connected the Writer's chapter-generation flow to submit, poll, recover and cancel queued tasks in personal Worker mode. Direct-provider mode retains foreground execution.
 - Added idempotent submission recovery, bounded 429 retries, lease-based interruption detection and an outcome-unknown state to avoid unsafe automatic duplicate submissions.
 - Added chapter revision protection: a late task result cannot overwrite newer user writing; it is preserved for review.
-- Added Web Push cryptography and delivery support in the Worker, but the frontend does not yet register push subscriptions or deliver OS notifications.
+- Added Web Push cryptography and delivery support in the Worker, plus frontend local notification history, browser permission controls, device subscription registration/removal and service-worker push/click handling.
 - Added unit, browser recovery, Web Push cryptography and local SQLite Durable Object restart tests. Added Wrangler dry-run validation to CI.
 - Backend deployment is separate and manual. No live Cloudflare Worker or real Groq execution is claimed; the queue remains single-owner personal-use only.
+
+
+## Web Push notification integration — 2026-12-28
+- Added local notification history with event deduplication, bounded content and permission-aware browser notifications.
+- Added Settings controls for browser permission, Web Push device registration/removal, delivery status and notification history.
+- Added VAPID public-key retrieval, push subscription registration/status/removal and a local VAPID key-pair generator that writes no key files.
+- Added service-worker push display and notification-click navigation constrained to the installed PWA scope.
+- Added optional VAPID secret handling to the Worker deployment workflow. If all three VAPID secrets are omitted, background tasks remain available but Web Push is disabled; partial VAPID configuration is rejected.
+- Live closed-app push delivery and physical Android acceptance remain unverified; VAPID secrets and a deployed Worker are required.
