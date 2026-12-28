@@ -23,7 +23,7 @@ IMPLEMENTED IN SOURCE
 - Duplicate AutoPilot chapter-progress report removed.
 - Editable DOCX and reflowable EPUB 3 manuscript exports added, with structural/CRC verification before download; official EPUBCheck 5.4.0 fixture validation passes.
 - Persistent chapter task queue integrated with SQLite-backed Cloudflare Durable Object; idempotent submit/recovery, queued-only cancel, bounded 429 retry and unknown-outcome safeguards; chapter-change protection prevents late AI output overwriting manual edits.
-- Worker includes Web Push cryptography/delivery support, but the current frontend does not register push subscriptions or send OS notifications.
+- Web Push registration and notification UI integrated: local history, permission controls, device registration/removal and service-worker push display/click. Live delivery still requires VAPID secrets and physical-device acceptance.
 
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
@@ -32,8 +32,8 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
 - Production-grade DOCX/EPUB exports and full interior typesetting.
 - Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider, secure multi-provider control centre, live Worker deployment/live Groq execution, OS push notifications and cross-device project sync.
-- Physical Android acceptance, production Worker/live Groq execution, OS push and live KDP/print-shop acceptance tests.
+- OpenAI provider, secure multi-provider control centre, live Worker deployment/live Groq execution, live OS push delivery and cross-device project sync.
+- Physical Android acceptance, production Worker/live Groq execution, live OS push delivery and live KDP/print-shop acceptance tests.
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
