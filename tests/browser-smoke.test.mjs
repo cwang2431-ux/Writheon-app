@@ -35,7 +35,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
     assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
     assert.equal(await page.locator('#page-home').isVisible(),true);
-    assert.equal(await page.locator('#guidePanel').isVisible(),true,'first-run welcome guide is shown');
+    await page.waitForFunction(() => { const guide=document.getElementById('guidePanel'); return !!guide && !guide.classList.contains('hidden'); },{timeout:5000}).catch(() => {});\n    assert.equal(await page.locator('#guidePanel').isVisible(),true,'first-run welcome guide is shown; page errors: '+pageErrors.join(' | '));
     await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#guidePanel').isVisible(),false,'welcome guide can be dismissed');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
@@ -139,7 +139,7 @@ test('corrupt local project storage is preserved and can be downloaded before a 
     await page.goto(`http://localhost:${address.port}/`,{waitUntil:'networkidle'});
     if (await page.locator('#guidePanel').isVisible()) await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
     const notice = page.locator('#storageRecoveryNotice');
-    await notice.waitFor({state:'visible'});
+    await notice.waitFor({state:'visible',timeout:10000});
     assert.match(await notice.innerText(),/Saved project data needs recovery/);
     const recoveryKey = await page.evaluate(() => Object.keys(localStorage).find(key => key.startsWith('writheon_foundation_v01_recovery_')));
     assert.ok(recoveryKey,'raw recovery copy is saved separately when browser storage permits');
