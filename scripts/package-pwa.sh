@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${1:-$ROOT/dist/Writheon-PWA}"
 
 rm -rf "$DEST"
-mkdir -p "$DEST/cloudflare-groq-gateway"
+mkdir -p "$DEST/cloudflare-groq-gateway" "$DEST/scripts"
 
 # Only files required to run the PWA are copied into the deployable folder.
 RUNTIME_FILES=(
@@ -46,6 +46,10 @@ for file in worker.js web-push.js wrangler.toml; do
   test -s "$ROOT/cloudflare-groq-gateway/$file" || { echo "Missing gateway file: $file" >&2; exit 1; }
   cp "$ROOT/cloudflare-groq-gateway/$file" "$DEST/cloudflare-groq-gateway/$file"
 done
+
+# Safe local VAPID key generation utility; emits secrets to stdout and writes no files.
+test -s "$ROOT/scripts/generate-vapid-keys.mjs" || { echo "Missing VAPID key generator." >&2; exit 1; }
+cp "$ROOT/scripts/generate-vapid-keys.mjs" "$DEST/scripts/generate-vapid-keys.mjs"
 
 cat > "$DEST/INSTALL-ON-ANDROID.txt" <<'EOF'
 WRITHEON — ANDROID INSTALLATION
