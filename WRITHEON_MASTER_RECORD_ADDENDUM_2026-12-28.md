@@ -15,10 +15,10 @@ This addendum supplements the original Writheon blueprint and cumulative master 
 - Scope warning: these are manuscript interchange exports, not certified print interiors, publisher-ready typesetting or guaranteed platform acceptance.
 
 ## Current CI and artifact evidence
-- Source commit: `6a66cd153c8c43b9d967cba4260d8bd5739a7447c48ef1ed58df10ecb99c5ed9`.
-- GitHub Actions run 1547 / ID `52231526131`: **79/79 tests passed**; Wrangler 4.177.0 Worker/DO dry-run, local SQLite Durable Object restart persistence, background-task browser recovery, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA packaging and artifact upload all passed.
-- Artifact ID: `18024770929`; size: 232,778 bytes.
-- SHA-256: `f8ca8b28b345fc6da123573320a9d9364096846a31199dbb0eb045efbe092964`.
+- Source commit: `fc345e09c763f050d580e77566368490d1052b48d7a4efe33d346d58d40c317e`.
+- GitHub Actions run 1566 / ID `52232224792`: **79/79 tests passed**; Wrangler 4.177.0 Worker/DO dry-run, local SQLite Durable Object restart persistence, background-task browser recovery, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA packaging and artifact upload all passed.
+- Artifact ID: `18025365419`; size: 233,428 bytes.
+- SHA-256: `cb2a38af7808e2fb33810de61d37bf07b77756a2c0eb534b7329b2a171b3c8a5`.
 - Artifact independently downloaded and verified against the digest; ZIP integrity check reported no errors.
 - Archive contains 21 deployable files at the root, including the Worker, Web Push dependency and Wrangler configuration, without a nested ZIP or development/test files.
 
