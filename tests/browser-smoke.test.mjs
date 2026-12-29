@@ -60,16 +60,20 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     for (const code of ['EDITORIAL_TODO','BRACKETED_INSTRUCTION','LOREM_IPSUM','DUPLICATE_CHAPTER_TITLES','INCOMPLETE_PUBLISHING_PROFILE','INCOMPLETE_SOURCE_RECORD']) assert.ok(preflightCodes.codes.includes(code), 'preflight detects '+code);
     assert.equal(preflightCodes.status,'needs-review');
     assert.ok(preflightCodes.checks > 11,'preflight adds deterministic checks to the baseline');
-    const navPages = await page.locator('nav button[data-page]').evaluateAll(buttons => buttons.map(button => button.dataset.page));
-    assert.equal(navPages.length,10,'the sidebar contains only the operational workflow steps plus Settings');
-    assert.ok(!navPages.some(id=>['characters','research','voice','control','designStudio','dashboard'].includes(id)),'internal departments and duplicate destinations are not exposed as sidebar steps');
-    for (const pageId of navPages) {
-      await page.locator('nav button[data-page="'+pageId+'"]').click();
+    const navSteps = await page.locator('nav button[data-step]').evaluateAll(buttons => buttons.map(button => button.dataset.step));
+    assert.deepEqual(navSteps,['create-project','book-planning','character-profiles','story-blueprint','manuscript-editor','editing-revisions','book-design','cover-studio','quality-checks','publishing-preparation','export-download']);
+    for (const step of navSteps) {
+      await page.locator('nav button[data-step="'+step+'"]').click();
+      const active = await page.locator('nav button[data-step="'+step+'"]').getAttribute('class');
+      assert.match(active||'',/active/,'selected workflow step is highlighted: '+step);
+      const pageId = await page.locator('nav button[data-step="'+step+'"]').getAttribute('data-page');
       await page.waitForFunction(id => {
         const section = document.getElementById('page-'+id);
         return !!section && !section.classList.contains('hidden');
       }, pageId);
     }
+    await page.locator('nav button[data-page="publishing"]').click();
+    assert.equal(await page.locator('#publishingProfileCard').isVisible(),true,'publishing profile is moved into its own manual workflow page');
     await page.locator('nav button[data-page="settings"]').click();
     await page.locator('#aiConnectionMode').selectOption('direct');
     await page.locator('#apiKey').fill('gsk_test_persistent_placeholder');
