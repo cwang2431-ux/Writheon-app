@@ -43,6 +43,10 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Prompt planning normalizes generated chapter targets when the AI exceeds the requested cap; runtime word checks include chapter text and saved front/back matter.
 - Manuscript Editor and Editing & Revisions each have a bottom Save & Continue control. The workflow engine prevents a later page from completing an earlier stage out of order.
 - Settings now presents one shared AI connection test action and one consolidated Save Settings action for the saved AI/device preferences.
+- Prompt-to-Publish AutoPilot now proceeds from chapter drafting into checkpointed automatic copyediting through the configured AI gateway. Original chapter text is preserved in revision history; pause/resume continues from the first unfinished copyedit. Design, cover, final QA, publishing confirmation and export remain separate review stages.
+- Prompt planning normalizes generated chapter targets when the AI exceeds the requested cap; runtime word checks include chapters and saved front/back matter.
+- Manuscript Editor and Editing & Revisions each have a bottom Save & Continue control; out-of-order continuation returns to the next required stage.
+- Settings has one shared AI connection test and one consolidated Save Settings action.
 TEST STATUS
 - 121 automated tests passed in GitHub Actions run 1860 (ID 52454535376, commit 55f1968ed7632d26344293e19590291dc38ef8a0e3e965b9daa4807af63451f8); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload passed. Artifact 18115299365 (261,119 bytes), SHA-256 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3; downloaded and independently ZIP-tested with all 24 archive entries passing.
 - Verified source artifact 18024143714: 240,302 bytes, SHA-256 `71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604`; independently downloaded, SHA-256 matched, and `unzip -t` reported no errors. It contains 23 files, including the frontend, notification module, VAPID key generator, Worker, Web Push dependency and Wrangler Durable Object configuration.
