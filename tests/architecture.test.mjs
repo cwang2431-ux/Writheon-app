@@ -105,6 +105,12 @@ test('Character Profiles retains editable age and story-role fields without chan
  assert.match(core,/window\.w15EditingCharacterName/);
  assert.match(core,/characterBible/);
 });
+test('Prompt-to-Publish refuses incomplete fiction profiles and fills Story Blueprint defaults',()=>{
+ assert.match(html,/fictionProject&&!characterProfiles\.length\)throw Error/);
+ assert.match(html,/Protagonist \(first-person narrator\)/);
+ assert.match(html,/sceneAssignments:String\(storyBlueprint\.scene_assignments/);
+ assert.match(html,/narration stays close to the focal character/);
+});
 test('Prompt-to-Publish does not re-ask when the recommended creative choice is stated in the prompt',()=>{
  assert.match(html,/prompt\.toLowerCase\(\)\.includes\(d\.recommended\.toLowerCase\(\)\)/);
  assert.match(html,/d\.source='user-prompt'/);
