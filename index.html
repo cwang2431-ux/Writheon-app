@@ -886,7 +886,7 @@ function boot(){
  document.title='Writheon 1.5.0 — Write · Create · Publish';
  const status=document.getElementById('saveStatus');
  if(status){if(storageRecovery?.status==='unavailable')status.textContent='Memory-only session · storage unavailable';else if(storageRecovery?.status==='corrupt')status.textContent='Recovery required · original data preserved';else if(db.savedAt)status.textContent='Saved locally · '+new Date(db.savedAt).toLocaleTimeString();else status.textContent='Local workspace · no project saved yet';}
- showPage('home');renderStorageRecoveryNotice();registerWritheonPWA();
+ showPage('dashboard');renderStorageRecoveryNotice();registerWritheonPWA();
  if(!db.guideIntroShown){db.guideIntroShown=true;db.guideAutoAnnounce=db.guideAutoAnnounce!==false;writeDatabaseSafely();guideLastText='Hi, I am your Writheon User Guide. How may I help you? I can explain the departments and show you the next steps.';document.getElementById('guidePanel').classList.remove('hidden');document.getElementById('guideWelcome').textContent=guideLastText;document.getElementById('guideConversation').innerHTML='';addGuideMessage('guide',guideLastText);setTimeout(()=>{if(!db.guideMuted)speakText(guideLastText,'guideStatus');},900);}
 }
 boot();
