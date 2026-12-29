@@ -7,11 +7,8 @@ const VERSION='1.5.0';
 const STAGES=[
  {id:'brief',label:'Create project and define the book',page:'director',kind:'brief'},
  {id:'plan',label:'Book plan and chapter structure',page:'writer',kind:'plan'},
- {id:'manuscript',label:'Write and complete the manuscript',page:'writer',kind:'manuscript'},
- {id:'frontback',label:'Prepare front matter and back matter',page:'manuscript',kind:'attest'},
- {id:'editing',label:'Edit and revise the complete manuscript',page:'manuscript',kind:'attest'},
+ {id:'manuscript',label:'Write and complete the manuscript',page:'manuscript',kind:'manuscript'},
  {id:'interior',label:'Set interior design and formatting',page:'design',kind:'interior'},
- {id:'pagination',label:'Review pagination and final interior',page:'manuscript',kind:'attest'},
  {id:'cover',label:'Design and save the cover artwork',page:'cover',kind:'cover'},
  {id:'quality',label:'Run final quality checks',page:'quality',kind:'quality'},
  {id:'export',label:'Export the finished book files',page:'export',kind:'export'}
