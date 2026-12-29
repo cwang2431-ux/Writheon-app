@@ -41,7 +41,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 92 automated tests passed in GitHub Actions run 1692 (ID 52427730387, commit f8a5518); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload passed. Artifact 18104343577 (247,519 bytes), SHA-256 6c7fbd2796d858be7fe2a4f99004e19bcc0f3d5397ab0f7a193b25fa79e3ca87; downloaded and ZIP-tested independently with no corrupt members. The package contains 24 files, including the offline manuscript preflight module, notification module, VAPID key generator, Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
+- 112 automated tests passed in GitHub Actions run 1825 (ID 52446412147, commit dea908f); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload passed. Artifact 18114310608 (259,503 bytes), SHA-256 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef; downloaded and ZIP-tested independently with no corrupt members. The package contains 24 archive entries, including 20 root-level files and the nested Cloudflare Worker files. VAPID key generator, Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
 
 
 LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, CI ACCEPTANCE PENDING
