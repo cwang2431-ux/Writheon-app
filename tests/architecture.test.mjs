@@ -218,6 +218,17 @@ test('optional VAPID deployment is secret-only and never committed into frontend
  assert.doesNotMatch(html,/VAPID_PRIVATE_KEY\s*=/);
 });
 
+test('manuscript typography uses physical point sizes and preserves the requested production defaults',()=>{
+ assert.match(html,/Type size \(pt\)/);
+ assert.match(html,/Line spacing \(pt\)/);
+ assert.match(html,/selected>12\.5</);
+ assert.match(html,/selected>16\.5</);
+ assert.match(html,/root\.style\.fontSize=document\.getElementById\('msFontSize'\)\.value\+'pt'/);
+ assert.match(html,/root\.style\.lineHeight=document\.getElementById\('msLine'\)\.value\+'pt'/);
+ assert.match(html,/font-size:\$\{Number\(p\.manuscriptStyle\?\.size\|\|12\.5\)\}pt;line-height:\$\{Number\(p\.manuscriptStyle\?\.line\|\|16\.5\)\}pt/);
+ assert.match(html,/savedSize===18\?12\.5/);
+});
+
 test('KDP paperback spine calculator uses the official paper factors and requires the complete formatted page count',()=>{
  assert.match(html,/id="coverPageCount"/);
  assert.match(html,/including all front and back matter/);
