@@ -86,3 +86,12 @@ Open **Settings → Progress notifications** to review local notification histor
 To receive closed-app alerts for background chapter tasks, the personal Cloudflare Worker must also have valid VAPID public/private keys and a VAPID subject configured, and this device must be registered. In Settings, choose **Enable this device for background push** and confirm that the status reports the device registered and VAPID configuration ready. The Worker supports up to five devices per personal deployment. Use **Disable this device** to remove the subscription.
 
 Push delivery is not guaranteed: browser permission, Android notification settings, battery restrictions, network availability and push-service behavior can affect delivery. This feature has not yet been accepted on a physical Android device. If push is unavailable, reopen Writheon and use **Check background tasks**. Never paste the VAPID private key into Writheon Settings; it belongs only in the Worker secret store.
+
+
+## Manuscript preflight and WQAC
+
+Open **Quality checks** and choose **Run WQAC inspection** or **Run checks**. The deterministic manuscript preflight now supplements the existing structural baseline with checks for unfinished TODO/TBD/TK/FIXME markers, bracketed drafting instructions, Lorem ipsum sample text, duplicate chapter titles, incomplete publishing-profile fields, missing book type, incomplete source records, unusually short chapters, and print-profile review reminders. Findings are saved with the project when the WQAC report is recorded.
+
+Treat major findings as items to resolve or consciously review before proceeding. Informational findings are review prompts, not automatic failures. Short chapters are not rejected; the check only asks you to confirm that they are intentional. A source-marker scan cannot prove that every factual claim is cited, and a source register cannot prove that sources are accurate.
+
+This preflight is deterministic and local. It does **not** fact-check claims, detect plagiarism, certify originality, review legal rights, verify mathematics or science, perform professional copyediting, measure placed-image DPI, inspect final PDF fonts/margins/gutters, or guarantee acceptance by KDP, IngramSpark or Lulu. Print requirements must still be checked against the current official platform template and specifications.
