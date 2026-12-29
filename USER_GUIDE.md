@@ -78,7 +78,9 @@ For fiction projects, open **Character Profiles** to save each character's perso
 
 ## Prompt-to-Publish automation status
 
-The current Prompt-to-Publish AutoPilot creates a plan and drafts chapters with saved checkpoints. It does not yet autonomously complete editing, cover design, quality assurance, publishing preparation and final export as one end-to-end run. The conditional approval workflow requested for creative decisions—recommend, explain, wait for approval, record the decision and resume—is not yet implemented. Do not treat the current drafting AutoPilot as the complete publishing pipeline.
+Prompt-to-Publish creates a book plan, records routine assumptions, and identifies consequential creative choices that need approval. The decision gate presents Writheon's recommendation, its reason and alternatives; your selection is saved in the project decision history. Choices already stated in your prompt are recorded as user-supplied and are not asked again. Approved POV, tense, character traits, premise/genre and ending decisions are included in later chapter-writing context so the model is instructed to preserve them. After approval, AutoPilot drafts chapters one at a time, saves each completed chapter, checks the 30,000-word maximum and then performs a checkpointed automatic copyedit. Original chapter text is retained in revision history. If a request fails or an edit needs review, Writheon stops and preserves completed work. Resume continues from the first unfinished chapter or copyedit.
+
+This is not yet a fully autonomous end-to-end publishing pipeline. Book Design, cover artwork selection/composition, final quality review, publishing-profile confirmation and export still require separate review and user action. Writheon does not invent legal/author facts, purchase services, submit files or publish a book. A local quality pass is not publisher acceptance or a guarantee of factual accuracy.
 
 ## User Guide access
 
