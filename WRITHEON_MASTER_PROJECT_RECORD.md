@@ -212,3 +212,18 @@ Investigation of repeated cancelled verification runs found the active workflow 
 - Commit: `0668b49f1b101ba866d81267565077b33dd2b78cd2ce1de394df1a56ee8bf013`.
 
 This removes one identified source of incomplete verification. It does not itself establish that the QAC/navigation fixes pass; the next full workflow must complete successfully.
+
+
+### Mobile browser failures diagnosed and corrected — 29 December 2026
+
+The full run `52594064723` completed every unit, architecture, gateway, Durable Object, EPUBCheck and independent PDF validation step successfully. Mobile browser tests then exposed two genuine issues:
+
+1. When all workflow stages were complete, `renderStageActionBar()` evaluated `route(null)` before checking whether a current stage existed. This caused uncaught `Cannot read properties of null (reading 'page')` errors while navigating utility workspaces. The stage-null guard now runs before route resolution.
+2. The QAC queue smoke test selected queue cards by shared message text, which matched more than one QAC event. Queue cards now expose a stable `data-event-id`, and the test targets the exact event returned by the QAC run.
+
+Commits:
+- `ecf4c9dab6054e3c74fd6409cb502afcb32415a22f44ded0c91e4c8f9981c291` — null-stage navigation guard.
+- `606c0ccb9f1229c7133a24e64e2ce41bb02f9804e0118fcbd66c687af3e611be` — stable queue event identity.
+- `9fcf5a2689cae04d42014ffc2f196372314443131c7f2d2cfb512d3ec7673e3d` — exact-event QAC browser test selector.
+
+The fixes require a fresh complete browser run before they can be marked verified. Earlier successful non-browser checks remain valid for the tested commit only; the PWA packaging step was skipped after the browser test failure.
