@@ -4,10 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52454535376
-Tested source commit: 55f1968ed7632d26344293e19590291dc38ef8a0e3e965b9daa4807af63451f8
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52455263561
+Tested source commit: 3f773b3bf8c07d744f2060996e0a937b3d181ed364a5e6f77a5cb6fcd1ef9521
 Result: 121 tests passed, 0 failed. Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload all passed.
-Artifact ID: 18115299365. Size: 261,119 bytes. SHA-256: 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3. Artifact downloaded and independently ZIP-tested; all 24 archive entries passed.
+Artifact ID: 18116198508. Size: 261,151 bytes. SHA-256: 9f4c2e7ef06e3a0a154bc71b88ff61afb56d3f96ae849b88da5e4392157ab826. Artifact downloaded and independently ZIP-tested; all 24 archive entries passed.
 
 COVERAGE
 - Prompt-to-Publish keeps its resume action enabled when drafting is complete but copyediting remains unfinished. The 30,000-word limit is checked across chapters and saved front/back matter, and generated chapter target allocations are normalized if the model exceeds the requested cap.
@@ -66,4 +66,4 @@ NOT COMPLETED / NOT CERTIFIED
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 121 passing tests in the verified run 1860 verify the current code paths and a Chromium phone-sized/offline browser scenario, including Dashboard navigation, the ordered 11-step manual workflow, Character Profiles, Story Blueprint, Save & Continue ordering, Prompt-to-Publish approvals, checkpointed automatic copyediting, pause/resume, chapter word-target normalization, whole-manuscript word-cap checks and consolidated Settings. Official EPUBCheck 5.4.0 fixture validation, Wrangler Worker/SQLite Durable Object validation and clean PWA packaging also passed. The PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 24 archive entries. Artifact SHA-256: 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3. These results do not certify physical Android installation, live AI services, full semantic/factual/legal review, print-production compliance or publisher acceptance. No production website or Worker deployment, physical Android acceptance, live Groq provider execution, OS push delivery or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 121 passing tests in the verified run 1875 verify the current code paths and a Chromium phone-sized/offline browser scenario, including Dashboard navigation, the ordered 11-step manual workflow, Character Profiles, Story Blueprint, Save & Continue ordering, Prompt-to-Publish approvals, checkpointed automatic copyediting, pause/resume, chapter word-target normalization, whole-manuscript word-cap checks and consolidated Settings. Official EPUBCheck 5.4.0 fixture validation, Wrangler Worker/SQLite Durable Object validation and clean PWA packaging also passed. The PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 24 archive entries. Artifact SHA-256: 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3. These results do not certify physical Android installation, live AI services, full semantic/factual/legal review, print-production compliance or publisher acceptance. No production website or Worker deployment, physical Android acceptance, live Groq provider execution, OS push delivery or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
