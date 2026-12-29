@@ -40,6 +40,12 @@ Use **Run QAC checks** to run the existing deterministic structural baseline and
 ## Publishing standards registry
 The System & Progress screen contains source-linked cached starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. Open the official source links before production. KDP rules differ by format, product and options; a generic rule must not be applied to every book. The current registry is incomplete and not a certified standards library. It is a baseline for further expansion.
 
+## KDP paperback spine estimate
+
+In **Cover Studio**, select **Amazon KDP** and **Paperback** to reveal the paperback calculator. Enter the final formatted interior page count, including all front matter and back matter, then select the paper type. Writheon rounds an odd page count up to the next even number for the estimate and displays the estimated spine width in inches and millimetres, plus full-wrap dimensions with bleed. Spine text is eligible at 80 formatted pages or more. The selected paper and entered page count are saved with the project's cover settings.
+
+This is an estimate for KDP paperback only. It does not generate a cover PDF or template, validate maximum page limits for every trim/ink combination, check image resolution, barcode placement or safe zones, or guarantee KDP acceptance. Before creating or uploading the final cover, use the official [KDP Cover Calculator and Templates](https://kdp.amazon.com/en_US/cover-templates/) for the exact print options and download its current template. Hardcover and IngramSpark/Lulu calculations are not represented by this calculator.
+
 ## Manual Design Studio
 Open **Design Studio**. Choose orientation and pixel dimensions, select a local image, choose fill/crop or contain, set background and cover text, then save the editable composition. **Export PNG** creates a front-cover image only. It is not a paperback/hardcover full-wrap PDF and is not certified for KDP print submission. Effective DPI depends on the image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
 
