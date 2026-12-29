@@ -269,3 +269,32 @@ test('manuscript preflight extends WQAC with deterministic editorial and publish
  assert.match(sw,/writheon-shell-1\.5\.9/);
  assert.match(sw,/\.\/writheon-preflight-1\.0\.0\.js/);
 });
+
+
+test('settings centralize persistent device voice, microphone permission and appearance controls',()=>{
+ assert.match(html,/id="globalDeviceVoice"/);
+ assert.match(html,/function saveAllSettings\(\)/);
+ assert.match(html,/function applySavedAppearance\(\)/);
+ assert.match(html,/function requestWritheonMicrophonePermission\(\)/);
+ assert.match(html,/db\.settings\.deviceVoice/);
+ assert.match(html,/db\.settings\.voiceRate/);
+ assert.match(html,/db\.settings\.theme/);
+ assert.match(html,/db\.settings\.fontScale/);
+ assert.match(html,/navigator\.mediaDevices\.getUserMedia/);
+ assert.match(html,/window\.speechSynthesis\.getVoices/);
+ assert.match(html,/preferred=db\.settings\?\.deviceVoice/);
+ assert.doesNotMatch(html,/<button[^>]*>Continue<\/button>[^<]*<button[^>]*>User Guide/);
+});
+test('workflow navigation exposes operational steps rather than internal departments or duplicate voice destinations',()=>{
+ const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
+ for(const id of ['characters','research','voice','control','designStudio','dashboard'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['home','director','promptStudio','writer','manuscript','design','cover','quality','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
+ assert.match(html,/CREATE ☆ WRITE ☆ PUBLISH/);
+ assert.match(html,/class="header-history"/);
+});
+test('manuscript editor includes persistent jump-to-top and directional navigation controls',()=>{
+ assert.match(html,/class="manuscript-jump-rail"/);
+ assert.match(html,/function scrollManuscript\(direction\)/);
+ assert.match(html,/scrollManuscript\('top'\)/);
+ assert.match(html,/scrollManuscript\('bottom'\)/);
+});
