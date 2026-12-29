@@ -225,6 +225,9 @@ test('KDP paperback spine calculator uses the official paper factors and require
  assert.match(html,/bw-white':0\.002252/);
  assert.match(html,/bw-cream':0\.0025/);
  assert.match(html,/bw-groundwood':0\.00235/);
+ assert.match(html,/color-standard':0\.002252/);
+ assert.match(html,/color-premium':0\.002347/);
+ assert.match(html,/standard color paper requires at least 72 formatted pages/);
  assert.match(html,/color':0\.002347/);
  assert.match(html,/KDP even-page rounding applied/);
  assert.match(html,/coverWidthInches:trimWidth\*2\+spine\+0\.25/);
