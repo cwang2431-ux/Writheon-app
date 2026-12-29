@@ -53,3 +53,8 @@ The latest GitHub Actions workflow installs Chromium and runs 92 automated tests
 The Quality checks screen extends the structural WQAC baseline with deterministic checks for unfinished TODO/TBD/TK/FIXME markers, bracketed drafting instructions, Lorem ipsum sample text, duplicate chapter titles, incomplete publishing profiles and source records, missing book type, short-chapter review reminders, and print-profile review reminders. Findings are local and are recorded with the project. Informational checks are review prompts, not automatic failures.
 
 This is not a factual or legal review, plagiarism scan, originality certification, professional copyedit, image-DPI measurement, print-PDF preflight, or publisher acceptance guarantee. Verify claims, rights, references, final typography, trim/margins/gutter/bleed, fonts and images against the relevant source material and current official publisher templates.
+
+
+## Latest verified development status
+
+The `writheon-1.5.0-upload` working branch passed GitHub Actions run [1825](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52446412147): **112 tests passed, 0 failed**. The tested build includes the Dashboard landing workspace, the 11-step manual workflow, editable Character Profiles, Story Blueprint controls, conditional creative approval in Prompt-to-Publish, and manuscript scroll navigation. The downloadable PWA artifact was independently ZIP-tested (24 entries). This is a working-branch build, not a production deployment; `main` remains unchanged. See `RELEASE_TEST_REPORT_1.5.0.txt` for scope and limitations.
