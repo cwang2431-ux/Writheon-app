@@ -111,3 +111,7 @@ Open **Quality checks** and choose **Run WQAC inspection** or **Run checks**. Th
 Treat major findings as items to resolve or consciously review before proceeding. Informational findings are review prompts, not automatic failures. Short chapters are not rejected; the check only asks you to confirm that they are intentional. A source-marker scan cannot prove that every factual claim is cited, and a source register cannot prove that sources are accurate.
 
 This preflight is deterministic and local. It does **not** fact-check claims, detect plagiarism, certify originality, review legal rights, verify mathematics or science, perform professional copyediting, measure placed-image DPI, inspect final PDF fonts/margins/gutters, or guarantee acceptance by KDP, IngramSpark or Lulu. Print requirements must still be checked against the current official platform template and specifications.
+
+
+### Prompt-to-Publish approvals
+Prompt-to-Publish creates Character Profiles and a Story Blueprint for fiction projects. Routine assumptions are recorded instead of interrupting the workflow. If a consequential creative choice (such as point of view, tense, a protagonist trait, the central conflict or ending) is not clearly specified, Writheon presents its recommendation, a reason and alternatives. AutoPilot waits for approval, records the selected choice in the project decision history, and resumes automatically in full mode. Explicit choices already present in the prompt are not asked again. Author identity, rights, ISBNs and publishing facts are never invented.
