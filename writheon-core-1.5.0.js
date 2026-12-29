@@ -786,7 +786,7 @@ window.w15ConfirmStage=function(id){let pj=p();if(!pj)return;ensure(pj);let s=pj
 function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}const oldActivate=window.activate;if(typeof oldActivate==='function'){window.activate=function(id){let result=oldActivate(id),activeProject=p();if(activeProject)ensure(activeProject);if(activeProject?.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}return result}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
-function saveCurrentStageData(stage){
+function saveCurrentStageData(stage,advance=false){
  const fail=message=>({ok:false,message});
  if(!stage||!stage.id)return fail('No active workflow stage is available to save.');
  if(!p())return fail('Open a project before saving workflow progress.');
@@ -808,10 +808,11 @@ function saveCurrentStageData(stage){
    if(typeof wizard!=='undefined'&&wizard<4){
     if(typeof updateWizard!=='function')return fail('Book setup navigation is unavailable. Refresh Writheon and try again.');
     if(!persist15())return fail('Book setup step could not be verified in browser storage. Check device storage and retry.');
+    if(!advance)return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved and verified. Use Save & Continue when you are ready to advance.'};
     wizard++;updateWizard();
     return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved and verified. Continue through the remaining setup steps.'};
    }
-   if(typeof wizard!=='undefined'&&wizard>=4){
+   if(typeof wizard!=='undefined'&&wizard>=4&&advance){
     const pj=p(),target=Number(pj.chaptersTarget)||1;
     if(!Array.isArray(pj.chapters))pj.chapters=[];
     if(!pj.chapters.length)pj.chapters=Array.from({length:target},(_,i)=>({title:'Chapter '+(i+1),body:'',status:'Planned',outline:''}));
@@ -856,8 +857,8 @@ function renderStageActionBar(){
  bar.hidden=false;bar.innerHTML='';
  const label=document.createElement('span');label.style.cssText='font-size:13px;flex:1 1 180px;min-width:140px';label.textContent='Current stage: '+stage.label;bar.appendChild(label);
  const status=document.createElement('span');status.id='w15StageSaveFeedback';status.setAttribute('role','status');status.style.cssText='font-size:12px;flex:1 1 180px;min-width:140px';bar.appendChild(status);
- const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='Save progress';save.addEventListener('click',()=>{save.disabled=true;let result=saveCurrentStageData(stage);save.disabled=false;status.textContent=result.message; if(!result.ok)notify('Save needs attention',result.message);else notify('Progress saved',result.message);});bar.appendChild(save);
- const next=document.createElement('button');next.type='button';next.textContent='Save & Continue';next.addEventListener('click',()=>{next.disabled=true;let result=saveCurrentStageData(stage);next.disabled=false;if(!result.ok){status.textContent=result.message;notify('Cannot continue yet',result.message);return;}status.textContent=result.message;if(result.continue===false){notify('Setup step saved',result.message);return;}status.textContent+=' Checking stage requirements…';window.w15Continue();});bar.appendChild(next);
+ const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='Save progress';save.addEventListener('click',()=>{save.disabled=true;let result=saveCurrentStageData(stage,false);save.disabled=false;status.textContent=result.message; if(!result.ok)notify('Save needs attention',result.message);else notify('Progress saved',result.message);});bar.appendChild(save);
+ const next=document.createElement('button');next.type='button';next.textContent='Save & Continue';next.addEventListener('click',()=>{next.disabled=true;let result=saveCurrentStageData(stage,true);next.disabled=false;if(!result.ok){status.textContent=result.message;notify('Cannot continue yet',result.message);return;}status.textContent=result.message;if(result.continue===false){notify('Setup step saved',result.message);return;}status.textContent+=' Checking stage requirements…';window.w15Continue();});bar.appendChild(next);
 }
 
 // Re-render after legacy project save, preserving the existing function contract.
