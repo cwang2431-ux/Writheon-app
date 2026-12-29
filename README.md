@@ -33,6 +33,10 @@ This backend is implemented and covered by automated tests, including a local Wr
 
 Cover Studio includes a KDP paperback spine and full-wrap dimension estimate for black ink on white, cream and groundwood paper, plus standard color (72-page minimum) and premium color paper. It accounts for the final formatted page count (including front and back matter), KDP even-page rounding and 0.125-inch bleed. It saves the selected paper and page-count settings with the project. This is a calculation aid only: it does not create the single full-wrap PDF, download or reproduce the official template, validate every trim/ink page-count limit, or certify barcode, image-resolution, safe-zone or print acceptance. Always use the current [official KDP cover calculator and template](https://kdp.amazon.com/en_US/cover-templates/) for final production. Hardcover and non-KDP cover calculations are not included.
 
+## Manuscript proof typography
+
+The Full Manuscript Editor now defaults to Georgia 12.5 pt with 16.5 pt leading. Typography controls use physical point values and save with the project. The browser print / Save as PDF action remains a proofing route only; it is not a certified, publisher-ready interior PDF or a substitute for publisher preview and preflight.
+
 ## What this build does not certify
 
 This is an incremental 1.5.0 application foundation with a phone-installable PWA shell, not completion of the full Writheon blueprint. The current QAC is a structural baseline, not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG, not a print-wrap PDF. Writheon now exports editable DOCX and reflowable EPUB 3 manuscript files with pre-download package-integrity checks; these are not certified print interiors or publisher-ready typesetting. Full interior PDF/typesetting, full publisher preflight, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, live deployed background tasks, cross-device project sync and real-device/publisher acceptance tests remain unfinished.
