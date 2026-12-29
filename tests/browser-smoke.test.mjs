@@ -110,7 +110,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('.manuscript-jump-rail button[aria-label="Jump to top"]').click();
     await page.locator('nav button[data-page="cover"]').click();
     await page.locator('#page-cover').waitFor({state:'visible',timeout:5000}).catch(async error=>{const visible=await page.locator('main section').evaluateAll(nodes=>nodes.filter(n=>!n.classList.contains('hidden')).map(n=>n.id));throw new Error('Cover Studio did not open after sidebar selection. Page errors: '+pageErrors.join(' | ')+'; visible sections: '+visible.join(', '));});
+    await page.locator('#coverPlatform').selectOption('Amazon KDP');
     await page.locator('#coverEdition').selectOption('Paperback');
+    await page.locator('#coverSpineCalculator').waitFor({state:'visible'});
     await page.locator('#coverPageCount').fill('300');
     await page.locator('#coverPaper').selectOption('bw-white');
     await page.waitForFunction(() => document.getElementById('coverSpineResult')?.textContent.includes('12.926 × 9.250 in'));
