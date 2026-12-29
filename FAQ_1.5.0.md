@@ -18,8 +18,11 @@ The local Sheriff consistency audit compares available QAC evidence and selected
 ## Can I design a cover offline?
 Yes. The new Manual Design Studio allows image import, orientation and pixel dimensions, image fit, background, title, subtitle, author text, local saving and PNG export. It is a basic front-cover canvas, not the complete layer-based editor.
 
+## Can Writheon export a paperback full-wrap PDF?
+Yes, it can create a 300-PPI formula-based full-wrap PDF draft for Amazon KDP and Lulu paperback editions. It includes back, spine and front panels and reserves a blank barcode area. It does not import the printer's exact template, add a barcode, validate all safe areas or colour requirements, or certify acceptance. Hardcover, IngramSpark and other printers are not supported by this calculator. Always compare the draft with the latest official template and publisher previewer.
+
 ## Is the exported PNG ready for KDP paperback or hardcover printing?
-No. It is a front-cover image only. KDP print books require a complete cover PDF with the back, spine and front, sized using the exact current template and book specifications. 1.5.0 does not yet create or certify that full-wrap file.
+No. The PNG is the front-cover image only. The separate paperback full-wrap PDF is a planning/production draft, not a certified print-ready file. Writheon blocks imported artwork below 300 PPI at the selected trim size, but that check alone does not guarantee print quality or publisher acceptance.
 
 ## Why does the completion gate not approve a project after a baseline pass?
 Because the current QAC baseline is not the full platform-specific publishing validator. The release intentionally does not treat a structural baseline as final publishing clearance.
