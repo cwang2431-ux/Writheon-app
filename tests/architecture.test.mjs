@@ -116,6 +116,10 @@ test('Prompt-to-Publish does not re-ask when the recommended creative choice is 
  assert.match(html,/d\.source='user-prompt'/);
  assert.match(html,/d\.requiresApproval=false/);
 });
+test('Prompt-to-Publish continues to render the saved title, audience and chapter-plan preview',()=>{
+ assert.match(html,/promptPlanPreview'\)\.innerHTML='<h3>'\+esc\(p\.title\)/);
+ assert.match(html,/p\.chapters\.map\(c=>'<li><b>'\+esc\(c\.title\)/);
+});
 test('Prompt-to-Publish has a persisted creative decision approval gate',()=>{
  assert.match(html,/id="promptDecisionGate"/);
  assert.match(html,/function renderPromptDecisionGate\(\)/);
