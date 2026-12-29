@@ -14,7 +14,7 @@ test('the active sidebar matches the approved eleven-step manual workflow',()=>{
  const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
  const steps=[...nav.matchAll(/data-step="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(steps,['create-project','book-planning','character-profiles','story-blueprint','manuscript-editor','editing-revisions','book-design','cover-studio','quality-checks','publishing-preparation','export-download']);
- for(const id of ['home','promptStudio','settings','publishing'])assert.match(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['dashboard','promptStudio','settings','publishing'])assert.match(nav,new RegExp('data-page="'+id+'"'));
  for(const id of ['research','voice','control','designStudio'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
  assert.match(nav,/onclick="guideCurrentStage\(\)"/);
  assert.match(html,/id="page-publishing"/);
@@ -347,8 +347,8 @@ test('workflow navigation exposes the approved manual steps without unrelated in
  const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
  const steps=[...nav.matchAll(/data-step="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(steps,['create-project','book-planning','character-profiles','story-blueprint','manuscript-editor','editing-revisions','book-design','cover-studio','quality-checks','publishing-preparation','export-download']);
- for(const id of ['research','voice','control','designStudio','dashboard'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
- for(const id of ['home','director','promptStudio','writer','manuscript','design','cover','quality','publishing','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['home','research','voice','control','designStudio'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['dashboard','director','promptStudio','writer','manuscript','design','cover','quality','publishing','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
  assert.match(html,/CREATE ☆ WRITE ☆ PUBLISH/);
  assert.match(html,/class="header-history"/);
 });
