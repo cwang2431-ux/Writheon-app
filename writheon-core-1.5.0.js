@@ -803,7 +803,7 @@ function renderStageActionBar(){
  let bar=document.getElementById('w15StageActionBar');
  if(!active||!active.id){if(bar)bar.hidden=true;return;}
  const pj=p(),stage=pj?current(pj):null;
- const allowedPages=stage?.id==='brief'?['promptStudio','director']:[route(stage)];if(!stage||!allowedPages.includes(active.id.replace('page-',''))){if(bar)bar.hidden=true;return;}
+ if(!stage){if(bar)bar.hidden=true;return;}const allowedPages=stage.id==='brief'?['promptStudio','director']:[route(stage)];if(!allowedPages.includes(active.id.replace('page-',''))){if(bar)bar.hidden=true;return;}
  if(!bar){bar=document.createElement('div');bar.id='w15StageActionBar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Workflow save and continue controls');bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--panel,#fff);border-top:1px solid var(--line,#ccc);box-shadow:0 -4px 18px #0002;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap';document.body.appendChild(bar);document.body.style.paddingBottom='82px';}
  bar.hidden=false;bar.innerHTML='';
  const label=document.createElement('span');label.style.cssText='font-size:13px;flex:1 1 180px;min-width:140px';label.textContent='Current stage: '+stage.label;bar.appendChild(label);
