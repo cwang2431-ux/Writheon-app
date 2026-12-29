@@ -15,6 +15,15 @@ test('workflow engine refuses to complete a different stage from the one current
  assert.match(core,/The next required stage is '\+s\.label/);
  assert.match(core,/showWorkflowPage\(route\(s\),s\.navStep\)/);
 });
+test('Settings exposes one shared AI connection test for either configured mode',()=>{
+ const start=html.indexOf('id="page-settings"');
+ const end=html.indexOf('</section>',start);
+ const settings=html.slice(start,end);
+ assert.equal((settings.match(/onclick="testAI\(\)"/g)||[]).length,1);
+ assert.match(settings,/id="globalDeviceVoice"/);
+ assert.match(settings,/id="microphonePermissionStatus"/);
+ assert.match(settings,/onclick="saveAllSettings\(\)"/);
+});
 test('the active sidebar matches the approved eleven-step manual workflow',()=>{
  const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
  const steps=[...nav.matchAll(/data-step="([^"]+)"/g)].map(m=>m[1]);
