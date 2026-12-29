@@ -104,3 +104,9 @@ test('Book Design reports a failed local save instead of claiming it succeeded',
  assert.equal(sandbox.runSave(),false);
  assert.match(fields.designSaveStatus.textContent,/could not be saved/i);
 });
+
+
+test('Save Design & Continue cannot advance when the design brief failed to save',()=>{
+ assert.match(html,/else if\(page==='page-design'\)\{return saveDesign\(\);\}/);
+ assert.match(html,/if\(saveCurrentWorkflowPage\(\)===false\)return/);
+});
