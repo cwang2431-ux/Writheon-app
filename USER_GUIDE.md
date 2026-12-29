@@ -119,3 +119,10 @@ Prompt-to-Publish creates Character Profiles and a Story Blueprint for fiction p
 
 ### WQAC baseline versus final publishing clearance
 The Quality Checks workflow step may be completed after the WQAC structural baseline reports `baseline-passed`. This only records that the available local structural checks found no critical or major blockers. It does **not** certify a KDP, IngramSpark, Lulu or printer-ready interior/cover, and it does not verify factual accuracy, rights, plagiarism, embedded fonts, final PDF margins or image resolution. The final project-completion gate remains closed until full platform-specific validation is implemented and independently passes. You can continue preparing your publishing profile and inspect the supported export options, but do not treat the baseline as publisher approval.
+
+
+### Manual workflow order
+Use the sidebar in this order: Create Project → Book Planning → Character Profiles → Story Blueprint → Manuscript Editor → Editing & Revisions → Book Design → Cover Studio → Quality Checks → Publishing Preparation → Export & Download. Character Profiles and Story Blueprint are separate steps for fiction projects; non-fiction projects may skip those two stages. Complete a page, then use its Save & Continue control at the bottom. Writheon saves the current work and checks the next stage's requirements before moving forward. If a requirement is missing, the app identifies it instead of silently marking the stage complete.
+
+### Character Profiles and Story Blueprint
+Character Profiles stores each character's name, age/life stage, story role, personality, values, strengths, flaws, motivations, fears, emotional needs, judgement, communication, relationships, boundaries, backstory, contradictions, habits and behavioural limits. Use Edit beside a saved character to load the record, change it and save it back; changing the name while editing updates the same profile. Story Blueprint stores point of view, narrator assignment, tense, chapter/scene POV assignments and narrator knowledge scope. These settings are included in drafting context and should remain consistent unless you deliberately revise them.
