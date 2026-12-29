@@ -4,12 +4,16 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52446412147
-Tested source commit: dea908f774e95291c06f651269bcf00dd326838ad9f829fa42087e6bb3c273ff
-Result: 112 tests passed, 0 failed. Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload all passed.
-Artifact ID: 18114310608. Size: 259,503 bytes. SHA-256: 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef. Artifact downloaded and independently ZIP-tested; 24 archive entries, including 20 root-level files and the nested Cloudflare Worker files.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52454535376
+Tested source commit: 55f1968ed7632d26344293e19590291dc38ef8a0e3e965b9daa4807af63451f8
+Result: 121 tests passed, 0 failed. Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload all passed.
+Artifact ID: 18115299365. Size: 261,119 bytes. SHA-256: 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3. Artifact downloaded and independently ZIP-tested; all 24 archive entries passed.
 
 COVERAGE
+- Prompt-to-Publish keeps its resume action enabled when drafting is complete but copyediting remains unfinished. The 30,000-word limit is checked across chapters and saved front/back matter, and generated chapter target allocations are normalized if the model exceeds the requested cap.
+- Automatic copyediting now routes through the configured AI gateway rather than requiring a browser-held provider key. Chapter revisions preserve original text, save checkpoints and can pause/resume between chapters.
+- Settings exposes one shared AI connection test and one consolidated Save Settings action. The selected Android/browser TTS voice, reading speed, appearance and interface scale are persisted; microphone permission remains a separate, user-triggered browser permission.
+- Manual workflow order is enforced: Save & Continue on a later page cannot complete an earlier stage. Manuscript Editor and Editing & Revisions each receive a bottom continuation control on the shared manuscript page.
 - Legacy local project store key and additive schema migration.
 - Navigation access to System & Progress and Design Studio.
 - Offline cache version and orchestration module.
