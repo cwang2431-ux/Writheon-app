@@ -40,6 +40,12 @@ Use **Run QAC checks** to run the existing deterministic structural baseline and
 ## Publishing standards registry
 The System & Progress screen contains source-linked cached starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. Open the official source links before production. KDP rules differ by format, product and options; a generic rule must not be applied to every book. The current registry is incomplete and not a certified standards library. It is a baseline for further expansion.
 
+## Manuscript typography and print proof
+
+Open **Full Manuscript Editor** after creating or opening a project. The default manuscript face is Georgia at **12.5 pt** with **16.5 pt line spacing**. The size and leading controls are measured in points (pt), not screen pixels or a relative multiplier. You can change the font, type size and leading; Writheon saves those settings with the project. Older saved pixel-size/ratio settings are migrated to point-based values when the manuscript editor opens.
+
+Choose the target format in the Publishing Profile and confirm the trim size and margins in Book Design. Use **Format and print / save PDF** to open the browser's print dialog, then choose Save as PDF. The result is a browser-generated proof for review, not a publisher-certified interior PDF: browser pagination, page numbers, running headers, gutters, embedded fonts and print-production requirements still need final inspection in the publisher's current previewer or a professional layout tool. The editable DOCX and reflowable EPUB exports remain separate manuscript interchange formats.
+
 ## KDP paperback spine estimate
 
 In **Cover Studio**, select **Amazon KDP** and **Paperback** to reveal the paperback calculator. Enter the final formatted interior page count, including all front matter and back matter, then select the exact paper type: black ink on white, cream or groundwood, standard color on white (72-page minimum), or premium color on white. Writheon rounds an odd page count up to the next even number for the estimate and displays the estimated spine width in inches and millimetres, plus full-wrap dimensions with bleed. Spine text is eligible at 80 formatted pages or more. The selected paper and entered page count are saved with the project's cover settings.
