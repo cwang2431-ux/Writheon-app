@@ -127,12 +127,8 @@ body.theme-light .item{color:#233247}body.theme-light .pill{color:#1b3555}
 </style>
 </head>
 <body>
-<header class="app-header"><div class="brand-emblem-slot"><img class="header-emblem" src="writheon-symbol.svg" alt="Writheon gold W and open-book emblem"></div><div class="brand-word header-brand-word">Writheon<small>Write · Create · Publish</small></div><div class="header-actions"><div class="row header-controls"><span id="saveStatus" class="tag">Local workspace</span><button id="undoBtn" class="secondary smallbtn" onclick="undoAction()" title="Undo last change" disabled>↶ Undo</button><button id="redoBtn" class="secondary smallbtn" onclick="redoAction()" title="Redo last undone change" disabled>↷ Redo</button></div></div></header>
-<div class="shell">
-<nav>
-<div class="navlabel">Workspace</div>
-<button class="active" data-page="home" onclick="showPage('home')">⌂ Project Home</button>
-<button data-page="dashboard" onclick="showPage('das<nav aria-label="Writheon workspace navigation">
+<header class="app-header"><div class="brand-emblem-slot"><img class="header-emblem" src="writheon-symbol.svg" alt="Temporary Writheon emblem placeholder"></div><div class="brand-word header-brand-word">Writheon<small>Write · Create · Publish</small></div><div class="header-actions"><div class="row header-controls"><span id="saveStatus" class="tag">Local workspace</span><button id="undoBtn" class="secondary smallbtn" onclick="undoAction()" title="Undo last change" disabled>↶ Undo</button><button id="redoBtn" class="secondary smallbtn" onclick="redoAction()" title="Redo last undone change" disabled>↷ Redo</button></div></div></header>
+<div class="shell"><nav aria-label="Writheon workspace navigation">
 <div class="navlabel">Home</div>
 <button class="active" data-page="dashboard" onclick="showPage('dashboard')">⌂ Dashboard</button>
 <button data-page="projects" onclick="showPage('projects')">▤ My projects</button>
@@ -157,7 +153,7 @@ body.theme-light .item{color:#233247}body.theme-light .pill{color:#1b3555}
 <button data-page="faq" onclick="showPage('faq')">? Offline FAQ</button>
 <div class="navlabel">Preferences</div>
 <button data-page="settings" onclick="showPage('settings')">⚙ Settings</button>
-</nav> app. The final Writheon W-and-book identity is now included in the app artwork.</div></div><button id="installAppBtn" class="secondary" disabled>Final app artwork pending</button><span id="installStatus" class="muted" role="status" aria-live="polite">Writheon is preparing its installable app shell.</span></div>
+</nav><main><div class="install-banner"><div><b>Install Writheon</b><div class="muted">Install the app when the approved app artwork is available.</div></div><button id="installAppBtn" class="secondary" disabled>Final app artwork pending</button><span id="installStatus" class="muted" role="status" aria-live="polite">The approved app artwork is still pending.</span></div>
 <div id="updateBanner" class="install-banner hidden" role="status" aria-live="polite"><div><b>Writheon update is ready</b><div class="muted">A newer version has been downloaded. Refresh Writheon to apply it.</div></div><button class="secondary" onclick="location.reload()">Refresh app</button></div>
 <div id="storageRecoveryNotice" class="hidden" role="alert" aria-live="assertive"></div>
 <div id="noProjectBanner" class="no-project-banner hidden"><b>No project is open.</b> Your saved books are safe. Choose My Projects to open one, or create a new project. Writheon will not open an old project automatically.</div>
