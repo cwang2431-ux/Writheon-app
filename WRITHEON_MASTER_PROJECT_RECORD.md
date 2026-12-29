@@ -389,3 +389,12 @@ Karl approved the light/dark dashboard mockup as the visual direction. The follo
 - Added architecture regression coverage for device voice discovery, independent preferences, removal of simulated controls and removal of legacy bundled identities.
 - CI run `52638506474` exposed an overly broad first version of the new regression assertion; the test was narrowed to the Voice Studio section. Fresh runs for the corrected implementation are pending. No physical Android acceptance is claimed.
 - The browser SpeechSynthesis API does not provide a general Android TTS permission prompt. Device voices are supplied by Android/Chrome; microphone dictation permission remains a separate browser permission.
+
+
+### Release-gate repair and emblem-free header — 29 December 2026
+
+- Latest test run 52639933278 failed at the Voice Studio architecture assertion; 135 of 136 tests passed. The failing assertion scanned all of index.html and incorrectly rejected the intentionally retained migration guard that converts legacy project voice names to the neutral system-default. The current voice defaults themselves no longer use bundled identities.
+- Corrected the regression test to permit the explicit legacy migration guard while asserting that writheon-core-1.5.0.js has no bundled voice defaults. This is a test-scope correction, not a rollback of the native-device voice implementation.
+- Removed the unapproved header emblem image and the large background watermark that still referenced writheon-symbol.svg. Rebalanced the header grid so the title and theme controls align without an empty emblem column. No replacement emblem or butterfly is used.
+- Follow-up GitHub Actions verification was triggered for the test correction and UI cleanup. Do not claim the correction passed until the latest run completes.
+- The PWA installation gate remains closed until the exact approved W/book artwork is provided and approved. Physical Android voice selection, permission behavior, and final mobile acceptance remain outstanding.
