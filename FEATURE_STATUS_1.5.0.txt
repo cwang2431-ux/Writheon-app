@@ -26,10 +26,11 @@ IMPLEMENTED IN SOURCE
 - Web Push registration and notification UI integrated: local history, permission controls, device registration/removal and service-worker push display/click. Live delivery still requires VAPID secrets and physical-device acceptance.
 
 NOT IMPLEMENTED / NOT CERTIFIED
+- KDP paperback estimated spine and full-wrap dimensions calculator implemented in Cover Studio for white, cream, groundwood and color paper; saved page-count/paper inputs and even-page rounding. This is not a certified spine/template engine and does not generate a print-wrap PDF or perform complete KDP preflight.
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
 - Full publisher-specific standards for every product variation and every supported platform.
 - Full layer-based professional Design Studio and AI artwork.
-- Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
+- Full paperback/hardcover wrap PDF, certified publisher-template engine, print PDF preflight.
 - Production-grade DOCX/EPUB exports and full interior typesetting.
 - Complete end-to-end automated/hybrid department handoffs.
 - OpenAI provider, secure multi-provider control centre, live Worker deployment/live Groq execution, live OS push delivery and cross-device project sync.
