@@ -10,9 +10,11 @@ test('1.5.0 retains the legacy local project store key and upgrades schema addit
  assert.match(html,/const STORE='writheon_foundation_v01'/);
  assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\.5\.0'/);
 });
-test('System & Progress and manual Design Studio are reachable from navigation',()=>{
- assert.match(html,/data-page="control"/); assert.match(html,/id="page-control"/);
- assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
+test('the active sidebar contains the operational book workflow and shared Settings/User Guide',()=>{
+ const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
+ for(const id of ['home','director','promptStudio','writer','manuscript','design','cover','quality','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['characters','research','voice','control','designStudio','dashboard'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
+ assert.match(nav,/onclick="guideCurrentStage\(\)"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
  assert.match(sw,/writheon-shell-1\.5\.9/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
