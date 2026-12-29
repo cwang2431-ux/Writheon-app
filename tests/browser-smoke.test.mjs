@@ -218,6 +218,25 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
     assert.match(workerSource,/writheon-shell-1\.5\.11/,'service-worker cache version is bumped for the new update experience');
+    await page.evaluate(() => {
+      const p=project();p.production=p.production||{};p.production.mode='assisted';
+      p.production.decisions=[{topic:'Point of view',recommended:'Third-person limited',reason:'Keeps the reader close to the lead character.',alternatives:['First person','Third-person omniscient'],status:'pending',selected:'',source:'Writheon recommendation'}];
+      p.production.decisionLog=[];p.production.assumptions=['Chapter titles are provisional and can be revised.'];
+      p.narrativePlan={pov:'Third-person limited',tense:'Past tense'};
+      persist();showPage('promptStudio');renderPromptStudio();
+    });
+    await page.locator('#promptDecisionGate').waitFor({state:'visible'});
+    assert.equal(await page.locator('#promptDecisionCount').innerText(),'1 pending');
+    assert.equal(await page.locator('#promptAssumptions').isVisible(),true);
+    await page.locator('#promptDecisionChoice0').selectOption('First person');
+    await page.locator('#approvePromptDecisionsBtn').click();
+    await page.waitForFunction(()=>project().production.decisionLog.length===1);
+    const approved=await page.evaluate(()=>({pov:project().narrativePlan.pov,decision:project().production.decisions[0],history:project().production.decisionLog[0]}));
+    assert.equal(approved.pov,'First person','the approved choice updates the story blueprint');
+    assert.equal(approved.decision.status,'approved','the decision is no longer pending');
+    assert.equal(approved.history.selected,'First person','the user choice is recorded');
+    assert.equal(approved.history.source,'user-choice','the decision log records the choice source');
+    assert.equal(await page.locator('#promptDecisionHistory').isVisible(),true,'approved decisions remain visible in history');
     await page.locator('nav button[data-page="home"]').click();
     assert.equal(await page.locator('#page-home').isVisible(),true);
     assert.equal(await page.locator('.header-wordmark .brand-tagline').innerText(),'CREATE ☆ WRITE ☆ PUBLISH');
