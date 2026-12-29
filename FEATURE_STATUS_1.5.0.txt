@@ -13,7 +13,7 @@ IMPLEMENTED IN SOURCE
 - Backup imports are structurally validated, capped at 25 MB, and preserve current local AI/gateway credentials when absent from the backup.
 - Prompt-template storage operations now handle unavailable browser storage.
 - Offline publishing-profile save action and built-in Offline FAQ page.
-- Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
+- Manual Character Profiles and Story Blueprint; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
@@ -49,7 +49,7 @@ LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, CI ACCEPTANCE PENDING
 - Existing Character Bible and narrative controls retained and relabelled as Character Profiles and Story Blueprint. Fiction-specific stages are separated in the shared workflow engine; non-fiction projects skip those two gates.
 - Existing publishing destination/format form is relocated into a dedicated Publishing Preparation page without duplicating its input IDs or saved project fields.
 - Workflow continuation now routes to and highlights the exact selected manual step. Bottom Save & Continue controls are added to the manual workflow pages. Manuscript navigation includes a position indicator and editor-aware scroll controls.
-- The requested full conditional-approval Prompt-to-Publish engine is not implemented by this change. Current AutoPilot still plans and drafts chapters; editing, design, QAC, publishing preparation and export are not yet an end-to-end automated sequence.
+- Prompt-to-Publish implements conditional creative approvals, assumption tracking and saved decision history for plan/character/story-structure choices, then resumes chapter drafting. Editing, design, QAC, publishing preparation and export are not yet an end-to-end automated sequence.
 
 - Startup now restores the last valid active project instead of clearing the active project ID. This preserves Dashboard resume behaviour after closing and reopening the PWA.
 - Device TTS voice selection is centralized in Settings; Voice Studio no longer exposes a second device voice selector. TTS voice enumeration uses the voices exposed by the browser/Android speech engine; microphone permission is separate.
@@ -60,3 +60,5 @@ LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, CI ACCEPTANCE PENDING
 - Dashboard now opens as the landing workspace and reads the same ordered workflow stage records as the sidebar; the legacy, mismatched tracker was removed.
 - Character Profiles now supports age/life stage, story role and editing saved records (including renaming without leaving a duplicate); Prompt-to-Publish generates and stores age and role when provided by the model.
 - Quality Checks can advance after a clean structural baseline so the user can continue publishing preparation; the final project-completion gate still requires full platform-specific validation and remains closed because that certification is not implemented.
+
+- Latest verified CI: run 1825, 112 tests passed and 0 failed. The branch artifact was independently downloaded and ZIP-tested (24 entries; SHA-256 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef).
