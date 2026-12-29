@@ -217,3 +217,17 @@ test('optional VAPID deployment is secret-only and never committed into frontend
  assert.match(keygen,/Nothing is written to disk/);
  assert.doesNotMatch(html,/VAPID_PRIVATE_KEY\s*=/);
 });
+
+test('KDP paperback spine calculator uses the official paper factors and requires the complete formatted page count',()=>{
+ assert.match(html,/id="coverPageCount"/);
+ assert.match(html,/including all front and back matter/);
+ assert.match(html,/function kdpPaperbackCoverCalculation\(/);
+ assert.match(html,/bw-white':0\.002252/);
+ assert.match(html,/bw-cream':0\.0025/);
+ assert.match(html,/bw-groundwood':0\.00235/);
+ assert.match(html,/color':0\.002347/);
+ assert.match(html,/KDP even-page rounding applied/);
+ assert.match(html,/coverWidthInches:trimWidth\*2\+spine\+0\.25/);
+ assert.match(html,/KDP requires more than 79 pages/);
+ assert.match(html,/Hardcover and other platforms require their own specifications/);
+});
