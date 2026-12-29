@@ -244,3 +244,31 @@ Commits:
 - `24a4ab9411d00360be681dfbbe99fd54761762e798d20e588581395826e303fb` — storage-failure regression test.
 
 This change is committed but awaits a complete browser run. The test suite must confirm the simulated quota failure and normal save flows both behave correctly.
+
+
+### Source-backed paperback cover planner — 29 December 2026
+
+Added a functional print-cover measurement planner to the Cover Studio:
+- Stores the final interior page count and KDP paper/colour stock with the project.
+- Calculates Amazon KDP paperback spine width using the official per-page factors for white, cream, standard-colour and premium-colour paper.
+- Calculates the total left-to-right spread dimensions using two trim panels, the calculated spine and 0.125-inch bleed on the outer edges.
+- Calculates Lulu paperback spine width using Lulu's published paperback formula and includes the same stated 0.125-inch outer bleed in the planning spread.
+- Displays the formula, dimensions in inches and millimetres, source URL, KDP spine-text threshold note, and explicit planning-only limitations.
+- Refuses to invent a formula for IngramSpark, B&N Press, custom printers or hardcover editions; directs the author to the printer's exact current template.
+- It does not create or certify a print-ready full-wrap PDF.
+
+Official source material checked on 29 December 2026:
+- Amazon KDP paperback cover formula, paper factors, bleed and spine text rules: https://kdp.amazon.com/en_US/help/topic/G201953020
+- Lulu cover upload requirements and 0.125-inch bleed: https://help.lulu.com/en/support/solutions/articles/64000282777-upload-your-cover-file
+- Lulu paperback spine formula: https://www.lulu.com/create
+
+Browser regression coverage added for:
+- KDP 240-page, 6 × 9 inch, white-paper calculation (0.54048-inch spine; 12.79048 × 9.25-inch spread).
+- Lulu 240-page paperback formula.
+- IngramSpark rejection when no exact printer formula/template has been provided.
+
+Commits:
+- `bda503aed38f8854bbb00dc69d8fda215e7f77698e57d6cc4dc19154d1ef95b1` — calculator and stored inputs.
+- `be46fa9acae8cd5caf68c7f9a2cb3a0da9799c3444f8bcbdff86b34781ab04cf` — browser regression tests.
+
+The planner is committed but not yet verified by a complete CI/browser run. The final printer-generated template remains authoritative, especially for hardcover, IngramSpark, binding-specific tolerances and barcode placement.
