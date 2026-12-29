@@ -161,7 +161,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await chapterEditor.waitFor({state:'visible'});
     await chapterEditor.fill('Edited chapter text survives navigation and reload.');
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects[0].chapters[0].body==='Edited chapter text survives navigation and reload.');
-    await page.locator('nav button[data-page="home"]').click();
+    await page.locator('nav button[data-page="dashboard"]').click();
     await page.locator('nav button[data-step="manuscript-editor"]').click();
     await page.waitForFunction(() => document.querySelector('#msEditor [data-chapter="0"]')?.innerText.includes('Edited chapter text survives navigation and reload.'));
     assert.match(await page.locator('#msEditor [data-chapter="0"]').innerText(),/Edited chapter text survives navigation and reload\./,'edited chapter text is restored after leaving and reopening the manuscript editor');
@@ -239,7 +239,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(approved.history.selected,'First person','the user choice is recorded');
     assert.equal(approved.history.source,'user-choice','the decision log records the choice source');
     assert.equal(await page.locator('#promptDecisionHistory').isVisible(),true,'approved decisions remain visible in history');
-    await page.locator('nav button[data-page="home"]').click();
+    await page.locator('nav button[data-page="dashboard"]').click();
     assert.equal(await page.locator('#page-home').isVisible(),true);
     assert.equal(await page.locator('.header-wordmark .brand-tagline').innerText(),'CREATE ☆ WRITE ☆ PUBLISH');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
