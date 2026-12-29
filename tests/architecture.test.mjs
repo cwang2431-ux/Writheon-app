@@ -19,6 +19,16 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="control"/); assert.match(html,/id="page-control"/);
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
+test('Character Bible and POV/Narrative Architecture are separate required workflow pages',()=>{
+ assert.match(html,/id="page-characters"/);
+ assert.match(html,/id="page-narrative"/);
+ assert.match(html,/data-page="characters"/);
+ assert.match(html,/data-page="narrative"/);
+ assert.match(html,/onclick="w15RunCharacterReview\(\)"/);
+ assert.match(html,/onclick="w15RunNarrativeReview\(\)"/);
+ assert.match(core,/id:'characters',label:'Character Personality and Character Bible'/);
+ assert.match(core,/id:'narrative',label:'POV and Narrative Architecture'/);
+});
 test('recovery engine is loaded, offline-cached and connected to the System & Progress error panel',()=>{
  assert.ok(html.includes('writheon-recovery-1.0.0.js'));
  assert.ok(sw.includes('./writheon-recovery-1.0.0.js'));
