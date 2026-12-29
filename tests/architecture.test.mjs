@@ -101,7 +101,7 @@ test('release report result and interpretation counts stay consistent in both re
  const featureStatus=fs.readFileSync(new URL('../FEATURE_STATUS.txt',import.meta.url),'utf8');
  for(const text of [report,versioned]){
   const result=text.match(/Result:\s*(\d+)\s+tests passed,\s*(\d+)\s+failed/i);
-  const interpretation=text.match(/The\s+(\d+)\s+passing tests verify/i);
+  const interpretation=text.match(/The\s+(\d+)\s+passing tests(?:\s+in the verified run\s+\d+)?\s+verify/i);
   assert.ok(result&&interpretation,'both reported test counts must be present');
   assert.equal(Number(interpretation[1]),Number(result[1]),'interpretation count must match result count');
   assert.equal(Number(result[2]),0,'release report must record zero failed tests');
@@ -133,7 +133,8 @@ test('AutoPilot records each saved chapter progress checkpoint once',()=>{
  assert.equal((autoPilot.match(/brainReport\('Writing in progress'/g)||[]).length,1);
 });
 
-test('every authored button has an action handler or is explicitly disabled',()=>{
+
+test('manuscript typography preserves saved point units across navigation and legacy migration',()=>{\n assert.match(html,/unit:'pt'/);\n assert.match(html,/p\\.manuscriptStyle\\?\\.unit==='pt'/);\n assert.match(html,/savedSize===18\\?12\\.5/);\n});\ntest('every authored button has an action handler or is explicitly disabled',()=>{
  const buttons=[...html.matchAll(/<button\b([^>]*)>/gi)].map(match=>match[1]);
  const unhandled=buttons.filter(attrs=>!/\bonclick\s*=/.test(attrs)&&!(/\bdisabled\b/.test(attrs)));
  assert.deepEqual(unhandled,[]);
