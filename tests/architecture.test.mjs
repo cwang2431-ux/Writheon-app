@@ -164,6 +164,13 @@ test('workflow pages receive functional Save Progress and Save & Continue contro
 });
 
 
+test('Prompt-to-Publishing enforces a hard 30,000-word plan ceiling and stops safely on draft overrun',()=>{
+ assert.match(html,/Math\.min\(30000,Math\.max\(1000,Number\(document\.getElementById\('promptWords'\)\.value\)\|\|30000\)\)/);
+ assert.match(html,/maximumWords:cap/);
+ assert.match(html,/if\(currentWords>Number\(p\.production\.maximumWords\|\|p\.wordTarget\|\|30000\)\)/);
+ assert.match(html,/word-limit-review/);
+ assert.match(html,/stopped rather than deleting or silently truncating text/);
+});
 test('Voice Studio uses only installed device voices and does not expose simulated voice-style presets',()=>{
  assert.match(html,/speechSynthesis\.getVoices\(\)/);
  assert.match(html,/voiceschanged/);
