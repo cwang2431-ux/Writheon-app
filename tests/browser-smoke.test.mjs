@@ -61,7 +61,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
       }
     });
     assert.equal(failedStageSave.ok,false,'a stage save is never reported successful when browser storage rejects the write');
-    assert.match(failedStageSave.message,/could not verify this save in browser storage/i,'failed persistence gives a specific recovery instruction');
+    assert.match(failedStageSave.message,/could not be verified in browser storage/i,'failed persistence gives a specific recovery instruction');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
     await page.locator('#wizardNext').click();
