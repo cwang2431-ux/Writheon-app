@@ -33,11 +33,11 @@ function setup({ fetchImpl = async () => { throw new Error('offline'); }, cacheN
 }
 
 test('activation deletes only older Writheon caches and preserves unrelated app caches', async () => {
-  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.6', 'writheon-shell-1.5.7', 'writheon-shell-1.5.9'] });
+  const { handlers, deleted } = setup({ cacheNames: ['writheon-shell-1.4.0', 'another-app-cache', 'writheon-shell-1.5.6', 'writheon-shell-1.5.7', 'writheon-shell-1.5.9', 'writheon-shell-1.5.10'] });
   let pending;
   handlers.activate({ waitUntil: promise => { pending = promise; } });
   await pending;
-  assert.deepEqual(deleted, ['writheon-shell-1.4.0','writheon-shell-1.5.6','writheon-shell-1.5.7','writheon-shell-1.5.9']);
+  assert.deepEqual(deleted, ['writheon-shell-1.4.0','writheon-shell-1.5.6','writheon-shell-1.5.7','writheon-shell-1.5.9','writheon-shell-1.5.10']);
 });
 
 test('offline image requests do not receive the HTML app-shell fallback', async () => {
