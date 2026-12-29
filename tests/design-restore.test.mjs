@@ -5,14 +5,16 @@ import vm from 'node:vm';
 
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 
-function select(value=''){
- return {options:[{value,textContent:value}],value};
+function select(value='',choices=[]){
+ return {options:choices.map(choice=>({value:choice,textContent:choice})),value};
 }
 function loadDesignHarness(activeProject){
  const fields={
-  trim:select('6 × 9 in'),binding:select('Paperback'),interior:select('Black & white, cream paper'),
-  designStyle:select('Clean literary'),coverConcept:{value:''},backBlurb:{value:''},
-  designSaveStatus:{textContent:''}
+  trim:select('6 × 9 in',['6 × 9 in','5 × 8 in','5.5 × 8.5 in','7 × 10 in','8.5 × 11 in']),
+  binding:select('Paperback',['Paperback','Hardcover','Kindle ebook','Paperback + ebook','Hardcover + ebook']),
+  interior:select('Black & white, cream paper',['Black & white, cream paper','Black & white, white paper','Standard colour','Premium colour']),
+  designStyle:select('Clean literary',['Clean literary','Modern nonfiction','Academic / reference','Workbook / instructional','Illustrated / visual','Choose for me based on the book']),
+  coverConcept:{value:''},backBlurb:{value:''},designSaveStatus:{textContent:''}
  };
  const document={getElementById:id=>fields[id]||null};
  const start=html.indexOf('function loadDesignBrief(){');
