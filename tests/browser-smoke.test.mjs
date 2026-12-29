@@ -682,7 +682,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     await context.setOffline(true);
     await page.reload({waitUntil:'domcontentloaded'});
     assert.match(await page.title(),/Writheon/);
-    assert.equal(await page.locator('#page-home').isVisible(),true);
+    assert.equal(await page.locator('#page-dashboard').isVisible(),true,'the dashboard remains the saved startup workspace after an offline reload');
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
     await page.setViewportSize({width:844,height:390});
