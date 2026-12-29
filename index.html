@@ -505,35 +505,38 @@ function kdpPaperbackCoverCalculation(pageCount,paper,trim){
 function renderCoverSpineCalculation(){
  const panel=document.getElementById('coverSpineCalculator'),out=document.getElementById('coverSpineResult');
  if(!panel||!out)return;
- const supported=coverPlatform.value==='Amazon KDP'&&coverEdition.value==='Paperback';
+ const platform=document.getElementById('coverPlatform')?.value||'';
+ const edition=document.getElementById('coverEdition')?.value||'';
+ const paper=document.getElementById('coverPaper')?.value||'bw-white';
+ const trim=document.getElementById('coverTrim')?.value||'';
+ const supported=platform==='Amazon KDP'&&edition==='Paperback';
  panel.classList.toggle('hidden',!supported);
  if(!supported)return;
- const raw=document.getElementById('coverPageCount').value;
- const pageInput=document.getElementById('coverPageCount');
- if(pageInput)pageInput.min=coverPaper.value==='color-standard'?'72':'24';
+ const pageInput=document.getElementById('coverPageCount'),raw=pageInput?.value||'';
+ if(pageInput)pageInput.min=paper==='color-standard'?'72':'24';
  if(!raw){out.textContent='Enter the final formatted page count, including all front and back matter, to calculate the KDP paperback spine and wrap dimensions.';return;}
- const result=kdpPaperbackCoverCalculation(raw,coverPaper.value,coverTrim.value);
+ const result=kdpPaperbackCoverCalculation(raw,paper,trim);
  if(result.error){out.textContent=result.error;return;}
  const pageNote=result.rounded?' KDP even-page rounding applied.':'';
  const spineText=result.pages>=80?'Spine text may be used at this page count, subject to KDP template rules.':'Do not add spine text: KDP requires more than 79 pages.';
  out.textContent='Calculation uses '+result.pages+' formatted pages'+pageNote+'. Spine width: '+result.spineInches.toFixed(3)+' in ('+result.spineMm.toFixed(2)+' mm). Full cover size including 0.125 in outer bleed: '+result.coverWidthInches.toFixed(3)+' × '+result.coverHeightInches.toFixed(3)+' in. '+spineText+' Verify the selected trim, paper and final page count in the current official KDP Cover Calculator before creating a print file.';
 }
 function saveCoverSettings(){
- let p=project();if(!p)return;
- const pageCountValue=document.getElementById('coverPageCount')?.value||'';
- p.cover={...(p.cover||{}),platform:coverPlatform.value,edition:coverEdition.value,trim:coverTrim.value,paper:document.getElementById('coverPaper')?.value||'bw-white',pageCount:pageCountValue?Number(pageCountValue):null,isbn:coverIsbn.value,barcode:coverBarcode.value,subtitle:coverSubtitle.value,visual:coverVisual.value,back:coverBack.value,bio:coverBio.value};
- persist();
- let issues=[];
- if(p.cover.edition!=='Ebook'&&!p.cover.isbn)issues.push('No ISBN entered (only enter one after it has been assigned).');
- if(p.cover.platform==='Amazon KDP'&&p.cover.edition==='Paperback'){
-  const result=kdpPaperbackCoverCalculation(p.cover.pageCount,p.cover.paper,p.cover.trim);
-  if(result.error)issues.push(result.error+' Spine calculation is unavailable until this is supplied.');
-  else if(result.pages<80)issues.push('KDP paperback spine text is not allowed below 80 formatted pages.');
- }else if(p.cover.edition==='Hardcover'){
-  issues.push('Hardcover spine and wrap dimensions require a separate platform-specific template; this calculator does not calculate hardcover covers.');
+ const p=project(),value=id=>document.getElementById(id)?.value||'';
+ const pageCountValue=value('coverPageCount');
+ if(p){
+  p.cover={...(p.cover||{}),platform:value('coverPlatform'),edition:value('coverEdition'),trim:value('coverTrim'),paper:value('coverPaper')||'bw-white',pageCount:pageCountValue?Number(pageCountValue):null,isbn:value('coverIsbn'),barcode:value('coverBarcode'),subtitle:value('coverSubtitle'),visual:value('coverVisual'),back:value('coverBack'),bio:value('coverBio')};
+  persist();
+  let issues=[];
+  if(p.cover.edition!=='Ebook'&&!p.cover.isbn)issues.push('No ISBN entered (only enter one after it has been assigned).');
+  if(p.cover.platform==='Amazon KDP'&&p.cover.edition==='Paperback'){
+   const result=kdpPaperbackCoverCalculation(p.cover.pageCount,p.cover.paper,p.cover.trim);
+   if(result.error)issues.push(result.error+' Spine calculation is unavailable until this is supplied.');
+   else if(result.pages<80)issues.push('KDP paperback spine text is not allowed below 80 formatted pages.');
+  }else if(p.cover.edition==='Hardcover')issues.push('Hardcover spine and wrap dimensions require a separate platform-specific template; this calculator does not calculate hardcover covers.');
+  issues.push('Image resolution, barcode placement, safe zones and full-wrap PDF output are not technically validated. The displayed dimensions are a planning calculation, not print acceptance.');
+  const readiness=document.getElementById('coverReadiness');if(readiness)readiness.textContent=issues.join(' ');
  }
- issues.push('Image resolution, barcode placement, safe zones and full-wrap PDF output are not technically validated. The displayed dimensions are a planning calculation, not print acceptance.');
- document.getElementById('coverReadiness').textContent=issues.join(' ');
  renderCoverSpineCalculation();
 }
 function loadCoverSettings(){let p=project(),c=p?.cover||{};if(!p)return;[['coverPlatform','platform'],['coverEdition','edition'],['coverTrim','trim'],['coverPaper','paper'],['coverPageCount','pageCount'],['coverIsbn','isbn'],['coverBarcode','barcode'],['coverSubtitle','subtitle'],['coverVisual','visual'],['coverBack','back'],['coverBio','bio']].forEach(([id,k])=>{let e=document.getElementById(id);if(e){let value=c[k];if(id==='coverPaper'&&value==='color')value='color-premium';e.value=value||e.options?.[0]?.value||''}});saveCoverSettings();if(c.imageData)renderCoverArtwork()}
