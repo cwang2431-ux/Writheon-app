@@ -51,10 +51,10 @@ test('in-app offline guide documents the new progress, Sheriff and Design Studio
 test('fiction workflow has separate Character Profiles and Story Blueprint stages',()=>{
  assert.match(html,/id="page-characters"/); assert.match(html,/id="characterProfilesCard"/); assert.match(html,/id="storyBlueprintCard"/); assert.match(html,/w15CharPersonality/); assert.match(html,/w15CharBehavioralLimits|w15CharLimits/);
  assert.match(html,/Alternating first person/); assert.match(html,/Third person omniscient/);
- assert.match(core,/character-development/); assert.match(html,/CHARACTER BIBLE \(maintain each character/);
+ assert.match(core,/character-development/); assert.match(core,/id:'narrative'/); assert.match(core,/id:'publishing'/);
 });
 test('offline publishing profile can be saved without starting AI generation',()=>{
- assert.match(html,/Save publishing profile \(offline\)/);
+ assert.match(html,/id="page-publishing"/); assert.match(html,/Save Publishing Preparation/);
  assert.match(core,/savePublishingProfileManual/);
 });
 
