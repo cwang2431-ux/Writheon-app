@@ -4,18 +4,20 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52427730387
-Tested source commit: f8a55187260ab170dd2e098223757ef002d88d66e7d9119403456361715f715d
-Result: 92 tests passed, 0 failed. Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload all passed.
-Artifact ID: 18104343577. Size: 247,519 bytes. SHA-256: 6c7fbd2796d858be7fe2a4f99004e19bcc0f3d5397ab0f7a193b25fa79e3ca87. Artifact downloaded and independently ZIP-tested; 24 deployable files at archive root, including the new offline manuscript preflight module, Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52446412147
+Tested source commit: dea908f774e95291c06f651269bcf00dd326838ad9f829fa42087e6bb3c273ff
+Result: 112 tests passed, 0 failed. Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload all passed.
+Artifact ID: 18114310608. Size: 259,503 bytes. SHA-256: 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef. Artifact downloaded and independently ZIP-tested; 24 archive entries, including 20 root-level files and the nested Cloudflare Worker files.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
 - Navigation access to System & Progress and Design Studio.
 - Offline cache version and orchestration module.
 - Structural QAC gating, deterministic manuscript preflight checks for unfinished placeholders, duplicate chapter titles, incomplete publishing/source records, missing book type, and print-profile review reminders; KDP/other publisher starter-rule distinctions.
-- Workflow ordering and honest cover-export semantics.
-- Fiction Character Bible and narrative POV screen.
+- Workflow ordering, Dashboard routing/tracking, bottom-of-page Save & Continue controls and honest cover-export semantics.
+- Prompt-to-Publish conditional creative approvals, persistent decision history, assumptions, chapter-plan preview and approved choices passed into subsequent chapter drafting.
+- Manuscript jump controls, live scroll-position tracking and reserved mobile reading space.
+- Fiction Character Profiles and Story Blueprint, including age/life stage, story role, editing/renaming and generated profile data.
 - AI request authorization regression check.
 - Recovery from incomplete saved workflow state.
 - Secure Groq gateway route, origin, token and request validation.
@@ -59,4 +61,4 @@ NOT COMPLETED / NOT CERTIFIED
 - KDP upload/previewer, print-shop and publisher acceptance.
 
 INTERPRETATION
-The 92 passing tests in the verified run 1692 verify the current code paths and a Chromium phone-sized/offline browser scenario, including the manuscript preflight module. Official EPUBCheck 5.4.0 fixture validation and clean PWA packaging also passed. The one-layer GitHub PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 24 deployable files at the archive root. Artifact SHA-256: 6c7fbd2796d858be7fe2a4f99004e19bcc0f3d5397ab0f7a193b25fa79e3ca87. They do not certify every Writheon feature, the physical Android installation process, live AI services, print-production compliance or publisher acceptance. No production website or Worker deployment, physical Android acceptance, live Groq provider execution, OS push delivery or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
+The 112 passing tests in verified run 1825 verify the current code paths and a Chromium phone-sized/offline browser scenario, including the Dashboard landing workspace, manual workflow navigation, Character Profiles editing, Prompt-to-Publish approval gates and manuscript preflight module. Official EPUBCheck 5.4.0 fixture validation, Wrangler Worker/SQLite Durable Object validation and clean PWA packaging also passed. The PWA artifact passed an independent SHA-256 and ZIP integrity check; it contains 24 archive entries (20 root-level files and the nested Cloudflare Worker files). Artifact SHA-256: 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef. These results do not certify physical Android installation, live AI services, full semantic/factual/legal review, print-production compliance or publisher acceptance. No production website or Worker deployment, physical Android acceptance, live Groq provider execution, OS push delivery or publisher/print-shop acceptance is claimed. The full Writheon blueprint remains larger than the current 1.5.0 foundation.
