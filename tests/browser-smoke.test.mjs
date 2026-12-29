@@ -105,7 +105,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.waitForFunction(() => {const s=document.getElementById('microphonePermissionStatus')?.textContent||'';return s&&!s.includes('has not been requested')&&!s.includes('Requesting');});
     const microphoneResult=await page.locator('#microphonePermissionStatus').innerText();
     assert.match(microphoneResult,/permission granted|permission was not granted|unavailable/i,'microphone permission request returns a clear supported or unavailable status');
-    await page.locator('nav button[data-page="manuscript"]').click();
+    await page.locator('nav button[data-step="manuscript-editor"]').click();
     assert.equal(await page.locator('.manuscript-jump-rail').count(),1,'manuscript navigation rail is present');
     await page.locator('.manuscript-jump-rail button[aria-label="Jump to top"]').click();
     await page.locator('nav button[data-page="cover"]').click();
@@ -138,7 +138,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#coverPaper').selectOption('color-premium');
     await page.waitForFunction(() => document.getElementById('coverSpineResult')?.textContent.includes('0.704 in'));
 
-    await page.locator('nav button[data-page="manuscript"]').click();
+    await page.locator('nav button[data-step="manuscript-editor"]').click();
     await page.waitForFunction(() => document.getElementById('msEditor')?.isContentEditable);
     await page.waitForFunction(() => document.getElementById('msFont')?.value === 'Georgia' && document.getElementById('msFontSize')?.value === '12.5' && document.getElementById('msLine')?.value === '16.5');
     assert.equal(await page.locator('#msFont').inputValue(),'Georgia','manuscript default font is Georgia');
@@ -158,8 +158,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await chapterEditor.waitFor({state:'visible'});
     await chapterEditor.fill('Edited chapter text survives navigation and reload.');
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects[0].chapters[0].body==='Edited chapter text survives navigation and reload.');
-    await page.locator('nav button[data-page="dashboard"]').click();
-    await page.locator('nav button[data-page="manuscript"]').click();
+    await page.locator('nav button[data-page="home"]').click();
+    await page.locator('nav button[data-step="manuscript-editor"]').click();
     await page.waitForFunction(() => document.querySelector('#msEditor [data-chapter="0"]')?.innerText.includes('Edited chapter text survives navigation and reload.'));
     assert.match(await page.locator('#msEditor [data-chapter="0"]').innerText(),/Edited chapter text survives navigation and reload\./,'edited chapter text is restored after leaving and reopening the manuscript editor');
 
