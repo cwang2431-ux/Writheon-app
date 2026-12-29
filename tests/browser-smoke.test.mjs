@@ -66,6 +66,14 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedCover = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects[0].cover);
     assert.equal(savedCover.pageCount,79,'the entered final page count is saved');
     assert.equal(savedCover.paper,'bw-cream','the selected paper type is saved');
+    await page.locator('#coverPaper').selectOption('color-standard');
+    await page.locator('#coverPageCount').fill('71');
+    await page.waitForFunction(() => document.getElementById('coverSpineResult')?.textContent.includes('at least 72 formatted pages'));
+    await page.locator('#coverPageCount').fill('300');
+    await page.waitForFunction(() => document.getElementById('coverSpineResult')?.textContent.includes('0.676 in'));
+    await page.locator('#coverPaper').selectOption('color-premium');
+    await page.waitForFunction(() => document.getElementById('coverSpineResult')?.textContent.includes('0.704 in'));
+
     await page.locator('nav button[data-page="export"]').click();
     await page.evaluate(() => { db.projects[0].chapters = [{title:'Chapter One',body:'A short sample chapter for validating manuscript exports.'}]; persist(); });
     const docxDownloadPromise = page.waitForEvent('download');
