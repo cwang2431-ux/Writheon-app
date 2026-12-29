@@ -796,21 +796,28 @@ function saveCurrentStageData(stage){
    if(typeof collectPromptPublishingProfile!=='function')return fail('Publishing profile form is unavailable. Open Prompt-to-Publishing and select a destination and output format.');
    const profile=collectPromptPublishingProfile();
    if(!profile.destination||!profile.selectedOutputFormat)return fail('Select a publishing destination and output format before continuing.');
-   if(typeof window.savePublishingProfileManual==='function')window.savePublishingProfileManual();
+   if(profile.destination==='other-platform'&&!profile.platformName)return fail('Enter the name of the other publishing platform before saving.');
+   if(profile.destination==='amazon-kdp'&&!profile.selectedOutputFormat.startsWith('Amazon KDP'))return fail('The selected output format does not match Amazon KDP.');
+   if(profile.destination==='local-print'&&profile.selectedOutputFormat.startsWith('Amazon KDP'))return fail('Choose a non-KDP print format for a local printer.');
+   if(typeof window.savePublishingProfileManual!=='function')return fail('Publishing profile save controls are unavailable. Refresh Writheon and try again.');
+   window.savePublishingProfileManual();
+   if(JSON.stringify(p().publishingProfile||{})!==JSON.stringify(profile))return fail('The publishing profile did not pass validation and was not confirmed as saved.');
   }else if(stage.id==='plan'){
-   if(typeof saveBrief==='function')saveBrief(true);
-   if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard<4){wizardNext();persist15();return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved. Continue through the remaining setup steps.'};}
+   if(typeof saveBrief!=='function')return fail('Book setup save controls are unavailable. Refresh Writheon and try again.');
+   saveBrief(true);
+   if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard<4){wizardNext();if(!persist15())return fail('Book setup step could not be verified in browser storage. Check device storage and retry.');return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved and verified. Continue through the remaining setup steps.'};}
    if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard>=4)wizardNext();
   }else if(stage.id==='characters'){
-   const name=$('w15CharName')?.value?.trim();
+   const name=$('w15CharName')?.value?.trim(),existing=typeof characterData==='function'?(characterData(p())?.characters||[]):[];
    if(name&&typeof window.w15SaveCharacter==='function')window.w15SaveCharacter();
+   else if(!existing.length)return fail('Enter and save at least one character profile before saving this stage.');
    else persist15();
   }else if(stage.id==='narrative'){
    if(typeof window.w15SaveNarrative==='function')window.w15SaveNarrative();else return fail('Narrative save controls are unavailable. Refresh Writheon and try again.');
   }else if(stage.id==='manuscript'||stage.id==='editing'){
-   if(typeof saveManuscript==='function')saveManuscript();else persist15();
+   if(typeof saveManuscript==='function')saveManuscript();else return fail('Manuscript save controls are unavailable. Refresh Writheon and try again.');
   }else if(stage.id==='interior'||stage.id==='pagination'){
-   if(typeof saveDesign==='function')saveDesign();else persist15();
+   if(typeof saveDesign==='function')saveDesign();else return fail('Interior design save controls are unavailable. Refresh Writheon and try again.');
   }else if(stage.id==='cover'){
    if(typeof window.w15SaveDesign==='function')window.w15SaveDesign();else return fail('Cover Design save controls are unavailable. Refresh Writheon and try again.');
   }else persist15();
