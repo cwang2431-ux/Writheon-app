@@ -860,7 +860,7 @@ Rules: retain all factual claims unless correcting clear language errors; never 
 
 MANUSCRIPT:
 ${c.body.slice(0,22000)}`;
-   let res=await brainFetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+db.ai.key,'Content-Type':'application/json'},body:JSON.stringify({model:db.ai.model,messages:[{role:'user',content:prompt}],max_completion_tokens:4096,reasoning_effort:'low',stream:false})});
+   let res=await brainFetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:db.ai.model,messages:[{role:'user',content:prompt}],max_completion_tokens:4096,reasoning_effort:'low',stream:false})},'Automatic manuscript editing · Chapter '+(i+1));
    let data={};try{data=await res.json()}catch(e){}
    if(!res.ok)throw Error(data.error?.message||'HTTP '+res.status);
    let choice=data.choices?.[0],edited=choice?.message?.content?.trim();
