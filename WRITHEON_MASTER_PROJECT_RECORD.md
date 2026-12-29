@@ -188,3 +188,16 @@ The deployment job reported success. This is not a declaration that every planne
 **Current deployed URL:** `https://cwang2431-ux.github.io/Writheon-app/`
 
 The error system is implemented for the paths listed above, but broader coverage of every operation and real-device recovery acceptance testing remains required.
+
+
+### Follow-up QAC and navigation test corrections — 29 December 2026
+
+A later verification run (52574762508) exposed two browser-test failures despite the earlier successful run recorded above:
+- Mobile startup/offline-shell smoke test timed out at its expected app-ready condition.
+- Navigation test found an ambiguous Dashboard locator because the broad selector matched more than one element.
+
+Corrections committed to the active development branch:
+- Commit `100f9216dd97060d5372495c5c3fb410b5e50f557d051eab8aa74844c0a5e3fb`: QAC inspection now publishes a new `qac-run` department event after the structural report is saved. Previously it only looked for an existing event, so the quality-control department queue could have no event to deliver.
+- Commit `bc1e37cf995a8571a642e6f17800f2e415e05d9d5bbd317238797c7770f2c5ef`: navigation browser tests now scope selectors to direct child controls of the labelled primary workspace navigation, avoiding ambiguous matches from nested navigation markup.
+
+Verification run `52593641757` was created for the latest changes and was queued at the time of this record update. These corrections are **not yet verified by a completed browser run**. The earlier failed run remains a real failure until the new run completes successfully. Do not claim a clean release or deployment from these corrections alone.
