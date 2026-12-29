@@ -100,6 +100,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
 
     await page.locator('nav button[data-page="manuscript"]').click();
     await page.waitForFunction(() => document.getElementById('msEditor')?.isContentEditable);
+    await page.waitForFunction(() => document.getElementById('msFont')?.value === 'Georgia' && document.getElementById('msFontSize')?.value === '12.5' && document.getElementById('msLine')?.value === '16.5');
     assert.equal(await page.locator('#msFont').inputValue(),'Georgia','manuscript default font is Georgia');
     assert.equal(await page.locator('#msFontSize').inputValue(),'12.5','manuscript default type size is 12.5pt');
     assert.equal(await page.locator('#msLine').inputValue(),'16.5','manuscript default leading is 16.5pt');
