@@ -162,3 +162,14 @@ test('workflow pages receive functional Save Progress and Save & Continue contro
  assert.match(core,/wrappedShowPage/);
  assert.match(core,/function renderStageActionBar\(\)/);
 });
+
+
+test('Voice Studio uses only installed device voices and does not expose simulated voice-style presets',()=>{
+ assert.match(html,/speechSynthesis\.getVoices\(\)/);
+ assert.match(html,/voiceschanged/);
+ assert.match(html,/Refresh voices from my phone/);
+ assert.doesNotMatch(html,/voiceStyle|saveVoiceStyle|directionPrefix|\[professionally\]|\[dramatic\]/);
+ assert.doesNotMatch(html,/utterance\.pitch=/);
+ assert.match(html,/db\.bookVoicePreference/);
+ assert.match(html,/db\.guideVoicePreference/);
+});
