@@ -113,6 +113,16 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(savedStyle.size,'12.5','manuscript type size is saved in points');
     assert.equal(savedStyle.line,'16.5','manuscript leading is saved in points');
 
+    await page.evaluate(() => { db.projects[0].chapters=[{title:'Chapter One',body:'Original chapter text.'}]; persist(); openManuscript(); });
+    const chapterEditor=page.locator('#msEditor [data-chapter="0"]');
+    await chapterEditor.waitFor({state:'visible'});
+    await chapterEditor.fill('Edited chapter text survives navigation and reload.');
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects[0].chapters[0].body==='Edited chapter text survives navigation and reload.');
+    await page.locator('nav button[data-page="dashboard"]').click();
+    await page.locator('nav button[data-page="manuscript"]').click();
+    await page.waitForFunction(() => document.querySelector('#msEditor [data-chapter="0"]')?.innerText.includes('Edited chapter text survives navigation and reload.'));
+    assert.match(await page.locator('#msEditor [data-chapter="0"]').innerText(),/Edited chapter text survives navigation and reload\./,'edited chapter text is restored after leaving and reopening the manuscript editor');
+
     await page.locator('nav button[data-page="export"]').click();
     await page.evaluate(() => { db.projects[0].chapters = [{title:'Chapter One',body:'A short sample chapter for validating manuscript exports.'}]; persist(); });
     const docxDownloadPromise = page.waitForEvent('download');
