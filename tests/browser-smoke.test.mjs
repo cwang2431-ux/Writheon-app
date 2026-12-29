@@ -635,6 +635,8 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(await page.evaluate(() => project().core.workflow15.stages.find(item=>item.id==='cover').status),'completed','author confirmation completes the reviewed Cover Design stage');
     await page.evaluate(() => showPage('cover'));
     await page.locator('#coverSubtitle').fill('A revised subtitle that changes the cover specification.');
+    await page.locator('#coverBack').fill('A practical and original guide to building a resilient writing habit. Learn how to plan a book, develop a clear structure, revise with purpose and prepare a professional manuscript for publication.');
+    await page.locator('#coverBio').fill('Karl Wong writes practical books for readers who want clear ideas and useful tools.');
     await page.evaluate(() => saveCoverSettings());
     const invalidatedCover = await page.evaluate(() => {const stage=project().core.workflow15.stages.find(item=>item.id==='cover');return {status:stage.status,userAttested:stage.userAttested};});
     assert.equal(invalidatedCover.status,'needs-review','changing cover specifications invalidates the completed Cover Design stage');
@@ -739,6 +741,22 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(await page.locator('#w15LayerList button').count(),4,'Design Studio adds a custom editable text layer');
     await page.locator('#w15LayerText').fill('Custom subtitle layer');
     await page.evaluate(() => w15SaveDesign());
+    const fullWrapPdf = await page.evaluate(async () => {
+      const result=await w15BuildFullWrapPdf();
+      if(!result.ok)return {ok:false,message:result.message};
+      const bytes=new Uint8Array(await result.blob.arrayBuffer());
+      const header=new TextDecoder().decode(bytes.slice(0,1200));
+      const mediaBox=header.match(/\\/MediaBox \\[0 0 ([0-9.]+) ([0-9.]+)\\]/);
+      return {ok:true,type:result.blob.type,size:result.blob.size,mediaBox:mediaBox?.slice(1),pixelsPerInch:result.pixelsPerInch,barcodeReserved:result.barcodeReserved,certified:result.certified,hasJpeg:header.includes('/DCTDecode')};
+    });
+    assert.equal(fullWrapPdf.ok,true,'supported paperback cover creates a full-wrap PDF draft: '+(fullWrapPdf.message||''));
+    assert.equal(fullWrapPdf.type,'application/pdf');
+    assert.ok(fullWrapPdf.size>5000,'full-wrap PDF contains embedded artwork');
+    assert.deepEqual(fullWrapPdf.mediaBox,['920.91','666.00'],'PDF page dimensions match the calculated 12.79048 × 9.25 inch spread');
+    assert.equal(fullWrapPdf.pixelsPerInch,300,'full-wrap artwork is rendered at 300 PPI');
+    assert.equal(fullWrapPdf.barcodeReserved,true,'PDF reserves a blank barcode area');
+    assert.equal(fullWrapPdf.certified,false,'formula-based PDF remains explicitly uncertified');
+    assert.equal(fullWrapPdf.hasJpeg,true,'PDF embeds the rendered cover image');
     const layeredDesign = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem('writheon_foundation_v01'));
       return state.projects.find(p => p.id === state.active)?.core?.designStudio?.layers || [];
