@@ -24,7 +24,7 @@ IMPLEMENTED IN SOURCE
 - Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
 - Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
 - Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.5.7 includes the app icon, 1.5.0 orchestration module, DOCX/EPUB export engine and notification manager.
+- Service-worker cache version 1.5.9 includes the app icon, 1.5.0 orchestration module, DOCX/EPUB export engine and notification manager.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.
 
@@ -39,7 +39,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, production Worker deployment, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 91 automated tests passed in GitHub Actions run 1674 (ID 52424563667, commit 3127700); Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, Playwright Chromium phone-sized browser smoke tests, manuscript preflight checks, background-task recovery, Web Push registration/removal and VAPID tests all passed. Official EPUBCheck 5.4.0 fixture validation reported zero errors and zero warnings. The clean 24-file PWA package built, uploaded, downloaded, and passed independent SHA-256 and ZIP integrity verification.
+- 92 automated tests passed in GitHub Actions run 1692 (ID 52427730387, commit f8a5518); Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, Playwright Chromium phone-sized browser smoke tests, manuscript preflight checks, background-task recovery, Web Push registration/removal and VAPID tests all passed. Official EPUBCheck 5.4.0 fixture validation reported zero errors and zero warnings. The clean 24-file PWA package built, uploaded, downloaded, and passed independent SHA-256 and ZIP integrity verification.
 - Verified source artifact 18024143714: 240,302 bytes, SHA-256 `71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604`; independently downloaded, SHA-256 matched, and `unzip -t` reported no errors. It contains 23 files, including the frontend, notification module, VAPID key generator, Worker, Web Push dependency and Wrangler Durable Object configuration.
 - No production Worker deployment, live Groq account execution, live OS push delivery, physical Android acceptance or production website deployment is claimed.
 - No physical Android device test or live provider test is claimed.
