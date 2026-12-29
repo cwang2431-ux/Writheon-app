@@ -412,3 +412,8 @@ The corrected Voice Studio architecture test passed on commit c47b4dfbbc1ec53707
 - Clean PWA package creation and archive upload passed; artifact ID 18193629759, size 250,885 bytes.
 
 This successful run verifies the test correction on c47b4df. It does not include the subsequent emblem-free header cleanup or User Guide updates committed after that SHA. Those later commits are undergoing their own CI run. The artifact is retained as internal test evidence only and is not being delivered as an interim PWA. No production merge, deployment or final-release claim is authorized.
+
+
+### Emblem-free header regression assertion update — 29 December 2026
+
+The first CI run after removing the unapproved header emblem failed because the older architecture test explicitly required the temporary emblem image and alt text. That assertion contradicted Karl's direction to display no substitute emblem. Updated the test to require a valid header with no image/emblem reference and no old watermark, while preserving the final-artwork installation gate. The application change itself is intentional. A fresh full CI run is required before this update is considered verified.
