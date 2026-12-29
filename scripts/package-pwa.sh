@@ -18,6 +18,7 @@ RUNTIME_FILES=(
   writheon-manuscript-normalizer-1.0.0.js
   writheon-print-pdf-1.0.0.js
   writheon-backup-1.0.0.js
+  writheon-navigation-1.0.0.js
   writheon-storage-1.0.0.js
   writheon-notifications-1.0.0.js
   writheon-progress-1.0.0.js
