@@ -37,6 +37,8 @@ test('Undo and Redo restore project data and the visible Book Director field', a
     await page.locator('#pTitle').fill('Undo regression edited title');
     await page.locator('button[onclick="saveBrief()"]').click();
     await page.waitForFunction(() => document.getElementById('undoBtn') && !document.getElementById('undoBtn').disabled);
+    const beforeUndo = await page.evaluate(() => ({undo:undoState.undo.map(raw=>JSON.parse(raw).title),last:JSON.parse(undoState.last||'null')?.title,current:project()?.title}));
+    console.log('UNDO BEFORE', JSON.stringify(beforeUndo));
     await page.locator('#undoBtn').click();
     const undone = await page.evaluate(() => ({
       title: project()?.title,
@@ -44,6 +46,7 @@ test('Undo and Redo restore project data and the visible Book Director field', a
       redoEnabled: !document.getElementById('redoBtn').disabled,
       stored: JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects.find(p => p.id === db.active)?.title
     }));
+    console.log('UNDO AFTER', JSON.stringify(undone));
     assert.equal(undone.title, 'Untitled project');
     assert.equal(undone.field, 'Untitled project');
     assert.equal(undone.stored, 'Untitled project');
