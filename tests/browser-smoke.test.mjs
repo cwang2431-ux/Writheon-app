@@ -60,6 +60,15 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     for (const code of ['EDITORIAL_TODO','BRACKETED_INSTRUCTION','LOREM_IPSUM','DUPLICATE_CHAPTER_TITLES','INCOMPLETE_PUBLISHING_PROFILE','INCOMPLETE_SOURCE_RECORD']) assert.ok(preflightCodes.codes.includes(code), 'preflight detects '+code);
     assert.equal(preflightCodes.status,'needs-review');
     assert.ok(preflightCodes.checks > 11,'preflight adds deterministic checks to the baseline');
+    const navPages = await page.locator('nav button[data-page]').evaluateAll(buttons => buttons.map(button => button.dataset.page));
+    assert.ok(navPages.length >= 15,'the main navigation exposes the expected workspace and production areas');
+    for (const pageId of navPages) {
+      await page.locator('nav button[data-page="'+pageId+'"]').click();
+      await page.waitForFunction(id => {
+        const section = document.getElementById('page-'+id);
+        return !!section && !section.classList.contains('hidden');
+      }, pageId);
+    }
     await page.locator('nav button[data-page="cover"]').click();
     await page.locator('#coverEdition').selectOption('Paperback');
     await page.locator('#coverPageCount').fill('300');
