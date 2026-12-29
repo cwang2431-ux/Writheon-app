@@ -56,6 +56,11 @@ test('boot preserves a valid active project for dashboard resume',()=>{
  assert.match(html,/if\(!db\.projects\.some\(p=>p\.id===db\.active\)\)db\.active=db\.projects\[0\]\?\.id\|\|null/);
  assert.doesNotMatch(html,/function boot\(\)\{\s*db\.active=null/);
 });
+test('new installations default to a larger readable interface scale',()=>{
+ assert.match(html,/id="uiFontScale" type="range"[^>]*value="1.1"/);
+ assert.match(html,/id="uiFontScaleLabel">110%/);
+ assert.match(html,/fontScale:1\.1/);
+});
 test('device TTS voice selection is centralized in Settings',()=>{
  assert.equal([...html.matchAll(/id="globalDeviceVoice"/g)].length,1);
  assert.doesNotMatch(html,/id="deviceVoiceChoice"/);
