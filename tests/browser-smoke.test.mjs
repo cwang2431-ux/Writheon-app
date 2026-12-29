@@ -42,6 +42,9 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    assert.equal(await page.locator('#w15StageActionBar').isVisible(),true,'the active project brief has working stage-level save controls');
+    await page.locator('#w15StageActionBar button').filter({hasText:'Save progress'}).click();
+    assert.match(await page.locator('#w15StageSaveFeedback').innerText(),/Select a publishing destination and output format/,'the save control reports missing required inputs instead of claiming the stage is saved');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
     await page.locator('#wizardNext').click();
