@@ -177,4 +177,5 @@ test('Voice Studio uses only installed device voices and does not expose simulat
  assert.doesNotMatch(html,/utterance\.pitch=/);
  assert.match(html,/db\.bookVoicePreference/);
  assert.match(html,/db\.guideVoicePreference/);
+ assert.doesNotMatch(html,/groq-orpheus|name:'hannah'|name:'autumn'|name:'diana'/);
 });
