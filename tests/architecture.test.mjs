@@ -94,6 +94,11 @@ test('WQAC baseline review can advance to publishing preparation but cannot cert
  assert.match(core,/Final approval pending/);
  assert.match(core,/full platform-specific validation is not certified/);
 });
+test('Character Profiles can reset the editor to create a new profile after editing',()=>{
+ assert.match(html,/onclick="w15NewCharacterProfile\(\)">New Profile/);
+ assert.match(core,/window\.w15NewCharacterProfile=function\(\)/);
+ assert.match(core,/window\.w15EditingCharacterName=null/);
+});
 test('Character Profiles retains editable age and story-role fields without changing legacy storage keys',()=>{
  assert.match(html,/id="w15CharAge"/);
  assert.match(html,/id="w15CharRole"/);
