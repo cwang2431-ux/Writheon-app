@@ -249,8 +249,8 @@ test('KDP paperback spine calculator uses the official paper factors and require
 
 
 test('manuscript preflight extends WQAC with deterministic editorial and publishing checks',()=>{
- assert.match(html,/<script src="writheon-preflight-1\\.0\\.0\\.js"><\\/script>/);
- assert.match(preflight,/window\\.buildWQACReport=extend/);
+ assert.match(html,/<script src="writheon-preflight-1\.0\.0\.js"><\/script>/);
+ assert.match(preflight,/window\.buildWQACReport=extend/);
  assert.match(preflight,/EDITORIAL_TODO/);
  assert.match(preflight,/BRACKETED_INSTRUCTION/);
  assert.match(preflight,/LOREM_IPSUM/);
@@ -260,6 +260,6 @@ test('manuscript preflight extends WQAC with deterministic editorial and publish
  assert.match(preflight,/baseline-passed/);
  assert.match(preflight,/does not claim factual, legal, originality, accessibility or publisher certification/);
  const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
- assert.match(sw,/writheon-shell-1\\.5\\.9/);
- assert.match(sw,/\\.\\/writheon-preflight-1\\.0\\.0\\.js/);
+ assert.match(sw,/writheon-shell-1\.5\.9/);
+ assert.match(sw,/\.\/writheon-preflight-1\.0\.0\.js/);
 });
