@@ -791,16 +791,19 @@ function saveCurrentStageData(stage,advance=false){
  if(!stage||!stage.id)return fail('No active workflow stage is available to save.');
  if(!p())return fail('Open a project before saving workflow progress.');
  try{
+  let promptDraftSaved=false;
   if(stage.id==='brief'){
    if(!document.getElementById('page-director')?.classList.contains('hidden')&&typeof saveBrief==='function')saveBrief(true);
    const promptPage=document.getElementById('page-promptStudio');
    if(promptPage&&!promptPage.classList.contains('hidden')){
     const activeProject=p();
     activeProject.promptDraft={text:$('masterPrompt')?.value||'',maximumWords:Number($('promptWords')?.value)||30000,chapterCount:Number($('promptChapters')?.value)||10,mode:$('promptMode')?.value||'guided',updated:now()};
+    if(!persist15())return fail('The Prompt-to-Publishing draft could not be verified in browser storage. Check device storage and retry.');
+    promptDraftSaved=true;
    }
    if(typeof collectPromptPublishingProfile!=='function')return fail('Publishing profile form is unavailable. Open Prompt-to-Publishing and select a destination and output format.');
    const profile=collectPromptPublishingProfile();
-   if(!profile.destination||!profile.selectedOutputFormat)return fail('Select a publishing destination and output format before continuing.');
+   if(!profile.destination||!profile.selectedOutputFormat)return fail(promptDraftSaved?'Your prompt draft was saved and verified. Select a publishing destination and output format before continuing.':'Select a publishing destination and output format before continuing.');
    if(profile.destination==='other-platform'&&!profile.platformName)return fail('Enter the name of the other publishing platform before saving.');
    if(profile.destination==='amazon-kdp'&&!profile.selectedOutputFormat.startsWith('Amazon KDP'))return fail('The selected output format does not match Amazon KDP.');
    if(profile.destination==='local-print'&&profile.selectedOutputFormat.startsWith('Amazon KDP'))return fail('Choose a non-KDP print format for a local printer.');
