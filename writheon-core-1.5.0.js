@@ -43,7 +43,24 @@ const RULES=[
 ];
 const $=id=>document.getElementById(id); const now=()=>new Date().toISOString();
 function p(){return typeof project==='function'?project():null}
-function persist15(){try{if(typeof persist==='function')persist();else localStorage.setItem('writheon_foundation_v01',JSON.stringify(window.db));}catch(e){console.error(e)}}
+function persist15(){
+ try{
+  const database=window.db;
+  if(!database||!Array.isArray(database.projects))return false;
+  if(typeof persist==='function')persist();
+  else localStorage.setItem('writheon_foundation_v01',JSON.stringify(database));
+  const raw=localStorage.getItem('writheon_foundation_v01');
+  if(!raw)return false;
+  const stored=JSON.parse(raw);
+  const liveProject=database.projects.find(item=>item.id===database.active);
+  const storedProject=stored.projects?.find(item=>item.id===stored.active);
+  if(!liveProject||!storedProject||stored.active!==database.active)return false;
+  return JSON.stringify(storedProject)===JSON.stringify(liveProject);
+ }catch(error){
+  console.error('Writheon local save verification failed:',error);
+  return false;
+ }
+}
 function ensure(pj){if(!pj)return null;pj.core=pj.core||{};let c=pj.core;c.schemaVersion=VERSION;c.registry=c.registry||{};c.registry.standards=c.registry.standards||{version:'2026-12-24.1',rules:RULES,profiles:['Amazon KDP Kindle ebook','Amazon KDP Paperback','Amazon KDP Hardcover','IngramSpark Print books','Lulu Print books','Lulu Retail distribution'],lastVerifiedAt:'2026-12-24',updatePolicy:'manual-verified'};c.registry.audit=c.registry.audit||[];c.registry.dependencies=c.registry.dependencies||[];c.metadata=c.metadata&&typeof c.metadata==='object'?c.metadata:{};c.departmentNetwork=c.departmentNetwork&&typeof c.departmentNetwork==='object'?c.departmentNetwork:{sequence:0,events:[]};c.departmentNetwork.events=Array.isArray(c.departmentNetwork.events)?c.departmentNetwork.events:[];c.departmentNetwork.events.forEach(e=>{if(!Array.isArray(e.deliveries)){let legacyStatus=e.status==='recorded'?'recorded':'queued';e.deliveries=(Array.isArray(e.consumers)?e.consumers:[]).map(consumer=>({consumer,status:legacyStatus,attempts:0,claimedBy:null,leaseUntil:null,retryable:false,legacyMigration:true}));}syncDepartmentEventStatus(e);});c.workflow15=c.workflow15&&typeof c.workflow15==='object'?c.workflow15:{stages:[],current:'brief',lastUpdated:now(),completionNotified:false,exportNotified:false};if(!['manual','hybrid','automatic'].includes(c.workflow15.executionMode))c.workflow15.executionMode='manual';c.workflow15.stages=Array.isArray(c.workflow15.stages)?c.workflow15.stages:[];c.workflow15.stages=STAGES.map(s=>{let old=c.workflow15.stages.find(x=>x.id===s.id);return {...s,...(old||{}),status:old?.status||'pending'};});c.integrity=c.integrity&&typeof c.integrity==='object'?c.integrity:{};c.designStudio=c.designStudio||{orientation:'portrait',width:1600,height:2560,bg:'#17233b',textColor:'#ffffff',title:'',subtitle:'',author:'',titleSize:90,imageData:null,fit:'cover'};c.auditMeta=c.auditMeta||{qacLastRun:null,sheriffLastRun:null,chainNote:'Local append-only evidence log; not tamper-proof against device owner or browser developer tools.'};return pj}
 function log(pj,type,actor,message,details={}){let c=ensure(pj)?.core;if(!c)return;let prev=c.registry.audit[0]?.id||'GENESIS';let entry={id:'evt-'+Date.now()+'-'+Math.random().toString(16).slice(2),at:now(),type,actor,message,details,previous:prev};c.registry.audit.unshift(entry);c.registry.audit=c.registry.audit.slice(0,300);let event=publishDepartmentEvent(pj,type,actor,message,{...details,auditEntryId:entry.id});if(event)event.at=entry.at;c.activity=c.activity||[];c.activity.unshift(entry);c.activity=c.activity.slice(0,300);c.changeSequence=(c.changeSequence||0)+1;}
 function route(stage){return stage.page}
@@ -769,7 +786,9 @@ function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized)
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
 function saveCurrentStageData(stage){
- const page=route(stage),fail=message=>({ok:false,message});
+ const fail=message=>({ok:false,message});
+ if(!stage||!stage.id)return fail('No active workflow stage is available to save.');
+ if(!p())return fail('Open a project before saving workflow progress.');
  try{
   if(stage.id==='brief'){
    if(!document.getElementById('page-director')?.classList.contains('hidden')&&typeof saveBrief==='function')saveBrief(true);
@@ -794,8 +813,8 @@ function saveCurrentStageData(stage){
   }else if(stage.id==='cover'){
    if(typeof window.w15SaveDesign==='function')window.w15SaveDesign();else return fail('Cover Design save controls are unavailable. Refresh Writheon and try again.');
   }else persist15();
-  persist15();
-  return {ok:true,message:stage.label+' data saved locally.'};
+  if(!persist15())return fail('Writheon could not verify this save in browser storage. Your current screen remains open. Check available device storage, then try Save progress again.');
+  return {ok:true,message:stage.label+' data was saved and verified in this browser.'};
  }catch(error){return fail('Could not save this stage: '+(error?.message||String(error)));}
 }
 function renderStageActionBar(){
