@@ -19,6 +19,13 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="control"/); assert.match(html,/id="page-control"/);
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
+test('chapter progress engine is loaded in the app and cached for offline use',()=>{
+ assert.match(html,/writheon-progress-1\.0\.0\.js/);
+ assert.match(sw,/\.\/writheon-progress-1\.0\.0\.js/);
+ assert.match(html,/id="chapterBatchProgress"/);
+ assert.match(html,/id="w15ManuscriptProgressCard"/);
+ assert.match(html,/function isChapterDraftComplete/);
+});
 test('offline cache includes the 1.5.0 orchestration module',()=>{
  assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/); assert.match(sw,/writheon-manuscript-normalizer-1\.0\.0\.js/); assert.match(html,/writheon-manuscript-normalizer-1\.0\.0\.js/);
 });
