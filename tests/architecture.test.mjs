@@ -61,6 +61,11 @@ test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
+test('manuscript scroll position tracks native scrolling and the phone rail reserves reading space',()=>{
+ assert.match(html,/function updateManuscriptScrollPosition\(\)/);
+ assert.match(html,/addEventListener\('scroll',updateManuscriptScrollPosition/);
+ assert.match(html,/#page-manuscript \.ms-paper\{margin-left:0!important;margin-right:50px!important/);
+});
 test('workflow Continue controls are installed only when a page does not already have one',()=>{
  assert.match(html,/function installWorkflowContinueControls\(\)[\s\S]*?querySelector\('\.workflow-continue'\)/);
  assert.match(html,/id="page-characters"/);
