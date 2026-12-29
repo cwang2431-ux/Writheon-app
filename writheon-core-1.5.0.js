@@ -805,8 +805,19 @@ function saveCurrentStageData(stage){
   }else if(stage.id==='plan'){
    if(typeof saveBrief!=='function')return fail('Book setup save controls are unavailable. Refresh Writheon and try again.');
    saveBrief(true);
-   if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard<4){wizardNext();if(!persist15())return fail('Book setup step could not be verified in browser storage. Check device storage and retry.');return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved and verified. Continue through the remaining setup steps.'};}
-   if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard>=4)wizardNext();
+   if(typeof wizard!=='undefined'&&wizard<4){
+    if(typeof updateWizard!=='function')return fail('Book setup navigation is unavailable. Refresh Writheon and try again.');
+    if(!persist15())return fail('Book setup step could not be verified in browser storage. Check device storage and retry.');
+    wizard++;updateWizard();
+    return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved and verified. Continue through the remaining setup steps.'};
+   }
+   if(typeof wizard!=='undefined'&&wizard>=4){
+    const pj=p(),target=Number(pj.chaptersTarget)||1;
+    if(!Array.isArray(pj.chapters))pj.chapters=[];
+    if(!pj.chapters.length)pj.chapters=Array.from({length:target},(_,i)=>({title:'Chapter '+(i+1),body:'',status:'Planned',outline:''}));
+    else if(pj.chapters.length<target){for(let i=pj.chapters.length;i<target;i++)pj.chapters.push({title:'Chapter '+(i+1),body:'',status:'Planned',outline:''});}
+    else if(pj.chapters.length>target)pj.chapters=pj.chapters.slice(0,target);
+   }
   }else if(stage.id==='characters'){
    const name=$('w15CharName')?.value?.trim(),existing=typeof characterData==='function'?(characterData(p())?.characters||[]):[];
    if(name&&typeof window.w15SaveCharacter==='function')window.w15SaveCharacter();
