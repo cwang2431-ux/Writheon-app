@@ -33,7 +33,7 @@ test('Undo and Redo restore project data and the visible Book Director field', a
   page.on('pageerror', error => pageErrors.push(error.message));
   try {
     await page.goto(`http://localhost:${address.port}/`, {waitUntil:'networkidle'});
-    await page.evaluate(() => { db.guideAutoAnnounce=false; db.guideMuted=true; newProject(); });
+    await page.evaluate(() => { db.guideAutoAnnounce=false; db.guideMuted=true; newProject(); closeGuide(); });
     await page.locator('#pTitle').fill('Undo regression edited title');
     await page.locator('button[onclick="saveBrief()"]').click();
     await page.waitForFunction(() => document.getElementById('undoBtn') && !document.getElementById('undoBtn').disabled);
