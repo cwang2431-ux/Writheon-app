@@ -433,3 +433,17 @@ The first CI run after removing the unapproved header emblem failed because the 
 - Updated the user guide and added a regression test for the editor selection, fallback values and print conversion.
 - Advanced the service-worker shell cache to writheon-shell-1.6.30 so installed clients can refresh the updated app shell.
 - The latest mobile browser suite had previously failed only because its old test expected the removed temporary emblem. That browser assertion has now been changed to require no header image. Full CI for the combined updates remains pending.
+
+
+### Mobile smoke-test repair verified — 29 December 2026
+
+GitHub Actions run 52640909738 completed successfully for commit 1981c3f033c63a7b07ea2fa1bb4bce8243b569dbad8f95215841631319c17519:
+- Unit, architecture, export and gateway tests: 136 passed, 0 failed.
+- Cloudflare Worker/ Durable Object bundle validation passed.
+- SQLite Durable Object lifecycle passed.
+- EPUBCheck 5.4.0 passed.
+- Independent PDF validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed. The dashboard test now confirms the header contains no unapproved emblem and the offline shell reopens on a phone-sized viewport.
+- Clean PWA package build and upload passed.
+
+This run includes the emblem-free header, updated mobile smoke assertion and corrected guide text through commit 1981c3f. It does not include the subsequent Georgia 12.5 pt / 16.5 pt house-style change, which is being verified in a new run. The PWA artifact from this run is retained as internal verification only and is not being issued as an interim release.
