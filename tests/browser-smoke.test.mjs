@@ -101,6 +101,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('.manuscript-jump-rail').count(),1,'manuscript navigation rail is present');
     await page.locator('.manuscript-jump-rail button[aria-label="Jump to top"]').click();
     await page.locator('nav button[data-page="cover"]').click();
+    await page.locator('#page-cover').waitFor({state:'visible',timeout:5000}).catch(error=>{throw new Error('Cover Studio did not open after sidebar selection. Page errors: '+pageErrors.join(' | ')+'; current page classes: '+JSON.stringify(page.locator('main section').evaluateAll? 'inspect browser DOM in trace': 'unavailable'));});
     await page.locator('#coverEdition').selectOption('Paperback');
     await page.locator('#coverPageCount').fill('300');
     await page.locator('#coverPaper').selectOption('bw-white');
