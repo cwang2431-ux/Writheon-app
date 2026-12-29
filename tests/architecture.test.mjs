@@ -58,7 +58,7 @@ test('boot preserves a valid active project for dashboard resume',()=>{
 });
 test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/id="uiFontScale" type="range"[^>]*value="1.1"/);
- assert.match(html,/id="uiFontScaleLabel">110%/);
+ assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
 test('device TTS voice selection is centralized in Settings',()=>{
