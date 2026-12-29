@@ -153,7 +153,8 @@ test('background task failure and cancellation are wired to deduplicated user no
 
 test('workflow pages receive functional Save Progress and Save & Continue controls',()=>{
  assert.match(core,/id='w15StageActionBar'/);
- assert.match(core,/saveCurrentStageData\(stage\)/);
+ assert.match(core,/saveCurrentStageData\(stage,false\)/);
+ assert.match(core,/saveCurrentStageData\(stage,true\)/);
  assert.match(core,/textContent='Save progress'/);
  assert.match(core,/textContent='Save & Continue'/);
  assert.match(core,/window\.w15Continue\(\)/);
