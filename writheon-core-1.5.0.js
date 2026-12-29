@@ -793,6 +793,11 @@ function saveCurrentStageData(stage,advance=false){
  try{
   if(stage.id==='brief'){
    if(!document.getElementById('page-director')?.classList.contains('hidden')&&typeof saveBrief==='function')saveBrief(true);
+   const promptPage=document.getElementById('page-promptStudio');
+   if(promptPage&&!promptPage.classList.contains('hidden')){
+    const activeProject=p();
+    activeProject.promptDraft={text:$('masterPrompt')?.value||'',maximumWords:Number($('promptWords')?.value)||30000,chapterCount:Number($('promptChapters')?.value)||10,mode:$('promptMode')?.value||'guided',updated:now()};
+   }
    if(typeof collectPromptPublishingProfile!=='function')return fail('Publishing profile form is unavailable. Open Prompt-to-Publishing and select a destination and output format.');
    const profile=collectPromptPublishingProfile();
    if(!profile.destination||!profile.selectedOutputFormat)return fail('Select a publishing destination and output format before continuing.');
