@@ -1,4 +1,4 @@
-name: Writheon 1.6.x Completion Tests (verified-save regression gate)
+name: Writheon 1.6.x Completion Tests (cover-planner regression gate)
 
 on:
   push:
