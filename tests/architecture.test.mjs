@@ -61,6 +61,14 @@ test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
+test('Character Profiles retains editable age and story-role fields without changing legacy storage keys',()=>{
+ assert.match(html,/id="w15CharAge"/);
+ assert.match(html,/id="w15CharRole"/);
+ assert.match(core,/window\.w15EditCharacter=function\(i\)/);
+ assert.match(core,/age:\$\('w15CharAge'\)\.value,role:\$\('w15CharRole'\)\.value/);
+ assert.match(core,/characterData\(pj\)\.characters\[i\]/);
+ assert.match(core,/characterBible/);
+});
 test('Prompt-to-Publish has a persisted creative decision approval gate',()=>{
  assert.match(html,/id="promptDecisionGate"/);
  assert.match(html,/function renderPromptDecisionGate\(\)/);
