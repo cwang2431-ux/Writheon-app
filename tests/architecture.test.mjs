@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
+const preflight=fs.readFileSync(new URL('../writheon-preflight-1.0.0.js',import.meta.url),'utf8');
 const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
 test('1.5.0 retains the legacy local project store key and upgrades schema additively',()=>{
  assert.match(html,/const STORE='writheon_foundation_v01'/);
@@ -14,7 +15,7 @@ test('System & Progress and manual Design Studio are reachable from navigation',
  assert.match(html,/data-page="designStudio"/); assert.match(html,/id="page-designStudio"/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
- assert.match(sw,/writheon-shell-1\.5\.8/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
+ assert.match(sw,/writheon-shell-1\.5\.9/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
  assert.match(core,/fullPlatformValidation===true/);
@@ -78,7 +79,7 @@ test('PWA manifest uses the final scalable app icon and standalone display',()=>
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-192.png'&&icon.sizes==='192x192'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable-512.png'&&icon.purpose==='maskable'));
- assert.match(sw,/writheon-shell-1\.5\.8/);
+ assert.match(sw,/writheon-shell-1\.5\.9/);
  assert.match(sw,/\.\/writheon-app-icon\.svg/);
 });
 
@@ -164,7 +165,7 @@ test('DOCX and EPUB export controls load the verified manuscript export engine',
  assert.match(html,/async function exportValidatedDocument\(format\)/);
  assert.match(html,/verifyPackage\(blob,format\)/);
  const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
- assert.match(sw,/writheon-shell-1\.5\.8/);
+ assert.match(sw,/writheon-shell-1\.5\.9/);
  assert.match(sw,/\.\/writheon-export-1\.6\.0\.js/);
 });
 
@@ -244,4 +245,21 @@ test('KDP paperback spine calculator uses the official paper factors and require
  assert.match(html,/coverWidthInches:trimWidth\*2\+spine\+0\.25/);
  assert.match(html,/KDP requires more than 79 pages/);
  assert.match(html,/Hardcover and other platforms require their own specifications/);
+});
+
+
+test('manuscript preflight extends WQAC with deterministic editorial and publishing checks',()=>{
+ assert.match(html,/<script src="writheon-preflight-1\\.0\\.0\\.js"><\\/script>/);
+ assert.match(preflight,/window\\.buildWQACReport=extend/);
+ assert.match(preflight,/EDITORIAL_TODO/);
+ assert.match(preflight,/BRACKETED_INSTRUCTION/);
+ assert.match(preflight,/LOREM_IPSUM/);
+ assert.match(preflight,/DUPLICATE_CHAPTER_TITLES/);
+ assert.match(preflight,/INCOMPLETE_PUBLISHING_PROFILE/);
+ assert.match(preflight,/INCOMPLETE_SOURCE_RECORD/);
+ assert.match(preflight,/baseline-passed/);
+ assert.match(preflight,/does not claim factual, legal, originality, accessibility or publisher certification/);
+ const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
+ assert.match(sw,/writheon-shell-1\\.5\\.9/);
+ assert.match(sw,/\\.\\/writheon-preflight-1\\.0\\.0\\.js/);
 });
