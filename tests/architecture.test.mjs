@@ -61,6 +61,14 @@ test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
+test('Prompt-to-Publish has a persisted creative decision approval gate',()=>{
+ assert.match(html,/id="promptDecisionGate"/);
+ assert.match(html,/function renderPromptDecisionGate\(\)/);
+ assert.match(html,/function approvePromptDecisions\(\)/);
+ assert.match(html,/decision_recommendations/);
+ assert.match(html,/decisionLog/);
+ assert.match(html,/pendingDecisions>0/);
+});
 test('device TTS voice selection is centralized in Settings',()=>{
  assert.equal([...html.matchAll(/id="globalDeviceVoice"/g)].length,1);
  assert.doesNotMatch(html,/id="deviceVoiceChoice"/);
