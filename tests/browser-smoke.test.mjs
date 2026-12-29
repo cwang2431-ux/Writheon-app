@@ -74,7 +74,10 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(savedPublishingProfile.selectedOutputFormat,'Amazon KDP paperback');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
-    await page.locator('#wizardNext').click();
+    await page.locator('#w15StageActionBar button').filter({hasText:'Save progress'}).click();
+    assert.equal(await page.evaluate(() => wizard),1,'Save progress stores Book Director data without advancing the setup wizard');
+    await page.locator('#w15StageActionBar button').filter({hasText:'Save & Continue'}).click();
+    await page.waitForFunction(() => wizard===2);
     await page.locator('#wizardNext').click();
     await page.locator('#wizardNext').click();
     await page.locator('#pAuthor').fill('Dependency Author Test');
