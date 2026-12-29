@@ -557,6 +557,13 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.ok(Math.abs(kdpCoverEstimate.spineWidthInches-0.54048)<0.000001,'KDP white-paper spine uses the documented per-page factor');
     assert.ok(Math.abs(kdpCoverEstimate.spreadWidthInches-12.79048)<0.000001,'KDP spread width includes both trim panels, spine and outside bleed');
     assert.ok(Math.abs(kdpCoverEstimate.spreadHeightInches-9.25)<0.000001,'KDP spread height includes trim height and outside bleed');
+    await page.locator('#coverPageCount').fill('241');
+    await page.evaluate(() => saveCoverSettings());
+    assert.equal(await page.evaluate(() => project().cover.printSpecCalculation),null,'changing the final page count invalidates the previous cover estimate');
+    assert.match(await page.locator('#coverSpecResult').innerText(),/recalculate/i,'the interface tells the author to recalculate changed print specifications');
+    await page.locator('#coverPageCount').fill('240');
+    await page.evaluate(() => saveCoverSettings());
+    await page.evaluate(() => calculateCoverSpecifications());
     await page.locator('#coverPlatform').selectOption({label:'Lulu'});
     assert.equal(await page.evaluate(() => calculateCoverSpecifications()),true,'Lulu paperback uses its published paperback formula');
     const luluCoverEstimate = await page.evaluate(() => project().cover.printSpecCalculation);
