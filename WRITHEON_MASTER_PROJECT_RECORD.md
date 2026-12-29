@@ -172,3 +172,19 @@ The deployment job reported success. This is not a declaration that every planne
 - Final author-supplied emblem and matching PWA artwork before enabling final installation branding.
 
 **Release rule remains unchanged:** no decorative controls, no fabricated progress, no silent failures, and no release claim without functional tests.
+
+
+### Error diagnosis and recovery milestone — 29 December 2026
+
+- Added `writheon-recovery-1.0.0.js` with distinct diagnoses and correction steps for network interruptions, provider authentication, rate limits, model context/output limits, local storage failures, and unknown errors.
+- Added a persistent Latest Error and Recovery Instructions panel to System & Progress, including technical details and recent error history.
+- Connected AI configuration failures, AI generation failures, background-task failures, application runtime errors, unhandled promise rejections, and local-storage save failures to the recovery history.
+- Added actionable recovery routes: resume from a saved checkpoint, open AI settings, review the chapter in Writing Studio, download a project backup, or open System & Progress.
+- Added a network check before retry and a user confirmation before retrying a rate-limited provider.
+- Added recovery-engine unit tests and architecture tests; included the recovery engine in the offline PWA shell and downloadable package.
+
+**Verification:** GitHub Actions pull-request run 52580545060 completed successfully. All 5 mobile browser tests passed, all unit/architecture/export/gateway tests passed, EPUBCheck reported zero errors/warnings, and the PWA package verified all 17 referenced assets. Push run 52580534994 also completed the GitHub Pages deployment successfully.
+
+**Current deployed URL:** `https://cwang2431-ux.github.io/Writheon-app/`
+
+The error system is implemented for the paths listed above, but broader coverage of every operation and real-device recovery acceptance testing remains required.
