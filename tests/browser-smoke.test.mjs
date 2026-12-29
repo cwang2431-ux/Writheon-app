@@ -368,7 +368,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.ok(sectionTask.deliveries.some(delivery=>delivery.consumer==='book-sections'),'Book Sections receives the saved-section task');
     await page.evaluate(() => {
       const p=project();
-      ['brief','plan','characters','manuscript'].forEach(id=>{let stage=p.core.workflow15.stages.find(item=>item.id===id);if(stage)stage.status='completed';});
+      ['brief','plan','characters','narrative','manuscript'].forEach(id=>{let stage=p.core.workflow15.stages.find(item=>item.id===id);if(stage)stage.status='completed';});
       const stage=p.core.workflow15.stages.find(item=>item.id==='frontback');
       stage.status='pending';stage.userAttested=false;
       showPage('control');
