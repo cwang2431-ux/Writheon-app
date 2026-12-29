@@ -74,6 +74,19 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#coverPaper').selectOption('color-premium');
     await page.waitForFunction(() => document.getElementById('coverSpineResult')?.textContent.includes('0.704 in'));
 
+    await page.locator('nav button[data-page="manuscript"]').click();
+    await page.waitForFunction(() => document.getElementById('msEditor')?.isContentEditable);
+    assert.equal(await page.locator('#msFont').inputValue(),'Georgia','manuscript default font is Georgia');
+    assert.equal(await page.locator('#msFontSize').inputValue(),'12.5','manuscript default type size is 12.5pt');
+    assert.equal(await page.locator('#msLine').inputValue(),'16.5','manuscript default leading is 16.5pt');
+    const manuscriptStyle = await page.locator('#msEditor').evaluate(el => ({font: getComputedStyle(el).fontFamily,size: getComputedStyle(el).fontSize,line: getComputedStyle(el).lineHeight}));
+    assert.match(manuscriptStyle.font,/Georgia/);
+    assert.equal(manuscriptStyle.size,'16.6667px','12.5pt is applied as a physical point size');
+    assert.equal(manuscriptStyle.line,'22px','16.5pt leading is applied as a physical point size');
+    const savedStyle = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects[0].manuscriptStyle);
+    assert.equal(savedStyle.size,'12.5','manuscript type size is saved in points');
+    assert.equal(savedStyle.line,'16.5','manuscript leading is saved in points');
+
     await page.locator('nav button[data-page="export"]').click();
     await page.evaluate(() => { db.projects[0].chapters = [{title:'Chapter One',body:'A short sample chapter for validating manuscript exports.'}]; persist(); });
     const docxDownloadPromise = page.waitForEvent('download');
