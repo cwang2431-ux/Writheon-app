@@ -1,0 +1,43 @@
+/* Writheon premium mobile workspace — approved light/dark visual system */
+:root{--w-bg:#f1f5f9;--w-card:#fff;--w-elev:#f8fafc;--w-text:#0f172a;--w-muted:#475569;--w-border:#cbd5e1;--w-accent:#0b57d0;--w-accent-hover:#0842a0;--w-gold:#d4a017;--w-soft:#eef2ff}
+body{background:var(--w-bg)!important;color:var(--w-text)!important;font-size:17px!important;line-height:1.5!important}
+header.app-header{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:76px;padding:10px 16px;background:#000!important;border-bottom:2px solid var(--w-gold)!important}
+.header-brand-word{justify-self:start!important;text-align:left!important;color:#fff!important;font-weight:850!important;letter-spacing:-.02em}
+.header-brand-word small{display:block;text-align:left!important;color:#d4a017!important;letter-spacing:.12em}
+.header-emblem{width:48px!important;height:48px!important;object-fit:contain;border:1px solid #d4a017;border-radius:12px;padding:3px}
+.header-controls{display:flex;align-items:center;gap:8px}
+#writheonThemeToggle{min-height:44px;border:1px solid #d4a017!important;border-radius:999px!important;background:#171717!important;color:#fff!important;padding:9px 15px!important;white-space:nowrap}
+.shell{display:flex!important;flex-direction:column!important;max-width:860px!important;min-height:calc(100vh - 76px)!important;margin:0 auto!important}
+.shell>nav{position:sticky;top:76px;z-index:25;display:flex!important;flex-direction:row!important;align-items:center;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;background:#080808!important;border:0!important;border-bottom:1px solid #d4a017!important;padding:9px 12px!important}
+.shell>nav::-webkit-scrollbar{display:none}
+.shell>nav .navlabel{display:none!important}
+.shell>nav button{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:auto!important;min-height:44px;margin:0!important;padding:10px 15px!important;border:1px solid #334155!important;border-radius:999px!important;background:#151515!important;color:#e2e8f0!important;font-size:14px!important;font-weight:750!important;text-align:center!important}
+.shell>nav button.active,.shell>nav button[aria-current=page]{background:#0b57d0!important;border-color:#0b57d0!important;color:#fff!important;box-shadow:0 3px 12px #0b57d044}
+main{width:100%!important;max-width:860px!important;margin:0 auto!important;padding:16px 14px 56px!important}
+main>section:not(.hidden)>h1{display:flex;align-items:center;min-height:76px;padding:16px 18px!important;margin:4px 0 12px!important;border:1px solid var(--w-border)!important;border-left:6px solid var(--w-accent)!important;border-radius:16px!important;background:var(--w-card)!important;color:var(--w-text)!important;font-size:clamp(24px,5vw,32px)!important;font-weight:850!important;letter-spacing:-.02em!important}
+main>section[id*=dashboard]:not(.hidden)>h1{border-left-color:#16a34a!important}
+main>section[id*=prompt]:not(.hidden)>h1,main>section[id*=design]:not(.hidden)>h1{border-left-color:#0b57d0!important}
+main>section[id*=quality]:not(.hidden)>h1,main>section[id*=control]:not(.hidden)>h1{border-left-color:#dc2626!important}
+main>section[id*=settings]:not(.hidden)>h1,main>section[id*=faq]:not(.hidden)>h1{border-left-color:#64748b!important}
+main>section[id*=character]:not(.hidden)>h1,main>section[id*=narrative]:not(.hidden)>h1{border-left-color:#7c3aed!important}
+.card{background:var(--w-card)!important;color:var(--w-text)!important;border:1px solid var(--w-border)!important;border-radius:16px!important;padding:18px!important;box-shadow:0 4px 16px #0f172a0d!important}
+main h1,main h2,main h3{color:var(--w-text)!important;font-weight:850!important;letter-spacing:-.02em}
+main h2{font-size:21px!important}
+main .muted,main .sub{color:var(--w-muted)!important}
+main label{color:#243247!important;font-weight:650}
+main input,main select,main textarea{background:#fff!important;color:#0f172a!important;border:1px solid #94a3b8!important;border-radius:10px!important;min-height:44px!important;padding:11px 13px!important}
+main textarea{min-height:110px}
+button{min-height:44px;border-radius:12px!important;font-weight:800!important;transition:transform .12s ease,background .15s ease}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d4a017!important;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){main>section:not(.hidden){animation:writheonViewIn .22s ease both}@keyframes writheonViewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+body.theme-dark{--w-bg:#0b1120;--w-card:#131c31;--w-elev:#1b2640;--w-text:#f8fafc;--w-muted:#cbd5e1;--w-border:#334155;--w-accent:#3b82f6;--w-accent-hover:#2563eb;--w-soft:#1e293b;background:var(--w-bg)!important;color:var(--w-text)!important}
+body.theme-dark main>section:not(.hidden)>h1,body.theme-dark .card{background:var(--w-card)!important;color:var(--w-text)!important;border-color:var(--w-border)!important}
+body.theme-dark main h1,body.theme-dark main h2,body.theme-dark main h3{color:var(--w-text)!important}
+body.theme-dark main .muted,body.theme-dark main .sub{color:var(--w-muted)!important}
+body.theme-dark main label{color:#e2e8f0!important}
+body.theme-dark main input,body.theme-dark main select,body.theme-dark main textarea{background:#0b172a!important;color:#f8fafc!important;border-color:#475569!important}
+body.theme-dark main button:not(.secondary):not(.danger){background:#2563eb!important;color:#fff!important}
+body.theme-dark main button.secondary{background:#1e293b!important;color:#e2e8f0!important;border-color:#475569!important}
+@media(max-width:560px){header.app-header{grid-template-columns:46px minmax(0,1fr) auto;min-height:68px;padding:9px 10px;gap:7px}.header-emblem{width:42px!important;height:42px!important}.header-brand-word{font-size:23px!important}.header-brand-word small{font-size:8px!important;letter-spacing:.1em}.header-controls #saveStatus,.header-controls #undoBtn,.header-controls #redoBtn{display:none!important}#writheonThemeToggle{font-size:11px!important;padding:7px 10px!important;min-height:40px!important}.shell>nav{top:68px;padding:8px 10px!important}.shell>nav button{min-height:42px;padding:9px 13px!important;font-size:13px!important}main{padding:12px 12px 56px!important}.card{padding:15px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
