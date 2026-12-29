@@ -48,6 +48,14 @@ test('in-app offline guide documents the new progress, Sheriff and Design Studio
  assert.match(html,/local Sheriff compares available QAC evidence/);
  assert.match(html,/basic front-cover canvas/);
 });
+test('fiction-only workflow stages exclude non-fiction book types',()=>{
+ assert.match(core,/function isFictionProject\(pj\)/);
+ assert.match(core,/non\[-\\s\]\?fiction|nonfiction/);
+});
+test('boot preserves a valid active project for dashboard resume',()=>{
+ assert.match(html,/if\(!db\.projects\.some\(p=>p\.id===db\.active\)\)db\.active=db\.projects\[0\]\?\.id\|\|null/);
+ assert.doesNotMatch(html,/function boot\(\)\{\s*db\.active=null/);
+});
 test('device TTS voice selection is centralized in Settings',()=>{
  assert.equal([...html.matchAll(/id="globalDeviceVoice"/g)].length,1);
  assert.doesNotMatch(html,/id="deviceVoiceChoice"/);
