@@ -142,7 +142,7 @@ Use Amazon and KDP as research references, not branding to copy: strong navigati
 
 ### Verification — GitHub Actions run 52579436758
 
-<badge>Passed</badge> The push workflow completed successfully on commit `6a2f8a009b8584dc049dc496cf637341c777366124932ec39982a84a011ffc65`.
+**Verification status: PASSED.** The push workflow completed successfully on commit `6a2f8a009b8584dc049dc496cf637341c777366124932ec39982a84a011ffc65`.
 
 Verified in that run:
 - Unit, architecture, export, gateway, notification, storage, and progress-engine tests.
