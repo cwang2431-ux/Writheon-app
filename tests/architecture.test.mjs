@@ -116,10 +116,12 @@ test('front-cover PNG request is not recorded as a completed export',()=>{
  assert.doesNotMatch(core,/lastExport=\{kind:'front-cover-png'/);
 });
 
-test('PWA installation stays gated until the author supplies and approves the final emblem',()=>{
- assert.match(html,/writheon-symbol\.svg/);
+test('PWA installation stays gated until final emblem approval and displays no substitute emblem',()=>{
  assert.match(html,/writheon-app-icon\.svg/);
- assert.match(html,/alt="Temporary Writheon emblem placeholder"/);
+ const header=html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0]||'';
+ assert.ok(header,'Writheon header must exist');
+ assert.doesNotMatch(header,/<img|writheon-symbol\.svg|emblem/i);
+ assert.doesNotMatch(html,/background-image:url\('writheon-symbol\.svg'\)/);
  assert.match(html,/FINAL_HOME_ICON_APPROVED=false/);
  assert.match(html,/Final app artwork pending/);
 });
