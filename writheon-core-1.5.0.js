@@ -801,7 +801,7 @@ function saveCurrentStageData(stage){
    if(profile.destination==='local-print'&&profile.selectedOutputFormat.startsWith('Amazon KDP'))return fail('Choose a non-KDP print format for a local printer.');
    if(typeof window.savePublishingProfileManual!=='function')return fail('Publishing profile save controls are unavailable. Refresh Writheon and try again.');
    window.savePublishingProfileManual();
-   if(JSON.stringify(p().publishingProfile||{})!==JSON.stringify(profile))return fail('The publishing profile did not pass validation and was not confirmed as saved.');
+   const savedProfile=p().publishingProfile||{};const profileMatches=savedProfile.destination===profile.destination&&savedProfile.platformName===profile.platformName&&savedProfile.selectedOutputFormat===profile.selectedOutputFormat&&JSON.stringify(savedProfile.formats||[])===JSON.stringify(profile.formats||[])&&JSON.stringify(savedProfile.printSpecifications||{})===JSON.stringify(profile.printSpecifications||{});if(!profileMatches)return fail('The publishing profile did not pass validation and was not confirmed as saved.');
   }else if(stage.id==='plan'){
    if(typeof saveBrief!=='function')return fail('Book setup save controls are unavailable. Refresh Writheon and try again.');
    saveBrief(true);
