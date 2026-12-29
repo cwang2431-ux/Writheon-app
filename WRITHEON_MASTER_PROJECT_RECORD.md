@@ -424,3 +424,12 @@ The first CI run after removing the unapproved header emblem failed because the 
 - The emblem-free header passed the 136-test unit/architecture/export/gateway stage and Worker, SQLite, EPUBCheck and PDF validations on commit e82dfda3. The mobile Playwright suite then failed because its older dashboard test waited for the removed .header-emblem element. Updated the browser test to assert that the header contains no image, matching the approved no-substitute-emblem direction. A fresh full run is required.
 - Updated USER_GUIDE.md to state that the structural QAC baseline is not final publishing approval. The final completion/publication-clearance state remains withheld until full platform-specific QAC validation is implemented and passed; that capability is not yet available.
 - Earlier guide updates now describe the Android/Chrome device voice selection, independent narration and guide preferences, microphone permission as a separate feature, and the current home-screen installation hold pending the approved emblem.
+
+
+### Manuscript house-style default correction — 29 December 2026
+
+- The Full Manuscript Editor's default was previously 18 CSS px with 1.6 line-height; the print conversion produced an inconsistent point size. Updated the default to Georgia 12.5 pt (16.67 CSS px) with 1.32 line-height, equivalent to approximately 16.5 pt leading at that font size.
+- The default fallback and print conversion now use the same explicit CSS-pixel-to-point conversion (0.75 pt per CSS px). Existing explicitly saved manuscript style selections are preserved; only unset defaults use the new house style.
+- Updated the user guide and added a regression test for the editor selection, fallback values and print conversion.
+- Advanced the service-worker shell cache to writheon-shell-1.6.30 so installed clients can refresh the updated app shell.
+- The latest mobile browser suite had previously failed only because its old test expected the removed temporary emblem. That browser assertion has now been changed to require no header image. Full CI for the combined updates remains pending.
