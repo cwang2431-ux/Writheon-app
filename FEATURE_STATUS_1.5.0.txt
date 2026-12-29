@@ -3,6 +3,7 @@ WRITHEON 1.5.0 — FEATURE STATUS
 IMPLEMENTED IN SOURCE
 - Additive 1.5.0 project-core migration; legacy local project storage key preserved.
 - System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
+- Deterministic manuscript preflight extension for unfinished placeholders, duplicate chapter titles, incomplete publishing profiles/source records, missing book type, short-chapter review and print-profile reminders; cached for offline use and integrated into WQAC reports.
 - Revision-linked stage completion evidence, content-bound qualitative attestations and one-time legacy status migration to Needs review; project content is preserved.
 - Stage-completion audit events correctly written to the project core.
 - Home-screen JSON backup import/restore verified through the browser UI.
@@ -29,7 +30,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full Manuscript Editor now defaults to Georgia 12.5 pt and 16.5 pt leading; typography controls store physical point values and legacy pixel/ratio settings are migrated. Browser print / Save as PDF remains a proofing output, not certified publisher-ready interior PDF/typesetting.
 
 - KDP paperback estimated spine and full-wrap dimensions calculator implemented in Cover Studio for black ink on white, cream and groundwood paper, plus standard color (72-page minimum) and premium color; saved page-count/paper inputs and even-page rounding. This is not a certified spine/template engine and does not generate a print-wrap PDF or perform complete KDP preflight.
-- Full semantic/factual/originality/legal/math/science/accessibility QAC.
+- Full semantic/factual/originality/legal/math/science/accessibility QAC; current preflight is deterministic and structural only.
 - Full publisher-specific standards for every product variation and every supported platform.
 - Full layer-based professional Design Studio and AI artwork.
 - Full paperback/hardcover wrap PDF, certified publisher-template engine, print PDF preflight.
