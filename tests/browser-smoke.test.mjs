@@ -66,8 +66,8 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.match(failedStageSave.message,/could not be verified in browser storage/i,'failed persistence gives a specific recovery instruction');
     await page.evaluate(() => showPage('promptStudio'));
     await page.locator('#masterPrompt').fill('Create a practical, original guide with clear chapters and real-world examples.');
-    await page.locator('#promptWords').fill('5000');
-    await page.locator('#promptChapters').fill('8');
+    await page.locator('#promptWords').selectOption('5000');
+    await page.locator('#promptChapters').selectOption('8');
     await page.locator('#promptDestination').selectOption('amazon-kdp');
     await page.locator('#promptOutputFormat').selectOption({label:'Amazon KDP paperback'});
     const briefStageSave = await page.evaluate(() => w15SaveCurrentStageData({id:'brief',label:'Project brief'}));
