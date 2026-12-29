@@ -26,7 +26,24 @@ Use **Run QAC checks** to run the existing deterministic structural baseline and
 The System & Progress screen contains source-linked cached starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. Open the official source links before production. KDP rules differ by format, product and options; a generic rule must not be applied to every book. The current registry is incomplete and not a certified standards library. It is a baseline for further expansion.
 
 ## Manual Design Studio
-Open **Design Studio**. Choose orientation and pixel dimensions, select a local image, choose fill/crop or contain, set background and cover text, then save the editable composition. **Export PNG** creates a front-cover image only. It is not a paperback/hardcover full-wrap PDF and is not certified for KDP print submission. Effective DPI depends on the image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
+Open **Design Studio**. Choose pixel dimensions, import a local image if needed, choose fill/crop or contain, set the background and cover text, then save the editable composition. **Export front-cover PNG** creates a front-cover image. Effective DPI depends on the source image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
+
+## Paperback full-wrap PDF draft
+
+Writheon can now compose a formula-based paperback full-wrap PDF draft for **Amazon KDP** and **Lulu**. This is a draft export, not printer certification.
+
+1. In **Cover Setup**, select Amazon KDP or Lulu, choose **Paperback**, select the trim size and paper stock, and enter the final interior page count. Include all front matter, chapter pages and back matter.
+2. Select **Calculate paperback dimensions**. Review the spine width and full-spread dimensions, including the stated outer bleed. The calculator displays its formula and source.
+3. Enter the back-cover description and optional author biography, then save the cover settings.
+4. In **Design Studio**, save the front-cover composition. Select **Export paperback full-wrap PDF draft**.
+5. Writheon renders the artwork at 300 PPI and reserves a blank barcode area. If an imported image is below 300 PPI at the selected trim size, export is blocked rather than falsely claiming that upscaling restores detail.
+
+Important limits:
+- The PDF uses Writheon's documented formula estimate; it does not import or reproduce the printer's exact generated template.
+- It does not add a barcode, perform full safe-area or colour-space validation, produce PDF/X, or certify print acceptance.
+- It supports paperback drafts for KDP and Lulu only. Hardcover, IngramSpark and other printers require their exact current templates and are not calculated here.
+- Before upload, compare the PDF with the latest official cover calculator/template and inspect it in the publisher's previewer. Do not treat this draft as a certified production file.
+
 
 ## Project completion and notifications
 Progress is based on registered stage state and available checks. A final completion message is shown only after configured stages are complete and the existing QAC baseline is recorded as passed. Because the current QAC is only a structural baseline, this message means workflow completion under the currently implemented checks, not guaranteed KDP acceptance. Download/export notifications are shown after the local file-generation action succeeds.
@@ -39,7 +56,7 @@ When a personal Worker gateway is configured and deployed, chapter generation in
 This feature is not active merely because the PWA is installed: the Cloudflare Worker must be deployed and connected, and the provider key must be configured on the server. No push or Android OS notification is available yet; reopen Writheon or use **Check background tasks** to retrieve results. Ambiguous provider outcomes are not automatically resubmitted because that could duplicate a billable generation. See THIRD_PARTY_SETUP.md for setup and security limits.
 
 ## Known limitations
-This release does not include a complete layered cover editor, complete platform standards library, full KDP print-wrap/PDF engine, production EPUB/DOCX engine, fully integrated manual/AI workflows, full semantic QAC, full Sheriff tamper-proofing, OpenAI provider setup or real-device/live publishing certification. See `FEATURE_STATUS_1.5.0.txt` and `ARCHITECTURE_1.5.0.md`.
+This release does not include a complete layered cover editor, complete platform standards library, certified printer-ready full-wrap/PDF preflight, production EPUB/DOCX engine, fully integrated manual/AI workflows, full semantic QAC, full Sheriff tamper-proofing, OpenAI provider setup or real-device/live publishing certification. See `FEATURE_STATUS_1.5.0.txt` and `ARCHITECTURE_1.5.0.md`.
 
 ## Character Bible and Narrative Architecture
 For fiction projects, open **Character & Narrative** before drafting. Save each major character's personality, temperament, values, strengths, flaws, motivations, fears, emotional needs, judgment, communication style, relationship patterns, boundaries, backstory, contradictions, habits and realistic behavioural limits. Then save the narrative point of view, narrator, tense, chapter/scene POV assignments and knowledge scope. The writing prompt receives the saved Character Bible and narrative settings. Full automated continuity/psychology validation remains unfinished.
@@ -90,7 +107,7 @@ Run this after the Book Sections and Interior Design reviews are current. Use **
 
 ### Cover Design review
 
-Save the cover publishing profile and copy in Cover Studio. In Manual Cover Composer, set the title and author, compose the front cover and save the editable design. Return to Cover Studio and run **Cover Design review**. For print editions, the review requires current Interior Design and Pagination reports. It checks that a front-cover PNG and title/author information are saved, then provides a manual checklist for image rights, legibility, safe areas, bleed, ISBN, barcode, spine and the current publisher template. Confirm the stage only after inspecting the actual artwork and current publisher requirements. The review does not produce or certify a full-wrap print cover.
+Save the cover publishing profile and copy in Cover Studio. In Manual Cover Composer, set the title and author, compose the front cover and save the editable design. Return to Cover Studio and run **Cover Design review**. For print editions, the review requires current Interior Design and Pagination reports. It checks that a front-cover PNG and title/author information are saved, then provides a manual checklist for image rights, legibility, safe areas, bleed, ISBN, barcode, spine and the current publisher template. Confirm the stage only after inspecting the actual artwork and current publisher requirements. The review does not certify printer acceptance. A separate formula-based KDP/Lulu paperback full-wrap PDF draft can be exported from Design Studio, but it still requires official-template and publisher-preview checks.
 
 
 ### Production Readiness and Sheriff audit
