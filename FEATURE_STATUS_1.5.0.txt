@@ -56,3 +56,7 @@ LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, CI ACCEPTANCE PENDING
 - The KDP paperback calculator now updates from its own form values and does not depend on an active project just to display a calculation.
 
 - Prompt-to-Publish now stores fiction Character Profiles and Story Blueprint data from the plan response, records routine assumptions and supports conditional approval gates for consequential creative decisions. Full mode resumes drafting after approval; pending approvals block AutoPilot.
+
+- Dashboard now opens as the landing workspace and reads the same ordered workflow stage records as the sidebar; the legacy, mismatched tracker was removed.
+- Character Profiles now supports age/life stage, story role and editing saved records (including renaming without leaving a duplicate); Prompt-to-Publish generates and stores age and role when provided by the model.
+- Quality Checks can advance after a clean structural baseline so the user can continue publishing preparation; the final project-completion gate still requires full platform-specific validation and remains closed because that certification is not implemented.
