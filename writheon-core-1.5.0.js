@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id); const now=()=>new Date().toISOString();
 function p(){return typeof project==='function'?project():null}
 function persist15(){
  try{
-  const database=window.db;
+  const database=typeof db!=='undefined'?db:window.db;
   if(!database||!Array.isArray(database.projects))return false;
   if(typeof persist==='function')persist();
   else localStorage.setItem('writheon_foundation_v01',JSON.stringify(database));
