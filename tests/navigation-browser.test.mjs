@@ -72,7 +72,7 @@ test('every primary Writheon navigation destination opens without a browser runt
         label: button.innerText.trim()
       }))
     );
-    assert.equal(navigation.length, 18, 'all 18 primary workspace destinations are present; User Guide is a working modal action');
+    assert.equal(navigation.length, 19, 'all 19 primary workspace destinations are present; User Guide is a working modal action');
 
     for (const item of navigation) {
       await page.locator(`nav button[data-page="${item.page}"]`).click();
