@@ -134,7 +134,11 @@ test('AutoPilot records each saved chapter progress checkpoint once',()=>{
 });
 
 
-test('manuscript typography preserves saved point units across navigation and legacy migration',()=>{\n assert.match(html,/unit:'pt'/);\n assert.match(html,/p\\.manuscriptStyle\\?\\.unit==='pt'/);\n assert.match(html,/savedSize===18\\?12\\.5/);\n});\ntest('every authored button has an action handler or is explicitly disabled',()=>{
+test('manuscript typography preserves saved point units across navigation and legacy migration',()=>{
+ assert.match(html,/unit:'pt'/);
+ assert.match(html,/p\.manuscriptStyle\?\.unit==='pt'/);
+ assert.match(html,/savedSize===18\?12\.5/);
+});\ntest('every authored button has an action handler or is explicitly disabled',()=>{
  const buttons=[...html.matchAll(/<button\b([^>]*)>/gi)].map(match=>match[1]);
  const unhandled=buttons.filter(attrs=>!/\bonclick\s*=/.test(attrs)&&!(/\bdisabled\b/.test(attrs)));
  assert.deepEqual(unhandled,[]);
