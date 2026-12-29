@@ -47,15 +47,19 @@ function persist15(){
  try{
   const database=typeof db!=='undefined'?db:window.db;
   if(!database||!Array.isArray(database.projects))return false;
+  if(typeof storageRecovery!=='undefined'&&(storageRecovery?.status==='unavailable'||(storageRecovery?.status==='corrupt'&&!storageRecovery.copySaved&&!storageRecovery.downloaded)))return false;
   if(typeof persist==='function')persist();
-  else localStorage.setItem('writheon_foundation_v01',JSON.stringify(database));
+  else{
+   database.savedAt=new Date().toISOString();
+   database.persistRevision=(Number(database.persistRevision)||0)+1;
+   localStorage.setItem('writheon_foundation_v01',JSON.stringify(database));
+  }
   const raw=localStorage.getItem('writheon_foundation_v01');
   if(!raw)return false;
-  const stored=JSON.parse(raw);
-  const liveProject=database.projects.find(item=>item.id===database.active);
-  const storedProject=stored.projects?.find(item=>item.id===stored.active);
-  if(!liveProject||!storedProject||stored.active!==database.active)return false;
-  return JSON.stringify(storedProject)===JSON.stringify(liveProject);
+  const revision=Number(database.persistRevision)||0;
+  const activeId=JSON.stringify(database.active);
+  const savedAt=JSON.stringify(database.savedAt);
+  return raw.includes('"persistRevision":'+revision)&&raw.includes('"active":'+activeId)&&raw.includes('"savedAt":'+savedAt);
  }catch(error){
   console.error('Writheon local save verification failed:',error);
   return false;
@@ -870,7 +874,7 @@ function renderStageActionBar(){
 }
 
 // Re-render after legacy project save, preserving the existing function contract.
-if(typeof window.persist==='function'){const oldPersist=window.persist;window.persist=function(){let out=oldPersist.apply(this,arguments);let pj=p();if(pj){ensure(pj);try{localStorage.setItem('writheon_foundation_v01',JSON.stringify(db))}catch(e){console.error('Writheon 1.5.0 core save failed',e)}if($('sysProjectTitle'))render()}return out}}
+if(typeof window.persist==='function'){const oldPersist=window.persist;window.persist=function(){let pj=p();if(pj)ensure(pj);let out=oldPersist.apply(this,arguments);if(pj&&$('sysProjectTitle'))render();return out}}
 if(typeof window.showPage==='function'&&!window.showPage.__w15FooterWrapped){const oldShowPage=window.showPage;const wrappedShowPage=function(){const result=oldShowPage.apply(this,arguments);setTimeout(renderStageActionBar,0);return result};wrappedShowPage.__w15FooterWrapped=true;window.showPage=wrappedShowPage;}
 window.w15RenderStageActionBar=renderStageActionBar;
 })();
