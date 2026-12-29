@@ -37,6 +37,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Production-grade DOCX/EPUB exports and full interior typesetting.
 - Complete end-to-end automated/hybrid department handoffs.
 - OpenAI provider, secure multi-provider control centre, live Worker deployment/live Groq execution, live OS push delivery and cross-device project sync.
+- User's requested gold circular W emblem/custom wordmark asset has not yet been supplied in this branch; the existing W/open-book artwork remains in use until the actual file is uploaded. The requested Amazon-app reference screenshot is also still pending.
 - Physical Android acceptance, production Worker/live Groq execution, live OS push delivery and live KDP/print-shop acceptance tests.
 
 TEST STATUS
@@ -44,7 +45,7 @@ TEST STATUS
 - 112 automated tests passed in GitHub Actions run 1825 (ID 52446412147, commit dea908f); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload passed. Artifact 18114310608 (259,503 bytes), SHA-256 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef; downloaded and ZIP-tested independently with no corrupt members. The package contains 24 archive entries, including 20 root-level files and the nested Cloudflare Worker files. VAPID key generator, Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
 
 
-LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, CI ACCEPTANCE PENDING
+LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE AND VERIFIED BY CI RUN 1825
 - Sidebar labels and order updated to the approved eleven-step manual workflow: Create Project; Book Planning; Character Profiles; Story Blueprint; Manuscript Editor; Editing & Revisions; Book Design; Cover Studio; Quality Checks; Publishing Preparation; Export & Download. Dashboard remains the workspace entry; Prompt-to-Publish remains separate.
 - Existing Character Bible and narrative controls retained and relabelled as Character Profiles and Story Blueprint. Fiction-specific stages are separated in the shared workflow engine; non-fiction projects skip those two gates.
 - Existing publishing destination/format form is relocated into a dedicated Publishing Preparation page without duplicating its input IDs or saved project fields.
