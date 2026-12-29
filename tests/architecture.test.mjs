@@ -32,9 +32,9 @@ test('KDP starter registry distinguishes ebook, paperback and hardcover',()=>{
  for(const label of ['Kindle ebook','Paperback','Hardcover']) assert.ok(core.includes(label));
  assert.match(core,/kdp-pb-bleed/); assert.match(core,/kdp-pb-gutter/); assert.match(core,/kdp-hc-wrap/);
 });
-test('workflow places final cover after complete pagination and interior review',()=>{
- const pagination=core.indexOf("id:'pagination'"); const cover=core.indexOf("id:'cover'");
- assert.ok(pagination>0&&cover>pagination);
+test('workflow places the cover after interior design and before quality checks',()=>{
+ const interior=core.indexOf("id:'interior'"),cover=core.indexOf("id:'cover'"),quality=core.indexOf("id:'quality'");
+ assert.ok(interior>0&&cover>interior&&quality>cover);
 });
 test('manual cover export is explicitly not represented as a print-wrap PDF',()=>{
  assert.match(core,/not a complete KDP print-wrap PDF/);
@@ -291,10 +291,12 @@ test('settings centralize persistent device voice, microphone permission and app
  assert.match(html,/preferred=db\.settings\?\.deviceVoice/);
  assert.doesNotMatch(html,/<button[^>]*>Continue<\/button>[^<]*<button[^>]*>User Guide/);
 });
-test('workflow navigation exposes operational steps rather than internal departments or duplicate voice destinations',()=>{
+test('workflow navigation exposes the approved manual steps without unrelated internal departments',()=>{
  const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
- for(const id of ['characters','research','voice','control','designStudio','dashboard'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
- for(const id of ['home','director','promptStudio','writer','manuscript','design','cover','quality','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
+ const steps=[...nav.matchAll(/data-step="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(steps,['create-project','book-planning','character-profiles','story-blueprint','manuscript-editor','editing-revisions','book-design','cover-studio','quality-checks','publishing-preparation','export-download']);
+ for(const id of ['research','voice','control','designStudio','dashboard'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['home','director','promptStudio','writer','manuscript','design','cover','quality','publishing','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
  assert.match(html,/CREATE ☆ WRITE ☆ PUBLISH/);
  assert.match(html,/class="header-history"/);
 });
