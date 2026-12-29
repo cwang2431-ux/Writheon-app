@@ -61,6 +61,12 @@ test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
+test('WQAC baseline review can advance to publishing preparation but cannot certify final release',()=>{
+ assert.match(core,/status==='baseline-passed'\?\{ok:true,msg:'WQAC structural baseline passed/);
+ assert.match(core,/pj\.core\.quality\?\.fullPlatformValidation!==true/);
+ assert.match(core,/Final approval pending/);
+ assert.match(core,/full platform-specific validation is not certified/);
+});
 test('Character Profiles retains editable age and story-role fields without changing legacy storage keys',()=>{
  assert.match(html,/id="w15CharAge"/);
  assert.match(html,/id="w15CharRole"/);
