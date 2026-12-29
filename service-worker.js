@@ -1,4 +1,4 @@
-const CACHE_NAME = 'writheon-shell-1.6.26';
+const CACHE_NAME = 'writheon-shell-1.6.27';
 const CACHE_PREFIX = 'writheon-shell-';
 
 const APP_SHELL = [
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './writheon-manuscript-normalizer-1.0.0.js',
   './writheon-print-pdf-1.0.0.js',
   './writheon-backup-1.0.0.js',
+  './writheon-navigation-1.0.0.js',
   './writheon-storage-1.0.0.js',
   './writheon-notifications-1.0.0.js',
   './writheon-progress-1.0.0.js',
