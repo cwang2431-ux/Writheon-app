@@ -74,6 +74,10 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     }
     await page.locator('nav button[data-page="publishing"]').click();
     assert.equal(await page.locator('#publishingProfileCard').isVisible(),true,'publishing profile is moved into its own manual workflow page');
+    await page.locator('nav button[data-page="promptStudio"]').click();
+    assert.equal(await page.locator('#publishingProfileCard').isVisible(),true,'the same publishing profile remains available in Prompt-to-Publish');
+    await page.locator('nav button[data-page="publishing"]').click();
+    assert.equal(await page.locator('#publishingProfileCard').isVisible(),true,'the publishing profile returns to the manual preparation page');
     await page.locator('nav button[data-page="settings"]').click();
     await page.locator('#aiConnectionMode').selectOption('direct');
     await page.locator('#apiKey').fill('gsk_test_persistent_placeholder');
