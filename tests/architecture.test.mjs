@@ -65,7 +65,7 @@ test('Dashboard is the opening workspace and its tracker uses the shared 11-stag
  assert.match(html,/data-page="dashboard" onclick="showPage\('dashboard'\)">⌂ Dashboard/);
  assert.match(html,/showPage\('dashboard'\);renderStorageRecoveryNotice\(\);/);
  assert.match(html,/function dashboardWorkflowStages\(p\)/);
- assert.match(html,/p\.core\?\.workflow15\?\.stages/);
+ assert.match(html,/p\?\.core\?\.workflow15\?\.stages/);
  assert.match(html,/The tracker follows the same manual workflow shown in the sidebar/);
  assert.doesNotMatch(html,/const WORKFLOW_STAGES=/);
 });
