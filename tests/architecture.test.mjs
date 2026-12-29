@@ -248,6 +248,14 @@ test('new projects and prompt-created books do not invent an author identity',()
  assert.doesNotMatch(newProject,/author:'Karl Wong'/);
  assert.doesNotMatch(promptPlan,/author:'Karl Wong'/);
 });
+test('Prompt-to-Publish can pause between automatic copyedit chapters without losing checkpoints',()=>{
+ const start=html.indexOf('async function autoEditManuscript');
+ const end=html.indexOf('\nfunction ',start+40);
+ const editor=html.slice(start,end);
+ assert.match(editor,/if\(automatic&&promptPauseRequested\)break/);
+ assert.match(editor,/paused=automatic&&promptPauseRequested/);
+ assert.match(editor,/return \{ok:automatic\?remaining===0:completed>0,paused,completed,skipped,remaining\}/);
+});
 test('Prompt-to-Publish runs checkpointed automatic copyediting after all chapters are drafted',()=>{
  const start=html.indexOf('async function startPromptAutoPilot()');
  const end=html.indexOf('finally{promptAutoPilotRunning=false',start);
