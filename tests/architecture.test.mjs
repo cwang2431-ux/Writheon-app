@@ -70,6 +70,12 @@ test('Book Planning saves without calling the chapter editor when no chapter exi
  assert.match(html,/page==='page-writer'\)\{let p=project\(\);if\(p\?\.chapters\?\.\[selectedChapter\]/);
  assert.match(html,/else persist\(\);\}else if\(page==='page-manuscript'\)/);
 });
+test('Manuscript Editor and Editing & Revisions receive their own bottom Save & Continue control',()=>{
+ assert.match(html,/const pages=\['page-director','page-writer','page-characters','page-manuscript','page-design'/);
+ assert.match(html,/else if\(page==='page-manuscript'\)\{saveManuscript\(\);\}/);
+ assert.match(html,/data-step="manuscript-editor"/);
+ assert.match(html,/data-step="editing-revisions"/);
+});
 test('workflow Continue controls are installed only when a page does not already have one',()=>{
  assert.match(html,/function installWorkflowContinueControls\(\)[\s\S]*?querySelector\('\.workflow-continue'\)/);
  assert.match(html,/id="page-characters"/);
