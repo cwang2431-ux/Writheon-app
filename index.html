@@ -763,4 +763,4 @@ function boot(){
 boot();
 ['partBrief','partFacts','partBody'].forEach(id=>{let e=document.getElementById(id);if(e)e.addEventListener('input',()=>{clearTimeout(partSaveTimer);partSaveTimer=setTimeout(()=>{let p=project();if(!p)return;p.sections=p.sections||{};let x=p.sections[selectedPart]||{};p.sections[selectedPart]={...x,brief:document.getElementById('partBrief').value,facts:document.getElementById('partFacts').value,body:document.getElementById('partBody').value,updated:new Date().toISOString()};persist();document.getElementById('partSaveStatus').textContent='Autosaved';},700)})});
 ['coverSubtitle','coverVisual','coverBack','coverBio','coverIsbn'].forEach(id=>{let e=document.getElementById(id);if(e)e.addEventListener('input',()=>{let p=project();if(!p)return;clearTimeout(partSaveTimer);partSaveTimer=setTimeout(()=>saveCoverSettings(),700)})});
-</script><script src="writheon-core-1.5.0.js"></script><script src="writheon-export-1.6.0.js"></script></body></html>
+</script><script src="writheon-core-1.5.0.js"></script><script src="writheon-export-1.6.0.js"></script><script src="writheon-preflight-1.0.0.js"></script></body></html>
