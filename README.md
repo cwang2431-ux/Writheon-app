@@ -31,7 +31,7 @@ This backend is implemented and covered by automated tests, including a local Wr
 
 ## KDP paperback cover estimate
 
-Cover Studio includes a KDP paperback spine and full-wrap dimension estimate for white, cream, groundwood and color paper. It accounts for the final formatted page count (including front and back matter), KDP even-page rounding and 0.125-inch bleed. It saves the selected paper and page-count settings with the project. This is a calculation aid only: it does not create the single full-wrap PDF, download or reproduce the official template, validate every trim/ink page-count limit, or certify barcode, image-resolution, safe-zone or print acceptance. Always use the current [official KDP cover calculator and template](https://kdp.amazon.com/en_US/cover-templates/) for final production. Hardcover and non-KDP cover calculations are not included.
+Cover Studio includes a KDP paperback spine and full-wrap dimension estimate for black ink on white, cream and groundwood paper, plus standard color (72-page minimum) and premium color paper. It accounts for the final formatted page count (including front and back matter), KDP even-page rounding and 0.125-inch bleed. It saves the selected paper and page-count settings with the project. This is a calculation aid only: it does not create the single full-wrap PDF, download or reproduce the official template, validate every trim/ink page-count limit, or certify barcode, image-resolution, safe-zone or print acceptance. Always use the current [official KDP cover calculator and template](https://kdp.amazon.com/en_US/cover-templates/) for final production. Hardcover and non-KDP cover calculations are not included.
 
 ## What this build does not certify
 
