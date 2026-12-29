@@ -228,6 +228,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     await page.locator('#promptDecisionGate').waitFor({state:'visible'});
     assert.equal(await page.locator('#promptDecisionCount').innerText(),'1 pending');
     assert.equal(await page.locator('#promptAssumptions').isVisible(),true);
+    await page.locator('#approvePromptDecisionsBtn').click();
+    assert.equal(await page.evaluate(()=>project().production.decisions[0].status),'pending','AutoPilot does not approve a recommendation without an explicit user selection');
     await page.locator('#promptDecisionChoice0').selectOption('First person');
     await page.locator('#approvePromptDecisionsBtn').click();
     await page.waitForFunction(()=>project().production.decisionLog.length===1);
