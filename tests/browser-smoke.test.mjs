@@ -573,7 +573,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     await page.evaluate(() => w15RunQAC());
     const qacEvent = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='qac-run'));
     assert.ok(qacEvent,'QAC run publishes a cross-department audit task');
-    await page.locator('#w15QueueSummary .item').filter({hasText:'QAC inspection completed'}).locator('button').filter({hasText:'Run quality-control'}).click();
+    await page.locator(`#w15QueueSummary .item[data-event-id="${qacEvent.id}"]`).getByRole('button',{name:'Run quality-control',exact:true}).click();
     await page.waitForFunction(id => ['completed','failed','blocked'].includes(w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='quality-control')?.status),qacEvent.id);
     const qacDelivery = await page.evaluate(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='quality-control'),qacEvent.id);
     assert.equal(qacDelivery.status,'completed','QAC delivery completes successfully: '+(qacDelivery.resultMessage||'no handler result message'));
