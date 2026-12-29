@@ -87,4 +87,6 @@ test('activeStages reads the nested workflow record and initializes a new projec
  assert.equal(project.core.workflow15.stages.length,2);
  const fictionProject={type:'Fiction book',idea:''};
  assert.equal(activeStages(fictionProject).length,2,'fiction projects retain the character stage');
+ const hyphenatedNonfiction={type:'Non-fiction book',idea:''};
+ assert.equal(activeStages(hyphenatedNonfiction).length,1,'hyphenated non-fiction projects also skip fiction-only stages');
 });
