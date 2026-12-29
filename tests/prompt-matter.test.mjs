@@ -118,7 +118,8 @@ test('Prompt-to-Publish reserves word budget for planned introduction and conclu
  const plan=html.slice(planStart,planEnd);
  assert.match(plan,/const plannedMatterSections=/);
  assert.match(plan,/const matterBudget=/);
- assert.match(plan,/const chapterBudget=/);
+ assert.match(plan,/const chapterBudget=cap-matterBudget/);
+ assert.match(plan,/chapterBudget<data\.chapters\.length/);
  assert.match(plan,/matterSectionBudgets/);
 });
 
