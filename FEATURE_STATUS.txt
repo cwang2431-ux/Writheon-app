@@ -39,7 +39,7 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Real physical Android acceptance, production Worker deployment, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
 
 TEST STATUS
-- 92 automated tests passed in GitHub Actions run 1692 (ID 52427730387, commit f8a5518); Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, Playwright Chromium phone-sized browser smoke tests, manuscript preflight checks, background-task recovery, Web Push registration/removal and VAPID tests all passed. Official EPUBCheck 5.4.0 fixture validation reported zero errors and zero warnings. The clean 24-file PWA package built, uploaded, downloaded, and passed independent SHA-256 and ZIP integrity verification.
+- 112 automated tests passed in GitHub Actions run 1825 (ID 52446412147, commit dea908f); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload passed. Artifact 18114310608 (259,503 bytes), SHA-256 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef; independently downloaded and ZIP-tested with no corrupt members.
 - Verified source artifact 18024143714: 240,302 bytes, SHA-256 `71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604`; independently downloaded, SHA-256 matched, and `unzip -t` reported no errors. It contains 23 files, including the frontend, notification module, VAPID key generator, Worker, Web Push dependency and Wrangler Durable Object configuration.
 - No production Worker deployment, live Groq account execution, live OS push delivery, physical Android acceptance or production website deployment is claimed.
 - No physical Android device test or live provider test is claimed.
