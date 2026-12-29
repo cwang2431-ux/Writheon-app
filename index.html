@@ -662,10 +662,12 @@ function initDeviceVoices(){
   if(status)status.textContent='This browser does not expose phone text-to-speech voices. Written guidance remains available.';
   return;
  }
+ let userSelected=false;
+ select.addEventListener('change',()=>{userSelected=true;});
  const fill=()=>{
   const voices=window.speechSynthesis.getVoices()||[];
   const saved=String(db.settings?.deviceVoice||db.bookVoicePreference||'');
-  const preferred=select.value||saved;
+  const preferred=userSelected?select.value:saved;
   select.innerHTML='<option value="">System default voice</option>';
   if(preferred&&!voices.some(v=>v.name===preferred)){
    const missing=document.createElement('option');
