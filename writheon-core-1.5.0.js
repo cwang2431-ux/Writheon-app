@@ -73,7 +73,7 @@ window.w15RunQAC=function(){
  let readiness=buildProductionReadinessReport(pj,null);
  pj.core.auditMeta.qacLastRun={status:report.status,checkedAt:report.checkedAt,checks:report.checks,findings:report.findings?.length||0,productionReadinessStatus:readiness.status,productionReadinessFindings:readiness.findings.length};
  log(pj,'qac-run','QAC',`QAC inspection completed: ${report.status}`,{checks:report.checks,findings:report.findings});
- let event=publishDepartmentEvent(pj,'qac-run','quality-control','QAC inspection completed',{reportStatus:report.status,checks:report.checks,findings:report.findings?.length||0,projectFingerprint:report.projectFingerprint});
+ let event=pj.core.departmentNetwork.events.find(item=>item.type==='qac-run'&&item.source==='QAC')||null;
  persist15();render();
  let msg=`QAC result: ${report.status}. ${report.findings?.length||0} finding(s). The quality-control department task is queued for its recorded review.`;
  notify('QAC inspection',msg);$('sysMessage').textContent=msg;
