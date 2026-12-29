@@ -72,6 +72,8 @@ test('Character Profiles retains editable age and story-role fields without chan
  assert.match(html,/id="w15CharRole"/);
  assert.match(core,/window\.w15EditCharacter=function\(i\)/);
  assert.match(core,/age:\$\('w15CharAge'\)\.value,role:\$\('w15CharRole'\)\.value/);
+ assert.match(html,/character_profiles.*age.*role/s);
+ assert.match(html,/age:String\(c\.age\|\|''\),role:String\(c\.role\|\|''\)/);
  assert.match(core,/characterData\(pj\)\.characters\[i\]/);
  assert.match(core,/characterBible/);
 });
