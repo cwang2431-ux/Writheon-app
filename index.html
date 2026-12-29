@@ -635,8 +635,8 @@ async function startPromptAutoPilot(){
   p=project();p.production.status='interrupted';p.production.lastError=e.message;p.production.lastAttempt=new Date().toISOString();persist();
   brainReport('Paused safely','AutoPilot stopped: '+e.message+' Completed chapters and sections remain saved; resume begins at the first unfinished task.',Math.round((p.chapters.filter(c=>c.body?.trim()).length/Math.max(1,p.chapters.length))*100));
   promptStatus('AutoPilot stopped: '+e.message+' Completed chapters and sections remain saved; resume will start at the first unfinished task.');
- }finally{promptAutoPilotRunning=false;document.getElementById('runAutoPilotBtn').disabled=false;document.getElementById('pauseAutoPilotBtn').disabled=true;showPage('promptStudio');renderPromptStudio();
- }
+ }finally{promptAutoPilotRunning=false;document.getElementById('runAutoPilotBtn').disabled=false;document.getElementById('pauseAutoPilotBtn').disabled=true;showPage('promptStudio');renderPromptStudio();}
+}
 
 function pausePromptAutoPilot(){if(promptAutoPilotRunning){promptPauseRequested=true;promptStatus('Pause requested. Writheon will finish the current chapter, save it, then pause.');}}
 function savePromptTemplate(){let t=document.getElementById('masterPrompt').value.trim();if(!t){promptStatus('Enter a prompt before saving it.');return;}try{let arr=JSON.parse(localStorage.getItem(STORE+'_prompts')||'[]');if(!Array.isArray(arr))arr=[];arr.unshift({name:'Prompt '+new Date().toLocaleDateString(),text:t,created:new Date().toISOString()});localStorage.setItem(STORE+'_prompts',JSON.stringify(arr.slice(0,30)));promptStatus('Prompt saved on this device.');}catch(error){promptStatus('Browser storage is unavailable; this prompt could not be saved.');}}
