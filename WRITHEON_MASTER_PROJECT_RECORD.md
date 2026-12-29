@@ -1,0 +1,120 @@
+# Writheon — Master Project Record
+Date: 2026-12-29
+Owner: Karl Wong
+Repository: https://github.com/cwang2431-ux/Writheon-app
+Active development branch: writheon-complete-build
+Status: In development; current branch is not release-ready until all required checks pass.
+
+## Non-negotiable product rule
+No visible button, link, icon control, menu item, progress indicator, status control, notification action or navigation item may exist for decoration. Every visible control must perform its advertised task, provide truthful feedback, handle failure, preserve user data where applicable, and have a functional test. No dead buttons, silent failures, fake progress, false completion states, or unverified claims. If a capability is not implemented, do not present it as working; label it clearly or keep it out of the interface.
+
+## Product purpose and modes
+Writheon is a mobile-first, offline-first authoring-to-publication workspace for beginner and experienced authors. It supports Manual, Guided, Automated (Prompt-to-Publishing), and Hybrid modes. AI writing and Prompt-to-Publishing require internet access. The automated workflow should proceed through eligible tasks, pause for genuine author decisions, missing factual/personal information, permissions, provider limits, or quality blockers, and resume without repeating completed work. Never invent ISBNs, legal declarations, biography, acknowledgements, rights, permissions, sources, facts, or publishing choices. Prompt-to-Publishing project target cap: 30,000 words.
+
+## Appearance and identity
+- Remember the user's Light/Dark selection across sessions on the same device; do not override a saved selection. Default to Light mode for a new installation.
+- Apply the chosen theme consistently throughout all workspaces.
+- Mobile-first, readable text and touch targets; high contrast; no tiny text.
+- Header: emblem at left, Writheon title and one-line tagline centered, save state and Undo/Redo at right. No User Guide, Settings or Continue in the header.
+- User Guide and Settings belong in sidebar navigation. Guide never opens or speaks automatically.
+- Do not substitute or redesign the final emblem without Karl's approved image. The current emblem is temporary/unapproved pending the user's upload.
+
+## Navigation and author workflow
+The production workflow should distinguish these stages:
+1. Book Setup & Planning
+2. Book Blueprint
+3. Character Personality (optional for nonfiction)
+4. POV & Narrative Architecture (separate from Character Personality)
+5. Writing Studio
+6. Manuscript Editor
+7. Editing & Revisions
+8. Front & Back Matter
+9. Research & Sources (usable earlier or in parallel)
+10. Interior Book Design
+11. Cover & Print Specifications
+12. Cover Design Studio
+13. Quality & Compliance
+14. Publishing Setup
+15. Export & Publish
+Dashboard, My Projects, Settings, User Guide, Offline FAQ and Progress & Support are utilities, not production stages. Listen & Narration is optional.
+Every sequential workflow page needs a working Save & Continue action at the bottom. It must flush pending saves, validate that stage, preserve the project ID/data, confirm persistence, navigate to the next applicable stage, update active navigation, and explain what was saved. On failure, stay on the page and preserve edits. Optional stages require an explicit skip action. Final completion must distinguish export-ready from actually published.
+
+## Progress, checkpoints and resumption
+Build three connected, data-driven services:
+1. Live Task Monitor: truthful progress for current operation (chapter generation, editing, formatting, review, export), with real states and variable batch counts.
+2. Project Progress Manager: overall book completion from 0–100% based on actual required deliverables and stage completion, not elapsed time or fabricated percentages.
+3. Checkpoint & Notification Manager: save completed work, recover interrupted tasks, resume from exact last confirmed checkpoint, and send optional notifications.
+
+For AI manuscript generation, split each chapter into a variable number of batches based on target chapter length and model output limits. It may take two, four or more batches. Save and validate each batch before proceeding. Show progress at batch, chapter, manuscript and whole-project levels. Completed chapters must never be regenerated when resuming unless the author explicitly requests it.
+
+Project Progress dashboard must show each project's percentage, current stage, last completed stage, last saved checkpoint, current task, status (queued/running/paused/interrupted/failed/completed), outstanding decisions and a working Resume action. Resume must restore the exact project, stage, chapter and batch. Do not confuse a chapter at 100% with the whole book at 100%.
+
+## Notifications
+Notifications are opt-in. Request browser/device permission only when the user enables them. Support stage-completed, project-ready/project-completed, important error/interruption and recovery alerts. Provide an in-app notification centre as fallback. Background push requires working service-worker and server push infrastructure; do not promise notifications when the app is closed until real-device tests verify delivery. Do not claim a project was published when it is only ready for export.
+
+## Error handling and recovery
+Mandatory Writheon Error Recovery Protocol:
+1. Detect the failure and identify the operation.
+2. Protect all completed work and the last confirmed checkpoint.
+3. Explain in plain language what happened and what was affected.
+4. Give specific correction instructions.
+5. Offer safe actions: retry failed batch, pause/save, resume, or inspect technical details.
+6. Verify the correction before continuing.
+7. Record the incident and resolution in history.
+Use bounded retries and backoff; never retry indefinitely. Distinguish paused, interrupted, failed, blocked and completed. A failed operation must not be marked complete.
+
+Add a System Health & Activity area showing current operations, recent errors, recovery history, storage health, AI provider connection status and notification status. Each action in it must work.
+
+## WQAC mandatory release gate
+WQAC (Writheon Quality Assurance & Compliance) governs release. No release unless:
+- Every visible control has a verified task and a passing functional test.
+- No uncaught browser errors or unresolved critical test failures remain.
+- Progress values match actual work and completion conditions.
+- Save, autosave, backup, restore, Undo/Redo and checkpoint recovery pass.
+- All errors produce useful instructions and preserve data.
+- Resume continues from the correct checkpoint.
+- Light/Dark choice persists.
+- Notification permissions and actual delivery are tested on supported real devices before claiming background push works.
+- Publishing/export checks distinguish structural checks from platform certification and publisher acceptance.
+- No release gate is bypassed by opening a page, queuing a task or manually changing a status.
+A local structural baseline is not full semantic, factual, legal, plagiarism, print-preflight or live publisher validation. Do not claim it is.
+
+## AI, voice and device permissions
+- Use only voices exposed by the phone/browser TTS engine via speechSynthesis.getVoices() and voiceschanged. No fake or hard-coded voice catalog. Selecting a voice must persist and preview that device voice.
+- TTS does not need microphone permission. Dictation is separate and requests microphone permission only when the user activates dictation.
+- Persist API/provider settings appropriately; never expose or claim secure storage for secrets held in browser storage.
+- Do not promise ChatGPT-app handoff or API access from a ChatGPT subscription. Any external AI service must be configured and tested.
+
+## Publishing and cover requirements
+Support publishing profiles for KDP ebook, paperback and hardcover; IngramSpark; Lulu. Default interior typography: Georgia 12.5pt, approximately 16.5pt line spacing, adjustable.
+Cover Studio must ultimately support front/spine/back layers, text and image layers, import from phone, crop/position/scale/rotate, alignment and safe-zone/bleed guides, undo/redo, autosave, previews, and export preflight. Keep ebook front art distinct from a full print wrap. Calculate dimensions from platform, edition, trim, paper, page count and bleed; use the current platform template/calculator as source of truth. Do not claim print certification without actual validation.
+Canva: phase 1 handoff/export/import; phase 2 official Canva Connect API with OAuth and tested permissions. A simple external link is not full editor integration. Retain a usable built-in editor for users without Canva.
+AI artwork: user can generate externally and import; do not claim automatic ChatGPT image retrieval unless a separate supported API integration is built.
+
+## UX reference
+Use Amazon and KDP as research references, not branding to copy: strong navigation, grouped content, clear primary actions, project status visibility, simple mobile layout and a step-by-step publishing workflow. KDP's distinct book-details, upload/preview, and rights/pricing phases inform the publishing flow. Avoid clutter and excessive cards.
+
+## Known development state at 2026-12-29
+- Active branch: writheon-complete-build; current branch head at inspection: e8caad665d3c04bca3fcc54d6490613718476a753462439dca90f241ae152436.
+- Latest CI run at inspection: 52566216152, failed. Browser test issues included QAC delivery timeout, stale navigation test count (expected 19, actual 20), and storage test clicking a hidden User Guide close button.
+- The theme code was saving the user's choice but defaulted new installs to Dark; the requirement is Light by default while preserving explicit saved preference.
+- Existing workflow engine has a 10-stage legacy model and should be reconciled with the 15-stage author workflow above without losing existing working capabilities.
+- Existing department event/handler queue and QAC/Sheriff mechanisms exist. The QAC browser test timed out waiting for a delivery; investigate the actual handler outcome and fix the underlying issue, not just the test timeout.
+- Existing cover functionality is a basic offline front-cover composition, not a full layered print-wrap editor.
+- Existing notification code has Web Push scaffolding, but background delivery needs deployment and real-device verification.
+- Existing Prompt-to-Publishing has browser-session AutoPilot plus some eligible server-side chapter task support; it is not yet a complete background cloud workflow.
+- Final emblem remains pending Karl's upload; do not approve the temporary mark.
+
+## Immediate engineering sequence
+1. Resolve the current QAC/Sheriff department delivery failure and rerun CI.
+2. Verify the updated navigation count and corrupt-storage recovery tests.
+3. Add automated tests for light/dark persistence and actual UI behavior.
+4. Implement a unified progress event schema and exact checkpoint/resume semantics.
+5. Implement real task/batch progress and overall stage/deliverable weighting.
+6. Implement working Save & Continue across all workflow pages.
+7. Reconcile the legacy workflow stages with the 15-stage sequence.
+8. Split Character Personality and POV/Narrative Architecture in UI and data model.
+9. Build System Health & Activity with real error diagnostics and recovery actions.
+10. Complete notifications only after backend and real-device acceptance tests.
+11. Expand cover studio and print-wrap preflight; then Canva Connect integration.
+12. Run the complete WQAC release gate before deployment. Do not deploy a failed or unverified build.
