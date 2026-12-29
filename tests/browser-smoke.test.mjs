@@ -46,6 +46,20 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
+    const preflightCodes = await page.evaluate(() => {
+      const report = window.WritheonPreflight.extend({
+        title:'Preflight fixture',author:'Test Author',audience:'Adult readers',type:'Fiction',
+        chapters:[
+          {title:'Opening',body:'TODO [INSERT final passage] lorem ipsum sample text.'},
+          {title:'Opening',body:'A second deliberately short chapter for review.'}
+        ],
+        sources:[{}],publishingProfile:{destination:'Amazon KDP'}
+      });
+      return {codes:report.findings.map(item=>item.code),status:report.status,checks:report.checks};
+    });
+    for (const code of ['EDITORIAL_TODO','BRACKETED_INSTRUCTION','LOREM_IPSUM','DUPLICATE_CHAPTER_TITLES','INCOMPLETE_PUBLISHING_PROFILE','INCOMPLETE_SOURCE_RECORD']) assert.ok(preflightCodes.codes.includes(code), 'preflight detects '+code);
+    assert.equal(preflightCodes.status,'needs-review');
+    assert.ok(preflightCodes.checks > 11,'preflight adds deterministic checks to the baseline');
     await page.locator('nav button[data-page="cover"]').click();
     await page.locator('#coverEdition').selectOption('Paperback');
     await page.locator('#coverPageCount').fill('300');
