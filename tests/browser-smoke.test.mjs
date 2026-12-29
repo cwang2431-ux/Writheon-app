@@ -45,6 +45,21 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(await page.locator('#w15StageActionBar').isVisible(),true,'the active project brief has working stage-level save controls');
     await page.locator('#w15StageActionBar button').filter({hasText:'Save progress'}).click();
     assert.match(await page.locator('#w15StageSaveFeedback').innerText(),/Select a publishing destination and output format/,'the save control reports missing required inputs instead of claiming the stage is saved');
+    const failedStageSave = await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key,value) {
+        if(key==='writheon_foundation_v01') throw new DOMException('Quota exceeded','QuotaExceededError');
+        return original.call(this,key,value);
+      };
+      try {
+        const result = saveCurrentStageData({id:'plan',label:'Book Blueprint'});
+        return {ok:result.ok,message:result.message};
+      } finally {
+        Storage.prototype.setItem = original;
+      }
+    });
+    assert.equal(failedStageSave.ok,false,'a stage save is never reported successful when browser storage rejects the write');
+    assert.match(failedStageSave.message,/could not verify this save in browser storage/i,'failed persistence gives a specific recovery instruction');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
     await page.locator('#wizardNext').click();
