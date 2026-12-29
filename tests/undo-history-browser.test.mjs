@@ -38,7 +38,9 @@ test('Undo and Redo restore project data and the visible Book Director field', a
     await page.locator('button[onclick="saveBrief()"]').click();
     await page.waitForFunction(() => document.getElementById('undoBtn') && !document.getElementById('undoBtn').disabled);
     const beforeUndo = await page.evaluate(() => ({undo:undoState.undo.map(raw=>JSON.parse(raw).title),last:JSON.parse(undoState.last||'null')?.title,current:project()?.title}));
+    const diff = await page.evaluate(() => {const a=JSON.parse(undoState.undo.at(-1)||'null'),b=JSON.parse(undoState.undo.at(-2)||'null');if(!a||!b)return null;return Object.keys({...a,...b}).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k])).map(k=>({key:k,previous:b[k],latest:a[k]}));});
     console.log('UNDO BEFORE', JSON.stringify(beforeUndo));
+    console.log('UNDO SNAPSHOT DIFF', JSON.stringify(diff));
     await page.locator('#undoBtn').click();
     const undone = await page.evaluate(() => ({
       title: project()?.title,
