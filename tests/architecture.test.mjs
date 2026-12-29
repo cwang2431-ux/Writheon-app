@@ -107,7 +107,7 @@ test('PWA manifest has required install-shell icon assets while brand approval r
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-512.png'&&icon.sizes==='512x512'&&icon.type==='image/png'));
  assert.ok(manifest.icons.some(icon=>icon.src==='./writheon-icon-maskable.svg'&&icon.purpose==='maskable'));
  assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/);
- assert.match(sw,/\.\\/writheon-app-icon\.svg/);
+ assert.ok(sw.includes('./writheon-app-icon.svg'));
 });
 test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded in the offline app shell',()=>{
  assert.match(normalizer,/WritheonManuscriptNormalizer/);
