@@ -29,7 +29,12 @@
     // The visible page remains open even if one of these legacy routines throws.
     let legacySucceeded = false;
     try {
-      if (typeof window.showPage === 'function') {
+      // Book Director is a workflow entry point, not a plain page route:
+      // openDirector creates the first project when none exists.
+      if (page === 'director' && typeof window.openDirector === 'function') {
+        window.openDirector();
+        legacySucceeded = true;
+      } else if (typeof window.showPage === 'function') {
         window.showPage(page);
         legacySucceeded = true;
       }
@@ -45,6 +50,8 @@
     target.classList.remove('hidden');
     document.querySelectorAll('nav button[data-page]').forEach(button => {
       button.classList.toggle('active', button.dataset.page === page);
+      if (button.dataset.page === page) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
     });
 
     // Run the destination's renderer independently when available. These are
