@@ -32,6 +32,10 @@ The System & Progress screen contains source-linked cached starter rules for KDP
 ## Manual Design Studio
 Open **Design Studio**. Choose pixel dimensions, import a local image if needed, choose fill/crop or contain, set the background and cover text, then save the editable composition. **Export front-cover PNG** creates a front-cover image. Effective DPI depends on the source image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
 
+## Manuscript house style
+
+The Full Manuscript Editor defaults to Georgia at 12.5 pt (16.67 CSS pixels) with approximately 16.5 pt line spacing. This is a comfortable starting style, not a publisher-certified interior layout. The author can change the font, size and line spacing; saved project choices are retained.
+
 ## Paperback full-wrap PDF draft
 
 Writheon can now compose a formula-based paperback full-wrap PDF draft for **Amazon KDP** and **Lulu**. This is a draft export, not printer certification.
