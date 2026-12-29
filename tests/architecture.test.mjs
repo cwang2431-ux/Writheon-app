@@ -24,7 +24,7 @@ test('offline cache includes the 1.5.0 orchestration module',()=>{
  assert.match(sw,/writheon-shell-1\.5\.11/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
 });
 test('QAC gate does not treat a structural baseline as full platform approval',()=>{
- assert.match(core,/fullPlatformValidation===true/);
+ assert.match(core,/fullPlatformValidation!==true/);
  assert.match(core,/status==='passed'/);
  assert.match(core,/structural baseline/);
 });
