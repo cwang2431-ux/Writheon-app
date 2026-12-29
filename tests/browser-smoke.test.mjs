@@ -746,7 +746,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
       if(!result.ok)return {ok:false,message:result.message};
       const bytes=new Uint8Array(await result.blob.arrayBuffer());
       const header=new TextDecoder().decode(bytes.slice(0,1200));
-      const mediaBox=header.match(/\\/MediaBox \\[0 0 ([0-9.]+) ([0-9.]+)\\]/);
+      const mediaBox=header.match(/\/MediaBox \[0 0 ([0-9.]+) ([0-9.]+)\]/);
       return {ok:true,type:result.blob.type,size:result.blob.size,mediaBox:mediaBox?.slice(1),pixelsPerInch:result.pixelsPerInch,barcodeReserved:result.barcodeReserved,certified:result.certified,hasJpeg:header.includes('/DCTDecode')};
     });
     assert.equal(fullWrapPdf.ok,true,'supported paperback cover creates a full-wrap PDF draft: '+(fullWrapPdf.message||''));
