@@ -62,6 +62,14 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     });
     assert.equal(failedStageSave.ok,false,'a stage save is never reported successful when browser storage rejects the write');
     assert.match(failedStageSave.message,/could not be verified in browser storage/i,'failed persistence gives a specific recovery instruction');
+    await page.evaluate(() => showPage('promptStudio'));
+    await page.locator('#promptDestination').selectOption('amazon-kdp');
+    await page.locator('#promptOutputFormat').selectOption({label:'Amazon KDP paperback'});
+    const briefStageSave = await page.evaluate(() => w15SaveCurrentStageData({id:'brief',label:'Project brief'}));
+    assert.equal(briefStageSave.ok,true,'the brief stage saves and verifies a valid publishing profile');
+    const savedPublishingProfile = await page.evaluate(() => project().publishingProfile);
+    assert.equal(savedPublishingProfile.destination,'amazon-kdp');
+    assert.equal(savedPublishingProfile.selectedOutputFormat,'Amazon KDP paperback');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
     await page.locator('#wizardNext').click();
