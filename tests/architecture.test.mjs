@@ -66,6 +66,10 @@ test('manuscript scroll position tracks native scrolling and the phone rail rese
  assert.match(html,/addEventListener\('scroll',updateManuscriptScrollPosition/);
  assert.match(html,/#page-manuscript \.ms-paper\{margin-left:0!important;margin-right:50px!important/);
 });
+test('Book Planning saves without calling the chapter editor when no chapter exists yet',()=>{
+ assert.match(html,/page==='page-writer'\)\{let p=project\(\);if\(p\?\.chapters\?\.\[selectedChapter\]/);
+ assert.match(html,/else persist\(\);\}else if\(page==='page-manuscript'\)/);
+});
 test('workflow Continue controls are installed only when a page does not already have one',()=>{
  assert.match(html,/function installWorkflowContinueControls\(\)[\s\S]*?querySelector\('\.workflow-continue'\)/);
  assert.match(html,/id="page-characters"/);
