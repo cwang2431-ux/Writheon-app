@@ -48,6 +48,12 @@ test('in-app offline guide documents the new progress, Sheriff and Design Studio
  assert.match(html,/local Sheriff compares available QAC evidence/);
  assert.match(html,/basic front-cover canvas/);
 });
+test('device TTS voice selection is centralized in Settings',()=>{
+ assert.equal([...html.matchAll(/id="globalDeviceVoice"/g)].length,1);
+ assert.doesNotMatch(html,/id="deviceVoiceChoice"/);
+ assert.match(html,/speechSynthesis\.getVoices\(\)/);
+ assert.match(html,/previewSettingsVoice\(\)/);
+});
 test('fiction workflow has separate Character Profiles and Story Blueprint stages',()=>{
  assert.match(html,/id="page-characters"/); assert.match(html,/id="characterProfilesCard"/); assert.match(html,/id="storyBlueprintCard"/); assert.match(html,/w15CharPersonality/); assert.match(html,/w15CharBehavioralLimits|w15CharLimits/);
  assert.match(html,/Alternating first person/); assert.match(html,/Third person omniscient/);
