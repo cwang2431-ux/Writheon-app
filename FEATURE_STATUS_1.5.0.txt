@@ -7,8 +7,11 @@ IMPLEMENTED IN SOURCE
 - Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
-- Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
-- Final brand system: integrated W/open-book emblem, deep-blue book, champagne-gold W, Writheon wordmark and gold tagline; separate scalable app icon.
+- Offline manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
+- KDP/Lulu paperback planning calculator using documented spine factors and outer bleed.
+- Formula-based 300-PPI KDP/Lulu paperback full-wrap PDF draft with back/spine/front composition and blank barcode reserve; explicitly not printer-certified.
+- Verified local-save revision checks, save-only versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
+- Temporary W/open-book placeholder identity asset and app icons. Final user-approved emblem is pending; the temporary asset is not approved.
 - PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.2.
 - Updated service-worker cache includes 1.5.0 module.
 
@@ -16,12 +19,12 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
 - Full publisher-specific standards for every product variation and every supported platform.
 - Full layer-based professional Design Studio and AI artwork.
-- Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
+- Exact printer-template import and certified print-wrap output; barcode generation, CMYK/PDF-X and safe-area preflight; hardcover/IngramSpark full-wrap support. Current KDP/Lulu paperback PDF is only a formula-based draft.
 - Production-grade DOCX/EPUB exports and full interior typesetting.
 - Complete end-to-end automated/hybrid department handoffs.
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real-device Android, browser, live API, live KDP/print-shop acceptance tests.
 
 TEST STATUS
-- Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- No live third-party or real-device validation is claimed by this status file.
+- Latest complete CI run 52600885617 passed 134 unit/architecture/export/gateway/task-queue/backup/storage/deployment/PWA tests, official EPUBCheck 5.4.0, independent PDF checks, mobile-sized Playwright browser tests and PWA packaging.
+- No live third-party deployment, physical Android acceptance or publisher acceptance is claimed by this status file.
