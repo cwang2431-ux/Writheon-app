@@ -792,7 +792,7 @@ window.w15BuildFullWrapPdf=async function(){
  const expectedWidth=(2*trimWidth)+calc.spineWidthInches+(2*calc.bleedInches),expectedHeight=trimHeight+(2*calc.bleedInches);
  if(Math.abs(calc.spreadWidthInches-expectedWidth)>0.01||Math.abs(calc.spreadHeightInches-expectedHeight)>0.01)return fail('The saved cover measurements do not pass the spread-dimension consistency check. Recalculate them.');
  if(!String(cover.back||'').trim())return fail('Add the back-cover description in Cover Setup before exporting the full wrap.');
- const d=pj.core.designStudio||{},ppi=300,oldWidth=Number($('w15CanvasW')?.value)||Number(d.width)||1600,oldHeight=Number($('w15CanvasH')?.value)||Number(d.height)||2560;
+ const d=pj.core.designStudio||{},ppi=300,oldWidth=Number($('w15CanvasW')?.value)||Number(d.width)||1600,oldHeight=Number($('w15CanvasH')?.value)||Number(d.height)||2560,oldPrintWidth=Number($('w15PrintWidth')?.value)||6,oldPrintHeight=Number($('w15PrintHeight')?.value)||9;let resized=false;const restoreCanvas=()=>{if(!resized)return;$('w15CanvasW').value=String(oldWidth);$('w15CanvasH').value=String(oldHeight);$('w15PrintWidth').value=String(oldPrintWidth);$('w15PrintHeight').value=String(oldPrintHeight);window.w15DrawCover();resized=false;};
  if(!d.sourceImageData&&!(d.imageData||cover.imageData))return fail('Save a front-cover composition in Design Studio before exporting.');
  if(!coverImg&&d.sourceImageData){
   try{await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{coverImg=img;resolve()};img.onerror=()=>reject(new Error('The imported front-cover image could not be reopened.'));img.src=d.sourceImageData;});}
@@ -802,13 +802,13 @@ window.w15BuildFullWrapPdf=async function(){
  const widthPx=Math.round(calc.spreadWidthInches*ppi),heightPx=Math.round(calc.spreadHeightInches*ppi);
  if(widthPx>8000||heightPx>8000||widthPx*heightPx>24000000)return fail('This cover would exceed the safe 300-PPI canvas limit on this device. Choose a smaller supported trim size or prepare the cover on a device with more memory.');
  try{
-  $('w15PrintWidth').value=String(trimWidth);$('w15PrintHeight').value=String(trimHeight);
-  $('w15CanvasW').value=String(Math.round(trimWidth*ppi));$('w15CanvasH').value=String(Math.round(trimHeight*ppi));
-  window.w15DrawCover();
   window.w15SaveDesign();
-  if(!window.w15VerifyLocalSave())return fail('The high-resolution front-cover composition could not be verified as saved. Check device storage and retry.');
+  if(!window.w15VerifyLocalSave())return fail('The front-cover composition could not be verified as saved. Check device storage and retry.');
+  $('w15PrintWidth').value=String(trimWidth);$('w15PrintHeight').value=String(trimHeight);
+  $('w15CanvasW').value=String(Math.round(trimWidth*ppi));$('w15CanvasH').value=String(Math.round(trimHeight*ppi));resized=true;
+  window.w15DrawCover();
   const front=canvas(),wrap=document.createElement('canvas');wrap.width=widthPx;wrap.height=heightPx;
-  const ctx=wrap.getContext('2d');if(!ctx)return fail('This browser could not allocate the full-wrap canvas. Close other tabs and retry.');
+  const ctx=wrap.getContext('2d');if(!ctx){restoreCanvas();return fail('This browser could not allocate the full-wrap canvas. Close other tabs and retry.');}
   const bleed=calc.bleedInches*ppi,backX=bleed,backY=bleed,panelW=trimWidth*ppi,panelH=trimHeight*ppi,spineW=calc.spineWidthInches*ppi,spineX=backX+panelW,frontX=spineX+spineW;
   const background=d.bg||'#17233b',textColor=d.textColor||'#ffffff';
   ctx.fillStyle=background;ctx.fillRect(0,0,widthPx,heightPx);
@@ -818,13 +818,13 @@ window.w15BuildFullWrapPdf=async function(){
   const margin=0.55*ppi,copyX=backX+margin,copyWidth=panelW-2*margin;
   ctx.fillStyle=textColor;ctx.textAlign='left';ctx.textBaseline='top';
   const description=fitWrapCopy(ctx,cover.back,copyWidth,panelH*0.62,14,8,ppi);
-  if(!description)return fail('The back-cover description is too long to fit safely. Shorten the copy and try again.');
+  if(!description){restoreCanvas();return fail('The back-cover description is too long to fit safely. Shorten the copy and try again.');}
   ctx.font=description.fontPx+'px Georgia,serif';let y=backY+0.65*ppi;
   description.lines.forEach(line=>{if(line){ctx.fillText(line,copyX,y);y+=description.lineHeight;}else y+=description.lineHeight*0.45;});
   if(String(cover.bio||'').trim()){
    const bioWidth=panelW-3.0*ppi,bioHeight=panelH*0.18;
    const bio=fitWrapCopy(ctx,cover.bio,bioWidth,bioHeight,9,7,ppi);
-   if(!bio)return fail('The author biography is too long for the reserved back-cover area. Shorten it and try again.');
+   if(!bio){restoreCanvas();return fail('The author biography is too long for the reserved back-cover area. Shorten it and try again.');}
    ctx.font=bio.fontPx+'px Georgia,serif';y=backY+panelH*0.72;
    bio.lines.forEach(line=>{if(line){ctx.fillText(line,copyX,y);y+=bio.lineHeight;}else y+=bio.lineHeight*0.4;});
   }
@@ -841,10 +841,11 @@ window.w15BuildFullWrapPdf=async function(){
   }
   const jpeg=await new Promise((resolve,reject)=>wrap.toBlob(blob=>blob?resolve(blob):reject(new Error('The browser could not encode the full-wrap artwork.')),'image/jpeg',0.96));
   const bytes=new Uint8Array(await jpeg.arrayBuffer()),pageWidthPt=calc.spreadWidthInches*72,pageHeightPt=calc.spreadHeightInches*72,blob=pdfFromJpeg(bytes,widthPx,heightPx,pageWidthPt,pageHeightPt);
+  restoreCanvas();
   const result={ok:true,blob,filename:(pj.title||'writheon-book').replace(/[^a-z0-9-_]+/gi,'-')+'-paperback-full-wrap-draft.pdf',widthInches:calc.spreadWidthInches,heightInches:calc.spreadHeightInches,spineWidthInches:calc.spineWidthInches,pixelsPerInch:ppi,barcodeReserved:true,certified:false};
   const status=$('w15FullWrapStatus');if(status)status.textContent='Full-wrap PDF draft created at 300 PPI with a blank barcode reserve. This is not printer-certified; compare it with the latest official printer template before upload.';
   return result;
- }catch(error){return fail('Full-wrap PDF draft could not be created: '+String(error?.message||error));}
+ }catch(error){restoreCanvas();return fail('Full-wrap PDF draft could not be created: '+String(error?.message||error));}
 };
 window.w15ExportFullWrapPdf=async function(){
  const pj=p();if(!pj)return alert('Open a project first.');
