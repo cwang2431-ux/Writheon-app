@@ -201,3 +201,14 @@ Corrections committed to the active development branch:
 - Commit `bc1e37cf995a8571a642e6f17800f2e415e05d9d5bbd317238797c7770f2c5ef`: navigation browser tests now scope selectors to direct child controls of the labelled primary workspace navigation, avoiding ambiguous matches from nested navigation markup.
 
 Verification run `52593641757` was created for the latest changes and was queued at the time of this record update. These corrections are **not yet verified by a completed browser run**. The earlier failed run remains a real failure until the new run completes successfully. Do not claim a clean release or deployment from these corrections alone.
+
+
+### CI concurrency correction — 29 December 2026
+
+Investigation of repeated cancelled verification runs found the active workflow still had `cancel-in-progress: true`, contrary to an earlier project note. A new push to the same branch could cancel a comprehensive test run before browser tests and PWA packaging executed.
+
+- Changed `.github/workflows/test.yml` to `cancel-in-progress: false`.
+- New runs on the same concurrency group now wait instead of cancelling the active run.
+- Commit: `0668b49f1b101ba866d81267565077b33dd2b78cd2ce1de394df1a56ee8bf013`.
+
+This removes one identified source of incomplete verification. It does not itself establish that the QAC/navigation fixes pass; the next full workflow must complete successfully.
