@@ -4,10 +4,10 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-1.5.0-upload
 
 LATEST VERIFIED AUTOMATED RESULT
-GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52233529554
-Tested source commit: 45badfcd7a5c2ac73f0700a9915500dd55ed7f1cab9b33554a9e77d9c9d65197
-Result: 88 tests passed, 0 failed. Wrangler 4.177.0 Worker/SQLite Durable Object dry-run, local Durable Object persistence across a Wrangler restart, background task browser recovery including saved/unsaved edit protection, Web Push device registration/removal browser test, service-worker push/click scope tests, VAPID key generation, official EPUBCheck 5.4.0 fixture validation (zero errors/warnings), clean PWA build and artifact upload all passed.
-Artifact ID: 18024143714. Size: 240,302 bytes. SHA-256: 71fd66e23d1545f801b25839a8d196ea3423c6f023e12941802bc6b4a2bcf604. Artifact downloaded and independently ZIP-tested; 23 deployable files at archive root, including the Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration.
+GitHub Actions run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52424563667
+Tested source commit: 31277003072689136bf14b003c22619323d1e85f501a15c79afcb0c0b96d9320
+Result: 91 tests passed, 0 failed. Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload all passed.
+Artifact ID: 18104800886. Size: 247,032 bytes. SHA-256: f804c0d31992973cf954ec4cf571dca01e3d0665ea9b4282ebdf8a208b02ccf0. Artifact downloaded and independently ZIP-tested; 24 deployable files at archive root, including the new offline manuscript preflight module, Cloudflare Worker, Web Push dependency and Wrangler Durable Object configuration.
 
 COVERAGE
 - Legacy local project store key and additive schema migration.
