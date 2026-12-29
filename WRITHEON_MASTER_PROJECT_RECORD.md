@@ -227,3 +227,20 @@ Commits:
 - `9fcf5a2689cae04d42014ffc2f196372314443131c7f2d2cfb512d3ec7673e3d` — exact-event QAC browser test selector.
 
 The fixes require a fresh complete browser run before they can be marked verified. Earlier successful non-browser checks remain valid for the tested commit only; the PWA packaging step was skipped after the browser test failure.
+
+
+### Save acknowledgement integrity correction — 29 December 2026
+
+A further audit found that the stage-level save controller could display success even when browser storage rejected a write: the core persistence wrapper previously swallowed storage exceptions, and the stage saver did not verify the stored project snapshot.
+
+Correction:
+- `persist15()` now returns a verified boolean. It reads back the active project from `writheon_foundation_v01` and compares the serialized stored project with the live project.
+- `saveCurrentStageData()` now rejects missing stage/project contexts and reports success only after the active project snapshot is verified in local browser storage.
+- Failed verification displays a specific storage/retry message and does not claim the stage was saved.
+- A mobile browser regression test now simulates a `QuotaExceededError` and asserts that the stage save returns failure rather than false success.
+
+Commits:
+- `1d1964d929cdab3ff8c8c9adb8b9e9b12ed40c4f16c437d46c1d2ca685bf13e9` — verified local persistence and honest save acknowledgement.
+- `24a4ab9411d00360be681dfbbe99fd54761762e798d20e588581395826e303fb` — storage-failure regression test.
+
+This change is committed but awaits a complete browser run. The test suite must confirm the simulated quota failure and normal save flows both behave correctly.
