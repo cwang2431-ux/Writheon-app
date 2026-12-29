@@ -54,3 +54,5 @@ LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, CI ACCEPTANCE PENDING
 - Startup now restores the last valid active project instead of clearing the active project ID. This preserves Dashboard resume behaviour after closing and reopening the PWA.
 - Device TTS voice selection is centralized in Settings; Voice Studio no longer exposes a second device voice selector. TTS voice enumeration uses the voices exposed by the browser/Android speech engine; microphone permission is separate.
 - The KDP paperback calculator now updates from its own form values and does not depend on an active project just to display a calculation.
+
+- Prompt-to-Publish now stores fiction Character Profiles and Story Blueprint data from the plan response, records routine assumptions and supports conditional approval gates for consequential creative decisions. Full mode resumes drafting after approval; pending approvals block AutoPilot.
