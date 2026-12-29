@@ -675,6 +675,8 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     manualDeliveryState = await page.evaluate(id => {const event=w15GetDepartmentEvents(100).find(item=>item.id===id);return {projectMemory:event.deliveries.find(item=>item.consumer==='project-memory')?.status,bookDirector:event.deliveries.find(item=>item.consumer==='book-director')?.status};},manualWorkspaceEvent.id);
     assert.equal(manualDeliveryState.projectMemory,'completed','manual mode permits one-at-a-time task execution');
     assert.equal(manualDeliveryState.bookDirector,'queued','manual workspace remains queued');
+    const manualPendingEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Keep this manual-mode QAC task queued across restart'));
+    assert.equal(manualPendingEvent.autoResumeEligible,false,'manual-mode queued work is excluded from automatic recovery');
 
     await page.evaluate(() => w15SetExecutionMode('hybrid'));
     assert.equal(await page.locator('#w15ExecutionMode').inputValue(),'hybrid','hybrid mode is saved for this project');
@@ -756,6 +758,8 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     const resumedDeliveryState = await page.evaluate(id => {const event=w15GetDepartmentEvents(500).find(item=>item.id===id);return {projectMemory:event?.deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,bookDirector:event?.deliveries.find(delivery=>delivery.consumer==='book-director')?.status,mode:project()?.core.workflow15.executionMode,started:window.w15AutoResumeStartedAt||null,lastScan:window.w15AutoResumeLastResult||null,pending:[...(window.w15AutoRunPendingEventIds||[])],runner:window.w15QueueRunnerState};},resumeEvent.id);
     assert.equal(resumedDeliveryState.projectMemory,'completed','Automatic mode resumes persisted registered-handler work after the app is reopened. Recovery diagnostics: '+JSON.stringify(resumedDeliveryState));
     assert.equal(resumedDeliveryState.bookDirector,'queued','automatic recovery leaves manual-workspace tasks queued');
+    const manualPendingAfterRestart = await page.evaluate(id => w15GetDepartmentEvents(500).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='quality-control')?.status,manualPendingEvent.id);
+    assert.equal(manualPendingAfterRestart,'queued','automatic recovery does not execute work originally queued in manual mode');
     assert.equal(resumedDeliveryState.mode,'automatic','project execution mode survives online reload');
     await context.setOffline(true);
     await page.reload({waitUntil:'domcontentloaded'});
