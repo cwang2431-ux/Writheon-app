@@ -36,7 +36,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
     assert.equal(await page.locator('#page-home').isVisible(),true);
     if (await page.locator('#guidePanel').isVisible()) await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
-    await page.getByRole('button',{name:'User Guide'}).click();
+    await page.locator('nav button').filter({hasText:'User Guide'}).click();
     assert.equal(await page.locator('#guidePanel').isVisible(),true,'User Guide opens on demand; page errors: '+pageErrors.join(' | '));
     await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#guidePanel').isVisible(),false,'welcome guide can be dismissed');
