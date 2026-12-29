@@ -272,3 +272,68 @@ Commits:
 - `be46fa9acae8cd5caf68c7f9a2cb3a0da9799c3444f8bcbdff86b34781ab04cf` — browser regression tests.
 
 The planner is committed but not yet verified by a complete CI/browser run. The final printer-generated template remains authoritative, especially for hardcover, IngramSpark, binding-specific tolerances and barcode placement.
+
+
+### Verified save workflow, Prompt-to-Publishing drafts, print planner and automatic recovery — 29 December 2026
+
+The following implementation work is now committed on `writheon-complete-build`:
+
+**Verified local saving**
+- Stage save acknowledgements now verify a monotonic local-storage revision, active project ID and saved timestamp rather than trusting a swallowed storage exception.
+- The persistence wrapper now ensures Writheon core state before the legacy project save and avoids a second full-database serialization.
+- A simulated `QuotaExceededError` regression test confirms that a rejected write is never reported as saved.
+- Book Director `Save progress` and `Save & Continue` are separate operations. Save-only does not advance the wizard; Save & Continue advances one step only after storage verification.
+- The standard Book Director Next control also verifies storage before advancing or generating the chapter plan.
+- Front/back matter and local printer profile data are routed through their respective save functions.
+
+**Prompt-to-Publishing draft preservation**
+- The active project stores the prompt text, word target, chapter target and generation mode.
+- The Prompt-to-Publishing page restores these values when reopened.
+- A draft can be saved and verified even when the publishing profile is still incomplete; the UI explains that the draft is saved but a destination and output format are still required.
+
+**Paperback cover measurement planner**
+- Added KDP paperback spine and spread calculations for documented paper/colour stocks.
+- Added Lulu paperback spine and spread estimates.
+- The final page count includes all interior matter; inputs are saved with the project.
+- Changing print inputs invalidates the previous estimate.
+- Unsupported printers and hardcover editions are refused rather than given guessed measurements.
+- The planner is explicitly not a printer-ready full-wrap PDF or a print acceptance certification.
+- Official source references are shown in the app and were recorded above.
+
+**Automatic queue recovery safety**
+- Department events record the execution mode in which they were created.
+- Only tasks explicitly queued in hybrid or automatic mode are eligible for automatic recovery after a restart.
+- Manual-mode queue items remain manual even if the user later changes the project to automatic mode.
+- Browser tests cover manual, hybrid and automatic recovery eligibility. This also prevents the automatic recovery scan from attempting to drain unrelated historical manual queues.
+
+### Full CI verification passed — run 52599369663
+
+The complete GitHub Actions run for commit `97cd2e26197952bcd48e9332afcc2dddbd85046804254f9b335e1e45d8e2d978` completed successfully:
+- Unit, architecture, export and gateway tests.
+- Cloudflare Worker validation and SQLite Durable Object lifecycle.
+- Official EPUBCheck 5.4.0 validation.
+- Independent PDF parser checks.
+- Mobile-sized Playwright browser smoke tests, including navigation, local-save failure handling, prompt-draft restoration, cover calculations, queue recovery and offline-shell reload.
+- Clean PWA package build and archive integrity checks.
+
+Workflow run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52599369663
+
+Verified PWA artifact:
+- Artifact ID: `18176094607`
+- Name: `Writheon-PWA-97cd2e26197952bcd48e9332afcc2dddbd85046804254f9b335e1e45d8e2d978`
+- Size: 242,684 bytes
+- Expiry: 29 March 2027
+- The archive contains 26 files at one directory level; ZIP integrity test passed.
+
+The artifact was downloaded and inspected in the current working session as `/mnt/data/Writheon-PWA-verified.zip`. Its Android installation instructions were also extracted and checked.
+
+### Remaining release limitations — do not mark Writheon fully finished
+
+- This artifact is a PWA package, not an APK. It has not been deployed to a public HTTPS host by this verification run.
+- CI uses a mobile-sized browser viewport and service-worker tests; a physical Android acceptance test on Karl's Samsung device remains outstanding.
+- AI provider credentials and any production AI gateway are not included in the package. AI writing and Prompt-to-Publishing still require internet and a configured provider.
+- Cover Studio still does not generate or certify a complete printer-ready paperback/hardcover wrap PDF. The new dimensions are planning estimates only.
+- Full platform-specific publishing validation remains unavailable. QAC must continue to report that publication clearance is not approved.
+- The approved final Writheon emblem has not yet been supplied. Do not replace the current temporary identity asset with another invented logo.
+
+This run is a successful verified development package milestone, not authorization to claim every publishing feature is complete or the public site is live.
