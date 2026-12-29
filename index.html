@@ -425,9 +425,9 @@ function applyPromptDecision(p,d,selected){
  if(/point of view|\bpov\b/.test(topic))profile.pov=selected;
  else if(/tense/.test(topic))profile.tense=selected;
  else if(/narrator/.test(topic))profile.narrator=selected;
- else if(/character/.test(topic)&&/personality|temperament/.test(topic)){const c=characters.find(x=>String(x.name||'').toLowerCase()===String(d.characterName||d.character_name||'').toLowerCase())||characters[0];if(c)c.personality=selected;}
+ else if(/character|protagonist|antagonist/.test(topic)&&/personality|temperament/.test(topic)){const c=characters.find(x=>String(x.name||'').toLowerCase()===String(d.characterName||d.character_name||'').toLowerCase())||characters[0];if(c)c.personality=selected;}
  else if(/motivation|goal/.test(topic)){const c=characters.find(x=>String(x.name||'').toLowerCase()===String(d.characterName||d.character_name||'').toLowerCase())||characters[0];if(c)c.motivations=selected;}
- else if(/character/.test(topic)&&/flaw/.test(topic)){const c=characters.find(x=>String(x.name||'').toLowerCase()===String(d.characterName||d.character_name||'').toLowerCase())||characters[0];if(c)c.flaws=selected;}
+ else if(/character|protagonist|antagonist/.test(topic)&&/flaw/.test(topic)){const c=characters.find(x=>String(x.name||'').toLowerCase()===String(d.characterName||d.character_name||'').toLowerCase())||characters[0];if(c)c.flaws=selected;}
  else if(/ending/.test(topic)){p.promptPlan=p.promptPlan||{};p.promptPlan.conclusion=selected;p.promptPlan.ending=selected;}
  else if(/genre/.test(topic)){p.promptPlan=p.promptPlan||{};p.promptPlan.genre=selected;}
  else if(/central conflict|premise/.test(topic)){p.promptPlan=p.promptPlan||{};p.promptPlan.premise=selected;}
