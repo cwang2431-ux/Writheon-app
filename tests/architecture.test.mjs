@@ -150,3 +150,14 @@ test('background task failure and cancellation are wired to deduplicated user no
   assert.match(html, /Background chapter task failed/);
   assert.match(html, /Background chapter task cancelled/);
 });
+
+test('workflow pages receive functional Save Progress and Save & Continue controls',()=>{
+ assert.match(core,/id='w15StageActionBar'/);
+ assert.match(core,/saveCurrentStageData\(stage\)/);
+ assert.match(core,/textContent='Save progress'/);
+ assert.match(core,/textContent='Save & Continue'/);
+ assert.match(core,/window\.w15Continue\(\)/);
+ assert.match(core,/if\(result\.continue===false\)/);
+ assert.match(core,/wrappedShowPage/);
+ assert.match(core,/function renderStageActionBar\(\)/);
+});
