@@ -116,6 +116,13 @@ test('front-cover PNG request is not recorded as a completed export',()=>{
  assert.doesNotMatch(core,/lastExport=\{kind:'front-cover-png'/);
 });
 
+test('manuscript house-style defaults to Georgia 12.5pt with approximately 16.5pt line spacing',()=>{
+ assert.ok(html.includes('<option value="16.67" selected>12.5 pt'));
+ assert.ok(html.includes('<option value="1.32" selected>1.32×'));
+ assert.ok(html.includes("p.manuscriptStyle?.size||'16.67'"));
+ assert.ok(html.includes("p.manuscriptStyle?.line||'1.32'"));
+ assert.ok(html.includes("Number(p.manuscriptStyle?.size||16.67)*.75"));
+});
 test('PWA installation stays gated until final emblem approval and displays no substitute emblem',()=>{
  assert.match(html,/writheon-app-icon\.svg/);
  const header=html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0]||'';
