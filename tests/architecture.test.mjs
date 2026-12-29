@@ -120,6 +120,14 @@ test('Prompt-to-Publish continues to render the saved title, audience and chapte
  assert.match(html,/promptPlanPreview'\)\.innerHTML='<h3>'\+esc\(p\.title\)/);
  assert.match(html,/p\.chapters\.map\(c=>'<li><b>'\+esc\(c\.title\)/);
 });
+test('approved Prompt-to-Publish decisions are included in later chapter drafting context',()=>{
+ const start=html.indexOf('function briefPrompt');
+ const end=html.indexOf('function ',start+20);
+ const brief=html.slice(start,end);
+ assert.match(brief,/APPROVED PROMPT-TO-PUBLISH STORY DIRECTION/);
+ assert.match(brief,/APPROVED CREATIVE DECISIONS/);
+ assert.match(brief,/p\.production\?\.decisionLog/);
+});
 test('Prompt-to-Publish has a persisted creative decision approval gate',()=>{
  assert.match(html,/id="promptDecisionGate"/);
  assert.match(html,/function renderPromptDecisionGate\(\)/);
