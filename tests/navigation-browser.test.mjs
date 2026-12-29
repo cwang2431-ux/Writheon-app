@@ -55,6 +55,10 @@ test('every primary Writheon navigation destination opens without a browser runt
     await page.goto(`http://localhost:${address.port}/`, {waitUntil:'networkidle'});
     await page.waitForFunction(() => document.readyState === 'complete');
     assert.equal(await page.evaluate(() => document.body.classList.contains('theme-light')), true, 'new installations default to the readable light theme');
+    assert.equal(await page.locator('#writheonThemeToggle').isVisible(), true, 'theme switch is available in the main header');
+    const headerText = await page.locator('header.app-header').innerText();
+    assert.doesNotMatch(headerText, /Settings|User Guide|Continue/i, 'settings, guide and workflow Continue controls are not crowded into the header');
+    assert.equal(await page.locator('link[rel="stylesheet"][href="writheon-premium-layout-1.0.0.css"]').count(), 1, 'the approved responsive design system is loaded');
     await page.locator('nav[aria-label="Writheon workspace navigation"] > button[data-page="settings"]').click();
     await page.locator('#themeDarkBtn').click();
     assert.equal(await page.evaluate(() => document.body.classList.contains('theme-dark') && localStorage.getItem('writheon_theme') === 'dark'), true, 'Dark mode selection applies and persists');
