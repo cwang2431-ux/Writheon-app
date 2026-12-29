@@ -42,3 +42,11 @@ NOT IMPLEMENTED / NOT CERTIFIED
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
 - 92 automated tests passed in GitHub Actions run 1692 (ID 52427730387, commit f8a5518); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload passed. Artifact 18104343577 (247,519 bytes), SHA-256 6c7fbd2796d858be7fe2a4f99004e19bcc0f3d5397ab0f7a193b25fa79e3ca87; downloaded and ZIP-tested independently with no corrupt members. The package contains 24 files, including the offline manuscript preflight module, notification module, VAPID key generator, Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
+
+
+LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE, AWAITING CI ACCEPTANCE
+- Sidebar labels and order updated to the approved eleven-step manual workflow: Create Project; Book Planning; Character Profiles; Story Blueprint; Manuscript Editor; Editing & Revisions; Book Design; Cover Studio; Quality Checks; Publishing Preparation; Export & Download. Dashboard remains the workspace entry; Prompt-to-Publish remains separate.
+- Existing Character Bible and narrative controls retained and relabelled as Character Profiles and Story Blueprint. Fiction-specific stages are separated in the shared workflow engine; non-fiction projects skip those two gates.
+- Existing publishing destination/format form is relocated into a dedicated Publishing Preparation page without duplicating its input IDs or saved project fields.
+- Workflow continuation now routes to and highlights the exact selected manual step. Bottom Save & Continue controls are added to the manual workflow pages. Manuscript navigation includes a position indicator and editor-aware scroll controls.
+- The requested full conditional-approval Prompt-to-Publish engine is not implemented by this change. Current AutoPilot still plans and drafts chapters; editing, design, QAC, publishing preparation and export are not yet an end-to-end automated sequence.
