@@ -685,8 +685,8 @@ function initDeviceVoices(){
   if(select.value!==preferred)select.value='';
   const status=document.getElementById('deviceVoiceStatus');
   if(status){
-   if(!voices.length)status.textContent='No installed TTS voices have been reported yet. Writheon will refresh this list when Android or the browser supplies its voices. System default remains available.';
-   else if(preferred&&!voices.some(v=>v.name===preferred))status.textContent='Your previously selected voice is not currently available. Writheon has retained the preference; choose another available voice or System default.';
+   if(preferred&&!voices.some(v=>v.name===preferred))status.textContent='Your previously selected voice is not currently available. Writheon has retained the preference while waiting for Android or the browser to supply its voice list; choose another available voice or System default.';
+   else if(!voices.length)status.textContent='No installed TTS voices have been reported yet. Writheon will refresh this list when Android or the browser supplies its voices. System default remains available.';
    else status.textContent=voices.length+' phone/browser voice(s) available. Selecting one previews it; Save Settings keeps your choice.';
   }
  };
