@@ -396,8 +396,8 @@ let promptAutoPilotRunning=false, promptPauseRequested=false;
 function promptStatus(t){let e=document.getElementById('promptPlanStatus');if(e)e.textContent=t;let log=document.getElementById('promptProductionLog');if(log)log.textContent=(log.textContent==='No production activity yet.'?'':log.textContent+'\n')+'['+new Date().toLocaleTimeString()+'] '+t;}
 function renderPromptStudio(){
  let p=project();
- const plannedMatter=(p?.production?.pipeline?.matter?.plannedSections||[...(p?.promptPlan?.front_matter||[]),...(p?.promptPlan?.back_matter||[])].filter(x=>x==='introduction'||x==='conclusion')).filter(x=>x==='introduction'||x==='conclusion');
- const missingMatter=plannedMatter.filter(key=>!p?.sections?.[key]?.body?.trim());
+ const plannedMatter=(p?.production?.pipeline?.matter?.plannedSections||[...(p?.promptPlan?.front_matter||[]),...(p?.promptPlan?.back_matter||[])].map(x=>String(x||'').trim().toLowerCase()).filter(x=>x==='introduction'||x==='conclusion')).map(x=>String(x||'').trim().toLowerCase()).filter(x=>x==='introduction'||x==='conclusion');
+ const missingMatter=plannedMatter.filter(key=>!String(typeof p?.sections?.[key]==='string'?p.sections[key]:p?.sections?.[key]?.body||'').trim());
  if(p){
   let done=p.chapters.filter(c=>c.body?.trim()).length,total=p.chapters.length,edited=new Set(p.production?.pipeline?.editing?.completedIndexes||[]),pendingEdits=p.chapters.filter((c,i)=>c.body?.trim()&&!edited.has(i)).length,cp=document.getElementById('resumeCheckpoint');
   if(cp)cp.textContent=(p.production?.status==='paused'||p.production?.status==='interrupted'?'Saved interruption: '+(p.production.lastError||'A previous run paused.')+' ':'Checkpoint: ')+done+' of '+total+' chapters drafted · '+pendingEdits+' awaiting automatic copyedit · '+missingMatter.length+' planned introduction/conclusion section(s) remaining. Resume continues with the first unfinished task; saved work is preserved.';
@@ -495,9 +495,10 @@ if(fictionProject&&tense&&!hasExplicitTense&&!hasTopic(/tense/i))decisionItems.p
 if(fictionProject&&!pov){pov='Third-person limited';decisionItems.push({topic:'Point of view',recommended:pov,reason:'Writheon needs your approval for this foundational narrative choice.',alternatives:['First person','Third-person limited','Third-person omniscient'],status:'pending',selected:'',source:'Writheon recommendation',requiresApproval:true});}
 if(fictionProject&&!tense){tense='Past tense';decisionItems.push({topic:'Narrative tense',recommended:tense,reason:'Writheon needs your approval for this foundational narrative choice.',alternatives:['Past tense','Present tense'],status:'pending',selected:'',source:'Writheon recommendation',requiresApproval:true});}
 let sum=data.chapters.reduce((n,c)=>n+Math.max(0,Number(c.target_words)||0),0);if(sum>cap){let scale=cap/sum;data.chapters.forEach(c=>c.target_words=Math.floor((Number(c.target_words)||0)*scale));}
-const plannedMatterSections=[...new Set([...(Array.isArray(data.front_matter)?data.front_matter:[]),...(Array.isArray(data.back_matter)?data.back_matter:[])].map(x=>String(x||'').trim()).filter(x=>x==='introduction'||x==='conclusion'))];
+const plannedMatterSections=[...new Set([...(Array.isArray(data.front_matter)?data.front_matter:[]),...(Array.isArray(data.back_matter)?data.back_matter:[])].map(x=>String(x||'').trim().toLowerCase()).filter(x=>x==='introduction'||x==='conclusion'))];
 const matterBudget=plannedMatterSections.length?Math.min(2400,Math.max(200,Math.round(cap*.08))):0;
-const chapterBudget=Math.max(data.chapters.length,cap-matterBudget);
+const chapterBudget=cap-matterBudget;
+if(chapterBudget<data.chapters.length)throw Error('The selected word ceiling is too low for the requested chapter count plus the planned introduction/conclusion. Reduce the chapter count or increase the word target.');
 let chapterTargets=data.chapters.map(c=>Math.max(1,Number(c.target_words)||Math.floor(chapterBudget/Math.max(1,data.chapters.length))));
 let chapterTargetTotal=chapterTargets.reduce((a,b)=>a+b,0);
 if(chapterTargetTotal>chapterBudget){
@@ -532,7 +533,7 @@ async function autoGeneratePlannedMatter(){
  const fromPlan=[...(Array.isArray(p.promptPlan?.front_matter)?p.promptPlan.front_matter:[]),...(Array.isArray(p.promptPlan?.back_matter)?p.promptPlan.back_matter:[])];
  const allowed=new Set(['introduction','conclusion']);
  const matter=pipeline.matter=pipeline.matter||{plannedSections:[...new Set(fromPlan.map(x=>String(x||'').trim()).filter(x=>allowed.has(x)))],sectionBudgets:{},completedSections:[],status:'pending'};
- matter.plannedSections=[...new Set((Array.isArray(matter.plannedSections)?matter.plannedSections:[]).map(x=>String(x||'').trim()).filter(x=>allowed.has(x)))];
+ matter.plannedSections=[...new Set((Array.isArray(matter.plannedSections)?matter.plannedSections:[]).map(x=>String(x||'').trim().toLowerCase()).filter(x=>allowed.has(x)))];
  matter.sectionBudgets=matter.sectionBudgets&&typeof matter.sectionBudgets==='object'?matter.sectionBudgets:{};
  matter.completedSections=Array.isArray(matter.completedSections)?matter.completedSections:[];
  if(!matter.plannedSections.length){matter.status='not-required';matter.completedAt=new Date().toISOString();persist();return {ok:true,completed:0,remaining:0,notRequired:true};}
