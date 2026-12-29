@@ -25,7 +25,7 @@ COVERAGE
 - Browser recovery scenario: task completes after Writer page closes, result is recovered after reopening, and saved/unsaved manual edits are not overwritten.
 - Web Push browser registration/removal scenario; service-worker push display and safe click-navigation tests; VAPID key generation/validation.
 - Local Wrangler SQLite Durable Object task records survive a process restart; Worker bundle passes Wrangler dry-run.
-- Final Writheon W/open-book logo, PWA manifest, SVG icon and 192px/512px/maskable PNG install icons; all icon assets are verified as present and served.
+- Existing W/open-book brand artwork, PWA manifest, SVG icon and 192px/512px/maskable PNG install icons; all current icon assets are verified as present and served. The user's requested gold circular emblem/custom wordmark replacement is still pending receipt of the final source artwork.
 - Chromium browser smoke test at a 390×844 viewport:
   * App loads and boots without uncaught page errors.
   * Writheon header and dashboard show the approved symbol.
@@ -50,6 +50,7 @@ COVERAGE
 - Static tests verify all main database writes use the guarded writer and prompt-template storage failures are handled.
 
 NOT COMPLETED / NOT CERTIFIED
+- User's final gold circular W emblem/custom wordmark asset and Amazon-app reference screenshot have not yet been supplied; current repository branding and layout remain provisional against those two references.
 - Physical Android installation and real-device acceptance.
 - Live GitHub Pages deployment of this branch; existing main deployment remains untouched.
 - Cloudflare Worker deployment, live Groq API, CORS and production security test.
