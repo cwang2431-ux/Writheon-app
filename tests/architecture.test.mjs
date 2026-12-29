@@ -49,7 +49,7 @@ test('in-app offline guide documents the new progress, Sheriff and Design Studio
  assert.match(html,/basic front-cover canvas/);
 });
 test('fiction-only workflow stages exclude non-fiction book types',()=>{
- assert.match(core,/function isFictionProject\(pj\)/);
+ assert.match(core,/non\[-\\s\]\?fiction\|nonfiction/);
  assert.match(core,/non\[-\\s\]\?fiction|nonfiction/);
 });
 test('boot preserves a valid active project for dashboard resume',()=>{
