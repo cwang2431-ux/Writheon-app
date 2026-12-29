@@ -382,6 +382,8 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     await page.locator('#partFacts').fill('Use the saved project title and author.');
     await page.locator('#partBody').fill('A TEST BOOK\\nBy Test Author\\n[AUTHOR TO COMPLETE]');
     await page.waitForTimeout(900);
+    const stageSectionSave = await page.evaluate(() => w15SaveCurrentStageData({id:'frontback',label:'Front and Back Matter'}));
+    assert.equal(stageSectionSave.ok,true,'the front/back matter stage save invokes the Book Sections save handler and verifies persistence');
     await page.locator('#page-parts button').filter({hasText:'Save section'}).click();
     let sectionTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='book-section-saved'&&event.details?.section==='titlePage'));
     assert.ok(sectionTask,'saving a book section publishes a department event');
@@ -573,6 +575,10 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(await page.evaluate(() => calculateCoverSpecifications()),false,'unsupported printer formula is not guessed');
     assert.match(await page.locator('#coverSpecResult').innerText(),/exact current cover template/i,'unsupported printers are directed to their current template');
     await page.locator('#coverPlatform').selectOption({label:'Amazon KDP'});
+    await page.locator('#coverEdition').selectOption({label:'Hardcover'});
+    assert.equal(await page.evaluate(() => calculateCoverSpecifications()),false,'hardcover dimensions are not guessed from paperback formulas');
+    assert.match(await page.locator('#coverSpecResult').innerText(),/limited to paperback/i,'hardcover users are told why this calculator does not apply');
+    await page.locator('#coverEdition').selectOption({label:'Paperback'});
     await page.evaluate(() => calculateCoverSpecifications());
     await page.evaluate(() => showPage('designStudio'));
     await page.locator('#w15Title').fill('Writheon Test Book');
