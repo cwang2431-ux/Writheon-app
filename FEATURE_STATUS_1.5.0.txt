@@ -40,9 +40,14 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - User's requested gold circular W emblem/custom wordmark asset has not yet been supplied in this branch; the existing W/open-book artwork remains in use until the actual file is uploaded. The requested Amazon-app reference screenshot is also still pending.
 - Physical Android acceptance, production Worker/live Groq execution, live OS push delivery and live KDP/print-shop acceptance tests.
 
+
+- Prompt-to-Publish AutoPilot now continues from chapter drafting into checkpointed automatic copyediting through the configured AI gateway. Original chapter text is retained in revision history; pause/resume continues from the first unfinished copyedit. The complete design, cover, final QA, publishing and export pipeline is still not automated end-to-end.
+- Prompt planning normalizes generated chapter targets when the AI exceeds the requested cap; runtime word checks include chapter text and saved front/back matter.
+- Manuscript Editor and Editing & Revisions each have a bottom Save & Continue control. The workflow engine prevents a later page from completing an earlier stage out of order.
+- Settings now presents one shared AI connection test action and one consolidated Save Settings action for the saved AI/device preferences.
 TEST STATUS
 - Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- 112 automated tests passed in GitHub Actions run 1825 (ID 52446412147, commit dea908f); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA build and artifact upload passed. Artifact 18114310608 (259,503 bytes), SHA-256 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef; downloaded and ZIP-tested independently with no corrupt members. The package contains 24 archive entries, including 20 root-level files and the nested Cloudflare Worker files. VAPID key generator, Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
+- 121 automated tests passed in GitHub Actions run 1860 (ID 52454535376, commit 55f1968ed7632d26344293e19590291dc38ef8a0e3e965b9daa4807af63451f8); Wrangler Worker/SQLite Durable Object validation, Chromium mobile browser smoke tests, official EPUBCheck 5.4.0 fixture validation, clean PWA packaging and artifact upload passed. Artifact 18115299365 (261,119 bytes), SHA-256 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3; downloaded and independently ZIP-tested with all 24 archive entries passing. The package contains 24 archive entries, including 20 root-level files and the nested Cloudflare Worker files. VAPID key generator, Worker and Durable Object configuration. No live third-party, production deployment or physical Android validation is claimed.
 
 
 LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE AND VERIFIED BY CI RUN 1825
@@ -62,4 +67,4 @@ LATEST WORKFLOW UPDATE — IMPLEMENTED IN SOURCE AND VERIFIED BY CI RUN 1825
 - Character Profiles now supports age/life stage, story role and editing saved records (including renaming without leaving a duplicate); Prompt-to-Publish generates and stores age and role when provided by the model.
 - Quality Checks can advance after a clean structural baseline so the user can continue publishing preparation; the final project-completion gate still requires full platform-specific validation and remains closed because that certification is not implemented.
 
-- Latest verified CI: run 1825, 112 tests passed and 0 failed. The branch artifact was independently downloaded and ZIP-tested (24 entries; SHA-256 2832d2c76bd8c3c99c07b475299e86723046f2811f43c55ff125b72cb47759ef).
+- Latest verified CI: run 1860, 121 tests passed and 0 failed. Artifact 18115299365 was independently downloaded and ZIP-tested (24 entries; SHA-256 803be9ce71db5c36ce34a7b3de80611d2070e112e9ebba90f5011666e9a19aa3).
