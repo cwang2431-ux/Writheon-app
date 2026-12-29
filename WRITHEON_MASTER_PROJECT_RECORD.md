@@ -447,3 +447,15 @@ GitHub Actions run 52640909738 completed successfully for commit 1981c3f033c63a7
 - Clean PWA package build and upload passed.
 
 This run includes the emblem-free header, updated mobile smoke assertion and corrected guide text through commit 1981c3f. It does not include the subsequent Georgia 12.5 pt / 16.5 pt house-style change, which is being verified in a new run. The PWA artifact from this run is retained as internal verification only and is not being issued as an interim release.
+
+
+### Manuscript house-style and app-shell verification passed — 29 December 2026
+
+GitHub Actions run 52641134858 completed successfully for commit 2e51a745603112b82b22c77060a4742af34caabba15fa031c6f49ac6ae545ea1:
+- 137/137 unit, architecture, export and gateway tests passed.
+- Worker/ Durable Object bundle validation and SQLite task lifecycle passed.
+- EPUBCheck 5.4.0 and independent PDF validation passed.
+- Mobile Playwright smoke suite: 5/5 passed.
+- Clean PWA folder build and archive upload passed; artifact ID 18195438101, size 251,262 bytes.
+
+This run includes the Georgia 12.5 pt / 16.5 pt leading default, the updated print conversion, the cache version 1.6.30 and the emblem-free header. It does not authorize final PWA delivery: the full platform-specific QAC gate, final approved emblem, physical Android acceptance and production publishing certification remain open. A further regression test for the updated User Guide has been added after this run and is undergoing CI separately.
