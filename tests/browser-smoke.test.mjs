@@ -61,7 +61,8 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(preflightCodes.status,'needs-review');
     assert.ok(preflightCodes.checks > 11,'preflight adds deterministic checks to the baseline');
     const navPages = await page.locator('nav button[data-page]').evaluateAll(buttons => buttons.map(button => button.dataset.page));
-    assert.ok(navPages.length >= 15,'the main navigation exposes the expected workspace and production areas');
+    assert.equal(navPages.length,10,'the sidebar contains only the operational workflow steps plus Settings');
+    assert.ok(!navPages.some(id=>['characters','research','voice','control','designStudio','dashboard'].includes(id)),'internal departments and duplicate destinations are not exposed as sidebar steps');
     for (const pageId of navPages) {
       await page.locator('nav button[data-page="'+pageId+'"]').click();
       await page.waitForFunction(id => {
@@ -175,9 +176,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
     assert.match(workerSource,/writheon-shell-1\.5\.9/,'service-worker cache version is bumped for the new update experience');
-    await page.locator('nav button[data-page="dashboard"]').click();
-    assert.equal(await page.locator('#page-dashboard').isVisible(),true);
-    assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
+    await page.locator('nav button[data-page="home"]').click();
+    assert.equal(await page.locator('#page-home').isVisible(),true);
+    assert.equal(await page.locator('.header-wordmark .brand-tagline').innerText(),'CREATE ☆ WRITE ☆ PUBLISH');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null,{timeout:10000});
     await context.setOffline(true);
