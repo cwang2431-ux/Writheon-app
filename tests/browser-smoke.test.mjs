@@ -130,7 +130,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.match(spineResult,/KDP even-page rounding applied/);
     assert.match(spineResult,/Spine text may be used/);
     const savedCover = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')).projects[0].cover);
-    assert.equal(savedCover.pageCount,79,'the entered final page count is saved');
+    assert.equal(savedCover.pageCount,79,'the entered final page count is saved; state='+JSON.stringify(await page.evaluate(()=>({active:db.active,projectCount:db.projects.length,activeProject:project()?.id,input:document.getElementById('coverPageCount')?.value,cover:project()?.cover?.pageCount,storage:JSON.parse(localStorage.getItem('writheon_foundation_v01'))?.projects?.[0]?.cover?.pageCount}))))
     assert.equal(savedCover.paper,'bw-cream','the selected paper type is saved');
     await page.locator('#coverPaper').selectOption('color-standard');
     await page.locator('#coverPageCount').fill('71');
