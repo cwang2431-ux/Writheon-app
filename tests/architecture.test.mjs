@@ -10,6 +10,11 @@ test('1.5.0 retains the legacy local project store key and upgrades schema addit
  assert.match(html,/const STORE='writheon_foundation_v01'/);
  assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\.5\.0'/);
 });
+test('workflow engine refuses to complete a different stage from the one currently open',()=>{
+ assert.match(core,/window\.writheonWorkflowStep&&s\.navStep&&window\.writheonWorkflowStep!==s\.navStep/);
+ assert.match(core,/The next required stage is '\+s\.label/);
+ assert.match(core,/showWorkflowPage\(route\(s\),s\.navStep\)/);
+});
 test('the active sidebar matches the approved eleven-step manual workflow',()=>{
  const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
  const steps=[...nav.matchAll(/data-step="([^"]+)"/g)].map(m=>m[1]);
