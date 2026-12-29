@@ -666,6 +666,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(await page.locator('#w15AutoRunButton').isDisabled(),true,'manual mode leaves batch execution disabled');
 
     const manualWorkspaceEvent = await page.evaluate(() => w15EmitDepartmentEvent('manual-workspace-task','book-director','Leave this Book Director task for manual work'));
+    assert.equal(manualWorkspaceEvent.autoResumeEligible,false,'manual-mode tasks are never silently auto-resumed after a later mode change');
     await page.waitForTimeout(100);
     let manualDeliveryState = await page.evaluate(id => {const event=w15GetDepartmentEvents(100).find(item=>item.id===id);return {projectMemory:event.deliveries.find(item=>item.consumer==='project-memory')?.status,bookDirector:event.deliveries.find(item=>item.consumer==='book-director')?.status};},manualWorkspaceEvent.id);
     assert.equal(manualDeliveryState.projectMemory,'queued','manual mode does not automatically execute registered handlers');
@@ -679,6 +680,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(await page.locator('#w15ExecutionMode').inputValue(),'hybrid','hybrid mode is saved for this project');
     assert.equal(await page.locator('#w15AutoRunButton').isDisabled(),false,'hybrid mode enables the user-started batch runner');
     const hybridEvent = await page.evaluate(() => w15EmitDepartmentEvent('manual-workspace-task','book-director','Leave this hybrid Book Director task for manual work'));
+    assert.equal(hybridEvent.autoResumeEligible,true,'hybrid-mode tasks are eligible for automatic recovery after an explicit later mode selection');
     await page.waitForTimeout(100);
     const hybridBefore = await page.evaluate(id => w15GetDepartmentEvents(100).find(item=>item.id===id).deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,hybridEvent.id);
     assert.equal(hybridBefore,'queued','hybrid mode waits for the user to start the batch');
@@ -705,6 +707,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(automaticDeliveryState.bookDirector,'queued','automatic mode still leaves manual workspace tasks for the user');
     await page.evaluate(() => w15SetExecutionMode('hybrid'));
     const resumeEvent = await page.evaluate(() => w15EmitDepartmentEvent('manual-workspace-task','book-director','Resume this automatic task after reopening Writheon'));
+    assert.equal(resumeEvent.autoResumeEligible,true,'a hybrid task retains its recovery eligibility after the user selects automatic mode');
     await page.waitForTimeout(100);
     const beforeResume = await page.evaluate(id => w15GetDepartmentEvents(100).find(item=>item.id===id).deliveries.find(delivery=>delivery.consumer==='project-memory')?.status,resumeEvent.id);
     assert.equal(beforeResume,'queued','hybrid mode leaves the selected task queued until the user starts a batch');
