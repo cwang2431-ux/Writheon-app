@@ -26,6 +26,8 @@ IMPLEMENTED IN SOURCE
 - Web Push registration and notification UI integrated: local history, permission controls, device registration/removal and service-worker push display/click. Live delivery still requires VAPID secrets and physical-device acceptance.
 
 NOT IMPLEMENTED / NOT CERTIFIED
+- Full Manuscript Editor now defaults to Georgia 12.5 pt and 16.5 pt leading; typography controls store physical point values and legacy pixel/ratio settings are migrated. Browser print / Save as PDF remains a proofing output, not certified publisher-ready interior PDF/typesetting.
+
 - KDP paperback estimated spine and full-wrap dimensions calculator implemented in Cover Studio for black ink on white, cream and groundwood paper, plus standard color (72-page minimum) and premium color; saved page-count/paper inputs and even-page rounding. This is not a certified spine/template engine and does not generate a print-wrap PDF or perform complete KDP preflight.
 - Full semantic/factual/originality/legal/math/science/accessibility QAC.
 - Full publisher-specific standards for every product variation and every supported platform.
