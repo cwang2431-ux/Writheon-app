@@ -61,6 +61,14 @@ test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
+test('Dashboard is the opening workspace and its tracker uses the shared 11-stage workflow',()=>{
+ assert.match(html,/data-page="dashboard" onclick="showPage\('dashboard'\)">⌂ Dashboard/);
+ assert.match(html,/showPage\('dashboard'\);renderStorageRecoveryNotice\(\);/);
+ assert.match(html,/function dashboardWorkflowStages\(p\)/);
+ assert.match(html,/p\.core\?\.workflow15\?\.stages/);
+ assert.match(html,/The tracker follows the same manual workflow shown in the sidebar/);
+ assert.doesNotMatch(html,/const WORKFLOW_STAGES=/);
+});
 test('WQAC baseline review can advance to publishing preparation but cannot certify final release',()=>{
  assert.match(core,/status==='baseline-passed'\?\{ok:true,msg:'WQAC structural baseline passed/);
  assert.match(core,/pj\.core\.quality\?\.fullPlatformValidation!==true/);
