@@ -1,4 +1,4 @@
-const CACHE_NAME = 'writheon-shell-1.6.25';
+const CACHE_NAME = 'writheon-shell-1.6.26';
 const CACHE_PREFIX = 'writheon-shell-';
 
 const APP_SHELL = [
