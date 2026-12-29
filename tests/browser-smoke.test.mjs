@@ -653,7 +653,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(readinessReport.fullPlatformValidation,false,'the local structural audit does not claim full platform validation');
     assert.equal(readinessReport.publicationClearance,'not-approved','structural checks cannot approve publication');
     assert.ok(readinessReport.findings.some(item=>item.code==='FULL_PLATFORM_VALIDATION_NOT_IMPLEMENTED'),'report states the missing full validation capability');
-    await page.locator('#w15QueueSummary .item').filter({hasText:'QAC inspection completed'}).locator('button').filter({hasText:'Run sheriff'}).click();
+    await page.locator(`#w15QueueSummary .item[data-event-id="${qacEvent.id}"]`).getByRole('button',{name:'Run sheriff',exact:true}).click();
     await page.waitForFunction(id => ['completed','failed','blocked'].includes(w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='sheriff')?.status),qacEvent.id);
     const sheriffDelivery = await page.evaluate(id => w15GetDepartmentEvents(100).find(event=>event.id===id)?.deliveries.find(delivery=>delivery.consumer==='sheriff'),qacEvent.id);
     assert.equal(sheriffDelivery.status,'completed','Sheriff delivery completes successfully: '+(sheriffDelivery.resultMessage||'no handler result message'));
