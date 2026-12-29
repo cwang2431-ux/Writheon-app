@@ -55,7 +55,7 @@ test('every primary Writheon navigation destination opens without a browser runt
     await page.goto(`http://localhost:${address.port}/`, {waitUntil:'networkidle'});
     await page.waitForFunction(() => document.readyState === 'complete');
     assert.equal(await page.evaluate(() => document.body.classList.contains('theme-light')), true, 'new installations default to the readable light theme');
-    await page.locator('nav button[data-page="settings"]').click();
+    await page.locator('nav[aria-label="Writheon workspace navigation"] > button[data-page="settings"]').click();
     await page.locator('#themeDarkBtn').click();
     assert.equal(await page.evaluate(() => document.body.classList.contains('theme-dark') && localStorage.getItem('writheon_theme') === 'dark'), true, 'Dark mode selection applies and persists');
     await page.locator('#themeLightBtn').click();
@@ -66,7 +66,7 @@ test('every primary Writheon navigation destination opens without a browser runt
       db.guideAutoAnnounce = false;
     });
 
-    const navigation = await page.locator('nav button[data-page]').evaluateAll(buttons =>
+    const navigation = await page.locator('nav[aria-label="Writheon workspace navigation"] > button[data-page]').evaluateAll(buttons =>
       buttons.map(button => ({
         page: button.dataset.page,
         label: button.innerText.trim()
@@ -75,7 +75,7 @@ test('every primary Writheon navigation destination opens without a browser runt
     assert.equal(navigation.length, 19, 'all 19 primary workspace destinations are present; User Guide is a working modal action');
 
     for (const item of navigation) {
-      await page.locator(`nav button[data-page="${item.page}"]`).click();
+      await page.locator(`nav[aria-label="Writheon workspace navigation"] > button[data-page="${item.page}"]`).click();
       await page.waitForFunction(pageId => {
         const section = document.getElementById('page-' + pageId);
         return !!section && !section.classList.contains('hidden');
@@ -87,7 +87,7 @@ test('every primary Writheon navigation destination opens without a browser runt
       );
     }
 
-    await page.locator('nav button[data-page="settings"]').click();
+    await page.locator('nav[aria-label="Writheon workspace navigation"] > button[data-page="settings"]').click();
     const settingsHelp = await page.locator('#page-settings').innerText();
     assert.match(settingsHelp, /eligible chapter-generation tasks for server-side execution/);
     assert.match(settingsHelp, /can register this device for Web Push/);
@@ -95,7 +95,7 @@ test('every primary Writheon navigation destination opens without a browser runt
     assert.match(settingsHelp, /does not provide cloud project storage or cross-device synchronization/);
     assert.doesNotMatch(settingsHelp, /does not add cloud project storage, background jobs/);
 
-    await page.locator('nav button[data-page="promptStudio"]').click();
+    await page.locator('nav[aria-label="Writheon workspace navigation"] > button[data-page="promptStudio"]').click();
     const autoPilotHelp = await page.locator('#page-promptStudio').innerText();
     assert.match(autoPilotHelp, /plan-to-chapter AutoPilot sequence runs in this browser session/);
     assert.match(autoPilotHelp, /eligible Writing Studio chapter-generation tasks can execute server-side/);
