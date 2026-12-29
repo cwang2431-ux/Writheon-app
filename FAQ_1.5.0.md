@@ -22,6 +22,10 @@ Yes. The new Manual Design Studio allows image import, orientation and pixel dim
 
 Yes, for Amazon KDP paperback only. Select the exact paper type: black ink on white, cream or groundwood, standard color on white (72-page minimum), or premium color on white. Enter the final formatted interior page count, including all front and back matter. Writheon rounds odd counts up to an even count and estimates spine width and full-wrap dimensions with bleed. It saves the selected paper and page-count settings in the project. It does not create a full-wrap PDF or official template, validate every KDP page-count limit, or certify image resolution, barcode placement, safe zones or publisher acceptance. Use the [official KDP Cover Calculator and Templates](https://kdp.amazon.com/en_US/cover-templates/) for final dimensions and the current production template. Hardcover, IngramSpark and Lulu calculations are not included.
 
+## What are the manuscript's default print typography settings?
+
+The Full Manuscript Editor defaults to Georgia 12.5 pt with 16.5 pt line spacing. The controls are measured in points and the selected values save with the project. Older saved settings are migrated from the former pixel/ratio controls when the editor opens. **Format and print / save PDF** uses the browser print dialog to create a proof copy. It is not a certified KDP, IngramSpark or Lulu interior PDF. Check pagination, margins, gutters, headers, page numbering, fonts and publisher-specific requirements in the target publisher's current previewer before uploading.
+
 ## Is the exported PNG ready for KDP paperback or hardcover printing?
 No. It is a front-cover image only. KDP print books require a complete cover PDF with the back, spine and front, sized using the exact current template and book specifications. 1.5.0 does not yet create or certify that full-wrap file.
 
