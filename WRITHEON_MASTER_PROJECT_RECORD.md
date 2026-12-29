@@ -377,3 +377,15 @@ Karl approved the light/dark dashboard mockup as the visual direction. The follo
 **Verification passed for the code and package commit:** GitHub Actions run `52632630013` completed successfully for commit `818158c706f2604540ca6f5047ee8c7673557b8fe7919685eb1080b7aefd5742` on `writheon-complete-build`. Results: 134 unit/architecture/export/gateway tests passed; Worker and Durable Object validation passed; SQLite Durable Object lifecycle passed; EPUBCheck 5.4.0 passed; independent PDF validation passed; all 5 mobile-browser tests passed, including all 19 navigation destinations and the first-project Book Director flow; PWA packaging and artifact upload passed. The verified CI artifact is ID `18192127975` (251,257 bytes; expires 29 March 2027). It is retained as internal release evidence and is not being sent as an interim build. The following master-record commits only corrected/updated documentation after that tested code commit. Physical Samsung Galaxy A05 acceptance, final emblem approval, production publishing certification and live deployment remain outstanding. Do not describe Writheon as fully finished or issue the PWA as the final release until those gates are satisfied.
 
 **Branding limitation remains:** the final approved Writheon W/book emblem has not been supplied or confirmed. The layout preserves the existing symbol asset and does not treat the mockup's generated placeholder emblem as approved branding.
+
+
+### Voice Studio native-device cleanup — 29 December 2026
+
+- Removed the simulated delivery-style presets from Voice Studio; those controls only adjusted pitch or inserted text directions and did not select genuine Android voices.
+- Book narration and User Guide speech now remain separate preferences, each populated from the voices exposed by the browser/device speech engine.
+- Removed legacy bundled voice identities (Groq Orpheus/Hannah and other preset names) from new project defaults and the project-normalisation path. Existing legacy records migrate to a neutral system-default device voice identity; the actual selected device voice is stored separately in local preferences.
+- Updated offline guide wording to explain the two independent voice choices.
+- Advanced the service-worker cache to `writheon-shell-1.6.29` so installed clients refresh the changed app shell.
+- Added architecture regression coverage for device voice discovery, independent preferences, removal of simulated controls and removal of legacy bundled identities.
+- CI run `52638506474` exposed an overly broad first version of the new regression assertion; the test was narrowed to the Voice Studio section. Fresh runs for the corrected implementation are pending. No physical Android acceptance is claimed.
+- The browser SpeechSynthesis API does not provide a general Android TTS permission prompt. Device voices are supplied by Android/Chrome; microphone dictation permission remains a separate browser permission.
