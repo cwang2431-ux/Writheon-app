@@ -6,6 +6,7 @@ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
 const sw=fs.readFileSync(new URL('../service-worker.js',import.meta.url),'utf8');
 const normalizer=fs.readFileSync(new URL('../writheon-manuscript-normalizer-1.0.0.js',import.meta.url),'utf8');
+const guide=fs.readFileSync(new URL('../USER_GUIDE.md',import.meta.url),'utf8');
 test('visible product version and release status match the 1.6.0 completion candidate',()=>{
  assert.match(html,/Writheon 1\.6\.0 completion candidate/);
  assert.match(html,/document\.title='Writheon 1\.6\.0/);
@@ -122,6 +123,12 @@ test('manuscript house-style defaults to Georgia 12.5pt with approximately 16.5p
  assert.ok(html.includes("p.manuscriptStyle?.size||'16.67'"));
  assert.ok(html.includes("p.manuscriptStyle?.line||'1.32'"));
  assert.ok(html.includes("Number(p.manuscriptStyle?.size||16.67)*.75"));
+});
+test('User Guide accurately documents voice, install and QAC release limitations',()=>{
+ assert.ok(guide.includes('Home-screen installation is intentionally paused'));
+ assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
+ assert.ok(guide.includes('withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed'));
+ assert.ok(guide.includes('Georgia at 12.5 pt'));
 });
 test('PWA installation stays gated until final emblem approval and displays no substitute emblem',()=>{
  assert.match(html,/writheon-app-icon\.svg/);
