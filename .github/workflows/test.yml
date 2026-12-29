@@ -1,4 +1,4 @@
-name: Writheon 1.6.x Completion Tests
+name: Writheon 1.6.x Completion Tests (non-cancelling release gate)
 
 on:
   push:
