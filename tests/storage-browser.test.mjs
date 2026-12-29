@@ -42,7 +42,6 @@ test('corrupt local project storage is preserved, downloadable and never silentl
     await page.goto('http://localhost:'+address.port+'/',{waitUntil:'networkidle'});
     await page.waitForSelector('#storageRecoveryNotice:not(.hidden)');
     assert.match(await page.locator('#storageRecoveryNotice').innerText(),/Saved project data needs recovery/);
-    await page.locator('#guidePanel button').first().click();
     const state=await page.evaluate(()=>{
       const key=Object.keys(localStorage).find(item=>item.startsWith('writheon_foundation_v01_recovery_'));
       return {
