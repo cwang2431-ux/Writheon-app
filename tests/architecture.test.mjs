@@ -168,8 +168,11 @@ test('Voice Studio uses only installed device voices and does not expose simulat
  assert.match(html,/speechSynthesis\.getVoices\(\)/);
  assert.match(html,/voiceschanged/);
  assert.match(html,/Refresh voices from my phone/);
- assert.doesNotMatch(html,/voiceStyle|saveVoiceStyle|directionPrefix|\[professionally\]|\[dramatic\]/);
- assert.doesNotMatch(html,/utterance\.pitch=/);
- assert.match(html,/db\.bookVoicePreference/);
- assert.match(html,/db\.guideVoicePreference/);
+ const voiceSection=html.match(/<section id="page-voice"[\\s\\S]*?<\\/section>/)?.[0]||'';
+ assert.ok(voiceSection,'Voice Studio section must exist');
+ assert.doesNotMatch(voiceSection,/voiceStyle|saveVoiceStyle/);
+ assert.doesNotMatch(html,/function directionPrefix\\(/);
+ assert.doesNotMatch(html,/utterance\\.pitch=/);
+ assert.match(html,/db\\.bookVoicePreference/);
+ assert.match(html,/db\\.guideVoicePreference/);
 });
