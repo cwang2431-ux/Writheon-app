@@ -772,15 +772,15 @@ function saveCurrentStageData(stage){
  const page=route(stage),fail=message=>({ok:false,message});
  try{
   if(stage.id==='brief'){
-   if(typeof saveBrief==='function')saveBrief(true);
+   if(!document.getElementById('page-director')?.classList.contains('hidden')&&typeof saveBrief==='function')saveBrief(true);
    if(typeof collectPromptPublishingProfile!=='function')return fail('Publishing profile form is unavailable. Open Prompt-to-Publishing and select a destination and output format.');
    const profile=collectPromptPublishingProfile();
    if(!profile.destination||!profile.selectedOutputFormat)return fail('Select a publishing destination and output format before continuing.');
    if(typeof window.savePublishingProfileManual==='function')window.savePublishingProfileManual();
   }else if(stage.id==='plan'){
    if(typeof saveBrief==='function')saveBrief(true);
-   if(typeof wizardNext==='function'&&Number(window.wizard||1)>=4)wizardNext();
-   else if(typeof wizardNext==='function')return fail('Complete the four Book Director setup steps. Use the Continue button in the wizard to move between them.');
+   if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard<4){wizardNext();persist15();return {ok:true,continue:false,message:'Book setup step '+wizard+' of 4 saved. Continue through the remaining setup steps.'};}
+   if(typeof wizardNext==='function'&&typeof wizard!=='undefined'&&wizard>=4)wizardNext();
   }else if(stage.id==='characters'){
    const name=$('w15CharName')?.value?.trim();
    if(name&&typeof window.w15SaveCharacter==='function')window.w15SaveCharacter();
@@ -809,7 +809,7 @@ function renderStageActionBar(){
  const label=document.createElement('span');label.style.cssText='font-size:13px;flex:1 1 180px;min-width:140px';label.textContent='Current stage: '+stage.label;bar.appendChild(label);
  const status=document.createElement('span');status.id='w15StageSaveFeedback';status.setAttribute('role','status');status.style.cssText='font-size:12px;flex:1 1 180px;min-width:140px';bar.appendChild(status);
  const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='Save progress';save.addEventListener('click',()=>{save.disabled=true;let result=saveCurrentStageData(stage);save.disabled=false;status.textContent=result.message; if(!result.ok)notify('Save needs attention',result.message);else notify('Progress saved',result.message);});bar.appendChild(save);
- const next=document.createElement('button');next.type='button';next.textContent='Save & Continue';next.addEventListener('click',()=>{next.disabled=true;let result=saveCurrentStageData(stage);next.disabled=false;if(!result.ok){status.textContent=result.message;notify('Cannot continue yet',result.message);return;}status.textContent=result.message+' Checking stage requirements…';window.w15Continue();});bar.appendChild(next);
+ const next=document.createElement('button');next.type='button';next.textContent='Save & Continue';next.addEventListener('click',()=>{next.disabled=true;let result=saveCurrentStageData(stage);next.disabled=false;if(!result.ok){status.textContent=result.message;notify('Cannot continue yet',result.message);return;}status.textContent=result.message;if(result.continue===false){notify('Setup step saved',result.message);return;}status.textContent+=' Checking stage requirements…';window.w15Continue();});bar.appendChild(next);
 }
 
 // Re-render after legacy project save, preserving the existing function contract.
