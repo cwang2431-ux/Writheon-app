@@ -192,12 +192,12 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(exportedBackup.projects[0].title,'Untitled project');
     await page.evaluate(() => localStorage.removeItem('writheon_foundation_v01'));
     await page.reload({waitUntil:'domcontentloaded'});
-    assert.equal(await page.locator('#page-home').isVisible(),true,'app reopens after local project data is cleared');
+    assert.equal(await page.locator('#page-dashboard').isVisible(),true,'app reopens after local project data is cleared');
     if (await page.locator('#guidePanel').isVisible()) {
       await page.locator('#guidePanel').getByRole('button',{name:'Close'}).click();
     }
     page.once('dialog', dialog => dialog.accept());
-    await page.locator('#homeImport').setInputFiles(backupPath);
+    await page.locator('#dashboardImport').setInputFiles(backupPath);
     await page.waitForFunction(() => {
       const restored = JSON.parse(localStorage.getItem('writheon_foundation_v01') || 'null');
       return Array.isArray(restored?.projects) && restored.projects.length === 1;
@@ -240,14 +240,14 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(approved.history.source,'user-choice','the decision log records the choice source');
     assert.equal(await page.locator('#promptDecisionHistory').isVisible(),true,'approved decisions remain visible in history');
     await page.locator('nav button[data-page="dashboard"]').click();
-    assert.equal(await page.locator('#page-home').isVisible(),true);
+    assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     assert.equal(await page.locator('.header-wordmark .brand-tagline').innerText(),'CREATE ☆ WRITE ☆ PUBLISH');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null,{timeout:10000});
     await context.setOffline(true);
     await page.reload({waitUntil:'domcontentloaded'});
     assert.match(await page.title(),/Writheon/);
-    assert.equal(await page.locator('#page-home').isVisible(),true);
+    assert.equal(await page.locator('#page-dashboard').isVisible(),true);
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
     assert.deepEqual(pageErrors,[]);
