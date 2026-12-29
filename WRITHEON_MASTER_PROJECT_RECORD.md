@@ -398,3 +398,17 @@ Karl approved the light/dark dashboard mockup as the visual direction. The follo
 - Removed the unapproved header emblem image and the large background watermark that still referenced writheon-symbol.svg. Rebalanced the header grid so the title and theme controls align without an empty emblem column. No replacement emblem or butterfly is used.
 - Follow-up GitHub Actions verification was triggered for the test correction and UI cleanup. Do not claim the correction passed until the latest run completes.
 - The PWA installation gate remains closed until the exact approved W/book artwork is provided and approved. Physical Android voice selection, permission behavior, and final mobile acceptance remain outstanding.
+
+
+### Voice regression correction verification — 29 December 2026
+
+The corrected Voice Studio architecture test passed on commit c47b4dfbbc1ec5370702f786b83e5579010cbd06ca4e3b9c0e92a4c8e0595cdd. GitHub Actions PR run 52640284207 completed successfully across all job stages:
+- 136/136 unit, architecture, export and gateway tests passed.
+- Cloudflare Worker and Durable Object bundle validation passed.
+- SQLite Durable Object task lifecycle test passed.
+- Official EPUBCheck 5.4.0 passed.
+- Independent PDF parser validation passed.
+- Mobile-sized Playwright smoke tests passed.
+- Clean PWA package creation and archive upload passed; artifact ID 18193629759, size 250,885 bytes.
+
+This successful run verifies the test correction on c47b4df. It does not include the subsequent emblem-free header cleanup or User Guide updates committed after that SHA. Those later commits are undergoing their own CI run. The artifact is retained as internal test evidence only and is not being delivered as an interim PWA. No production merge, deployment or final-release claim is authorized.
