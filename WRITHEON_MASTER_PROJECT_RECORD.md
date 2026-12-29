@@ -332,8 +332,32 @@ The artifact was downloaded and inspected in the current working session as `/mn
 - This artifact is a PWA package, not an APK. It has not been deployed to a public HTTPS host by this verification run.
 - CI uses a mobile-sized browser viewport and service-worker tests; a physical Android acceptance test on Karl's Samsung device remains outstanding.
 - AI provider credentials and any production AI gateway are not included in the package. AI writing and Prompt-to-Publishing still require internet and a configured provider.
-- Cover Studio still does not generate or certify a complete printer-ready paperback/hardcover wrap PDF. The new dimensions are planning estimates only.
+- Cover Studio can now export a formula-based 300-PPI KDP/Lulu paperback full-wrap PDF draft with a blank barcode reserve. It is not printer-certified, does not use the exact printer template, and does not support hardcover or IngramSpark.
 - Full platform-specific publishing validation remains unavailable. QAC must continue to report that publication clearance is not approved.
 - The approved final Writheon emblem has not yet been supplied. Do not replace the current temporary identity asset with another invented logo.
 
 This run is a successful verified development package milestone, not authorization to claim every publishing feature is complete or the public site is live.
+
+
+### Formula-based paperback full-wrap PDF draft — 29 December 2026
+
+Added a working **Export paperback full-wrap PDF draft** action in Design Studio:
+- Supports Amazon KDP and Lulu paperback only, using the saved calculation, final page count, trim size, paper stock and bleed.
+- Requires a saved front-cover composition and back-cover description; author bio is optional.
+- Re-renders the front composition at 300 PPI for the export without storing a second high-resolution canvas copy in local storage.
+- Composes back, spine and front panels into one PDF page with the calculated physical MediaBox.
+- Reserves a blank barcode area; it does not generate a barcode.
+- Refuses unsupported platforms, hardcover, stale/non-finite measurements, missing back copy, overlong back copy, low-resolution imported images and canvases beyond the device safety limit.
+- The export is explicitly marked uncertified. It does not import the exact printer template, validate every safe margin, perform CMYK/PDF-X preflight, or guarantee publisher acceptance. QAC full-platform validation remains unavailable.
+
+Browser regression test verifies the KDP 240-page, 6 × 9 inch, white-paper draft has a 12.79048 × 9.25 inch MediaBox, 300-PPI embedded JPEG artwork, a barcode reserve and an explicit uncertified status.
+
+Full CI run for commit `7f9e54fc62862c45790df14686a6a01311b1aaa8bc1dc81401fab9824ed5924d` passed, including the full-wrap browser test:
+- Run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52600885617
+- PWA artifact ID: `18179116204`
+- Artifact: `Writheon-PWA-7f9e54fc62862c45790df14686a6a01311b1aaa8bc1dc81401fab9824ed5924d`
+- Size: 246,244 bytes; expires 29 March 2027.
+- The archive contains 26 files at one directory level and passed `unzip -t`.
+- The package was downloaded and inspected as `/mnt/data/Writheon-PWA-verified-fullwrap.zip`; Android installation instructions were extracted to `/mnt/data/WRITHEON-INSTALL-ON-ANDROID.txt`.
+
+The earlier statement that no full-wrap PDF draft exists is superseded. A formula-based paperback draft now exists; printer certification and full publishing compliance remain unfinished.
