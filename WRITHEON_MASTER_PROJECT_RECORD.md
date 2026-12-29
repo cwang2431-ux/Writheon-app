@@ -361,3 +361,19 @@ Full CI run for commit `7f9e54fc62862c45790df14686a6a01311b1aaa8bc1dc81401fab982
 - The package was downloaded and inspected as `/mnt/data/Writheon-PWA-verified-fullwrap.zip`; Android installation instructions were extracted to `/mnt/data/WRITHEON-INSTALL-ON-ANDROID.txt`.
 
 The earlier statement that no full-wrap PDF draft exists is superseded. A formula-based paperback draft now exists; printer certification and full publishing compliance remain unfinished.
+
+
+### Premium workspace redesign and Book Director navigation repair — 29 December 2026
+
+Karl approved the light/dark dashboard mockup as the visual direction. The following changes are committed to the development branch only:
+
+- Added `writheon-premium-layout-1.0.0.css` with the approved light and dark colour tokens, black header with gold rule, gold-framed emblem position, blue pill navigation, colour-coded section banners, rounded cards, larger mobile-friendly typography, 44px controls, focus states and reduced-motion handling.
+- Reworked the header to include a working light/dark toggle beside the Writheon title. Settings and User Guide remain in workspace navigation, not the header. Continue remains stage-specific.
+- The main prompt workflow remains a writing/AI conversation workflow; the visual treatment does not turn it into a product-search feature.
+- Added the stylesheet to the service-worker app shell and advanced the cache name to `writheon-shell-1.6.28` so updated devices can receive the redesign and retain it offline.
+- Fixed the navigation capture handler for Book Director. The handler now calls `openDirector()` instead of treating the route as a plain `showPage()` call, ensuring the first project is created when the user has none. It also keeps `aria-current="page"` synchronized with the active destination.
+- Extended the mobile navigation regression test to check header theme access, ensure Settings/User Guide/Continue are not placed in the header, and verify that the premium stylesheet is loaded.
+
+**Current verification status:** Source changes are committed and the branch files have been re-fetched to verify the stylesheet link, theme control, Book Director route fix and service-worker cache entry. GitHub Actions run 52632449504 was queued for the preceding commit; run 52632449504 was not yet reporting jobs when checked. A newer push run for the test-enhanced commit is 52632449504? No — see current GitHub Actions status for the exact head SHA before claiming CI success. Do not distribute a PWA until the latest branch-head CI run passes, the package is inspected, and physical Android acceptance is completed.
+
+**Branding limitation remains:** the final approved Writheon W/book emblem has not been supplied or confirmed. The layout preserves the existing symbol asset and does not treat the mockup's generated placeholder emblem as approved branding.
