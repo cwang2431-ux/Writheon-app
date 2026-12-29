@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'};
 
-test('Writheon loads the dashboard, renders its temporary identity placeholder and reopens from the offline shell on a phone-sized viewport', async () => {
+test('Writheon loads the dashboard without an unapproved emblem and reopens from the offline shell on a phone-sized viewport', async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
@@ -34,7 +34,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     await page.evaluate(() => closeGuide());
     assert.match(await page.title(),/Writheon/);
     assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
-    assert.equal(await page.locator('.header-emblem').getAttribute('src'),'writheon-symbol.svg');
+    assert.equal(await page.locator('.app-header img').count(),0,'header displays no unapproved or substitute emblem');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
