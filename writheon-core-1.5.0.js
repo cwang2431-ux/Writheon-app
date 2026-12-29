@@ -767,6 +767,53 @@ window.w15GetDependencyLedger=function(limit=50){
 window.w15ConfirmStage=function(id){let pj=p();if(!pj)return;ensure(pj);let s=pj.core.workflow15.stages.find(x=>x.id===id);if(!s)return;if(id==='editing'){let check=stageCheck(pj,s);if(check.ok===false){notify('Editing review required',check.msg);return;}}s.userAttested=true;persist15();render()};
 function init(){let pj=p();if(pj){ensure(pj);if(!pj.core.workflow15.initialized){pj.core.workflow15.initialized=true;log(pj,'architecture-upgrade','writheon-core','Writheon 1.5.0 offline-first orchestration core initialised');persist15()}render();if(pj.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}}window.addEventListener('online',()=>{if($('sysConnection'))render()});window.addEventListener('offline',()=>{if($('sysConnection'))render()});const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(page){oldShow(page);if(page==='control')render();if(page==='designStudio')loadDesign();if(page==='characters')renderCharacters()}}const oldActivate=window.activate;if(typeof oldActivate==='function'){window.activate=function(id){let result=oldActivate(id),activeProject=p();if(activeProject)ensure(activeProject);if(activeProject?.core.workflow15.executionMode==='automatic'&&typeof window.w15ResumeAutoDepartmentQueue==='function'){window.w15AutoResumeStartedAt=now();setTimeout(()=>window.w15ResumeAutoDepartmentQueue(),0)}return result}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+
+function saveCurrentStageData(stage){
+ const page=route(stage),fail=message=>({ok:false,message});
+ try{
+  if(stage.id==='brief'){
+   if(typeof saveBrief==='function')saveBrief(true);
+   if(typeof collectPromptPublishingProfile!=='function')return fail('Publishing profile form is unavailable. Open Prompt-to-Publishing and select a destination and output format.');
+   const profile=collectPromptPublishingProfile();
+   if(!profile.destination||!profile.selectedOutputFormat)return fail('Select a publishing destination and output format before continuing.');
+   if(typeof window.savePublishingProfileManual==='function')window.savePublishingProfileManual();
+  }else if(stage.id==='plan'){
+   if(typeof saveBrief==='function')saveBrief(true);
+   if(typeof wizardNext==='function'&&Number(window.wizard||1)>=4)wizardNext();
+   else if(typeof wizardNext==='function')return fail('Complete the four Book Director setup steps. Use the Continue button in the wizard to move between them.');
+  }else if(stage.id==='characters'){
+   const name=$('w15CharName')?.value?.trim();
+   if(name&&typeof window.w15SaveCharacter==='function')window.w15SaveCharacter();
+   else persist15();
+  }else if(stage.id==='narrative'){
+   if(typeof window.w15SaveNarrative==='function')window.w15SaveNarrative();else return fail('Narrative save controls are unavailable. Refresh Writheon and try again.');
+  }else if(stage.id==='manuscript'||stage.id==='editing'){
+   if(typeof saveManuscript==='function')saveManuscript();else persist15();
+  }else if(stage.id==='interior'||stage.id==='pagination'){
+   if(typeof saveDesign==='function')saveDesign();else persist15();
+  }else if(stage.id==='cover'){
+   if(typeof window.w15SaveDesign==='function')window.w15SaveDesign();else return fail('Cover Design save controls are unavailable. Refresh Writheon and try again.');
+  }else persist15();
+  persist15();
+  return {ok:true,message:stage.label+' data saved locally.'};
+ }catch(error){return fail('Could not save this stage: '+(error?.message||String(error)));}
+}
+function renderStageActionBar(){
+ const active=document.querySelector('main section:not(.hidden)');
+ let bar=document.getElementById('w15StageActionBar');
+ if(!active||!active.id){if(bar)bar.hidden=true;return;}
+ const pj=p(),stage=pj?current(pj):null;
+ if(!stage||active.id!=='page-'+route(stage)){if(bar)bar.hidden=true;return;}
+ if(!bar){bar=document.createElement('div');bar.id='w15StageActionBar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Workflow save and continue controls');bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--panel,#fff);border-top:1px solid var(--line,#ccc);box-shadow:0 -4px 18px #0002;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap';document.body.appendChild(bar);document.body.style.paddingBottom='82px';}
+ bar.hidden=false;bar.innerHTML='';
+ const label=document.createElement('span');label.style.cssText='font-size:13px;flex:1 1 180px;min-width:140px';label.textContent='Current stage: '+stage.label;bar.appendChild(label);
+ const status=document.createElement('span');status.id='w15StageSaveFeedback';status.setAttribute('role','status');status.style.cssText='font-size:12px;flex:1 1 180px;min-width:140px';bar.appendChild(status);
+ const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='Save progress';save.addEventListener('click',()=>{save.disabled=true;let result=saveCurrentStageData(stage);save.disabled=false;status.textContent=result.message; if(!result.ok)notify('Save needs attention',result.message);else notify('Progress saved',result.message);});bar.appendChild(save);
+ const next=document.createElement('button');next.type='button';next.textContent='Save & Continue';next.addEventListener('click',()=>{next.disabled=true;let result=saveCurrentStageData(stage);next.disabled=false;if(!result.ok){status.textContent=result.message;notify('Cannot continue yet',result.message);return;}status.textContent=result.message+' Checking stage requirements…';window.w15Continue();});bar.appendChild(next);
+}
+
 // Re-render after legacy project save, preserving the existing function contract.
 if(typeof window.persist==='function'){const oldPersist=window.persist;window.persist=function(){let out=oldPersist.apply(this,arguments);let pj=p();if(pj){ensure(pj);try{localStorage.setItem('writheon_foundation_v01',JSON.stringify(db))}catch(e){console.error('Writheon 1.5.0 core save failed',e)}if($('sysProjectTitle'))render()}return out}}
+if(typeof window.showPage==='function'&&!window.showPage.__w15FooterWrapped){const oldShowPage=window.showPage;const wrappedShowPage=function(){const result=oldShowPage.apply(this,arguments);setTimeout(renderStageActionBar,0);return result};wrappedShowPage.__w15FooterWrapped=true;window.showPage=wrappedShowPage;}
+window.w15RenderStageActionBar=renderStageActionBar;
 })();
