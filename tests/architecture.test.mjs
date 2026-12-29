@@ -61,6 +61,12 @@ test('new installations default to a larger readable interface scale',()=>{
  assert.match(html,/<b id="uiFontScaleLabel">110%<\/b>/);
  assert.match(html,/fontScale:1\.1/);
 });
+test('workflow Continue controls are installed only when a page does not already have one',()=>{
+ assert.match(html,/function installWorkflowContinueControls\(\)[\s\S]*?querySelector\('\.workflow-continue'\)/);
+ assert.match(html,/id="page-characters"/);
+ assert.match(html,/id="page-publishing"/);
+ assert.match(html,/id="page-export"/);
+});
 test('Dashboard is the opening workspace and its tracker uses the shared 11-stage workflow',()=>{
  assert.match(html,/data-page="dashboard" onclick="showPage\('dashboard'\)">⌂ Dashboard/);
  assert.match(html,/showPage\('dashboard'\);renderStorageRecoveryNotice\(\);/);
