@@ -50,7 +50,7 @@ Important limits:
 
 
 ## Project completion and notifications
-Progress is based on registered stage state and available checks. A final completion message is shown only after configured stages are complete and the existing QAC baseline is recorded as passed. Because the current QAC is only a structural baseline, this message means workflow completion under the currently implemented checks, not guaranteed KDP acceptance. Download/export notifications are shown after the local file-generation action succeeds.
+Progress is based on registered stage state and current evidence. A structural QAC baseline pass is not final publishing approval. Writheon withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed. That full validation is not yet available, so the current release cannot grant final publishing clearance or guarantee acceptance by KDP, IngramSpark or Lulu. Download/export notifications are shown only after the local file-generation action reports success.
 
 
 ## Background chapter tasks
