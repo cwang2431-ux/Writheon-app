@@ -54,13 +54,15 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
       };
       try {
         document.getElementById('pTitle').value='Quota Failure Title';
+        const wizardBefore=wizard;
         const result = w15SaveCurrentStageData({id:'plan',label:'Book Blueprint'});
-        return {ok:result.ok,message:result.message};
+        return {ok:result.ok,message:result.message,wizardBefore,wizardAfter:wizard};
       } finally {
         Storage.prototype.setItem = original;
       }
     });
     assert.equal(failedStageSave.ok,false,'a stage save is never reported successful when browser storage rejects the write');
+    assert.equal(failedStageSave.wizardAfter,failedStageSave.wizardBefore,'a failed Book Director save does not advance the setup wizard');
     assert.match(failedStageSave.message,/could not be verified in browser storage/i,'failed persistence gives a specific recovery instruction');
     await page.evaluate(() => showPage('promptStudio'));
     await page.locator('#promptDestination').selectOption('amazon-kdp');
