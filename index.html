@@ -46,7 +46,6 @@ input,select,textarea{font-size:16px;background:#0b1d33;color:#edf5ff;border:1px
 /* Writheon 1.2.0 brand system — selected concept 2 */
 :root{--brand-navy:#102e61;--brand-blue:#2879d2;--brand-gold:#c99a3e;--brand-gold-light:#f0d58f}
 body{position:relative;isolation:isolate;min-height:100vh}
-body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background-image:url('writheon-symbol.svg');background-repeat:no-repeat;background-position:82% 58%;background-size:min(54vw,620px);opacity:.055;filter:saturate(.9)}
 header{position:relative;overflow:hidden;background:linear-gradient(115deg,#071a36,#173b69 65%,#0a2344);border-bottom:1px solid rgba(216,182,107,.45)}
 .brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:190px}.brand-lockup img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 2px 5px #0006)}
 .brand-word{font-family:Georgia,serif;font-size:27px;font-weight:700;letter-spacing:.2px;color:#fff;text-align:center}.brand-word small{display:block;text-align:center;font:600 9px/1.5 system-ui,sans-serif;letter-spacing:2.1px;color:#e1bd70;text-transform:uppercase}
@@ -127,7 +126,7 @@ body.theme-light .item{color:#233247}body.theme-light .pill{color:#1b3555}
 </style>
 </head>
 <body>
-<header class="app-header"><div class="brand-emblem-slot"><img class="header-emblem" src="writheon-symbol.svg" alt="Temporary Writheon emblem placeholder"></div><div class="brand-word header-brand-word">Writheon<small>Write · Create · Publish</small></div><div class="header-actions"><div class="row header-controls"><button id="writheonThemeToggle" type="button" aria-label="Switch colour theme" onclick="toggleWritheonTheme()">☾ Dark mode</button><span id="saveStatus" class="tag">Local workspace</span><button id="undoBtn" class="secondary smallbtn" onclick="undoAction()" title="Undo last change" disabled>↶ Undo</button><button id="redoBtn" class="secondary smallbtn" onclick="redoAction()" title="Redo last undone change" disabled>↷ Redo</button></div></div></header>
+<header class="app-header"><div class="brand-word header-brand-word">Writheon<small>Write · Create · Publish</small></div><div class="header-actions"><div class="row header-controls"><button id="writheonThemeToggle" type="button" aria-label="Switch colour theme" onclick="toggleWritheonTheme()">☾ Dark mode</button><span id="saveStatus" class="tag">Local workspace</span><button id="undoBtn" class="secondary smallbtn" onclick="undoAction()" title="Undo last change" disabled>↶ Undo</button><button id="redoBtn" class="secondary smallbtn" onclick="redoAction()" title="Redo last undone change" disabled>↷ Redo</button></div></div></header>
 <div class="shell"><nav aria-label="Writheon workspace navigation">
 <div class="navlabel">Home</div>
 <button class="active" data-page="dashboard" onclick="showPage('dashboard')">⌂ Dashboard</button>
