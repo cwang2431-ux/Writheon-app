@@ -788,7 +788,7 @@ window.w15BuildFullWrapPdf=async function(){
  const pages=Number(cover.printPageCount),trimMatch=String(cover.trim||'').match(/([0-9]+(?:\.[0-9]+)?)\s*×\s*([0-9]+(?:\.[0-9]+)?)/);
  if(!trimMatch||!Number.isInteger(pages)||pages<24)return fail('Enter a valid trim size and final interior page count before exporting.');
  const trimWidth=Number(trimMatch[1]),trimHeight=Number(trimMatch[2]);
- if(!calc||calc.status!=='planning-estimate-only'||calc.platform!==cover.platform||calc.edition!==cover.edition||calc.pages!==pages||calc.trim!==cover.trim||calc.spineWidthInches<=0)return fail('The cover measurements are missing or stale. Return to Cover Setup and recalculate the paperback dimensions.');
+ if(!calc||calc.status!=='planning-estimate-only'||calc.platform!==cover.platform||calc.edition!==cover.edition||calc.pages!==pages||calc.trim!==cover.trim||calc.paper!==(cover.printPaper||'White')||Math.abs(calc.bleedInches-0.125)>0.000001||calc.spineWidthInches<=0)return fail('The cover measurements are missing or stale. Return to Cover Setup and recalculate the paperback dimensions.');
  const expectedWidth=(2*trimWidth)+calc.spineWidthInches+(2*calc.bleedInches),expectedHeight=trimHeight+(2*calc.bleedInches);
  if(Math.abs(calc.spreadWidthInches-expectedWidth)>0.01||Math.abs(calc.spreadHeightInches-expectedHeight)>0.01)return fail('The saved cover measurements do not pass the spread-dimension consistency check. Recalculate them.');
  if(!String(cover.back||'').trim())return fail('Add the back-cover description in Cover Setup before exporting the full wrap.');
