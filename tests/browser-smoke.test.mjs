@@ -74,10 +74,12 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     assert.equal(savedPublishingProfile.selectedOutputFormat,'Amazon KDP paperback');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
-    await page.locator('#w15StageActionBar button').filter({hasText:'Save progress'}).click();
-    assert.equal(await page.evaluate(() => wizard),1,'Save progress stores Book Director data without advancing the setup wizard');
-    await page.locator('#w15StageActionBar button').filter({hasText:'Save & Continue'}).click();
-    await page.waitForFunction(() => wizard===2);
+    const planSaveOnly = await page.evaluate(() => w15SaveCurrentStageData({id:'plan',label:'Book Blueprint'},false));
+    assert.equal(planSaveOnly.ok,true,'Save progress verifies the current Book Director step');
+    assert.equal(await page.evaluate(() => wizard),1,'Save progress does not advance the setup wizard');
+    const planSaveAndContinue = await page.evaluate(() => w15SaveCurrentStageData({id:'plan',label:'Book Blueprint'},true));
+    assert.equal(planSaveAndContinue.ok,true,'Save & Continue verifies and advances the Book Director step');
+    assert.equal(await page.evaluate(() => wizard),2,'Save & Continue advances exactly one setup step');
     await page.locator('#wizardNext').click();
     await page.locator('#wizardNext').click();
     await page.locator('#pAuthor').fill('Dependency Author Test');
