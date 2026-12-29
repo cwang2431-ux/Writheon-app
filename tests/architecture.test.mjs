@@ -83,6 +83,7 @@ test('Character Profiles retains editable age and story-role fields without chan
  assert.match(html,/character_profiles.*age.*role/s);
  assert.match(html,/age:String\(c\.age\|\|''\),role:String\(c\.role\|\|''\)/);
  assert.match(core,/characterData\(pj\)\.characters\[i\]/);
+ assert.match(core,/window\.w15EditingCharacterName/);
  assert.match(core,/characterBible/);
 });
 test('Prompt-to-Publish has a persisted creative decision approval gate',()=>{
