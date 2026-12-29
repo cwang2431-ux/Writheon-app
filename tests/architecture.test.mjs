@@ -262,6 +262,14 @@ test('Prompt-to-Publish can pause between automatic copyedit chapters without lo
  assert.match(editor,/paused=automatic&&promptPauseRequested/);
  assert.match(editor,/return \{ok:automatic\?remaining===0:completed>0,paused,completed,skipped,remaining\}/);
 });
+test('Prompt-to-Publish normalizes AI chapter allocations that exceed the requested word cap',()=>{
+ const start=html.indexOf('async function planFromPrompt()');
+ const end=html.indexOf('async function startPromptAutoPilot()',start);
+ const plan=html.slice(start,end);
+ assert.match(plan,/let allocatedWords=data\.chapters\.reduce/);
+ assert.match(plan,/if\(allocatedWords>cap\)/);
+ assert.match(plan,/target_words:target/);
+});
 test('Prompt-to-Publish enforces its word ceiling across front matter, back matter and chapters',()=>{
  const start=html.indexOf('async function startPromptAutoPilot()');
  const end=html.indexOf('finally{promptAutoPilotRunning=false',start);
