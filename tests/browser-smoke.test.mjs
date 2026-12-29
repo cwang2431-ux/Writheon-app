@@ -42,7 +42,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
-    assert.equal(await page.evaluate(() => persist15()),true,'the WQAC persistence verifier reads back and confirms the active project snapshot');
+    assert.equal(await page.evaluate(() => w15VerifyLocalSave()),true,'the WQAC persistence verifier reads back and confirms the active project snapshot');
     assert.equal(await page.locator('#w15StageActionBar').isVisible(),true,'the active project brief has working stage-level save controls');
     await page.locator('#w15StageActionBar button').filter({hasText:'Save progress'}).click();
     assert.match(await page.locator('#w15StageSaveFeedback').innerText(),/Select a publishing destination and output format/,'the save control reports missing required inputs instead of claiming the stage is saved');
@@ -53,7 +53,7 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
         return original.call(this,key,value);
       };
       try {
-        const result = saveCurrentStageData({id:'plan',label:'Book Blueprint'});
+        const result = w15SaveCurrentStageData({id:'plan',label:'Book Blueprint'});
         return {ok:result.ok,message:result.message};
       } finally {
         Storage.prototype.setItem = original;
