@@ -34,9 +34,9 @@ After the app has been opened online once from a supported HTTPS origin and the 
 
 ## Manual workflow and Save & Continue
 
-The sidebar contains the manual book-production steps: **Create Project**, **Writing Studio**, **Manuscript Editor**, **Book Design**, **Cover Studio**, **Quality Checks** and **Publishing & Export**. **Project Home** is the opening workspace. **Prompt-to-Publish** is listed separately under Automatic mode. **Settings** and **User Guide** are in the final sidebar group. Character Bible and narrative planning are not separate sidebar destinations.
+The sidebar has a Dashboard workspace followed by the manual workflow in this exact order: **Create Project**, **Book Planning**, **Character Profiles**, **Story Blueprint**, **Manuscript Editor**, **Editing & Revisions**, **Book Design**, **Cover Studio**, **Quality Checks**, **Publishing Preparation**, and **Export & Download**. Character Profiles and Story Blueprint are separate workflow steps that open the corresponding part of the same saved planning workspace; they do not create duplicate character or narrative records. Publishing Preparation owns the saved destination and format form. **Prompt-to-Publish** remains a separate item under Automatic mode. **Settings** and **User Guide** remain at the bottom of the sidebar.
 
-In manual mode, complete the current page and use the **Save & Continue** control at the bottom of that page. Writheon saves the page's available inputs, checks the current workflow stage and moves to the next registered step. The next step becomes highlighted in the sidebar. If required information is missing, Writheon explains what needs attention and does not advance. Some stages require an explicit confirmation. Quality checks are a release gate; a structural baseline alone does not constitute full platform-specific publishing clearance.
+In manual mode, complete the current page and use its bottom **Save & Continue** control. Writheon saves the available inputs, checks the current workflow stage and moves to the next registered step. The selected step is highlighted in the sidebar. Fiction projects include Character Profiles and Story Blueprint; non-fiction projects omit those fiction-specific gates. Editing & Revisions requires an explicit review confirmation. Publishing Preparation saves the destination, format and print preferences before export. If required information is missing, Writheon explains what needs attention and does not advance. Quality checks remain a strict release gate; the current structural baseline does not constitute full platform-specific publishing clearance.
 
 ## Revision-linked stage evidence
 Each completed workflow stage is now recorded against a fingerprint of the relevant saved project inputs. If the manuscript, sections, publishing profile, design, cover, source register or other inputs relevant to a completed stage change, Writheon returns that stage to **Needs review**. Qualitative editing, front/back matter and pagination confirmations are linked to the exact content reviewed; a later relevant change requires a new confirmation.
@@ -74,7 +74,11 @@ This release does not include a complete layered cover editor, complete platform
 
 ## Character and narrative planning
 
-For fiction projects, character profiles, point of view, narrator, tense and scene assignments are planning inputs used within the book-planning and writing workflow. They are not separate sidebar destinations. The current application does not provide a complete automated continuity or psychology validation engine.
+For fiction projects, open **Character Profiles** to save each character's personality, values, strengths, flaws, motivations, fears, emotional needs, judgment, communication style, relationships, boundaries, backstory, contradictions, habits and behavioural limits. Open **Story Blueprint** to save point of view, narrator, tense, scene-level POV assignments and narrator knowledge scope. Both steps write to the same existing project fields used by the AI writing context, so the label change does not discard earlier profiles. The current application does not provide a complete automated continuity or psychology validation engine.
+
+## Prompt-to-Publish automation status
+
+The current Prompt-to-Publish AutoPilot creates a plan and drafts chapters with saved checkpoints. It does not yet autonomously complete editing, cover design, quality assurance, publishing preparation and final export as one end-to-end run. The conditional approval workflow requested for creative decisions—recommend, explain, wait for approval, record the decision and resume—is not yet implemented. Do not treat the current drafting AutoPilot as the complete publishing pipeline.
 
 ## User Guide access
 
