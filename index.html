@@ -410,8 +410,8 @@ function renderPromptStudio(){
  }
  document.getElementById('promptActiveProject').textContent=p?.title||'No project selected';
  document.getElementById('promptProjectStats').textContent=p?p.chapters.filter(c=>c.body?.trim()).length+' of '+p.chapters.length+' chapters drafted · '+words(p.chapters.map(c=>c.body||'').join(' ')).toLocaleString()+' words':'Create a plan to start.';
- let pendingDecisions=(p?.production?.decisions||[]).filter(d=>d.status==='pending').length,hasUnwritten=(p?.chapters||[]).some(c=>!c.body?.trim()),editedIndexes=new Set(p?.production?.pipeline?.editing?.completedIndexes||[]),needsCopyedit=(p?.chapters||[]).some((c,i)=>c.body?.trim()&&!editedIndexes.has(i)),needsMatter=missingMatter.length>0,canResume=hasUnwritten||needsCopyedit||needsMatter;
- document.getElementById('runAutoPilotBtn').disabled=!p||!p.outlineData||promptAutoPilotRunning||!canResume||pendingDecisions>0;
+ let pendingDecisions=(p?.production?.decisions||[]).filter(d=>d.status==='pending').length,hasUnwritten=(p?.chapters||[]).some(c=>!c.body?.trim()),editedIndexes=new Set(p?.production?.pipeline?.editing?.completedIndexes||[]),needsCopyedit=(p?.chapters||[]).some((c,i)=>c.body?.trim()&&!editedIndexes.has(i)),needsMatter=missingMatter.length>0,chapterEditingComplete=(!hasUnwritten&&!needsCopyedit),canResume=hasUnwritten||needsCopyedit||needsMatter;
+ document.getElementById('runAutoPilotBtn').disabled=!p||!p.outlineData||promptAutoPilotRunning||(chapterEditingComplete&&!needsMatter)||pendingDecisions>0;
  document.getElementById('runAutoPilotBtn').textContent=pendingDecisions?'Awaiting creative approvals':(p?.production?.status==='paused'||p?.production?.status==='interrupted')?'Resume AutoPilot':hasUnwritten?'Run AutoPilot':needsCopyedit?'Resume automatic copyedit':needsMatter?'Continue planned book sections':'Automation complete — manual review required';
  document.getElementById('pauseAutoPilotBtn').disabled=!promptAutoPilotRunning;
  let plan=document.getElementById('promptPlanPreview');
@@ -635,10 +635,8 @@ async function startPromptAutoPilot(){
   p=project();p.production.status='interrupted';p.production.lastError=e.message;p.production.lastAttempt=new Date().toISOString();persist();
   brainReport('Paused safely','AutoPilot stopped: '+e.message+' Completed chapters and sections remain saved; resume begins at the first unfinished task.',Math.round((p.chapters.filter(c=>c.body?.trim()).length/Math.max(1,p.chapters.length))*100));
   promptStatus('AutoPilot stopped: '+e.message+' Completed chapters and sections remain saved; resume will start at the first unfinished task.');
- }finally{
-  promptAutoPilotRunning=false;document.getElementById('runAutoPilotBtn').disabled=false;document.getElementById('pauseAutoPilotBtn').disabled=true;showPage('promptStudio');renderPromptStudio();
+ }finally{promptAutoPilotRunning=false;document.getElementById('runAutoPilotBtn').disabled=false;document.getElementById('pauseAutoPilotBtn').disabled=true;showPage('promptStudio');renderPromptStudio();
  }
-}
 
 function pausePromptAutoPilot(){if(promptAutoPilotRunning){promptPauseRequested=true;promptStatus('Pause requested. Writheon will finish the current chapter, save it, then pause.');}}
 function savePromptTemplate(){let t=document.getElementById('masterPrompt').value.trim();if(!t){promptStatus('Enter a prompt before saving it.');return;}try{let arr=JSON.parse(localStorage.getItem(STORE+'_prompts')||'[]');if(!Array.isArray(arr))arr=[];arr.unshift({name:'Prompt '+new Date().toLocaleDateString(),text:t,created:new Date().toISOString()});localStorage.setItem(STORE+'_prompts',JSON.stringify(arr.slice(0,30)));promptStatus('Prompt saved on this device.');}catch(error){promptStatus('Browser storage is unavailable; this prompt could not be saved.');}}
