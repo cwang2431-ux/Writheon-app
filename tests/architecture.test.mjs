@@ -76,6 +76,10 @@ test('workflow Continue controls are installed only when a page does not already
  assert.match(html,/id="page-publishing"/);
  assert.match(html,/id="page-export"/);
 });
+test('new and reopened projects highlight the Create Project workflow step',()=>{
+ assert.match(html,/function newProject\(\)[\s\S]*?showWorkflowPage\('director','create-project'\)/);
+ assert.match(html,/function openDirector\(\)[\s\S]*?showWorkflowPage\('director','create-project'\)/);
+});
 test('Dashboard is the opening workspace and its tracker uses the shared 11-stage workflow',()=>{
  assert.match(html,/data-page="dashboard" onclick="showPage\('dashboard'\)">⌂ Dashboard/);
  assert.match(html,/showPage\('dashboard'\);renderStorageRecoveryNotice\(\);/);
