@@ -96,6 +96,7 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(savedSettings.ai.model,'test-model-id','AI model preference is retained');
     assert.equal(await page.locator('body').getAttribute('data-theme'),'light','light theme applies immediately');
     await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.evaluate(()=>!!project()),true,'the last active project is restored for dashboard resume');
     await page.locator('nav button[data-page="settings"]').click();
     assert.equal(await page.locator('#uiTheme').inputValue(),'light','saved theme reloads');
     assert.equal(await page.locator('#uiFontScale').inputValue(),'1.15','saved font scale reloads');
