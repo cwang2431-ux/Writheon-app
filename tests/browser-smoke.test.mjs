@@ -169,12 +169,13 @@ test('Writheon loads the dashboard, renders its temporary identity placeholder a
     await page.locator('#w15CharLimits').fill('She has no specialist training and cannot infer facts without evidence.');
     await page.locator('#page-characters button').filter({hasText:'Save character to Character Bible'}).click();
     const characterTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='character-saved'&&event.message.includes('Mara Venn')));
+    await page.evaluate(() => showPage('narrative'));
     await page.locator('#w15Narrator').fill('Close third-person narrator following Mara Venn.');
     await page.locator('#w15POV').selectOption({label:'Third person limited'});
     await page.locator('#w15Tense').selectOption({label:'Past tense'});
     await page.locator('#w15ScenePOV').fill('Chapter 1 — Mara Venn, third person limited.');
     await page.locator('#w15KnowledgeScope').fill('The narration may reveal only what Mara perceives, remembers or reasonably infers.');
-    await page.locator('#page-characters button').filter({hasText:'Save narrative architecture'}).click();
+    await page.locator('#page-narrative button').filter({hasText:'Save narrative architecture'}).click();
     const narrativeTask = await page.evaluate(() => w15GetDepartmentEvents(100).find(event=>event.type==='narrative-plan-saved'));
     await page.evaluate(() => showPage('control'));
     await page.locator('#w15QueueSummary .item').filter({hasText:characterTask.message}).locator('button').filter({hasText:'Run character-development'}).click();
