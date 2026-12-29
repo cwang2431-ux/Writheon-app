@@ -231,6 +231,7 @@ test('manuscript typography uses physical point sizes and preserves the requeste
 
 test('KDP paperback spine calculator uses the official paper factors and requires the complete formatted page count',()=>{
  assert.match(html,/id="coverPageCount"/);
+ assert.match(html,/id="coverPageCount"[^>]*oninput="saveCoverSettings\(\)"/,'spine dimensions and saved settings update while the page count is entered');
  assert.match(html,/including all front and back matter/);
  assert.match(html,/function kdpPaperbackCoverCalculation\(/);
  assert.match(html,/bw-white':0\.002252/);
