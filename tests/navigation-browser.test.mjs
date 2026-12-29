@@ -54,6 +54,12 @@ test('every primary Writheon navigation destination opens without a browser runt
   try {
     await page.goto(`http://localhost:${address.port}/`, {waitUntil:'networkidle'});
     await page.waitForFunction(() => document.readyState === 'complete');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('theme-light')), true, 'new installations default to the readable light theme');
+    await page.locator('nav button[data-page="settings"]').click();
+    await page.locator('#themeDarkBtn').click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('theme-dark') && localStorage.getItem('writheon_theme') === 'dark'), true, 'Dark mode selection applies and persists');
+    await page.locator('#themeLightBtn').click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('theme-light') && localStorage.getItem('writheon_theme') === 'light'), true, 'Light mode selection applies and persists');
     await page.evaluate(() => {
       closeGuide();
       db.guideMuted = true;
@@ -66,7 +72,7 @@ test('every primary Writheon navigation destination opens without a browser runt
         label: button.innerText.trim()
       }))
     );
-    assert.equal(navigation.length, 19, 'all 19 primary destinations are present');
+    assert.equal(navigation.length, 20, 'all 20 primary destinations are present');
 
     for (const item of navigation) {
       await page.locator(`nav button[data-page="${item.page}"]`).click();
