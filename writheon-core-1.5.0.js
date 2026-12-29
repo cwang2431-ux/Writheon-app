@@ -740,6 +740,129 @@ function wrapText(ctx,text,maxWidth,y,lineH){let words=String(text||'').split(/\
 window.w15LoadCoverImage=function(input){let f=input.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choose an image file.');return}let reader=new FileReader();reader.onload=()=>{let pj=p();if(pj){ensure(pj);pj.core.designStudio.sourceImageData=reader.result}let img=new Image();img.onload=()=>{coverImg=img;window.w15DrawCover();$('w15DesignStatus').textContent=`Loaded ${f.name} · ${img.width} × ${img.height} px. Effective print resolution depends on final physical size.`;};img.src=reader.result};reader.readAsDataURL(f)};
 window.w15SaveDesign=function(){let pj=p();if(!pj)return alert('Open a project first.');let c=canvas();let d=pj.core.designStudio;Object.assign(d,{orientation:$('w15Orientation').value,width:c.width,height:c.height,bg:$('w15Bg').value,textColor:$('w15TextColor').value,title:$('w15Title').value,subtitle:$('w15Subtitle').value,author:$('w15Author').value,titleSize:Number($('w15TitleSize').value),fit:$('w15ImageFit').value,imageData:c.toDataURL('image/png'),updated:now()});pj.cover=pj.cover||{};pj.cover.imageData=d.imageData;pj.cover.imageName='Writheon Design Studio manual composition';if(typeof window.w15MarkDependency==='function')window.w15MarkDependency('cover-artwork',{change:'cover-composition-saved'});log(pj,'design-saved','design-studio','Saved editable manual cover composition',{width:c.width,height:c.height,orientation:d.orientation});persist15();$('w15DesignStatus').textContent='Design and composition settings saved locally with this project.';notify('Design saved','Your editable composition has been saved locally.')};
 window.w15ExportCover=function(){let pj=p();if(!pj)return alert('Open a project first.');ensure(pj);window.w15DrawCover();let coverCanvas=canvas();if(!coverCanvas||typeof coverCanvas.toBlob!=='function'){notify('PNG unavailable','The cover canvas is not ready for image export.');return}coverCanvas.toBlob(blob=>{if(!blob){notify('PNG unavailable','The browser could not create the cover image. No export was recorded.');return}let url='',a=null,filename=(pj.title||'writheon-cover').replace(/[^a-z0-9-_]+/gi,'-')+'-front-cover.png';try{url=URL.createObjectURL(blob);a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();pj.core.integrity.lastExportAttempt={kind:'front-cover-png',status:'download-requested',at:now(),filename,notPrintWrap:true};log(pj,'export-requested','export-engine','Requested front-cover PNG download',{filename});persist15();notify('Download requested','Check your browser downloads for the front-cover PNG. Writheon cannot confirm that the browser saved the file. This is not a complete KDP print-wrap PDF.');}catch(error){pj.core.integrity.lastExportAttempt={kind:'front-cover-png',status:'request-failed',at:now(),filename,error:String(error?.message||error),notPrintWrap:true};persist15();notify('Download could not be requested',String(error?.message||error));}finally{if(a)a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),1500)}},'image/png')};
+function fitWrapCopy(ctx,text,maxWidth,maxHeight,basePt,minPt,ppi){
+ const paragraphs=String(text||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ if(!paragraphs.length)return {fontPx:0,lineHeight:0,lines:[]};
+ for(let pt=basePt;pt>=minPt;pt-=0.5){
+  const fontPx=pt*ppi/72,lineHeight=fontPx*1.3,lines=[];
+  ctx.font=fontPx+'px Georgia,serif';
+  paragraphs.forEach((paragraph,index)=>{
+   let line='';
+   paragraph.split(/\s+/).forEach(word=>{
+    const next=line?line+' '+word:word;
+    if(line&&ctx.measureText(next).width>maxWidth){lines.push(line);line=word;}else line=next;
+   });
+   if(line)lines.push(line);
+   if(index<paragraphs.length-1)lines.push('');
+  });
+  const height=lines.filter(Boolean).length*lineHeight+lines.filter(x=>!x).length*lineHeight*0.45;
+  if(height<=maxHeight)return {fontPx,lineHeight,lines};
+ }
+ return null;
+}
+function pdfFromJpeg(jpegBytes,pixelWidth,pixelHeight,pageWidthPt,pageHeightPt){
+ const encoder=new TextEncoder(),objects={};
+ const enc=value=>encoder.encode(value);
+ const content=enc('q\n'+pageWidthPt.toFixed(2)+' 0 0 '+pageHeightPt.toFixed(2)+' 0 0 cm\n/Im0 Do\nQ\n');
+ objects[1]=[enc('<< /Type /Catalog /Pages 2 0 R >>')];
+ objects[2]=[enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>')];
+ objects[3]=[enc('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pageWidthPt.toFixed(2)+' '+pageHeightPt.toFixed(2)+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>')];
+ objects[4]=[enc('<< /Type /XObject /Subtype /Image /Width '+pixelWidth+' /Height '+pixelHeight+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpegBytes.length+' >>\nstream\n'),jpegBytes,enc('\nendstream')];
+ objects[5]=[enc('<< /Length '+content.length+' >>\nstream\n'),content,enc('endstream')];
+ const parts=[],offsets=[0];let offset=0;
+ const push=bytes=>{parts.push(bytes);offset+=bytes.length;};
+ push(enc('%PDF-1.4\n%Writheon\n'));
+ for(let id=1;id<=5;id++){offsets[id]=offset;push(enc(id+' 0 obj\n'));objects[id].forEach(push);push(enc('\nendobj\n'));}
+ const xrefOffset=offset;
+ let xref='xref\n0 6\n0000000000 65535 f \n';
+ for(let id=1;id<=5;id++)xref+=String(offsets[id]).padStart(10,'0')+' 00000 n \n';
+ push(enc(xref+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xrefOffset+'\n%%EOF\n'));
+ return new Blob(parts,{type:'application/pdf'});
+}
+window.w15BuildFullWrapPdf=async function(){
+ const pj=p();if(!pj)return {ok:false,message:'Open a project before exporting a full-wrap PDF.'};ensure(pj);
+ const cover=pj.cover||{},calc=cover.printSpecCalculation;
+ const fail=message=>{const status=$('w15FullWrapStatus');if(status)status.textContent=message;return {ok:false,message};};
+ if(cover.edition!=='Paperback')return fail('This export supports paperback editions only. Hardcover wraps require a separate printer-specific board and hinge template.');
+ if(!['Amazon KDP','Lulu'].includes(cover.platform))return fail('Choose Amazon KDP or Lulu paperback. Other printers require their exact current cover template; Writheon will not guess their dimensions.');
+ const pages=Number(cover.printPageCount),trimMatch=String(cover.trim||'').match(/([0-9]+(?:\.[0-9]+)?)\s*×\s*([0-9]+(?:\.[0-9]+)?)/);
+ if(!trimMatch||!Number.isInteger(pages)||pages<24)return fail('Enter a valid trim size and final interior page count before exporting.');
+ const trimWidth=Number(trimMatch[1]),trimHeight=Number(trimMatch[2]);
+ if(!calc||calc.status!=='planning-estimate-only'||calc.platform!==cover.platform||calc.edition!==cover.edition||calc.pages!==pages||calc.trim!==cover.trim||calc.spineWidthInches<=0)return fail('The cover measurements are missing or stale. Return to Cover Setup and recalculate the paperback dimensions.');
+ const expectedWidth=(2*trimWidth)+calc.spineWidthInches+(2*calc.bleedInches),expectedHeight=trimHeight+(2*calc.bleedInches);
+ if(Math.abs(calc.spreadWidthInches-expectedWidth)>0.01||Math.abs(calc.spreadHeightInches-expectedHeight)>0.01)return fail('The saved cover measurements do not pass the spread-dimension consistency check. Recalculate them.');
+ if(!String(cover.back||'').trim())return fail('Add the back-cover description in Cover Setup before exporting the full wrap.');
+ const d=pj.core.designStudio||{},ppi=300,oldWidth=Number($('w15CanvasW')?.value)||Number(d.width)||1600,oldHeight=Number($('w15CanvasH')?.value)||Number(d.height)||2560;
+ if(!d.sourceImageData&&!(d.imageData||cover.imageData))return fail('Save a front-cover composition in Design Studio before exporting.');
+ if(!coverImg&&d.sourceImageData){
+  try{await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{coverImg=img;resolve()};img.onerror=()=>reject(new Error('The imported front-cover image could not be reopened.'));img.src=d.sourceImageData;});}
+  catch(error){return fail(error.message);}
+ }
+ if(coverImg&&(coverImg.width/trimWidth<300||coverImg.height/trimHeight<300))return fail('The imported artwork is below 300 PPI at this trim size. Use a higher-resolution original or reduce its printed size; Writheon will not upscale and claim missing detail is restored.');
+ const widthPx=Math.round(calc.spreadWidthInches*ppi),heightPx=Math.round(calc.spreadHeightInches*ppi);
+ if(widthPx>8000||heightPx>8000||widthPx*heightPx>24000000)return fail('This cover would exceed the safe 300-PPI canvas limit on this device. Choose a smaller supported trim size or prepare the cover on a device with more memory.');
+ try{
+  $('w15PrintWidth').value=String(trimWidth);$('w15PrintHeight').value=String(trimHeight);
+  $('w15CanvasW').value=String(Math.round(trimWidth*ppi));$('w15CanvasH').value=String(Math.round(trimHeight*ppi));
+  window.w15DrawCover();
+  window.w15SaveDesign();
+  if(!window.w15VerifyLocalSave())return fail('The high-resolution front-cover composition could not be verified as saved. Check device storage and retry.');
+  const front=canvas(),wrap=document.createElement('canvas');wrap.width=widthPx;wrap.height=heightPx;
+  const ctx=wrap.getContext('2d');if(!ctx)return fail('This browser could not allocate the full-wrap canvas. Close other tabs and retry.');
+  const bleed=calc.bleedInches*ppi,backX=bleed,backY=bleed,panelW=trimWidth*ppi,panelH=trimHeight*ppi,spineW=calc.spineWidthInches*ppi,spineX=backX+panelW,frontX=spineX+spineW;
+  const background=d.bg||'#17233b',textColor=d.textColor||'#ffffff';
+  ctx.fillStyle=background;ctx.fillRect(0,0,widthPx,heightPx);
+  ctx.fillStyle=background;ctx.fillRect(0,0,backX+panelW,heightPx);
+  ctx.fillStyle=background;ctx.fillRect(spineX,0,spineW,heightPx);
+  ctx.drawImage(front,frontX,0,panelW+bleed,heightPx);
+  const margin=0.55*ppi,copyX=backX+margin,copyWidth=panelW-2*margin;
+  ctx.fillStyle=textColor;ctx.textAlign='left';ctx.textBaseline='top';
+  const description=fitWrapCopy(ctx,cover.back,copyWidth,panelH*0.62,14,8,ppi);
+  if(!description)return fail('The back-cover description is too long to fit safely. Shorten the copy and try again.');
+  ctx.font=description.fontPx+'px Georgia,serif';let y=backY+0.65*ppi;
+  description.lines.forEach(line=>{if(line){ctx.fillText(line,copyX,y);y+=description.lineHeight;}else y+=description.lineHeight*0.45;});
+  if(String(cover.bio||'').trim()){
+   const bioWidth=panelW-3.0*ppi,bioHeight=panelH*0.18;
+   const bio=fitWrapCopy(ctx,cover.bio,bioWidth,bioHeight,9,7,ppi);
+   if(!bio)return fail('The author biography is too long for the reserved back-cover area. Shorten it and try again.');
+   ctx.font=bio.fontPx+'px Georgia,serif';y=backY+panelH*0.72;
+   bio.lines.forEach(line=>{if(line){ctx.fillText(line,copyX,y);y+=bio.lineHeight;}else y+=bio.lineHeight*0.4;});
+  }
+  const barcodeW=2.0*ppi,barcodeH=1.2*ppi;
+  ctx.fillStyle='#ffffff';ctx.fillRect(backX+panelW-barcodeW-margin*0.25,backY+panelH-barcodeH-margin*0.25,barcodeW,barcodeH);
+  if(calc.spineWidthInches>=0.25&&pages>=80){
+   ctx.save();ctx.translate(spineX+spineW/2,heightPx/2);ctx.rotate(-Math.PI/2);
+   ctx.fillStyle=textColor;ctx.textAlign='center';ctx.textBaseline='middle';
+   const spineTitle=String(pj.title||'').trim(),spineAuthor=String(pj.author||'').trim(),maxSpineLength=panelH-ppi;
+   const fontPx=Math.max(28,Math.min(48,spineW*0.22));
+   ctx.font='bold '+fontPx+'px Georgia,serif';ctx.fillText(spineTitle,0,-fontPx*0.65,maxSpineLength);
+   ctx.font=Math.max(24,fontPx*0.72)+'px Georgia,serif';ctx.fillText(spineAuthor,0,fontPx*0.9,maxSpineLength);
+   ctx.restore();
+  }
+  const jpeg=await new Promise((resolve,reject)=>wrap.toBlob(blob=>blob?resolve(blob):reject(new Error('The browser could not encode the full-wrap artwork.')),'image/jpeg',0.96));
+  const bytes=new Uint8Array(await jpeg.arrayBuffer()),pageWidthPt=calc.spreadWidthInches*72,pageHeightPt=calc.spreadHeightInches*72,blob=pdfFromJpeg(bytes,widthPx,heightPx,pageWidthPt,pageHeightPt);
+  const result={ok:true,blob,filename:(pj.title||'writheon-book').replace(/[^a-z0-9-_]+/gi,'-')+'-paperback-full-wrap-draft.pdf',widthInches:calc.spreadWidthInches,heightInches:calc.spreadHeightInches,spineWidthInches:calc.spineWidthInches,pixelsPerInch:ppi,barcodeReserved:true,certified:false};
+  const status=$('w15FullWrapStatus');if(status)status.textContent='Full-wrap PDF draft created at 300 PPI with a blank barcode reserve. This is not printer-certified; compare it with the latest official printer template before upload.';
+  return result;
+ }catch(error){return fail('Full-wrap PDF draft could not be created: '+String(error?.message||error));}
+};
+window.w15ExportFullWrapPdf=async function(){
+ const pj=p();if(!pj)return alert('Open a project first.');
+ const result=await window.w15BuildFullWrapPdf();
+ if(!result.ok){notify('Full-wrap export unavailable',result.message);return result;}
+ let url='',anchor=null;
+ try{
+  url=URL.createObjectURL(result.blob);anchor=document.createElement('a');anchor.href=url;anchor.download=result.filename;anchor.style.display='none';document.body.appendChild(anchor);anchor.click();
+  pj.core.integrity.lastExportAttempt={kind:'paperback-full-wrap-pdf-draft',status:'download-requested',at:now(),filename:result.filename,widthInches:result.widthInches,heightInches:result.heightInches,spineWidthInches:result.spineWidthInches,pixelsPerInch:result.pixelsPerInch,barcodeReserved:true,certified:false};
+  log(pj,'export-requested','export-engine','Requested formula-based paperback full-wrap PDF draft',{filename:result.filename,platform:pj.cover.platform,dimensions:[result.widthInches,result.heightInches],spineWidth:result.spineWidthInches,pixelsPerInch:result.pixelsPerInch,certified:false});
+  if(!persist15())return {ok:false,message:'The export request was made, but its audit record could not be verified in browser storage.'};
+  notify('Full-wrap PDF requested','Check browser downloads. This is a formula-based production draft with a blank barcode reserve, not a printer-certified file. Verify it against the latest official cover template.');
+  const status=$('w15FullWrapStatus');if(status)status.textContent='Download requested: '+result.filename+'. Verify the PDF against the latest official printer template before upload.';
+  return {ok:true,filename:result.filename,certified:false};
+ }catch(error){notify('Full-wrap PDF download failed',String(error?.message||error));return {ok:false,message:String(error?.message||error)};}
+ finally{if(anchor)anchor.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),2000);}
+};
+
 function loadDesign(){let pj=p();if(!pj)return;ensure(pj);let d=pj.core.designStudio;$('w15Orientation').value=d.orientation||'portrait';$('w15CanvasW').value=d.width||1600;$('w15CanvasH').value=d.height||2560;$('w15Bg').value=d.bg||'#17233b';$('w15TextColor').value=d.textColor||'#fff';$('w15Title').value=d.title||pj.title||'';$('w15Subtitle').value=d.subtitle||'';$('w15Author').value=d.author||pj.author||'';$('w15TitleSize').value=d.titleSize||90;$('w15ImageFit').value=d.fit||'cover';d.layers=Array.isArray(d.layers)&&d.layers.length?d.layers:[{id:'title',name:'Title',type:'text',text:$('w15Title').value,x:50,y:28,fontSize:Number(d.titleSize)||90,color:d.textColor||'#ffffff',align:'center',weight:'bold'},{id:'subtitle',name:'Subtitle',type:'text',text:$('w15Subtitle').value,x:50,y:62,fontSize:31,color:d.textColor||'#ffffff',align:'center',weight:'normal'},{id:'author',name:'Author',type:'text',text:$('w15Author').value,x:50,y:91,fontSize:32,color:d.textColor||'#ffffff',align:'center',weight:'normal'}];selectedCoverLayerId='title';renderCoverLayers();window.w15SelectLayer(selectedCoverLayerId);coverImg=null;let source=d.sourceImageData||(!d.updated?pj.cover?.imageData:null);if(source){let img=new Image();img.onload=()=>{coverImg=img;window.w15DrawCover()};img.src=source}else{coverImg=null;window.w15DrawCover()}}
 // Explicit dependency graph: source changes invalidate only downstream production stages.
 const DEPENDENCY_GRAPH={
