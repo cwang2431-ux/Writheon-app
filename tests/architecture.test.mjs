@@ -138,7 +138,8 @@ test('manuscript typography preserves saved point units across navigation and le
  assert.match(html,/unit:'pt'/);
  assert.match(html,/p\.manuscriptStyle\?\.unit==='pt'/);
  assert.match(html,/savedSize===18\?12\.5/);
-});\ntest('every authored button has an action handler or is explicitly disabled',()=>{
+});
+test('every authored button has an action handler or is explicitly disabled',()=>{
  const buttons=[...html.matchAll(/<button\b([^>]*)>/gi)].map(match=>match[1]);
  const unhandled=buttons.filter(attrs=>!/\bonclick\s*=/.test(attrs)&&!(/\bdisabled\b/.test(attrs)));
  assert.deepEqual(unhandled,[]);
