@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Writheon integrated W and open-book emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Writheon gold W and open-book emblem</title>
+<desc id="desc">A large champagne-gold W integrated with a blue open book beneath and behind the letter, framed by a fine gold circle.</desc>
 <defs>
- <linearGradient id="bookBlue" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#3989df"/><stop offset="1" stop-color="#102e61"/></linearGradient>
- <linearGradient id="letterGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e4ad"/><stop offset=".48" stop-color="#d6ad60"/><stop offset="1" stop-color="#a9782e"/></linearGradient>
- <linearGradient id="pageBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8d2f6" stop-opacity=".92"/><stop offset="1" stop-color="#3989df" stop-opacity=".45"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e8bb"/><stop offset=".45" stop-color="#d8b66b"/><stop offset="1" stop-color="#a9782e"/></linearGradient>
+<linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc8ed"/><stop offset="1" stop-color="#315f91"/></linearGradient>
 </defs>
-<!-- A single open-book body: the joined pages meet at the central spine. -->
-<path d="M58 116 C132 82 204 99 256 146 C308 99 380 82 454 116 L454 382 C380 351 310 365 256 414 C202 365 132 351 58 382 Z" fill="url(#bookBlue)" stroke="#071b36" stroke-width="12" stroke-linejoin="round"/>
-<!-- Subtle page folds make the book readable without adding detached shapes. -->
-<path d="M82 145 C145 122 202 139 239 176 L239 374 C192 340 140 330 82 350 Z" fill="url(#pageBlue)" opacity=".28"/>
-<path d="M430 145 C367 122 310 139 273 176 L273 374 C320 340 372 330 430 350 Z" fill="url(#pageBlue)" opacity=".28"/>
-<path d="M256 148 L256 403" stroke="#f1d89e" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/>
-<path d="M88 151 C146 135 199 151 232 183 M88 174 C145 160 194 176 225 205 M424 151 C366 135 313 151 280 183 M424 174 C367 160 318 176 287 205" fill="none" stroke="#d9eaff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
-<!-- The gold W is the central letter and the book's visual structure, not a separate butterfly-like ornament. -->
-<path d="M105 183 L173 337 L256 236 L339 337 L407 183" fill="none" stroke="url(#letterGold)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M105 183 L173 337 L256 236 L339 337 L407 183" fill="none" stroke="#fff0c8" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256" cy="256" r="232" fill="none" stroke="url(#gold)" stroke-width="8"/>
+<circle cx="256" cy="256" r="218" fill="none" stroke="#d8b66b" stroke-opacity=".28" stroke-width="2"/>
+<path d="M104 304 Q177 282 248 318 L248 394 Q177 357 104 380 Z" fill="url(#page)" stroke="#d8b66b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M408 304 Q335 282 264 318 L264 394 Q335 357 408 380 Z" fill="url(#page)" stroke="#d8b66b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M256 316 L256 402" stroke="#f1d99f" stroke-width="5" stroke-linecap="round"/>
+<path d="M126 326 Q185 313 230 338 M126 345 Q185 332 230 357 M282 338 Q327 313 386 326 M282 357 Q327 332 386 345" fill="none" stroke="#e5f1fc" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+<path d="M103 112 L174 300 L256 213 L338 300 L409 112" fill="none" stroke="url(#gold)" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 112 L174 300 L256 213 L338 300 L409 112" fill="none" stroke="#fff0c8" stroke-opacity=".22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
