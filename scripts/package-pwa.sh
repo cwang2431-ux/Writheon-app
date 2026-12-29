@@ -11,6 +11,7 @@ mkdir -p "$STAGE/cloudflare-groq-gateway"
 # Runtime files loaded by index.html, manifest.webmanifest and service-worker.js.
 RUNTIME_FILES=(
   index.html
+  writheon-premium-layout-1.0.0.css
   manifest.webmanifest
   service-worker.js
   writheon-core-1.5.0.js
