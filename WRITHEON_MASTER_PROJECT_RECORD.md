@@ -118,3 +118,57 @@ Use Amazon and KDP as research references, not branding to copy: strong navigati
 10. Complete notifications only after backend and real-device acceptance tests.
 11. Expand cover studio and print-wrap preflight; then Canva Connect integration.
 12. Run the complete WQAC release gate before deployment. Do not deploy a failed or unverified build.
+
+
+---
+
+## Development log — 29 December 2026
+
+### Implemented in branch `writheon-complete-build`
+
+- Added `writheon-progress-1.0.0.js` as the shared progress-calculation engine.
+- Added variable-size chapter batch planning. The current default maximum is 1,200 target words per batch; actual batch count is calculated from the chapter target.
+- Prompt-to-Publishing and Writing Studio chapter generation now process one batch at a time, save each completed batch, and continue from the first unfinished batch.
+- Added saved batch metadata, checkpoint timestamps, task status, output-token bounds for multi-batch generation, and recovery metadata for eligible server-side chapter tasks.
+- Added a chapter-content fingerprint check so author edits made after a saved batch are not silently overwritten by resumed AI generation. Changed chapters are marked for review.
+- Prompt-to-Publishing can pause after the current batch is saved.
+- Added separate manuscript and current-chapter progress meters in Writing Studio.
+- Added manuscript progress, current task status, and a Resume action to System & Progress.
+- Added unit tests for variable batch planning, saved-batch progress, weighted manuscript progress, and stage progress.
+- Included the progress engine in the service-worker offline shell and downloadable PWA package.
+- Corrected malformed sidebar navigation markup, restored the Settings page's complete content inside its section, removed duplicate QAC queue publication, and corrected the dashboard-first offline reload tests.
+- Updated CI concurrency groups so push and pull-request test runs do not cancel each other.
+- Kept final PWA artwork approval gated. The app still uses a temporary emblem placeholder until Karl supplies the approved emblem.
+
+### Verification — GitHub Actions run 52579436758
+
+<badge>Passed</badge> The push workflow completed successfully on commit `6a2f8a009b8584dc049dc496cf637341c777366124932ec39982a84a011ffc65`.
+
+Verified in that run:
+- Unit, architecture, export, gateway, notification, storage, and progress-engine tests.
+- Cloudflare Worker and Durable Object bundle validation.
+- SQLite Durable Object task lifecycle tests.
+- Official EPUBCheck validation.
+- Independent PDF validation.
+- Mobile browser smoke tests, including navigation, QAC queue delivery, storage recovery, and offline reload.
+- Clean PWA package creation and referenced-asset validation.
+- GitHub Pages deployment reported success.
+
+Deployment URL reported by GitHub Pages:
+`https://cwang2431-ux.github.io/Writheon-app/`
+
+The deployment job reported success. This is not a declaration that every planned Writheon feature is complete or that the final emblem has been approved.
+
+### Still required before the complete Writheon release
+
+- Complete error-recovery protocol and persistent error history with specific repair instructions and verified retry actions.
+- System Health & Activity dashboard with storage, AI connection, active operations, and recovery history.
+- Separate Character Personality/Bible and POV & Narrative Architecture workflow stages.
+- Real Save & Continue controls on every applicable workflow page, with stage-specific validation and durable saves.
+- Complete overall project progress and cross-stage resume behaviour, tested across interrupted workflows.
+- Full Cover Design Studio layers, print-wrap preview, safe zones, spine calculation, and export preflight.
+- Canva hand-off and optional official Connect API integration.
+- Final phone/computer notification acceptance testing on real devices.
+- Final author-supplied emblem and matching PWA artwork before enabling final installation branding.
+
+**Release rule remains unchanged:** no decorative controls, no fabricated progress, no silent failures, and no release claim without functional tests.
