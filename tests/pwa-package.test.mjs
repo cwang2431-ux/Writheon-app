@@ -15,7 +15,7 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.equal(run.status, 0, run.stdout + run.stderr);
     const names = await readdir(output);
     for (const file of [
-      'index.html','manifest.webmanifest','service-worker.js',
+      'index.html','writheon-premium-layout-1.0.0.css','manifest.webmanifest','service-worker.js',
       'writheon-core-1.5.0.js','writheon-export-1.6.0.js',
       'writheon-manuscript-normalizer-1.0.0.js','writheon-print-pdf-1.0.0.js',
       'writheon-notifications-1.0.0.js','writheon-navigation-1.0.0.js',
