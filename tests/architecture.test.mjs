@@ -144,6 +144,13 @@ test('approved Prompt-to-Publish decisions are included in later chapter draftin
  assert.match(brief,/APPROVED CREATIVE DECISIONS/);
  assert.match(brief,/p\.production\?\.decisionLog/);
 });
+test('automatic manuscript editing uses the configured AI gateway rather than a browser-only API key',()=>{
+ const start=html.indexOf('async function autoEditManuscript');
+ const end=html.indexOf('\nfunction ',start+40);
+ const editor=html.slice(start,end);
+ assert.match(editor,/brainFetch\('https:\/\/api\.groq\.com\/openai\/v1\/chat\/completions'/);
+ assert.doesNotMatch(editor,/Authorization['"]\s*:\s*['"]Bearer\s*['"]\s*\+\s*db\.ai\.key/);
+});
 test('Prompt-to-Publish has a persisted creative decision approval gate',()=>{
  assert.match(html,/id="promptDecisionGate"/);
  assert.match(html,/function renderPromptDecisionGate\(\)/);
