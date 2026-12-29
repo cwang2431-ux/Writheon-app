@@ -417,3 +417,10 @@ This successful run verifies the test correction on c47b4df. It does not include
 ### Emblem-free header regression assertion update — 29 December 2026
 
 The first CI run after removing the unapproved header emblem failed because the older architecture test explicitly required the temporary emblem image and alt text. That assertion contradicted Karl's direction to display no substitute emblem. Updated the test to require a valid header with no image/emblem reference and no old watermark, while preserving the final-artwork installation gate. The application change itself is intentional. A fresh full CI run is required before this update is considered verified.
+
+
+### Mobile smoke-test alignment and QAC guide correction — 29 December 2026
+
+- The emblem-free header passed the 136-test unit/architecture/export/gateway stage and Worker, SQLite, EPUBCheck and PDF validations on commit e82dfda3. The mobile Playwright suite then failed because its older dashboard test waited for the removed .header-emblem element. Updated the browser test to assert that the header contains no image, matching the approved no-substitute-emblem direction. A fresh full run is required.
+- Updated USER_GUIDE.md to state that the structural QAC baseline is not final publishing approval. The final completion/publication-clearance state remains withheld until full platform-specific QAC validation is implemented and passed; that capability is not yet available.
+- Earlier guide updates now describe the Android/Chrome device voice selection, independent narration and guide preferences, microphone permission as a separate feature, and the current home-screen installation hold pending the approved emblem.
