@@ -115,3 +115,7 @@ This preflight is deterministic and local. It does **not** fact-check claims, de
 
 ### Prompt-to-Publish approvals
 Prompt-to-Publish creates Character Profiles and a Story Blueprint for fiction projects. Routine assumptions are recorded instead of interrupting the workflow. If a consequential creative choice (such as point of view, tense, a protagonist trait, the central conflict or ending) is not clearly specified, Writheon presents its recommendation, a reason and alternatives. AutoPilot waits for approval, records the selected choice in the project decision history, and resumes automatically in full mode. Explicit choices already present in the prompt are not asked again. Author identity, rights, ISBNs and publishing facts are never invented.
+
+
+### WQAC baseline versus final publishing clearance
+The Quality Checks workflow step may be completed after the WQAC structural baseline reports `baseline-passed`. This only records that the available local structural checks found no critical or major blockers. It does **not** certify a KDP, IngramSpark, Lulu or printer-ready interior/cover, and it does not verify factual accuracy, rights, plagiarism, embedded fonts, final PDF margins or image resolution. The final project-completion gate remains closed until full platform-specific validation is implemented and independently passes. You can continue preparing your publishing profile and inspect the supported export options, but do not treat the baseline as publisher approval.
