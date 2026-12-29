@@ -818,8 +818,17 @@ function saveCurrentStageData(stage){
    if(typeof saveManuscript==='function')saveManuscript();else return fail('Manuscript save controls are unavailable. Refresh Writheon and try again.');
   }else if(stage.id==='interior'||stage.id==='pagination'){
    if(typeof saveDesign==='function')saveDesign();else return fail('Interior design save controls are unavailable. Refresh Writheon and try again.');
+  }else if(stage.id==='frontback'){
+   if(typeof saveBookPart!=='function')return fail('Book Sections save controls are unavailable. Refresh Writheon and try again.');
+   saveBookPart(false);
   }else if(stage.id==='cover'){
    if(typeof window.w15SaveDesign==='function')window.w15SaveDesign();else return fail('Cover Design save controls are unavailable. Refresh Writheon and try again.');
+  }else if(stage.id==='export'){
+   const printerFields=['printerName','printerEmail','printerSpecs'].map(id=>$(id)?.value?.trim()||'');
+   if(printerFields.some(Boolean)){
+    if(typeof savePrinterProfile!=='function')return fail('Printer profile save controls are unavailable. Refresh Writheon and try again.');
+    savePrinterProfile();
+   }else persist15();
   }else persist15();
   if(!persist15())return fail('Writheon could not verify this save in browser storage. Your current screen remains open. Check available device storage, then try Save progress again.');
   return {ok:true,message:stage.label+' data was saved and verified in this browser.'};
