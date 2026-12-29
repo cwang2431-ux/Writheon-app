@@ -10,11 +10,15 @@ test('1.5.0 retains the legacy local project store key and upgrades schema addit
  assert.match(html,/const STORE='writheon_foundation_v01'/);
  assert.match(html,/const WRITHEON_SCHEMA_VERSION='1\.5\.0'/);
 });
-test('the active sidebar contains the operational book workflow and shared Settings/User Guide',()=>{
+test('the active sidebar matches the approved eleven-step manual workflow',()=>{
  const nav=html.slice(html.indexOf('<nav>'),html.indexOf('</nav>'));
- for(const id of ['home','director','promptStudio','writer','manuscript','design','cover','quality','export','settings'])assert.match(nav,new RegExp('data-page="'+id+'"'));
- for(const id of ['characters','research','voice','control','designStudio','dashboard'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
+ const steps=[...nav.matchAll(/data-step="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(steps,['create-project','book-planning','character-profiles','story-blueprint','manuscript-editor','editing-revisions','book-design','cover-studio','quality-checks','publishing-preparation','export-download']);
+ for(const id of ['home','promptStudio','settings','publishing'])assert.match(nav,new RegExp('data-page="'+id+'"'));
+ for(const id of ['research','voice','control','designStudio'])assert.doesNotMatch(nav,new RegExp('data-page="'+id+'"'));
  assert.match(nav,/onclick="guideCurrentStage\(\)"/);
+ assert.match(html,/id="page-publishing"/);
+ assert.match(html,/relocatePublishingProfile/);
 });
 test('offline cache includes the 1.5.0 orchestration module',()=>{
  assert.match(sw,/writheon-shell-1\.5\.10/); assert.match(sw,/\.\/writheon-core-1\.5\.0\.js/); assert.match(sw,/\.\/writheon-storage-1\.0\.0\.js/);
@@ -44,8 +48,8 @@ test('in-app offline guide documents the new progress, Sheriff and Design Studio
  assert.match(html,/local Sheriff compares available QAC evidence/);
  assert.match(html,/basic front-cover canvas/);
 });
-test('fiction workflow has a dedicated manual Character Bible and narrative POV screen',()=>{
- assert.match(html,/id="page-characters"/); assert.match(html,/w15CharPersonality/); assert.match(html,/w15CharBehavioralLimits|w15CharLimits/);
+test('fiction workflow has separate Character Profiles and Story Blueprint stages',()=>{
+ assert.match(html,/id="page-characters"/); assert.match(html,/id="characterProfilesCard"/); assert.match(html,/id="storyBlueprintCard"/); assert.match(html,/w15CharPersonality/); assert.match(html,/w15CharBehavioralLimits|w15CharLimits/);
  assert.match(html,/Alternating first person/); assert.match(html,/Third person omniscient/);
  assert.match(core,/character-development/); assert.match(html,/CHARACTER BIBLE \(maintain each character/);
 });
