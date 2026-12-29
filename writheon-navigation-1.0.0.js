@@ -27,8 +27,12 @@
 
     // Preserve the existing page-specific data loading and persistence contract.
     // The visible page remains open even if one of these legacy routines throws.
+    let legacySucceeded = false;
     try {
-      if (typeof window.showPage === 'function') window.showPage(page);
+      if (typeof window.showPage === 'function') {
+        window.showPage(page);
+        legacySucceeded = true;
+      }
     } catch (error) {
       console.error('[Writheon navigation] page initializer failed:', page, error);
     }
@@ -59,7 +63,7 @@
       director: 'fillWizard'
     };
     const renderer = renderers[page];
-    if (renderer && typeof window[renderer] === 'function') {
+    if (!legacySucceeded && renderer && typeof window[renderer] === 'function') {
       try { window[renderer](); }
       catch (error) { console.error('[Writheon navigation] renderer failed:', page, error); }
     }
