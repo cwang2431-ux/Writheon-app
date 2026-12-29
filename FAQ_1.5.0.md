@@ -18,6 +18,10 @@ The local Sheriff consistency audit compares available QAC evidence and selected
 ## Can I design a cover offline?
 Yes. The new Manual Design Studio allows image import, orientation and pixel dimensions, image fit, background, title, subtitle, author text, local saving and PNG export. It is a basic front-cover canvas, not the complete layer-based editor.
 
+## Does Cover Studio calculate a paperback spine?
+
+Yes, for Amazon KDP paperback only. Select the paper type and enter the final formatted interior page count, including all front and back matter. Writheon rounds odd counts up to an even count and estimates spine width and full-wrap dimensions with bleed. It saves the selected paper and page-count settings in the project. It does not create a full-wrap PDF or official template, validate every KDP page-count limit, or certify image resolution, barcode placement, safe zones or publisher acceptance. Use the [official KDP Cover Calculator and Templates](https://kdp.amazon.com/en_US/cover-templates/) for final dimensions and the current production template. Hardcover, IngramSpark and Lulu calculations are not included.
+
 ## Is the exported PNG ready for KDP paperback or hardcover printing?
 No. It is a front-cover image only. KDP print books require a complete cover PDF with the back, spine and front, sized using the exact current template and book specifications. 1.5.0 does not yet create or certify that full-wrap file.
 
