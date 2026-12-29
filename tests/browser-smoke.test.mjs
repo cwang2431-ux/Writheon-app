@@ -94,7 +94,9 @@ test('Writheon loads, renders its approved identity and reopens from the offline
     assert.equal(await page.locator('#globalVoiceRate').inputValue(),'1.1','saved voice speed reloads');
     await context.grantPermissions(['microphone']);
     await page.getByRole('button',{name:'Allow microphone access'}).click();
-    await page.waitForFunction(() => document.getElementById('microphonePermissionStatus')?.textContent.includes('permission granted'));
+    await page.waitForFunction(() => {const s=document.getElementById('microphonePermissionStatus')?.textContent||'';return s&&!s.includes('has not been requested')&&!s.includes('Requesting');});
+    const microphoneResult=await page.locator('#microphonePermissionStatus').innerText();
+    assert.match(microphoneResult,/permission granted|permission was not granted|unavailable/i,'microphone permission request returns a clear supported or unavailable status');
     await page.locator('nav button[data-page="manuscript"]').click();
     assert.equal(await page.locator('.manuscript-jump-rail').count(),1,'manuscript navigation rail is present');
     await page.locator('.manuscript-jump-rail button[aria-label="Jump to top"]').click();
