@@ -530,3 +530,19 @@ test('WQAC reports duplicate chapter titles once without duplicating the same fi
  assert.equal(matches.length,1);
  assert.equal(matches[0].severity,'major');
 });
+
+
+test('WQAC validates ISBN checksums and reports one actionable finding for an invalid required ISBN',()=>{
+ const check=getFunction('buildWQACReport');
+ const base={title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:'Manuscript text.'}],sections:{copyright:{body:'Copyright.'}},sources:[]};
+ const valid13=check({...base,publishingProfile:{destination:'ingramspark',isbn:'978-0-306-40615-7'}});
+ assert.equal(valid13.findings.some(item=>item.code==='ISBN_INVALID'||item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+ const valid10=check({...base,publishingProfile:{destination:'ingramspark',isbn:'0-8044-2957-X'}});
+ assert.equal(valid10.findings.some(item=>item.code==='ISBN_INVALID'||item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+ const invalidRequired=check({...base,publishingProfile:{destination:'ingramspark',isbn:'978-0-306-40615-8'}});
+ const isbnFindings=invalidRequired.findings.filter(item=>item.code==='ISBN_INVALID'||item.code==='ISBN_REQUIRED_OR_INVALID');
+ assert.equal(isbnFindings.length,1);
+ assert.equal(isbnFindings[0].code,'ISBN_REQUIRED_OR_INVALID');
+ const invalidOptional=check({...base,publishingProfile:{destination:'kdp',isbn:'978-0-306-40615-8'}});
+ assert.ok(invalidOptional.findings.some(item=>item.code==='ISBN_INVALID'));
+});
