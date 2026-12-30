@@ -655,3 +655,11 @@ GitHub Actions PR run 52646494869 completed successfully on commit `d4dc08ec219f
 - PWA package built/uploaded; artifact ID 18196922723, size 254,991 bytes.
 
 This run includes a behavioural test that constructs a Production Readiness report with two review-required publisher rules and verifies the report returns `review-required`, zero blocking findings, and the explicit manual-review warning. The later EPUB NCX and cover-image embedding changes are not included in this run and require separate current-head validation.
+
+
+### EPUB embedded cover-image support — 30 December 2026
+
+- EPUB exports now inspect the saved project front-cover data URL (PNG or JPEG), decode it into a binary ZIP resource, register it in the OPF manifest with `properties="cover-image"`, add a dedicated `cover.xhtml` page and place that page first in the spine.
+- If no saved cover artwork exists, the EPUB remains text-only; Writheon does not invent a cover. The separate JPG export remains available for platform-required front-cover files.
+- Added a behavioral export test using a tiny PNG fixture and full package verification, updated User Guide and advanced the service-worker cache to writheon-shell-1.6.45.
+- This addresses the internal-cover-image item in IngramSpark ebook guidance when a saved cover is present. It does not certify the image's rights, pixel dimensions, RGB profile or publisher acceptance. EPUBCheck/current platform review remains mandatory.
