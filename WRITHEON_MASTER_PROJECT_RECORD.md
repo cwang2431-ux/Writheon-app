@@ -673,3 +673,16 @@ A CI regression test caught that the NCX resource and navigation map were presen
 ### EPUB verifier updated for NCX-linked spine — 30 December 2026
 
 The first NCX-enabled EPUB test run showed the package verifier still required the literal `<spine>` opening tag. EPUB 3 correctly uses `<spine toc="ncx">` when linking the backwards-compatible NCX document. Updated the verifier to accept a spine element with attributes and added an explicit NCX-navigation check requiring the spine reference and `OEBPS/toc.ncx` resource. Advanced the service-worker cache to writheon-shell-1.6.47. Current-head EPUBCheck and full CI remain required.
+
+
+### EPUB NCX and embedded-cover package verified — 30 December 2026
+
+GitHub Actions PR run 52647250934 completed successfully on commit `614e3feed2fbaae426c96109cb244c92fbafd3dd104fdd1161a8c7f78ed079e0`:
+- Unit, architecture, export and gateway tests: 153 passed, 0 failed.
+- Worker/ Durable Object validation and SQLite task lifecycle passed.
+- Official EPUBCheck 5.4.0 passed for the EPUB fixture including NCX navigation and saved cover image.
+- Independent qpdf/Poppler PDF proof validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed.
+- PWA package build/upload passed; artifact ID 18197038640, size 256,123 bytes.
+
+This run verifies EPUB 3 navigation plus NCX spine linkage, embedded saved cover image (when present), separate JPG cover export and all earlier WQAC/publishing/cover controls. The EPUBCheck fixture includes the cover-image and NCX paths. It is not a full retailer acceptance test and does not validate author rights, ISBN ownership, metadata completeness or actual retailer ingestion.
