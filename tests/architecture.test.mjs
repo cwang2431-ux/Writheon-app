@@ -128,6 +128,10 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.32/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('WQAC UI accurately labels the current check as a structural baseline, not an independent auditor',()=>{
+ assert.match(html,/WQAC structural baseline inspection/);
+ assert.match(html,/It is not an independent auditor/);
+});
 test('WQAC Integrity Charter is visible and establishes non-overridable fail-closed release authority',()=>{
  const start=html.indexOf('id="wqacIntegrityCharter"');
  const end=html.indexOf('</div></div>',start);
