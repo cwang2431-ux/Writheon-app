@@ -8,7 +8,7 @@ No. It is an additive architecture foundation. The full layer-based Design Studi
 
 ## Which publishing destinations are available?
 
-The prompt workflow distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu currently expose paperback and hardcover print profile selections only. The profile matching checks prevent choosing one platform's named format under another destination. They do not establish current platform compliance, and ebook distribution through these profiles is not represented as supported here.
+The prompt workflow distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu expose ebook, paperback and hardcover output profile selections. The ebook choice records intended distribution; the current EPUB is not a certified platform upload package. The profile matching checks prevent choosing one platform's named format under another destination. They do not establish current platform compliance, and ebook distribution through these profiles is not represented as supported here.
 
 ## Does the KDP registry contain every KDP rule?
 No. It contains a source-linked starter set for Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. KDP rules vary by product and configuration and can change. Open the official links and verify current rules before submission. The registry must be expanded and tested before Writheon can claim complete KDP compliance.
