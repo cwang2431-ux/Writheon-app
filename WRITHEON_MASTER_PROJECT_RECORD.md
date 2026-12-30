@@ -459,3 +459,13 @@ GitHub Actions run 52641134858 completed successfully for commit 2e51a745603112b
 - Clean PWA folder build and archive upload passed; artifact ID 18195438101, size 251,262 bytes.
 
 This run includes the Georgia 12.5 pt / 16.5 pt leading default, the updated print conversion, the cache version 1.6.30 and the emblem-free header. It does not authorize final PWA delivery: the full platform-specific QAC gate, final approved emblem, physical Android acceptance and production publishing certification remain open. A further regression test for the updated User Guide has been added after this run and is undergoing CI separately.
+
+
+### WQAC structural safeguards expansion — 30 December 2026
+
+- Expanded deterministic WQAC coverage with explicit checks for malformed/non-HTTP(S) source URLs, duplicate source URLs, additional drafting markers (FIXME/TBC), and very short manuscript drafts. The short-draft result is informational only; it does not assume every project must be long.
+- WQAC report now states its exact scope: deterministic structure only, not factual truth, originality, plagiarism, legal rights, specialist accuracy, accessibility or publisher acceptance.
+- Corrected the final-approval notification so it explicitly explains that full platform-specific QAC is not implemented and publication clearance remains blocked. It no longer implies that a structural baseline is equivalent to full QAC.
+- Added regression coverage for the new findings and updated FAQ/README. Advanced the service-worker cache to writheon-shell-1.6.31.
+- Updated README installation guidance: home-screen installation remains paused pending the exact approved emblem and artwork. No substitute or butterfly emblem is permitted.
+- Changes are on the development branch only; current-head CI must pass before this work is considered verified.
