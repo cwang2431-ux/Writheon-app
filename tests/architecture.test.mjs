@@ -178,6 +178,16 @@ test('publishing destination choices enforce matching IngramSpark and Lulu print
  assert.match(core,/destination==='ingramspark'.*!profile\.selectedOutputFormat\.startsWith\('IngramSpark '\)/);
  assert.match(core,/destination==='lulu'.*!profile\.selectedOutputFormat\.startsWith\('Lulu '\)/);
 });
+test('publishing profile captures ISBN, publisher and copyright metadata and WQAC validates ISBN',()=>{
+ assert.match(html,/id="promptISBN"/);
+ assert.match(html,/id="promptPublisher"/);
+ assert.match(html,/id="promptCopyrightYear"/);
+ assert.match(html,/isbn10=/);
+ assert.match(html,/isbn13=/);
+ assert.match(html,/ISBN_REQUIRED_OR_INVALID/);
+ assert.match(html,/Choose an IngramSpark ebook, paperback or hardcover format/);
+ assert.match(html,/Choose a Lulu ebook, paperback or hardcover format/);
+});
 test('WQAC UI accurately labels the current check as a structural baseline, not an independent auditor',()=>{
  assert.match(html,/WQAC structural baseline inspection/);
  assert.match(html,/It is not an independent auditor/);
