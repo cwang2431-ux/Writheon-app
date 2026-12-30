@@ -42,7 +42,7 @@ Writheon EPUB exports now include both the EPUB 3 navigation document and a comp
 
 ## Ebook front-cover JPG export
 
-The layered Cover Design Studio supports adding, editing, duplicating, reordering and deleting text layers, with separate title/subtitle/author layers, plus a JPG export at the selected canvas dimensions (default 1600 × 2560 pixels) and a PNG preview. The export is recorded as a download request in the project audit trail. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
+The layered Cover Design Studio supports adding, editing, duplicating, reordering, deleting and directly dragging text layers with mouse or touch, with separate title/subtitle/author layers, plus a JPG export at the selected canvas dimensions (default 1600 × 2560 pixels) and a PNG preview. The export is recorded as a download request in the project audit trail. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
 
 ## Lulu distribution channel
 
