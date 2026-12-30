@@ -11,7 +11,8 @@ IMPLEMENTED IN SOURCE
 - KDP/Lulu paperback planning calculator using documented spine factors and outer bleed.
 - Formula-based 300-PPI KDP/Lulu paperback full-wrap PDF draft with back/spine/front composition and blank barcode reserve; explicitly not printer-certified.
 - Verified local-save revision checks, save-only versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
-- Temporary W/open-book placeholder identity asset and app icons. Final user-approved emblem is pending; the temporary asset is not approved.
+- Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide; browser/device speech recognition is separate and permission-dependent.
+- User-approved Writheon emblem artwork supplied on 2026-12-30. A locally verified, pixel-identical 500×500 PNG replacement is prepared; GitHub still contains a PNG failing the committed CRC integrity test, so emblem replacement is not yet integrated.
 - PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.2.
 - Updated service-worker cache includes 1.5.0 module.
 
@@ -25,6 +26,10 @@ NOT IMPLEMENTED / NOT CERTIFIED
 - OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
 - Real-device Android, browser, live API, live KDP/print-shop acceptance tests.
 
-TEST STATUS
-- Latest complete CI run 52600885617 passed 134 unit/architecture/export/gateway/task-queue/backup/storage/deployment/PWA tests, official EPUBCheck 5.4.0, independent PDF checks, mobile-sized Playwright browser tests and PWA packaging.
-- No live third-party deployment, physical Android acceptance or publisher acceptance is claimed by this status file.
+LATEST AUTOMATED TEST STATUS
+- GitHub Actions run 52775061988 on branch writheon-complete-build: 160 tests, 159 passed, 1 failed.
+- Sole failure: tests/png-integrity.test.mjs detects a CRC mismatch in the committed writheon-emblem.png IDAT chunk.
+- The workflow's preview deployment job was skipped because the test job failed.
+- The local replacement candidate writheon-emblem-optimized.png was independently decoded and its RGBA pixels compared exactly with the uploaded source image. It has not yet been committed to GitHub.
+- Do not describe the current branch as fully passing or release-ready.
+- No live third-party deployment, physical Android acceptance or publisher acceptance is claimed.
