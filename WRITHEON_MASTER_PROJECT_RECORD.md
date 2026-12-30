@@ -739,3 +739,16 @@ The ISBN field helper text and User Guide now distinguish IngramSpark distributi
 - The ISBN field's help text now accurately distinguishes the two Lulu channels. WQAC flags any supplied invalid ISBN for every destination, while it only requires ISBN for IngramSpark and Lulu Retail Distribution. Missing Lulu channel blocks progression until the author chooses the intended route.
 - Added behavioral checks for bookstore-only (no ISBN required), missing channel (blocked) and retail distribution (valid ISBN plus copyright metadata passes those specific checks). Manual profile save and Prompt-to-Publishing both enforce the channel selection.
 - Official sources: Lulu ebook requirements https://help.lulu.com/en/support/solutions/articles/64000255463; Lulu ISBN guidance https://help.lulu.com/en/support/solutions/articles/64000255460; IngramSpark free ISBN eligibility https://www.ingramspark.com/free-isbns. Current-head CI remains required.
+
+
+### ISBN metadata, Lulu channel and EPUB metadata package verification passed — 30 December 2026
+
+GitHub Actions PR run 52649067977 completed successfully on commit `82b084d0b1c00b543e7afc05e85ccdb46f0e48f74fc959b51a1eb6a8adced8bc`:
+- Unit, architecture, export and gateway suite: 158 passed, 0 failed.
+- Cloudflare Worker/ Durable Object validation and SQLite task lifecycle passed.
+- Official EPUBCheck 5.4.0 passed, including EPUB NCX navigation, embedded cover-image and ISBN/publisher metadata fixture.
+- Independent qpdf/Poppler PDF proof validation passed.
+- Mobile Playwright smoke suite: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18198631859, size 258,364 bytes.
+
+This verifies the ISBN field/checksum rules, Lulu Bookstore-only vs Retail Distribution selector and associated metadata checks, EPUB OPF metadata export and prior cover/WQAC work as of 82b084d. The separate behavioural tests for all Lulu channel edge cases added immediately afterward are not included in this run and require a fresh CI result.
