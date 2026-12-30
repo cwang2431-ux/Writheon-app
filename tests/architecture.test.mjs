@@ -189,7 +189,7 @@ test('Lulu publishing profile requires an explicit channel and applies ISBN rule
 });
 test('publishing profile captures ISBN, publisher and copyright metadata and WQAC validates ISBN',()=>{
  assert.match(html,/id="promptISBN" inputmode="text" maxlength="17"/);
- assert.match(html,/Writheon never invents or assigns one/);
+ assert.match(html,/IngramSpark distribution and Lulu Retail Distribution require a valid ISBN; Lulu Bookstore-only sales do not/);
  assert.match(html,/id="promptPublisher"/);
  assert.match(html,/id="promptCopyrightYear"/);
  assert.match(html,/isbn10=/);
