@@ -9,12 +9,5 @@
   "orientation": "any",
   "background_color": "#08172d",
   "theme_color": "#08172d",
-  "icons": [
-    {
-      "src": "./writheon-emblem.png",
-      "sizes": "500x500",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+  "icons": []
 }
