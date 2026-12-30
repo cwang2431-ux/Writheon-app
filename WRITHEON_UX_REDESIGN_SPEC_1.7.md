@@ -100,7 +100,7 @@ Canva Connect APIs support third-party platform integrations that can create/syn
 - Settings previously had no theme control; Light/Dark buttons and persisted theme state have been added.
 - The existing guide modal had conflicting dark-theme text and white modal backgrounds. Explicit high-contrast guide styling has been added.
 - The existing sidebar duplicated Project Home and Dashboard and mixed setup, production and system utilities. It has been reorganized around the book-creation and publishing journey.
-- The header previously used the blue-page/wings emblem. The header now uses the gold W/open-book symbol. The final mark and install icons still require owner visual acceptance before production merge.
+- The former blue-page/wings and gold W/open-book concepts are superseded. The header and PWA manifest now use Karl's exact supplied 500 × 500 emblem artwork without redesign or cropping. Fresh CI and physical Android acceptance remain required.
 - Existing cover pages are a cover brief plus a basic offline front-cover canvas. They are not yet a complete Canva-class editor or certified print-wrap engine.
 - The current branch has a workflow status board, but the current workflow stage registry is not yet the final user-facing sequence. Per-page Save & Continue footers, correct stage completion rules, and the automated/hybrid decision pause logic remain acceptance requirements.
 
