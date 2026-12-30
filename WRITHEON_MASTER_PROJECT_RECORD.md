@@ -585,3 +585,10 @@ This verifies the first-class IngramSpark/Lulu ebook, paperback and hardcover pr
 - Added `w15ExportCoverJpg()` to the actual layered Cover Design Studio, not just the legacy manual cover canvas. It exports the live composed canvas via `toBlob('image/jpeg', 0.92)`, names the file `<book>-ebook-front-cover.jpg`, records a download-request event and export-attempt metadata, and clearly states that this is not a print wrap or publisher certification.
 - Added a separate “Export ebook front-cover JPG” action next to the PNG export. The dimensions follow the selected canvas size (default 1600 × 2560).
 - Added architecture regression coverage, updated the User Guide, and advanced the service-worker cache to writheon-shell-1.6.41. Current-head CI remains required.
+
+
+### Cover layer operations — 30 December 2026
+
+- Added explicit Move Up, Move Down and Duplicate Layer controls to the layered Cover Design Studio. Reordering changes draw order; duplication copies the selected text layer, offsets its position slightly and selects the copy. Existing protected title/subtitle/author deletion behavior remains unchanged.
+- Added regression assertions for UI controls and core operations; updated User Guide and advanced the offline shell cache to writheon-shell-1.6.42.
+- This improves the manual layered composer but it is still not full Canva parity: no direct drag-to-position, shape library, vector path editor, arbitrary multi-image layer stack, text effects or publisher-template-safe-zone editor is claimed.
