@@ -457,3 +457,5 @@ test('pagination and cover department handlers independently enforce upstream st
  assert.match(coverHandler,/PAGINATION_STAGE_NOT_CONFIRMED/);
  assert.match(coverHandler,/paginationStage\.status==='completed'&&paginationStage\.userAttested===true/);
 });
+
+test('WQAC blocks manuscripts over 30000 words including saved book sections',()=>{\n const check=getFunction('buildWQACReport');\n const base={title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:Array(29999).fill('word').join(' ')}],sections:{preface:{body:'one two'}},sources:[]};\n const report=check(base);\n assert.equal(report.status,'needs-review');\n assert.equal(report.wordCount,30001);\n assert.ok(report.findings.some(item=>item.code==='MANUSCRIPT_WORD_LIMIT'&&item.severity==='major'));\n});

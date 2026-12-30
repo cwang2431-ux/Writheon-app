@@ -64,3 +64,5 @@ test('manuscript word-limit check enforces the absolute 30000-word ceiling and h
  assert.equal(progress.checkManuscriptWordLimit(full,0,Array(30001).fill('x').join(' ')).allowed,false);
  assert.equal(progress.checkManuscriptWordLimit({chapters:[]},0,'new words').projectedWords,2);
 });
+
+test('manuscript budget includes saved front and back matter when calculating remaining words',()=>{\n const project={wordTarget:30000,chapters:[{body:Array(29995).fill('chapter').join(' ')}],sections:{preface:{body:'one two three four five'}}};\n const result=progress.checkManuscriptWordLimit(project,0,Array(29995).fill('chapter').join(' '));\n assert.equal(result.projectedWords,30000);assert.equal(result.sectionWords,5);assert.equal(result.remainingWords,0);assert.equal(result.allowed,true);\n assert.equal(progress.checkManuscriptWordLimit(project,0,Array(29996).fill('chapter').join(' ')).allowed,false);\n});
