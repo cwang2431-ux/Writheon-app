@@ -305,22 +305,22 @@ test('Voice Studio uses only installed device voices and does not expose simulat
 });
 
 test('every app button is actionable or explicitly disabled pending approved install artwork',()=>{
- const buttons=[...html.matchAll(/<button\\b([^>]*)>/gi)].map(match=>match[1]);
- const unhandled=buttons.filter(attrs=>!/\\bonclick\\s*=/.test(attrs)&&!/\\btype\\s*=\\s*["']submit["']/i.test(attrs)&&!/\\bid\\s*=\\s*["']installAppBtn["']/i.test(attrs));
+ const buttons=[...html.matchAll(/<button\b([^>]*)>/gi)].map(match=>match[1]);
+ const unhandled=buttons.filter(attrs=>!/\bonclick\s*=/.test(attrs)&&!/\btype\s*=\s*["']submit["']/i.test(attrs)&&!/\bid\s*=\s*["']installAppBtn["']/i.test(attrs));
  assert.deepEqual(unhandled,[],'no active button is missing an inline action');
- const install=buttons.find(attrs=>/\\bid\\s*=\\s*["']installAppBtn["']/i.test(attrs));
+ const install=buttons.find(attrs=>/\bid\s*=\s*["']installAppBtn["']/i.test(attrs));
  assert.ok(install,'the PWA install control is present');
- assert.match(install,/\\bdisabled\\b/,'install control stays disabled until the approved icon is integrated');
+ assert.match(install,/\bdisabled\b/,'install control stays disabled until the approved icon is integrated');
  assert.match(html,/FINAL_HOME_ICON_APPROVED=false/,'the browser install prompt cannot bypass the artwork release gate');
- const runtime=html+'\\n'+core;
- const defined=new Set([...runtime.matchAll(/\\bfunction\\s+([A-Za-z_$][\\w$]*)\\s*\\(/g)].map(match=>match[1]));
- for(const match of runtime.matchAll(/\\b(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=/g))defined.add(match[1]);
- for(const match of runtime.matchAll(/\\bwindow\\.([A-Za-z_$][\\w$]*)\\s*=/g))defined.add(match[1]);
+ const runtime=html+'\n'+core;
+ const defined=new Set([...runtime.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\(/g)].map(match=>match[1]));
+ for(const match of runtime.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/g))defined.add(match[1]);
+ for(const match of runtime.matchAll(/\bwindow\.([A-Za-z_$][\w$]*)\s*=/g))defined.add(match[1]);
  const nativeRoots=new Set(['document','location','window','event','this','WritheonNotifications']);
  for(const attrs of buttons){
-  const handler=attrs.match(/\\bonclick\\s*=\\s*["']([^"']*)["']/i)?.[1];
+  const handler=attrs.match(/\bonclick\s*=\s*["']([^"']*)["']/i)?.[1];
   if(!handler)continue;
-  const first=handler.trim().match(/^([A-Za-z_$][\\w$]*)\\s*\\(/);
+  const first=handler.trim().match(/^([A-Za-z_$][\w$]*)\s*\(/);
   if(first&&!nativeRoots.has(first[1]))assert.ok(defined.has(first[1]),'button handler '+first[1]+' must resolve to a loaded app/core function');
  }
 });
