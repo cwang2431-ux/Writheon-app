@@ -8,8 +8,8 @@ IMPLEMENTED IN SOURCE
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
 - Manual cover composer: image import, orientation/dimensions, fit, background, editable text layers with individual text/position/size/colour/alignment, protected title/subtitle/author layers, save composition and PNG export. This is not yet a full professional design system.
-- Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
-- Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
+- Official Writheon emblem: Karl-approved 500 × 500 PNG with gold circular calligraphic W, ornamental flourishes, blue Writheon script and white Create☆Write☆Publish tagline on black; integrated unchanged into the development app header and PWA manifest.
+- PWA manifest now declares the complete owner-approved 500 × 500 emblem PNG as its application icon; install approval gate is enabled in development source, pending fresh CI/package and physical Android acceptance.
 - Service-worker cache version 1.6.3 includes the app shell, orchestration, DOCX/EPUB export and print-PDF proof modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval, offline-shell reload and editable cover-layer save/reopen checks.
