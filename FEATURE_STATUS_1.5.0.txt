@@ -14,22 +14,23 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - Deterministic WQAC checks for the hard 30,000-word combined manuscript/section ceiling, unresolved placeholders including citation-needed/source-needed/verify markers, numbered citation/source-register gaps, duplicate long paragraphs across chapter/section boundaries, duplicate chapter-title detection, ISBN checksums, and basic source URL/source-register structure. Generation preflights and clamps each batch to the remaining word budget; over-limit AI output is rejected without truncating saved text. This remains a structural baseline, not semantic or factual verification.
 - Manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
 - KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
+- Limited text-only PDF proof engine defaults to 12.5 pt body size and 16.5 pt line spacing, but uses standard Helvetica base fonts rather than embedded Georgia; no images or complete production preflight. It remains proof-only.
 - Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
 - Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
-- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.60.
+- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.62.
 - Header currently uses the plain Writheon text wordmark. No substitute artwork is used.
 - DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- Latest full workflow: GitHub Actions run 52839832977 on commit e68575419cc3f103798b149dfcea8d6e9c10725dad9e55abac2e5ccfe68971d8; test and isolated preview-deployment jobs both completed successfully.
-- Unit, architecture, export and gateway tests: 171 passed, 0 failed.
+- Latest full workflow: GitHub Actions run 52841346555 on commit e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684; test and isolated preview-deployment jobs both completed successfully.
+- Unit, architecture, export and gateway tests: 173 passed, 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Independent semantic PDF proof and parser validation: passed.
 - Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 198,861 bytes; artifact ID 18277697974; SHA-256 d49ae1c73a9bea58ccad9abac803ac645c8e60f839d6724da44d76990e2171c2).
-- Isolated GitHub Pages preview deployment completed successfully for tested commit e68575419cc3f103798b149dfcea8d6e9c10725dad9e55abac2e5ccfe68971d8. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
+- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 199,995 bytes; artifact ID 18276659457; SHA-256 035ded2190ebc3718543e86b6264435b4e0e8ecd13ebc077c631fc2bb5f6a37d).
+- Isolated GitHub Pages preview deployment completed successfully for tested commit e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
 - This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
