@@ -521,3 +521,8 @@ GitHub Actions PR run 52643805640 completed successfully on commit `d5f8c577c9d6
 - Clean PWA package built and uploaded; artifact ID 18195942666, size 253,516 bytes.
 
 This run verifies the WQAC charter/structural safeguards and the first-class IngramSpark/Lulu paperback/hardcover profile selectors and mismatch guards. It does not certify the platform rules or outputs, and it does not include the later removal of the leftover dashboard placeholder emblem.
+
+
+### Dashboard placeholder emblem fully removed — 30 December 2026
+
+A follow-up source audit found that the dashboard image element had been removed, but a duplicated legacy CSS rule still styled `.dash-brand img`, causing the architecture test to correctly reject the build. Removed the remaining duplicate styling. The dashboard now contains no placeholder emblem image or associated image styling; the header and dashboard are both text-only until Karl's exact approved W-and-book artwork is integrated. Updated the mobile browser assertion and cache version 1.6.36. CI for this cleanup is required.
