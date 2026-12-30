@@ -469,3 +469,12 @@ This run includes the Georgia 12.5 pt / 16.5 pt leading default, the updated pri
 - Added regression coverage for the new findings and updated FAQ/README. Advanced the service-worker cache to writheon-shell-1.6.31.
 - Updated README installation guidance: home-screen installation remains paused pending the exact approved emblem and artwork. No substitute or butterfly emblem is permitted.
 - Changes are on the development branch only; current-head CI must pass before this work is considered verified.
+
+
+LATEST WQAC GOVERNANCE AND STRUCTURAL CHECK UPDATE — 2026-12-30
+- Added the WQAC Integrity Charter to the in-app Quality Control page and User Guide. It establishes WQAC as the non-overridable internal release authority and defines ten commandments: truth, provenance, originality/rights, author control, traceability, fail-closed handling, specialist boundaries, platform specificity, stale-evidence invalidation and separation of workflow completion from approval.
+- Expanded deterministic structural WQAC with invalid non-HTTP(S) source URL detection, duplicate source URL review, additional placeholder detection (FIXME/TBC) and informational short-draft warnings. The report now states its limitations explicitly.
+- Corrected the final-approval toast so it states that full platform-specific QAC is not implemented and publication clearance remains blocked.
+- Updated FAQ, README and User Guide. The header remains emblem-free and home-screen installation remains paused until the exact approved W-and-book artwork is integrated.
+- Service-worker cache: writheon-shell-1.6.32.
+- CI verification is pending for the combined code and documentation changes. These additions strengthen the structural baseline but do not constitute full semantic, factual, legal, originality, accessibility, specialist or publisher validation.
