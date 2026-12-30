@@ -125,7 +125,7 @@ test('manuscript house-style defaults to Georgia 12.5pt with approximately 16.5p
  assert.ok(html.includes("Number(p.manuscriptStyle?.size||16.67)*.75"));
 });
 test('premium workspace and manuscript house-style changes advance the offline shell cache',()=>{
- assert.match(sw,/writheon-shell-1\.6\.34/);
+ assert.match(sw,/writheon-shell-1\.6\.35/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
 test('publishing destination choices enforce matching IngramSpark and Lulu print formats',()=>{
@@ -171,6 +171,8 @@ test('PWA installation stays gated until final emblem approval and displays no s
  assert.ok(header,'Writheon header must exist');
  assert.doesNotMatch(header,/<img|writheon-symbol\.svg|emblem/i);
  assert.doesNotMatch(html,/background-image:url\('writheon-symbol\.svg'\)/);
+ assert.doesNotMatch(html,/src="writheon-symbol\.svg"/);
+ assert.doesNotMatch(html,/\.dash-brand img/);
  assert.match(html,/FINAL_HOME_ICON_APPROVED=false/);
  assert.match(html,/Final app artwork pending/);
 });
