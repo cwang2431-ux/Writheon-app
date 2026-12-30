@@ -34,7 +34,7 @@ Open **Design Studio**. Choose pixel dimensions, import a local image if needed,
 
 ## Publishing destination profiles
 
-The initial publishing profile now distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu choices in this build are limited to paperback and hardcover print profiles. The selected destination must match the selected product format; a platform-specific format cannot be saved under the local-printer destination. These are workflow/profile selections, not certified production rules. Always confirm the current official requirements for the exact product and template before export or submission.
+The initial publishing profile now distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu choices in this build include ebook, paperback and hardcover output profiles. Ebook choices identify the intended distribution channel; the current EPUB export is a reflowable manuscript file and is not a platform-certified upload package. The selected destination must match the selected product format; a platform-specific format cannot be saved under the local-printer destination. These are workflow/profile selections, not certified production rules. Always confirm the current official requirements for the exact product and template before export or submission.
 
 ## WQAC Integrity Charter
 
