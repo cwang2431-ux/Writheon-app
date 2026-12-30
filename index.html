@@ -406,7 +406,7 @@ async function draftNextChapter(){
  let i=p.chapters.findIndex(c=>c.generation&&['queued','in-progress','paused','interrupted'].includes(c.generation.status)&&Number(c.generation.completedBatches||0)<Number(c.generation.totalBatches||1));
  if(i<0)i=p.chapters.findIndex(c=>!isChapterDraftComplete(c));
  if(i<0){updateProductionUI();return false;}
- selectedChapter=i;let c=p.chapters[i],targetWords=Math.max(1,Number(c.targetWords)||Math.round((p.wordTarget||12000)/Math.max(1,p.chaptersTarget||p.chapters.length)));
+ selectedChapter=i;let c=p.chapters[i];let manuscriptBudget=window.WritheonProgress?.checkManuscriptWordLimit(p,i,c.body||'');if(manuscriptBudget&&manuscriptBudget.remainingWords<=0){c.generation=c.generation||{};c.generation.status='word-limit-review';c.generation.lastError='The manuscript has reached its '+manuscriptBudget.maximumWords.toLocaleString()+'-word maximum. No further AI writing request was sent. Review the existing manuscript or deliberately revise the project limit before continuing.';p.production=p.production||{};p.production.status='word-limit-review';p.production.lastError=c.generation.lastError;persist();alert(c.generation.lastError);renderChapterBatchProgress(c,i);return false;}let targetWords=Math.max(1,Number(c.targetWords)||Math.round((p.wordTarget||12000)/Math.max(1,p.chaptersTarget||p.chapters.length)));
  let plan=window.WritheonProgress?.planChapterBatches(targetWords,1200)||{targetWords,batchTargets:[targetWords],totalBatches:1};
  c.generation=c.generation||{status:'queued',completedBatches:0,createdAt:new Date().toISOString()};
  if(c.generation.status==='needs-review'){alert(c.generation.lastError||'This chapter needs review before generation can resume.');renderChapterBatchProgress(c,i);return false;}
