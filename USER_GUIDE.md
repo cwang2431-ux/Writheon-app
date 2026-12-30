@@ -34,7 +34,7 @@ Open **Design Studio**. Choose pixel dimensions, import a local image if needed,
 
 ## Ebook front-cover JPG export
 
-The layered Cover Design Studio can export the composed front cover as a separate JPG image at the selected canvas dimensions (default 1600 × 2560 pixels), in addition to the PNG preview. The export is recorded as a download request in the project audit trail. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
+The layered Cover Design Studio supports adding, editing, duplicating, reordering and deleting text layers, with separate title/subtitle/author layers, plus a JPG export at the selected canvas dimensions (default 1600 × 2560 pixels) and a PNG preview. The export is recorded as a download request in the project audit trail. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
 
 ## Publishing destination profiles
 
