@@ -517,3 +517,10 @@ Progress notification foundation — completion-branch addition
 - Completed server-side chapter recovery now creates a local completion notification; browser notification display is attempted only when permission is granted.
 - Service worker can display incoming Web Push payloads and handle notification clicks by focusing or opening Writheon.
 - Limitation: no push subscription creation, VAPID key, endpoint storage or server-side push sender is configured. This is a receiver and local-notification foundation, not a working closed-app push service. Physical Android notification acceptance remains outstanding.
+
+
+LATEST WQAC UPDATE — 2026-12-30
+- In-app Quality Control now displays the WQAC Integrity Charter as the governing authority with ten fail-closed commandments; matching guidance is in USER_GUIDE.md.
+- Structural baseline now flags invalid source URL schemes, duplicate source URLs, FIXME/TBC placeholders and very short drafts (informational review only). It explicitly disclaims semantic/factual/originality/legal/specialist/accessibility/publisher certification.
+- Final approval notification explicitly says full platform-specific validation is unavailable and clearance remains blocked.
+- Latest code/docs require current-head CI and physical-device acceptance. No final release is approved.
