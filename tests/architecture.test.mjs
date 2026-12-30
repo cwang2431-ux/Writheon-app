@@ -234,19 +234,19 @@ test('User Guide accurately documents voice, install and QAC release limitations
  assert.ok(guide.includes('Georgia at 12.5 pt'));
 });
 test('Writheon header uses a text wordmark without substituting unapproved emblem artwork',()=>{
- const header=html.match(/<header class="app-header">[\\s\\S]*?<\\/header>/)?.[0]||'';
+ const header=html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0]||'';
  assert.ok(header,'Writheon header must exist');
  assert.match(header,/brand-emblem-slot brand-wordmark/);
- assert.match(header,/>Writheon<\\/div>/);
- assert.doesNotMatch(header,/writheon-emblem\\.png|writheon-symbol\\.svg/);
+ assert.match(header,/>Writheon<\/div>/);
+ assert.doesNotMatch(header,/writheon-emblem\.png|writheon-symbol\.svg/);
  assert.match(html,/FINAL_HOME_ICON_APPROVED=false/);
 });
 test('PWA manifest and offline shell exclude the damaged, unverified emblem asset',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
  assert.equal(manifest.display,'standalone');
  assert.deepEqual(manifest.icons,[]);
- assert.match(sw,/writheon-shell-\\d+\\.\\d+\\.\\d+/);
- assert.doesNotMatch(sw,/writheon-emblem\\.png/);
+ assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/);
+ assert.doesNotMatch(sw,/writheon-emblem\.png/);
 });
 test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded in the offline app shell',()=>{
  assert.match(normalizer,/WritheonManuscriptNormalizer/);
