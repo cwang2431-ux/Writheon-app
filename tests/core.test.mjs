@@ -478,3 +478,10 @@ test('WQAC detects numbered citations without a source register and citations be
  const unmapped=check({...base,chapters:[{title:'Chapter 1',body:'This claim cites sources [1] and [2].'}],sources:[{title:'Study one',url:'https://example.org/one'}]});
  assert.ok(unmapped.findings.some(item=>item.code==='UNMAPPED_NUMBERED_CITATION'&&item.severity==='major'));
 });
+
+test('WQAC detects repeated long paragraphs across chapter and saved-section boundaries',()=>{
+ const check=getFunction('buildWQACReport');
+ const repeated='This is a deliberately repeated paragraph long enough to exceed the review threshold and demonstrate duplicated manuscript content across separate sections.';
+ const report=check({title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:repeated},{title:'Chapter 2',body:repeated}],sections:{copyright:{body:'Copyright.'}},sources:[]});
+ assert.ok(report.findings.some(item=>item.code==='DUPLICATE_PARAGRAPH'&&item.severity==='major'));
+});
