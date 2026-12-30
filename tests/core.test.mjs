@@ -466,3 +466,15 @@ test('WQAC blocks manuscripts over 30000 words including saved book sections',()
  assert.equal(report.wordCount,30001);
  assert.ok(report.findings.some(item=>item.code==='MANUSCRIPT_WORD_LIMIT'&&item.severity==='major'));
 });
+
+test('WQAC detects numbered citations without a source register and citations beyond the register',()=>{
+ const check=getFunction('buildWQACReport');
+ const base={title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:'This claim is supported by a published study [1].'}],sections:{copyright:{body:'Copyright.'}},sources:[]};
+ const missing=check(base);
+ assert.ok(missing.findings.some(item=>item.code==='NUMBERED_CITATIONS_WITHOUT_REGISTER'&&item.severity==='major'));
+ const mapped=check({...base,sources:[{title:'Study one',url:'https://example.org/one'}]});
+ assert.equal(mapped.findings.some(item=>item.code==='NUMBERED_CITATIONS_WITHOUT_REGISTER'),false);
+ assert.equal(mapped.findings.some(item=>item.code==='UNMAPPED_NUMBERED_CITATION'),false);
+ const unmapped=check({...base,chapters:[{title:'Chapter 1',body:'This claim cites sources [1] and [2].'}],sources:[{title:'Study one',url:'https://example.org/one'}]});
+ assert.ok(unmapped.findings.some(item=>item.code==='UNMAPPED_NUMBERED_CITATION'&&item.severity==='major'));
+});
