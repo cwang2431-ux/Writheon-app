@@ -39,6 +39,12 @@ test('Writheon loads the dashboard with Karl's exact approved emblem and reopens
     assert.equal(await emblem.getAttribute('alt'),'Writheon — Create☆Write☆Publish');
     assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'./writheon-emblem.png','browser tab icon uses the same approved artwork');
     assert.deepEqual(await emblem.evaluate(img=>({loaded:img.complete,width:img.naturalWidth,height:img.naturalHeight})),{loaded:true,width:500,height:500},'the complete 500 × 500 emblem loads without cropping or missing assets');
+    await page.locator('#writheonThemeToggle').click();
+    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-dark')),true,'dark mode activates');
+    assert.equal(await emblem.evaluate(img=>img.naturalWidth),500,'the exact emblem remains present in dark mode');
+    await page.locator('#writheonThemeToggle').click();
+    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-light')),true,'light mode activates');
+    assert.equal(await emblem.evaluate(img=>img.naturalHeight),500,'the exact emblem remains present in light mode');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
     assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
