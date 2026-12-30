@@ -41,6 +41,14 @@ test('EPUB OPF uses a valid author-supplied ISBN and includes publisher/copyrigh
  const archiveText=new TextDecoder().decode(new Uint8Array(await blob.arrayBuffer()));
  for(const value of ['<dc:identifier id="bookid">9780306406157</dc:identifier>','<dc:publisher>Example Press</dc:publisher>','<dc:date>2026</dc:date>','scheme="onix:codelist5">15</meta>','<meta name="dtb:uid" content="9780306406157"']) assert.ok(archiveText.includes(value),'EPUB metadata contains '+value);
 });
+test('EPUB OPF uses a valid author-supplied ISBN and includes publisher/copyright metadata',async()=>{
+ const profile={isbn:'978-0-306-40615-7',publisherName:'Example Press',copyrightYear:'2026'};
+ const blob=engine.epub({...sample,publishingProfile:profile});
+ const result=await engine.verifyPackage(blob,'epub');
+ assert.equal(result.ok,true,JSON.stringify(result));
+ const archiveText=new TextDecoder().decode(new Uint8Array(await blob.arrayBuffer()));
+ for(const value of ['<dc:identifier id="bookid">9780306406157</dc:identifier>','<dc:publisher>Example Press</dc:publisher>','<dc:date>2026</dc:date>','scheme="onix:codelist5">15</meta>','<meta name="dtb:uid" content="9780306406157"']) assert.ok(archiveText.includes(value),'EPUB metadata contains '+value);
+});
 test('EPUB embeds saved front-cover artwork as a cover-image manifest item and first spine page',async()=>{
  const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/f5sAAAAASUVORK5CYII=';
  const blob=engine.epub({...sample,cover:{imageData:png}});
