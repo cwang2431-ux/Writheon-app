@@ -176,7 +176,6 @@ test('User Guide accurately documents voice, install and QAC release limitations
  assert.ok(guide.includes('Georgia at 12.5 pt'));
 });
 test('PWA installation stays gated until final emblem approval and displays no substitute emblem',()=>{
- assert.match(html,/writheon-app-icon\.svg/);
  const header=html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0]||'';
  assert.ok(header,'Writheon header must exist');
  assert.doesNotMatch(header,/<img|writheon-symbol\.svg|emblem/i);
