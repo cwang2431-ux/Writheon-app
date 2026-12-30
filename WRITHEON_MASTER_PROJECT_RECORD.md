@@ -752,3 +752,15 @@ GitHub Actions PR run 52649067977 completed successfully on commit `82b084d0b1c0
 - Clean PWA package build/upload passed; artifact ID 18198631859, size 258,364 bytes.
 
 This verifies the ISBN field/checksum rules, Lulu Bookstore-only vs Retail Distribution selector and associated metadata checks, EPUB OPF metadata export and prior cover/WQAC work as of 82b084d. The separate behavioural tests for all Lulu channel edge cases added immediately afterward are not included in this run and require a fresh CI result.
+
+
+### Lulu channel-specific ISBN WQAC behaviour verified — 30 December 2026
+
+GitHub Actions PR run 52649169503 completed successfully on commit `e46c653b0f5799f22fb99c4de439ea83e37a7ac39572c0e39bc50d166f192418`:
+- Unit, architecture, export and gateway suite: 158 passed, 0 failed.
+- Worker/ Durable Object validation and SQLite task lifecycle passed.
+- Official EPUBCheck 5.4.0 and independent qpdf/Poppler PDF validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18198672006, size 258,364 bytes.
+
+This run includes behavioural tests for Lulu Bookstore-only (no ISBN required), missing Lulu channel (blocked), Lulu Retail Distribution (valid ISBN plus copyright metadata), and ISBN-10/13 checksum handling. It also verifies EPUB metadata export and all prior WQAC/publishing/cover updates. It remains a development artifact, not a final release; Android device and retailer ingestion tests remain outstanding.
