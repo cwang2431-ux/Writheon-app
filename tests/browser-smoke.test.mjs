@@ -105,6 +105,15 @@ test('Writheon loads the dashboard without an unapproved emblem and reopens from
     assert.equal(pdfProof.productionReady,false,'browser exposes the proof-only status honestly');
     assert.equal(pdfProof.pageCount,2,'browser proof paginates title and chapter pages');
 
+    await page.evaluate(() => {showPage('designStudio');document.getElementById('w15Title').value='Drag me';w15DrawCover();});
+    const coverCanvas=page.locator('#w15CoverCanvas');
+    await coverCanvas.scrollIntoViewIfNeeded();
+    const coverBox=await coverCanvas.boundingBox();
+    const layerBefore=await page.evaluate(()=>{const layer=project().core.designStudio.layers.find(item=>item.id==='title');return{x:layer.x,y:layer.y};});
+    const dragX=coverBox.x+coverBox.width*.5,dragY=coverBox.y+coverBox.height*.28;
+    await page.mouse.move(dragX,dragY);await page.mouse.down();await page.mouse.move(dragX+24,dragY+24,{steps:5});await page.mouse.up();
+    const layerAfter=await page.evaluate(()=>{const layer=project().core.designStudio.layers.find(item=>item.id==='title');return{x:layer.x,y:layer.y};});
+    assert.ok(layerAfter.x>layerBefore.x+1&&layerAfter.y>layerBefore.y+1,'touch/mouse drag repositions the selected cover text layer and persists its coordinates');
     await page.evaluate(() => showPage('control'));
     assert.equal(await page.locator('#page-control').isVisible(),true,'System & Progress page is visible before interacting with its queue');
     const queuedEvent = await page.evaluate(() => w15EmitDepartmentEvent('qac-run','quality-control','Browser queue lifecycle smoke test'));
