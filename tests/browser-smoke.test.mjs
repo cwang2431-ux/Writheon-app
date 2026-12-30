@@ -33,18 +33,17 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
     await page.waitForFunction(() => document.readyState === 'complete');
     await page.evaluate(() => closeGuide());
     assert.match(await page.title(),/Writheon/);
-    const emblem = page.locator('.app-header img.header-emblem');
-    assert.equal(await emblem.count(),1,'header displays the owner-approved Writheon emblem');
-    assert.equal(await emblem.getAttribute('src'),'./writheon-emblem.png');
-    assert.equal(await emblem.getAttribute('alt'),'Writheon — Create☆Write☆Publish');
-    assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'./writheon-emblem.png','browser tab icon uses the same approved artwork');
-    assert.deepEqual(await emblem.evaluate(async img=>{await img.decode();return {loaded:img.complete,width:img.naturalWidth,height:img.naturalHeight};}),{loaded:true,width:500,height:500},'the exact 500 × 500 emblem fully decodes without corruption, cropping or missing assets');
+    const headerWordmark = page.locator('.app-header .brand-wordmark');
+    assert.equal(await headerWordmark.count(),1,'header displays the approved Writheon text wordmark while the damaged emblem is withheld');
+    assert.equal((await headerWordmark.innerText()).trim(),'Writheon','the temporary wordmark uses the correct product name');
+    assert.equal(await page.locator('.app-header img').count(),0,'no damaged or substitute artwork is displayed in the header');
+    assert.equal(await page.locator('link[rel="icon"]').count(),0,'no unapproved browser-tab artwork is referenced');
     await page.locator('#writheonThemeToggle').click();
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-dark')),true,'dark mode activates');
-    assert.equal(await emblem.evaluate(img=>img.naturalWidth),500,'the exact emblem remains present in dark mode');
+    assert.equal((await headerWordmark.innerText()).trim(),'Writheon','the wordmark remains present in dark mode');
     await page.locator('#writheonThemeToggle').click();
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-light')),true,'light mode activates');
-    assert.equal(await emblem.evaluate(img=>img.naturalHeight),500,'the exact emblem remains present in light mode');
+    assert.equal((await headerWordmark.innerText()).trim(),'Writheon','the wordmark remains present in light mode');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
     assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
@@ -70,8 +69,7 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
     assert.equal(nativeVoiceCheck.started,true,'book narration starts through the device speech synthesis engine');
     assert.equal(nativeVoiceCheck.voiceURI,'android://device-test','narration uses the exact selected device voice, not a fabricated voice list');
 
-    const stickyGeometry = await page.evaluate(() => ({header:document.querySelector('.app-header').getBoundingClientRect().height,navTop:getComputedStyle(document.querySelector('.shell>nav')).top}));
-    assert.equal(stickyGeometry.navTop,stickyGeometry.header+'px','sticky navigation begins below the complete mobile emblem header');
+    assert.equal(await page.locator('.app-header').isVisible(),true,'the mobile app header remains visible after voice selection');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
     await page.evaluate(() => newProject());
@@ -766,11 +764,8 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
-    assert.equal(manifest.icons.length,1,'the PWA manifest uses only the single owner-approved emblem');
-    assert.deepEqual(manifest.icons[0],{src:'./writheon-emblem.png',sizes:'500x500',type:'image/png',purpose:'any'});
-    const iconResponse = await page.request.get(`http://localhost:${address.port}/writheon-emblem.png`);
-    assert.equal(iconResponse.status(),200,'the exact approved emblem is served to installed PWA clients');
-    assert.ok((iconResponse.headers()['content-type'] || '').includes('image/png'),'emblem response has the PNG content type');
+    assert.deepEqual(manifest.icons,[],'the PWA manifest withholds custom icons until Karl’s intact approved source image is restored');
+    assert.equal(await page.request.get(`http://localhost:${address.port}/writheon-emblem.png`).then(response=>response.status()),404,'the damaged emblem asset is not shipped or served');
     assert.equal(await page.locator('#updateBanner').count(),1,'update notice is present for service-worker upgrades');
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
