@@ -526,3 +526,15 @@ This run verifies the WQAC charter/structural safeguards and the first-class Ing
 ### Dashboard placeholder emblem fully removed — 30 December 2026
 
 A follow-up source audit found that the dashboard image element had been removed, but a duplicated legacy CSS rule still styled `.dash-brand img`, causing the architecture test to correctly reject the build. Removed the remaining duplicate styling. The dashboard now contains no placeholder emblem image or associated image styling; the header and dashboard are both text-only until Karl's exact approved W-and-book artwork is integrated. Updated the mobile browser assertion and cache version 1.6.36. CI for this cleanup is required.
+
+
+### Full emblem-free dashboard and publishing profile verification passed — 30 December 2026
+
+GitHub Actions PR run 52644235415 completed successfully on commit `84a6af692c36384420230be9e669ede183cc1450a7c3f8f16a70c5bc5f5072e4`:
+- Unit, architecture, export and gateway suite: 145 passed, 0 failed.
+- Cloudflare Worker/ Durable Object validation and SQLite task lifecycle passed.
+- EPUBCheck 5.4.0 passed; independent qpdf/Poppler PDF validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18196291919, size 253,431 bytes.
+
+This run verifies the final removal of the dashboard placeholder emblem and all related CSS, alongside the prior WQAC and IngramSpark/Lulu profile changes. Both header and dashboard now render without a substitute emblem. This remains a verified development artifact only, not the final user PWA. It does not include final approved artwork or physical Samsung Galaxy A05 acceptance.
