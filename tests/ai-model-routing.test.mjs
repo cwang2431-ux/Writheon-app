@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const helper="function getAIModel(task='writing'){const ai=db.ai||{},overrides=ai.taskModels||{};return String(overrides[task]||ai.model||'openai/gpt-oss-120b').trim()||'openai/gpt-oss-120b';}";
+const helper="function getAIModel(task='writing'){const ai=db.ai||{},overrides=ai.taskModels||{},override=String(overrides[task]||'').trim();return override||String(ai.model||'openai/gpt-oss-120b').trim()||'openai/gpt-oss-120b';}";
 assert.ok(html.includes(helper),'the app exposes the tested task-model selector');
 
 function choose(ai,task){
