@@ -84,6 +84,21 @@ function getCoreFunction(name, extra={}) {
   return vm.runInContext(`${line}; ${name}`, context);
 }
 
+test('WQAC validates supplied ISBN-10/13 checksums for IngramSpark and Lulu profiles',async()=>{
+ const indexSource=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const scripts=[...indexSource.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match=>match[1]);
+ const script=scripts.find(value=>value.includes('function buildWQACReport'));
+ assert.ok(script,'WQAC inline script exists');
+ const line=script.split('\\n').find(value=>value.startsWith('function buildWQACReport('));
+ const check=new Function(line+'; return buildWQACReport;')();
+ const base={title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter',body:'A short chapter draft.'}],sections:{copyright:{body:'Copyright.'}},sources:[],publishingProfile:{destination:'ingramspark',selectedOutputFormat:'IngramSpark ebook'}};
+ const valid13=check({...base,publishingProfile:{...base.publishingProfile,isbn:'978-0-306-40615-7'}});
+ const invalid13=check({...base,publishingProfile:{...base.publishingProfile,isbn:'978-0-306-40615-8'}});
+ const valid10=check({...base,publishingProfile:{...base.publishingProfile,destination:'lulu',selectedOutputFormat:'Lulu ebook',isbn:'0-306-40615-2'}});
+ assert.equal(valid13.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+ assert.equal(invalid13.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),true);
+ assert.equal(valid10.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+});
 test('Production Readiness reports cached publisher rules requiring manual review',()=>{
  const start=coreSource.indexOf('function buildProductionReadinessReport(pj,sourceEventId=null){');
  const end=coreSource.indexOf('\nwindow.w15BuildProductionReadinessReport',start);
