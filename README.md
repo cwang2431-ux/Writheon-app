@@ -1,19 +1,19 @@
 # Writheon — Write, Create, Publish
 
-Writheon is an offline-first writing and publishing workspace. This repository contains the browser application, its local project engine, a temporary W/open-book identity placeholder (the user-approved final emblem is pending), a Progressive Web App (PWA) manifest and service worker, a Groq gateway starter, a dependency-free DOCX/EPUB manuscript export engine, documentation and automated tests.
+Writheon is an offline-first writing and publishing workspace. This repository contains the browser application, its local project engine, the Writheon wordmark with no emblem displayed (the user-approved final emblem is pending), a Progressive Web App (PWA) manifest and service worker, a Groq gateway starter, a dependency-free DOCX/EPUB manuscript export engine, documentation and automated tests.
 
 ## Run the app
 
 1. Host the complete release folder on an HTTPS static host. Do not open only `index.html` as a local file: service workers and phone installation require an HTTPS origin (localhost is allowed for development).
 2. Open the hosted address in Android Chrome while online.
 3. Wait for the app shell to load and the service worker to install.
-4. Use the in-app **Install Writheon** control if Chrome presents the install prompt. Otherwise use Chrome's ⋮ menu and choose **Install app** or **Add to Home screen**.
+4. Home-screen installation is currently paused until Karl's exact approved W-and-book emblem and final app artwork are integrated. Do not install a placeholder-branded build.
 5. Open Writheon from the home-screen icon.
 6. When a new service-worker version is installed, Writheon shows an **Update ready** notice. Select **Refresh app** to load the new version. Normal updates do not require uninstalling the PWA.
 
 Updates are checked when the hosted app is opened or revisited online. An update cannot be downloaded while the device is offline, and the user may need to reopen the app to receive it. The CI release artifact contains the deployable PWA files directly at its archive root; it is not a repository ZIP wrapped inside another ZIP. Extract the artifact once and upload the extracted folder contents to an HTTPS static host. For a Vercel preview, use `DEPLOYMENT.md`; `vercel.json` publishes only the clean PWA folder and keeps `main` as the production branch.
 
-The current package still uses a temporary W/open-book identity placeholder. Karl has not supplied or approved the final emblem; do not treat this temporary asset as the final brand. The PWA manifest includes 192px and 512px PNG install icons plus a dedicated maskable SVG icon using the current placeholder identity.
+The current app header intentionally displays no emblem. The exact approved W-and-book emblem is not yet integrated; no substitute or butterfly mark is authorized. Install artwork remains a release gate even though manifest icon assets are present.
 
 ## Data preservation
 
@@ -29,7 +29,7 @@ The completion branch adds editable DOCX and reflowable EPUB 3 manuscript export
 
 ## What this build does not certify
 
-This is the Writheon 1.6.0 completion candidate, built on the existing 1.5.0 application foundation. It is not completion of the full Writheon blueprint. The current QAC is a structural baseline, not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG and a separate formula-based 300-PPI paperback full-wrap PDF draft for KDP/Lulu only. That draft is not printer-certified and does not use the exact printer-generated template. Certified print preflight, barcode generation, CMYK/PDF-X validation, hardcover/Ingram wrap support, production-grade typesetting and publisher acceptance remain unfinished. The final user-approved emblem, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, live deployment, real-provider acceptance of the background task executor, Android OS notifications, cross-device sync and real-device/publisher acceptance tests also remain unfinished.
+This is the Writheon 1.6.0 completion candidate, built on the existing 1.5.0 application foundation. It is not completion of the full Writheon blueprint. The current QAC is a deterministic structural baseline (including draft-placeholder and source-record checks), not full semantic/factual/originality/legal/scientific validation. The cached publisher rules are incomplete. The manual cover canvas exports a front-cover PNG and a separate formula-based 300-PPI paperback full-wrap PDF draft for KDP/Lulu only. That draft is not printer-certified and does not use the exact printer-generated template. Certified print preflight, barcode generation, CMYK/PDF-X validation, hardcover/Ingram wrap support, production-grade typesetting and publisher acceptance remain unfinished. The final user-approved emblem, complete layered Design Studio, complete automated/hybrid department handoffs, OpenAI provider support, live deployment, real-provider acceptance of the background task executor, Android OS notifications, cross-device sync and real-device/publisher acceptance tests also remain unfinished.
 
 See `ARCHITECTURE_1.5.0.md`, `FEATURE_STATUS.txt`, `USER_GUIDE.md`, `THIRD_PARTY_SETUP.md`, `RELEASE_TEST_REPORT.txt` and `PRINT_PDF_PRODUCTION_SPEC.md` before relying on production outputs. The print PDF specification is a production acceptance plan. A limited text-only proof engine is implemented, but production typesetting, embedded fonts, image placement and independent PDF preflight are not implemented.
 
