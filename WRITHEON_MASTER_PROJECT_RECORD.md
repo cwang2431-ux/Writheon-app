@@ -731,3 +731,11 @@ The ISBN field now uses a text keyboard rather than numeric-only input because v
 ### Lulu ISBN guidance correction — 30 December 2026
 
 The ISBN field helper text and User Guide now distinguish IngramSpark distribution and Lulu Retail Distribution (ISBN required) from Lulu Bookstore-only sales (ISBN not required). This aligns the UI copy with the channel-aware WQAC logic and the current official Lulu requirements. Cache advanced to writheon-shell-1.6.54; CI remains required.
+
+
+### Lulu ISBN channel distinction and WQAC behaviour — 30 December 2026
+
+- Added a required Lulu distribution-channel choice. Lulu Bookstore-only ebook sales do not require an ISBN; Lulu Retail Distribution requires a valid ISBN and accurate publisher/imprint, copyright year and copyright-page ISBN metadata. IngramSpark distribution continues to require an ISBN for each distributed format.
+- The ISBN field's help text now accurately distinguishes the two Lulu channels. WQAC flags any supplied invalid ISBN for every destination, while it only requires ISBN for IngramSpark and Lulu Retail Distribution. Missing Lulu channel blocks progression until the author chooses the intended route.
+- Added behavioral checks for bookstore-only (no ISBN required), missing channel (blocked) and retail distribution (valid ISBN plus copyright metadata passes those specific checks). Manual profile save and Prompt-to-Publishing both enforce the channel selection.
+- Official sources: Lulu ebook requirements https://help.lulu.com/en/support/solutions/articles/64000255463; Lulu ISBN guidance https://help.lulu.com/en/support/solutions/articles/64000255460; IngramSpark free ISBN eligibility https://www.ingramspark.com/free-isbns. Current-head CI remains required.
