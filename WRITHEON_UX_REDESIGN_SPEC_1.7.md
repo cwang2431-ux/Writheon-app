@@ -125,3 +125,12 @@ Canva Connect APIs support third-party platform integrations that can create/syn
 - KDP Cover Calculator: https://kdp.amazon.com/en_US/cover-templates/
 - KDP paperback cover dimensions: https://kdp.amazon.com/en_US/help/topic/G201953020
 - Web Speech API device voices: https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices
+
+
+## Owner-approved official Writheon emblem — binding override (2026-12-30)
+
+The exact 500 × 500 PNG supplied and approved by Karl is the only authoritative Writheon emblem. It contains a gold circular calligraphic W monogram with gold ornamental flourishes, blue Writheon script, and the white `Create☆Write☆Publish` tagline with gold dots on a black background.
+
+This owner approval supersedes earlier logo concepts and temporary marks. Use the supplied artwork unchanged: no redraw, tracing, reinterpretation, recolouring, cropping, distortion, rearrangement, replacement or added decoration. If a technical format/size conversion is necessary, it must be lossless and preserve the complete visible artwork; retain the original PNG as the source of truth.
+
+Brand integration remains pending until the original image is committed to the working branch, used in the app and PWA manifest, included in the service-worker cache and PWA package, and visually checked in light mode, dark mode and Android icon contexts.
