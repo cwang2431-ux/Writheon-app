@@ -28,7 +28,7 @@ Prompt-to-Publishing enforces a hard 30,000-word ceiling across chapter text and
 
 ## Manuscript export formats
 
-The completion branch adds editable DOCX and reflowable EPUB 3 manuscript exports. They are manuscript interchange files, not publisher-certified print interiors. Package and style checks do not guarantee identical rendering in every editor/reader or acceptance by a retailer. The current limited PDF proof engine uses standard base fonts, omits images and complex composition, and is explicitly proof-only. The separate formula-based 300-PPI paperback full-wrap PDF is a draft for supported KDP/Lulu paperback profiles; it is not printer-certified and does not use an exact printer-generated template.
+The completion branch adds editable DOCX and reflowable EPUB 3 manuscript exports. They are manuscript interchange files, not publisher-certified print interiors. Package and style checks do not guarantee identical rendering in every editor/reader or acceptance by a retailer. The current limited PDF proof engine uses 12.5 pt body size and 16.5 pt line spacing but standard Helvetica base fonts rather than embedded Georgia; it omits images and complex composition and is explicitly proof-only. The separate formula-based 300-PPI paperback full-wrap PDF is a draft for supported KDP/Lulu paperback profiles; it is not printer-certified and does not use an exact printer-generated template.
 
 ## Current verification and remaining blockers
 

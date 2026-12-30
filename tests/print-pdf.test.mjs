@@ -97,3 +97,12 @@ test('falls back to project chapter and section text when saved semantic HTML is
  assert.equal(result.report.richTextPreserved,false);
  assert.match(new TextDecoder('latin1').decode(result.bytes),/Opening Chapter/);
 });
+
+test('uses the Writheon 12.5 pt and 16.5 pt house-style metrics in the text-only proof',()=>{
+ const result=engine.create(project);
+ assert.equal(result.layout.fontSize,12.5);
+ assert.equal(result.layout.leading,16.5);
+ assert.equal(result.report.fontSizePt,12.5);
+ assert.equal(result.report.lineSpacingPt,16.5);
+ assert.equal(result.report.font,'Helvetica standard base fonts (not embedded)');
+});

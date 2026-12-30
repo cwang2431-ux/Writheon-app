@@ -55,7 +55,7 @@
  }
  function makeLayout(p,opts={}){
   const trim=TRIMS[p.design?.trim]||TRIMS['6 × 9 in'],width=trim[0]*PT,height=trim[1]*PT;
-  const fontSize=Math.max(8,Math.min(14,Number(opts.fontSize||11))),leading=fontSize*1.45;
+  const fontSize=Math.max(8,Math.min(14,Number(opts.fontSize||12.5))),leading=Number(opts.leadingPt||(fontSize===12.5?16.5:fontSize*1.32));
   const outside=Number(opts.marginInches||0.7)*PT,inside=Number(opts.gutterInches||0.375)*PT;
   const direction=String(opts.readingDirection||p.design?.readingDirection||'ltr').toLowerCase()==='rtl'?'rtl':'ltr';
   const contentWidth=width-inside-outside;
@@ -146,7 +146,7 @@
    {code:'NO_INDEPENDENT_PREFLIGHT',message:'No independent PDF preflight, font audit or visual page inspection has been run.'},
    {code:'PUBLISHER_PROFILE_UNVERIFIED',message:'The selected trim size is not a verified, current publisher/product profile.'}
   ];
-  return {blob:new Blob([bytes],{type:'application/pdf'}),bytes,layout,report:{status:'proof-only',productionReady:false,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Helvetica standard base fonts (not embedded)',richTextPreserved:layout.richText,blockers}};
+  return {blob:new Blob([bytes],{type:'application/pdf'}),bytes,layout,report:{status:'proof-only',productionReady:false,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Helvetica standard base fonts (not embedded)',fontSizePt:layout.fontSize,lineSpacingPt:layout.leading,richTextPreserved:layout.richText,blockers}};
  }
  root.WritheonPrintPdf={create,makeLayout,_partsFor:partsFor};
 })(typeof globalThis!=='undefined'?globalThis:window);

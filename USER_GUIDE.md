@@ -68,6 +68,10 @@ WQAC is Writheon's internal governing authority for workflow and release decisio
 
 The Full Manuscript Editor defaults to Georgia at 12.5 pt (16.67 CSS pixels) with approximately 16.5 pt line spacing. This is a comfortable starting style, not a publisher-certified interior layout. The author can change the font, size and line spacing; saved project choices are retained.
 
+## Text-only print PDF proof
+
+The text-only PDF proof defaults to 12.5 pt body size and 16.5 pt line spacing. It currently uses standard Helvetica base fonts, not embedded Georgia; DOCX and EPUB use the Georgia house style. The proof does not include images, tables, footnotes or complete production composition, and it has no full independent print preflight. Do not submit it as a printer-ready interior.
+
 ## Paperback full-wrap PDF draft
 
 Writheon can now compose a formula-based paperback full-wrap PDF draft for **Amazon KDP** and **Lulu**. This is a draft export, not printer certification.

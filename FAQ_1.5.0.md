@@ -14,6 +14,10 @@ No. Lulu Bookstore-only ebooks do not require an ISBN, but Lulu Retail Distribut
 
 No. Writheon never invents or assigns an ISBN. The publishing profile stores an ISBN supplied by the author/publisher, and WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles. Confirm the ISBN is valid and registered to the correct edition before publishing. A valid supplied ISBN, publisher/imprint and copyright year are included in EPUB OPF metadata; without a valid ISBN, Writheon uses an internal URN only and does not claim a publisher-ready identifier.
 
+## Is there a maximum manuscript length?
+
+Yes. Prompt-to-Publishing enforces a hard 30,000-word ceiling across chapter text and saved front/back-matter sections. It checks the remaining budget before each AI batch and reduces the batch target to fit. If the budget is exhausted, no further AI request is sent. If an AI response exceeds the remaining budget, Writheon rejects it and preserves the previously saved chapter text; it never silently truncates the manuscript. WQAC also flags an existing manuscript that exceeds the combined ceiling.
+
 ## Can Writheon export an ebook front-cover JPG?
 
 Yes. Design Studio exports the composed front cover as a 1600 × 2560 pixel JPG, separately from the EPUB interior and PNG preview. This is an image export, not a certified publisher cover package; verify the current destination-specific requirements.
@@ -33,6 +37,10 @@ The local Sheriff consistency audit compares available QAC evidence and selected
 
 ## Can I design a cover offline?
 Partly. The Design Studio supports editable text layers, image import, text positioning, reordering, duplication, deletion, local saving and front-cover image export. It is not yet a complete professional Canva-like editor or a certified print-cover workflow.
+
+## Does the text-only print PDF proof use Georgia?
+
+No. The proof defaults to a 12.5 pt body size and 16.5 pt line spacing, but it uses standard Helvetica base fonts rather than embedded Georgia. DOCX and EPUB exports use the Georgia house style. The PDF proof is text-only, does not embed licensed fonts or images, and is not a production-ready print interior.
 
 ## Can Writheon export a paperback full-wrap PDF?
 Yes, it can create a 300-PPI formula-based full-wrap PDF draft for Amazon KDP and Lulu paperback editions. It includes back, spine and front panels and reserves a blank barcode area. It does not import the printer's exact template, add a barcode, validate all safe areas or colour requirements, or certify acceptance. Hardcover, IngramSpark and other printers are not supported by this calculator. Always compare the draft with the latest official template and publisher previewer.

@@ -94,4 +94,4 @@ A print PDF cannot receive a Writheon production-ready status unless all applica
 
 ## 8. Explicit limitations
 
-This document is a specification, not an implemented PDF engine, not a validated publisher standards catalogue, and not a production certificate. Browser Print / Save as PDF remains a manual fallback only. The current app's rough page estimate must never be used for spine calculation or final margin selection.
+This document is a specification, not a completed production PDF engine, not a validated publisher standards catalogue, and not a production certificate. The current text-only proof defaults to 12.5 pt body size and 16.5 pt line spacing to match the Writheon house-style metrics, but uses standard Helvetica base fonts rather than embedded Georgia. It remains proof-only. Browser Print / Save as PDF remains a manual fallback only. The current app's rough page estimate must never be used for spine calculation or final margin selection.
