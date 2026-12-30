@@ -764,7 +764,7 @@ test('Writheon loads the dashboard without an unapproved emblem and reopens from
     assert.ok(layeredDesign.some(layer => layer.text === 'Custom subtitle layer'),'custom layer text is saved in the project');
     await page.evaluate(() => showPage('dashboard'));
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
-    assert.equal(await page.locator('#page-dashboard .dash-brand img').getAttribute('src'),'writheon-symbol.svg');
+    assert.equal(await page.locator('#page-dashboard .dash-brand img').count(),0,'dashboard displays no unapproved placeholder emblem');
     const resumeProjectId = await page.evaluate(() => project().id);
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null,{timeout:10000});
