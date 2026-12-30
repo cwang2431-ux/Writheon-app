@@ -4,22 +4,22 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-complete-build
 
 LATEST AUTOMATED RESULT
-GitHub Actions run: 52841346555
-Commit: e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684
+GitHub Actions run: 52843257301
+Commit: 916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0
 Full workflow result: SUCCESS (test job and isolated preview deployment both completed successfully)
 
 Verified steps:
-- Unit, architecture, export and gateway tests: 173 passed; 0 failed.
+- Unit, architecture, export and gateway tests: 177 passed; 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Semantic PDF proof and independent parser validation: passed.
 - Mobile browser smoke tests (Playwright/Chromium): 5 passed; 0 failed.
 - PWA packaging script: 13 referenced assets verified; release folder built.
-- CI artifact: Writheon-PWA-e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684.zip
-  Artifact ID: 18276659457
-  Size: 199,995 bytes; 22 files; SHA-256: 035ded2190ebc3718543e86b6264435b4e0e8ecd13ebc077c631fc2bb5f6a37d; retained by GitHub Actions.
-- Isolated GitHub Pages preview website job: SUCCESS. Environment URL reported by GitHub Actions: https://cwang2431-ux.github.io/Writheon-app/. Deployment corresponds to tested commit e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684 and is a preview deployment, not a final production release.
+- CI artifact: Writheon-PWA-916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0.zip
+  Artifact ID: 18279556563
+  Size: 200,521 bytes; 22 files; SHA-256: a08cea752e8d1fa4f3fcc154d8a507a7f4aad000afa85bb2c37d3a43751ee560; retained by GitHub Actions.
+- Isolated GitHub Pages preview website job: SUCCESS. Environment URL reported by GitHub Actions: https://cwang2431-ux.github.io/Writheon-app/. Deployment corresponds to tested commit 916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0 and is a preview deployment, not a final production release.
 - DOCX/EPUB export defaults now use Georgia 12.5 pt and 16.5 pt line spacing. Structural and CRC verification runs before requesting the browser download.
 INTERPRETATION
 The test job passed on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. The GitHub Pages preview is deployed. No production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
@@ -33,7 +33,7 @@ BRANDING INVESTIGATION AND CURRENT STATE
 - Do not alter or approximate the approved artwork.
 
 NOT COMPLETED / NOT CERTIFIED
-- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC. New deterministic checks detect numbered citation/source-register gaps, repeated long paragraphs across chapter/section boundaries, duplicate chapter titles, and citation/source-needed/verification placeholders. Prompt-to-Publishing checks the remaining 30,000-word budget before each batch and rejects over-limit output without truncating saved text. The text-only PDF proof now uses 12.5 pt/16.5 pt metrics but remains Helvetica/non-embedded and proof-only. These checks do not establish truth or source validity.
+- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC. New deterministic checks detect numbered citation/source-register gaps, repeated long paragraphs across chapter/section boundaries, duplicate chapter titles, and citation/source-needed/verification placeholders. Prompt-to-Publishing checks the remaining 30,000-word budget before each batch and rejects over-limit output without truncating saved text. The text-only PDF proof now uses 12.5 pt/16.5 pt metrics but remains Helvetica/non-embedded and proof-only. Four dedicated model-routing tests verify per-task overrides and global-default fallback; OpenAI provider support remains outstanding. These checks do not establish truth or source validity.
 - Full publisher standards coverage for every product variation and platform.
 - Production DOCX/EPUB and complete print interior typesetting; current EPUBCheck run validates a fixture only.
 - Printer-template-driven certified cover PDFs, barcode, CMYK/PDF-X and complete preflight; current paperback wrap is a formula-based draft.

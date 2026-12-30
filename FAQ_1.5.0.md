@@ -1,5 +1,9 @@
 # Writheon 1.6.0 completion candidate — Frequently Asked Questions
 
+## Can I use a different model for each Writheon task?
+
+Yes. Settings & AI has optional Groq model overrides for planning, chapter writing, manuscript editing, front/back matter and cover copy. Each task uses one model at a time; a blank override uses the saved default model. The connection test checks the default model, not every override, so each selected model must be available to your Groq account. OpenAI provider integration is not implemented in this build.
+
 ## Can I use Writheon without internet?
 Manual writing, editing, project management, the manual cover canvas, cached standards and local storage work without an AI connection. For service-worker offline use, open the hosted HTTPS app online once so its shell can be cached. AI writing, Prompt-to-Publishing automation, AI artwork, online assets and cloud services need internet. The full offline test matrix has not yet been completed on real devices.
 

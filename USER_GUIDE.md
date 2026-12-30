@@ -20,6 +20,12 @@ Open **Voice Studio** and refresh the available voices. Writheon reads the voice
 ## Offline use
 After the app has been opened online once from a supported HTTPS origin and the service worker has installed, the app shell and current orchestration modules can be cached for later offline access. Manual project creation, writing, editing, manual design canvas, locally available standards, project tracking and supported local exports do not require an AI connection. AI manuscript generation, Prompt-to-Publishing automation, AI artwork generation, online stock asset retrieval and cloud services require internet/provider access. Browser local storage is device/browser-specific; export backups regularly.
 
+## AI model assignments
+
+Open **Settings & AI** and expand **Advanced: model assignment by task**. Enter an optional Groq model ID for planning/Prompt-to-Publishing, chapter writing, manuscript editing/proofreading, front/back matter, or cover copy. Each task uses one model at a time. Leave an override blank to use the saved default Groq model. Select **Save settings** to persist the default and task assignments locally.
+
+The **Test AI connection** control verifies the provider connection and the default model; it does not run a completion test for every task override. Check that each override is available to your Groq account before using it. An unavailable model can fail when that task is run. This build currently supports Groq only; OpenAI provider integration is not implemented.
+
 ## Prompt-to-Publishing word ceiling
 
 Prompt-to-Publishing has a hard maximum of 30,000 words across all chapter bodies and saved front/back-matter sections. The limit cannot be raised above 30,000 by changing the project target. Before a new AI batch starts, Writheon checks the remaining budget and reduces the batch target to fit. If no budget remains, it stops before sending another AI request. If an AI response exceeds the available budget, Writheon rejects that response and preserves previously saved chapter text; it does not silently truncate the manuscript. Run WQAC to flag an existing project that is already over the combined ceiling.

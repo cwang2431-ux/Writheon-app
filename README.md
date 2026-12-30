@@ -20,7 +20,7 @@ Projects are stored in the browser on the device where they were created. They d
 
 ## AI connection
 
-AI generation requires internet access and a separately configured provider. Groq is the current provider foundation. The Cloudflare Worker in `cloudflare-groq-gateway/` is a personal-use gateway starter, not a complete multi-user backend. Its browser-held access token is extractable by the device owner; do not expose this single-user configuration as a public service. Follow `THIRD_PARTY_SETUP.md`. Never commit API keys or gateway secrets to this public repository. OpenAI API provider integration is not implemented in this build.
+AI generation requires internet access and a separately configured provider. Groq is the current provider foundation. Settings support optional Groq model overrides for planning, chapter writing, editing, front/back matter and cover copy; blank overrides use the saved global default. Each task uses one model at a time. OpenAI provider integration is not implemented. The Cloudflare Worker in `cloudflare-groq-gateway/` is a personal-use gateway starter, not a complete multi-user backend. Its browser-held access token is extractable by the device owner; do not expose this single-user configuration as a public service. Follow `THIRD_PARTY_SETUP.md`. Never commit API keys or gateway secrets to this public repository. OpenAI API provider integration is not implemented in this build.
 
 ## Manuscript limits and quality checks
 
@@ -32,7 +32,7 @@ The completion branch adds editable DOCX and reflowable EPUB 3 manuscript export
 
 ## Current verification and remaining blockers
 
-Latest full automated workflow: GitHub Actions run `52841346555`, commit `e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684`. The unit/architecture/export/gateway suite passed 173 tests with zero failures. The workflow also passed the SQLite Durable Object lifecycle, official EPUBCheck 5.4.0 fixture, independent PDF proof inspection, five mobile Chromium smoke tests, PWA packaging and isolated GitHub Pages preview deployment. The CI archive is not a final release. These are controlled automated checks; they do not replace physical Android acceptance or live provider/publisher testing.
+Latest full automated workflow: GitHub Actions run `52843257301`, commit `916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0`. The unit/architecture/export/gateway suite passed 177 tests with zero failures. The workflow also passed the SQLite Durable Object lifecycle, official EPUBCheck 5.4.0 fixture, independent PDF proof inspection, five mobile Chromium smoke tests, PWA packaging and isolated GitHub Pages preview deployment. The CI archive is not a final release. These are controlled automated checks; they do not replace physical Android acceptance or live provider/publisher testing.
 
 Writheon is not release-ready. Outstanding work includes integration of the exact approved logo and verified PWA icons; production-grade interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; full semantic/factual/originality/legal/science/math/accessibility WQAC; complete current publisher standards; complete professional cover/design capabilities; live AI backend deployment and real-provider acceptance; real Android install/offline/voice/microphone acceptance; and live retailer/print-shop acceptance. The isolated preview and CI archive are not final deliverables.
 

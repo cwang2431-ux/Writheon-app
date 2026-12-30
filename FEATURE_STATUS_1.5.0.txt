@@ -17,20 +17,21 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - Limited text-only PDF proof engine defaults to 12.5 pt body size and 16.5 pt line spacing, but uses standard Helvetica base fonts rather than embedded Georgia; no images or complete production preflight. It remains proof-only.
 - Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
 - Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
+- Optional Groq model overrides per task group: planning, chapter writing, manuscript editing, front/back matter and cover copy. Each task uses one model at a time; blank overrides fall back to the saved default model. OpenAI provider integration is not implemented.
 - PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.62.
 - Header currently uses the plain Writheon text wordmark. No substitute artwork is used.
 - DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- Latest full workflow: GitHub Actions run 52841346555 on commit e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684; test and isolated preview-deployment jobs both completed successfully.
-- Unit, architecture, export and gateway tests: 173 passed, 0 failed.
+- Latest full workflow: GitHub Actions run 52843257301 on commit 916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0; test and isolated preview-deployment jobs both completed successfully.
+- Unit, architecture, export and gateway tests: 177 passed, 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Independent semantic PDF proof and parser validation: passed.
 - Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 199,995 bytes; artifact ID 18276659457; SHA-256 035ded2190ebc3718543e86b6264435b4e0e8ecd13ebc077c631fc2bb5f6a37d).
-- Isolated GitHub Pages preview deployment completed successfully for tested commit e3d4ef98444de0d1d1cd99ede37ddb88284b0a3efa3e8f51edb0610b158fc684. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
+- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 200,521 bytes; artifact ID 18279556563; SHA-256 a08cea752e8d1fa4f3fcc154d8a507a7f4aad000afa85bb2c37d3a43751ee560).
+- Isolated GitHub Pages preview deployment completed successfully for tested commit 916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
 - This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
