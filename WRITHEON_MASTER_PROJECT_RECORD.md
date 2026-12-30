@@ -686,3 +686,10 @@ GitHub Actions PR run 52647250934 completed successfully on commit `614e3feed2fb
 - PWA package build/upload passed; artifact ID 18197038640, size 256,123 bytes.
 
 This run verifies EPUB 3 navigation plus NCX spine linkage, embedded saved cover image (when present), separate JPG cover export and all earlier WQAC/publishing/cover controls. The EPUBCheck fixture includes the cover-image and NCX paths. It is not a full retailer acceptance test and does not validate author rights, ISBN ownership, metadata completeness or actual retailer ingestion.
+
+
+### ISBN, publisher and copyright metadata capture — 30 December 2026
+
+- Added Prompt-to-Publishing fields for ISBN-10/ISBN-13, publisher/imprint name and copyright year. These values are included in the saved publishing profile and restored when the prompt workflow is reopened.
+- Added deterministic ISBN-10/13 checksum validation in the WQAC structural baseline. IngramSpark and Lulu profiles with missing/invalid ISBNs receive a major finding; Writheon does not invent or assign ISBNs.
+- Updated User Guide/FAQ and added regression coverage. EPUB OPF metadata export integration is the next step; current changes are not yet verified by CI.
