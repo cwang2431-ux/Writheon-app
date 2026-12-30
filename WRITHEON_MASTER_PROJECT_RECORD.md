@@ -578,3 +578,10 @@ This verifies the first-class IngramSpark/Lulu ebook, paperback and hardcover pr
 - Added a separate Design Studio “Download JPG (ebook cover)” action alongside the PNG preview. It exports the composed 1600 × 2560 canvas as JPEG quality 0.92 with an `_ebook-cover.jpg` filename.
 - Added regression coverage for the UI action, JPEG MIME type, dimensions and non-certification message. Updated User Guide/FAQ and advanced the service-worker cache to writheon-shell-1.6.40.
 - This helps prepare the separate front-cover image required by IngramSpark ebook uploads and supported by Lulu ebook workflows, but does not verify copyright/usage rights, colour profile, exact publisher acceptance or the EPUB interior. Current-head CI remains required.
+
+
+### Layered Cover Design Studio JPG export — 30 December 2026
+
+- Added `w15ExportCoverJpg()` to the actual layered Cover Design Studio, not just the legacy manual cover canvas. It exports the live composed canvas via `toBlob('image/jpeg', 0.92)`, names the file `<book>-ebook-front-cover.jpg`, records a download-request event and export-attempt metadata, and clearly states that this is not a print wrap or publisher certification.
+- Added a separate “Export ebook front-cover JPG” action next to the PNG export. The dimensions follow the selected canvas size (default 1600 × 2560).
+- Added architecture regression coverage, updated the User Guide, and advanced the service-worker cache to writheon-shell-1.6.41. Current-head CI remains required.
