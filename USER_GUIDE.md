@@ -44,6 +44,10 @@ Writheon EPUB exports now include both the EPUB 3 navigation document and a comp
 
 The layered Cover Design Studio supports adding, editing, duplicating, reordering and deleting text layers, with separate title/subtitle/author layers, plus a JPG export at the selected canvas dimensions (default 1600 × 2560 pixels) and a PNG preview. The export is recorded as a download request in the project audit trail. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
 
+## ISBN and publisher metadata
+
+The Prompt-to-Publishing profile can store an ISBN-10 or ISBN-13, publisher/imprint name and copyright year. These values are restored when the profile is reopened and are available to EPUB metadata export. WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles; never invent an ISBN. Confirm that the ISBN belongs to the exact edition and that you hold the required publishing rights.
+
 ## Publishing destination profiles
 
 The initial publishing profile now distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu choices in this build include ebook, paperback and hardcover output profiles. Ebook choices identify the intended distribution channel; the current EPUB export is a reflowable manuscript file and is not a platform-certified upload package. The selected destination must match the selected product format; a platform-specific format cannot be saved under the local-printer destination. These are workflow/profile selections, not certified production rules. Always confirm the current official requirements for the exact product and template before export or submission.
