@@ -508,3 +508,16 @@ GitHub Actions PR run 52643377400 completed successfully on commit `5c2be08fe97f
 - Clean PWA package build/upload passed; artifact ID 18197085104, size 252,880 bytes.
 
 This verifies the expanded WQAC structural source checks, one-line parser-compatible implementation, and corrected explicit full-platform-QAC blocker message as of commit 5c2be08. It does not include the subsequent WQAC terminology clarification or the IngramSpark/Lulu selector work, which are in later commits and require their own full CI. The package artifact is internal verification evidence only, not a final PWA release.
+
+
+### WQAC and explicit IngramSpark/Lulu profile verification passed — 30 December 2026
+
+GitHub Actions PR run 52643805640 completed successfully on commit `d5f8c577c9d66fa754f03b29d4d16d89fbcc7c709a407c8ece43dab5eaa04da9`:
+- Unit, architecture, export and gateway suite: 145 passed, 0 failed.
+- Worker/ Durable Object bundle validation and SQLite task lifecycle passed.
+- Official EPUBCheck 5.4.0 passed.
+- Independent qpdf/Poppler PDF proof validation passed.
+- Mobile Playwright smoke suite: 5 passed, 0 failed.
+- Clean PWA package built and uploaded; artifact ID 18195942666, size 253,516 bytes.
+
+This run verifies the WQAC charter/structural safeguards and the first-class IngramSpark/Lulu paperback/hardcover profile selectors and mismatch guards. It does not certify the platform rules or outputs, and it does not include the later removal of the leftover dashboard placeholder emblem.
