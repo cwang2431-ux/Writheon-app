@@ -48,6 +48,8 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
     assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
+    const stickyGeometry = await page.evaluate(() => ({header:document.querySelector('.app-header').getBoundingClientRect().height,navTop:getComputedStyle(document.querySelector('.shell>nav')).top}));
+    assert.equal(stickyGeometry.navTop,stickyGeometry.header+'px','sticky navigation begins below the complete mobile emblem header');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
     await page.evaluate(() => newProject());
