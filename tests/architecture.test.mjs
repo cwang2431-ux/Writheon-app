@@ -128,6 +128,13 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.30/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('WQAC Integrity Charter is visible and establishes non-overridable fail-closed release authority',()=>{
+ const start=html.indexOf('id="wqacIntegrityCharter"');
+ const end=html.indexOf('</div></div>',start);
+ const charter=html.slice(start,end>start?end:start+6000);
+ assert.ok(start>=0,'WQAC charter must be present');
+ for(const phrase of ['WQAC is the final internal authority','Truth before completion','Provenance for claims','Originality and rights','Author control','Traceable decisions','Fail closed','Specialist boundaries','Platform specificity','Invalidate stale evidence','Separate workflow from approval','withhold publication clearance']) assert.ok(charter.includes(phrase),'Missing charter rule: '+phrase);
+});
 test('WQAC adds source URL, duplicate-source and short-draft checks without claiming semantic validation',()=>{
  assert.match(html,/INVALID_SOURCE_URL/);
  assert.match(html,/DUPLICATE_SOURCE_URL/);
