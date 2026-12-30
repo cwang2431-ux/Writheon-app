@@ -623,3 +623,15 @@ This verifies the tracked JPG export from the layered Cover Design Studio, layer
 - Production Readiness previously reported stale publisher rules but could omit cached rules explicitly marked `official-cached-review-required`. It now emits `PUBLISHING_RULES_REQUIRE_REVIEW` with the number of rules requiring manual review and explicitly states that the checklist is not a compliance pass.
 - The finding remains a review severity, while mismatched destination/product evidence remains blocking and full platform validation remains unavailable. This prevents cached IngramSpark/Lulu ebook and print guidance from appearing as a clean baseline with no manual review notice.
 - Added architecture regression coverage and advanced the service-worker cache to writheon-shell-1.6.43. Current-head CI remains required.
+
+
+### Production-readiness publisher-review finding verification passed — 30 December 2026
+
+GitHub Actions PR run 52646351127 completed successfully on commit `05c49a4893d86990db0d730a8a552bf45c23060a1661d7adc3c2c22357718cd7`:
+- Unit, architecture, export and gateway suite: 151 passed, 0 failed.
+- Cloudflare Worker/ Durable Object validation and SQLite task lifecycle passed.
+- EPUBCheck 5.4.0 and independent qpdf/Poppler PDF validation passed.
+- Mobile Playwright smoke suite: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18197741190, size 254,991 bytes.
+
+This run verifies the new `PUBLISHING_RULES_REQUIRE_REVIEW` finding in Production Readiness, along with prior WQAC, IngramSpark/Lulu profile and ebook rules routing, layered cover JPG export, layer operations and emblem-free UI. The behavioral unit test added immediately after this commit is not included in this run and needs current-head CI.
