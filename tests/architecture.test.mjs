@@ -128,6 +128,14 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.54/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('Cover Design Studio binds pointer drag handlers and persists moved layer coordinates',()=>{
+ assert.match(core,/window\.w15EnableCoverDrag=function\(c\)/);
+ assert.match(core,/c\.addEventListener\('pointerdown'/);
+ assert.match(core,/c\.addEventListener\('pointermove'/);
+ assert.match(core,/c\.setPointerCapture\(event\.pointerId\)/);
+ assert.match(core,/persist15\(\);log\(pj,'cover-layer-moved'/);
+ assert.match(core,/c\.style\.touchAction='none'/);
+});
 test('layered Cover Design Studio supports reordering and duplicating selected text layers',()=>{
  assert.match(html,/w15MoveSelectedLayer\(-1\)/);
  assert.match(html,/w15MoveSelectedLayer\(1\)/);
