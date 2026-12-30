@@ -4,22 +4,22 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-complete-build
 
 LATEST AUTOMATED RESULT
-GitHub Actions run: 52827516182
-Commit: 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44
-Test job result: SUCCESS (full workflow's isolated preview job was still pending at report time)
+GitHub Actions run: 52837854005
+Commit: 9379a74c9a273782603e1f873a9b71b8c2192142943cc8c78019c864dfda7846
+Full workflow result: SUCCESS (test job and isolated preview deployment both completed successfully)
 
 Verified steps:
-- Unit, architecture, export and gateway tests: 162 passed; 0 failed.
+- Unit, architecture, export and gateway tests: 168 passed; 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Semantic PDF proof and independent parser validation: passed.
 - Mobile browser smoke tests (Playwright/Chromium): 5 passed; 0 failed.
 - PWA packaging script: 13 referenced assets verified; release folder built.
-- CI artifact: Writheon-PWA-1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44.zip
-  Artifact ID: 18271992794
-  Size: 197,815 bytes; 22 files; retained by GitHub Actions.
-- Isolated GitHub Pages preview website job: SUCCESS. Environment URL reported by GitHub Actions: https://cwang2431-ux.github.io/Writheon-app/. Deployment corresponds to tested commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44 and is a preview deployment, not a final production release.
+- CI artifact: Writheon-PWA-9379a74c9a273782603e1f873a9b71b8c2192142943cc8c78019c864dfda7846.zip
+  Artifact ID: 18277735364
+  Size: 198,840 bytes; 22 files; SHA-256: f952377994f7109173a6101af175b8f5d20d2773d2de6b5dfeee12ac1e259a78; retained by GitHub Actions.
+- Isolated GitHub Pages preview website job: SUCCESS. Environment URL reported by GitHub Actions: https://cwang2431-ux.github.io/Writheon-app/. Deployment corresponds to tested commit 9379a74c9a273782603e1f873a9b71b8c2192142943cc8c78019c864dfda7846 and is a preview deployment, not a final production release.
 - DOCX/EPUB export defaults now use Georgia 12.5 pt and 16.5 pt line spacing. Structural and CRC verification runs before requesting the browser download.
 INTERPRETATION
 The test job passed on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. The GitHub Pages preview is deployed. No production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
@@ -29,11 +29,11 @@ BRANDING INVESTIGATION AND CURRENT STATE
 - The damaged image was removed from runtime references, service-worker precache and release packaging to prevent a broken visual or install asset.
 - Header currently shows only the Writheon text wordmark. No replacement artwork has been substituted.
 - PWA manifest icons array is empty; custom install icon is not present.
-- Exact approved emblem integration remains blocked until the intact original image is supplied again and independently decoded/validated.
+- Exact approved emblem source recovered from the Library as `1000059173(1).png`; 500 × 500 RGBA PNG successfully decoded (SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`). It still needs to be integrated into the runtime repository without alteration. Manifest remains icon-less until that integration is complete.
 - Do not alter or approximate the approved artwork.
 
 NOT COMPLETED / NOT CERTIFIED
-- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC.
+- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC. New deterministic checks now detect numbered citation/source-register gaps and repeated long paragraphs across chapter/section boundaries; these do not establish truth or source validity.
 - Full publisher standards coverage for every product variation and platform.
 - Production DOCX/EPUB and complete print interior typesetting; current EPUBCheck run validates a fixture only.
 - Printer-template-driven certified cover PDFs, barcode, CMYK/PDF-X and complete preflight; current paperback wrap is a formula-based draft.

@@ -11,6 +11,7 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - Manual Character Bible and Narrative Architecture screens; saved character/narrative context is included in AI writing prompts.
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu products.
 - QAC report handoff and local Sheriff consistency audit.
+- Deterministic WQAC checks for the hard 30,000-word combined manuscript/section ceiling, unresolved placeholders, numbered citation/source-register gaps, duplicate long paragraphs across chapter/section boundaries, ISBN checksums, and basic source URL/source-register structure. This remains a structural baseline, not semantic or factual verification.
 - Manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
 - KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
 - Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
@@ -20,15 +21,15 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- Latest test job: GitHub Actions run 52827516182 on commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44; test job completed successfully.
-- Unit, architecture, export and gateway tests: 162 passed, 0 failed.
+- Latest full workflow: GitHub Actions run 52837854005 on commit 9379a74c9a273782603e1f873a9b71b8c2192142943cc8c78019c864dfda7846; test and isolated preview-deployment jobs both completed successfully.
+- Unit, architecture, export and gateway tests: 168 passed, 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Independent semantic PDF proof and parser validation: passed.
 - Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 197,815 bytes; artifact ID 18271992794).
-- Isolated GitHub Pages preview deployment completed successfully for tested commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
+- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 198,840 bytes; artifact ID 18277735364; SHA-256 f952377994f7109173a6101af175b8f5d20d2773d2de6b5dfeee12ac1e259a78).
+- Isolated GitHub Pages preview deployment completed successfully for tested commit 9379a74c9a273782603e1f873a9b71b8c2192142943cc8c78019c864dfda7846. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
 - This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
@@ -44,7 +45,7 @@ BRANDING AND INSTALLATION BLOCKER
 - The previously committed emblem image was found to have a damaged compressed image-data stream. Correcting its PNG checksum did not repair the data.
 - The damaged image was removed from the header, service-worker precache and release package. The header displays only the Writheon text wordmark.
 - The PWA manifest currently has an empty icons array. There is no custom install icon in this revision.
-- The exact owner-approved emblem must be supplied again as an intact source image before it can be embedded and validated. No redraw, recolour, crop, substitute or approximation is permitted.
+- The exact owner-approved source image has been recovered from the user's Library as `1000059173(1).png`; it decodes successfully as a 500 × 500 RGBA PNG (SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`). It is not yet committed to the runtime repository; the manifest remains without custom icons until that exact source asset is integrated and verified. No redraw, recolour, crop, substitute or approximation is permitted.
 - Chrome may use a default icon when installing this temporary build.
 
 RELEASE RULE
