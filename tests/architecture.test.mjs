@@ -179,7 +179,7 @@ test('publishing destination choices enforce matching IngramSpark and Lulu print
  assert.match(core,/destination==='lulu'.*!profile\.selectedOutputFormat\.startsWith\('Lulu '\)/);
 });
 test('publishing profile captures ISBN, publisher and copyright metadata and WQAC validates ISBN',()=>{
- assert.match(html,/id="promptISBN"/);
+ assert.match(html,/id="promptISBN"/);\n assert.match(html,/Writheon never invents or assigns one/);
  assert.match(html,/id="promptPublisher"/);
  assert.match(html,/id="promptCopyrightYear"/);
  assert.match(html,/isbn10=/);
