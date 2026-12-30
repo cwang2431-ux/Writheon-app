@@ -494,3 +494,17 @@ LATEST WQAC GOVERNANCE AND STRUCTURAL CHECK UPDATE — 2026-12-30
 - Updated User Guide and FAQ to state that these are profile/workflow choices only, not publisher certification or current template compliance.
 - Added regression coverage for the destination selectors and mismatch guards; advanced the service-worker shell cache to writheon-shell-1.6.34.
 - Current-head CI and full publishing-rule coverage remain required. Do not claim full IngramSpark/Lulu compliance based on these profile controls.
+
+
+### WQAC expanded checks and release-message verification passed — 30 December 2026
+
+GitHub Actions PR run 52643377400 completed successfully on commit `5c2be08fe97f9d7aaa38fe36ccc531e580a736f0908ca63525a03844f28108c5`:
+- Unit, architecture, export and gateway suite: 143 passed, 0 failed.
+- Cloudflare Worker/ Durable Object bundle validation passed.
+- SQLite Durable Object lifecycle test passed.
+- Official EPUBCheck 5.4.0 passed.
+- Independent qpdf/Poppler PDF validation passed.
+- Mobile Playwright smoke suite: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18197085104, size 252,880 bytes.
+
+This verifies the expanded WQAC structural source checks, one-line parser-compatible implementation, and corrected explicit full-platform-QAC blocker message as of commit 5c2be08. It does not include the subsequent WQAC terminology clarification or the IngramSpark/Lulu selector work, which are in later commits and require their own full CI. The package artifact is internal verification evidence only, not a final PWA release.
