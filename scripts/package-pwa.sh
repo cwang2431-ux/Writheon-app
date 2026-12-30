@@ -24,12 +24,7 @@ RUNTIME_FILES=(
   writheon-notifications-1.0.0.js
   writheon-progress-1.0.0.js
   writheon-recovery-1.0.0.js
-  writheon-app-icon.svg
-  writheon-logo.svg
-  writheon-symbol.svg
-  writheon-icon-192.png
-  writheon-icon-512.png
-  writheon-icon-maskable.svg
+  writheon-emblem.png
 )
 
 for file in "${RUNTIME_FILES[@]}"; do

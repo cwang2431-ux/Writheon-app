@@ -1,4 +1,4 @@
-const CACHE_NAME = 'writheon-shell-1.6.56';
+const CACHE_NAME = 'writheon-shell-1.6.57';
 const CACHE_PREFIX = 'writheon-shell-';
 
 const APP_SHELL = [
@@ -16,12 +16,7 @@ const APP_SHELL = [
   './writheon-notifications-1.0.0.js',
   './writheon-progress-1.0.0.js',
   './writheon-recovery-1.0.0.js',
-  './writheon-logo.svg',
-  './writheon-symbol.svg',
-  './writheon-app-icon.svg',
-  './writheon-icon-192.png',
-  './writheon-icon-512.png',
-  './writheon-icon-maskable.svg'
+  './writheon-emblem.png'
 ];
 
 self.addEventListener('install', event => {

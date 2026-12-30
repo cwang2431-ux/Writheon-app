@@ -556,3 +556,13 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 **PWA branding audit:** Inspection of the successful CI PWA archive confirms it still packages the previous `writheon-logo.svg`, `writheon-symbol.svg`, `writheon-app-icon.svg`, `writheon-icon-192.png`, `writheon-icon-512.png` and `writheon-icon-maskable.svg`. Those are not yet replaced by Karl's newly approved artwork. The app header also still renders the text-only Writheon title rather than the newly approved full emblem image. Therefore the official emblem integration remains **NOT IMPLEMENTED** and the existing PWA package is not the final branded build.
 
 **Next implementation gate:** The exact user-supplied 500 × 500 PNG must be committed as a repository asset without visual alteration. The app header, manifest icon declarations, service-worker shell cache and PWA package script must then point to the approved asset and appropriate full-artwork icon renditions. A fresh CI run must confirm the asset is present in the final archive, followed by visual checks at normal header scale and Android launcher icon scale in both themes. Do not close this item based on the documentation update or the passing pre-branding CI run.
+
+
+## 25. Exact approved emblem committed to the application — 2026-12-30
+
+- Added `writheon-emblem.png` to the development branch from Karl's supplied 500 × 500 PNG. The committed optimized PNG is pixel-for-pixel identical to the uploaded artwork when decoded to RGBA; only PNG encoding/palette metadata differs. No visible pixel was changed.
+- Replaced the text-only header brand with the full emblem image and descriptive alt text. The logo is displayed as one intact square artwork; it is not cropped, recoloured, traced or reconstructed.
+- Updated the PWA manifest to declare the supplied complete artwork as the application icon (500 × 500 PNG, purpose `any`). The older provisional icon artwork is no longer declared as the app icon.
+- Updated the service-worker shell cache and PWA packaging list to include the exact emblem asset and stop packaging the earlier substitute icon files.
+- Increased header space to accommodate the complete artwork on desktop and mobile.
+- This commit is an implementation checkpoint only. The next gates are fresh CI/package verification, checking the icon inside the built archive, checking light/dark rendering in browser screenshots, and physical Android launcher/install acceptance. No production release is approved by this change alone.
