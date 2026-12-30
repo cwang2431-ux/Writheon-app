@@ -32,6 +32,10 @@ The System & Progress screen contains source-linked cached starter rules for KDP
 ## Manual Design Studio
 Open **Design Studio**. Choose pixel dimensions, import a local image if needed, choose fill/crop or contain, set the background and cover text, then save the editable composition. **Export front-cover PNG** creates a front-cover image. Effective DPI depends on the source image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
 
+## WQAC Integrity Charter
+
+WQAC is Writheon's internal governing authority for workflow and release decisions. No department, automation mode, AI provider, export action or user attestation can override a WQAC block. The commandments are: truth before completion; provenance for claims; originality and rights; author control; traceable decisions; fail-closed handling of missing or stale evidence; specialist boundaries; platform-specific rules; invalidation of stale evidence; and separation of workflow completion from publication approval. The app displays the charter in the Quality Control area. The current structural baseline implements only part of the charter, so missing controls remain blockers and must not be treated as passed.
+
 ## Manuscript house style
 
 The Full Manuscript Editor defaults to Georgia at 12.5 pt (16.67 CSS pixels) with approximately 16.5 pt line spacing. This is a comfortable starting style, not a publisher-certified interior layout. The author can change the font, size and line spacing; saved project choices are retained.
