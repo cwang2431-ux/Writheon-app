@@ -604,3 +604,15 @@ GitHub Actions PR run 52645647936 completed successfully on commit `204750d4d5ef
 - PWA package built/uploaded; artifact ID 18196853855, size 254,650 bytes.
 
 This verifies the legacy Cover & Print Specifications front-cover JPG export action and the prior WQAC/publishing-profile/branding changes through commit 204750d. The later tracked JPG export in the layered Design Studio and layer reorder/duplicate controls were added afterward and still require their own current-head CI run.
+
+
+### Layered Cover Design Studio JPG and layer controls verified — 30 December 2026
+
+GitHub Actions PR run 52645867599 completed successfully on commit `89bbf6657c05aecb43ae0ba28c5b4997dece5f48f18256bfbc4af12865589ffe`:
+- Unit, architecture, export and gateway tests: 150 passed, 0 failed.
+- Worker/ Durable Object validation and SQLite task lifecycle passed.
+- EPUBCheck 5.4.0 passed; independent qpdf/Poppler PDF proof validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18197737390, size 254,927 bytes.
+
+This verifies the tracked JPG export from the layered Cover Design Studio, layer move-up/move-down and duplicate controls, the prior IngramSpark/Lulu ebook rules routing and the no-placeholder-emblem/ no-favicon gate. It does not provide full Canva parity or publisher-certified cover packages. Physical Android acceptance remains outstanding.
