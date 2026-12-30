@@ -663,3 +663,8 @@ This run includes a behavioural test that constructs a Production Readiness repo
 - If no saved cover artwork exists, the EPUB remains text-only; Writheon does not invent a cover. The separate JPG export remains available for platform-required front-cover files.
 - Added a behavioral export test using a tiny PNG fixture and full package verification, updated User Guide and advanced the service-worker cache to writheon-shell-1.6.45.
 - This addresses the internal-cover-image item in IngramSpark ebook guidance when a saved cover is present. It does not certify the image's rights, pixel dimensions, RGB profile or publisher acceptance. EPUBCheck/current platform review remains mandatory.
+
+
+### EPUB NCX spine link correction — 30 December 2026
+
+A CI regression test caught that the NCX resource and navigation map were present in the EPUB manifest/archive, but the package OPF spine serialization still emitted a plain `<spine>` element rather than `toc="ncx"`. Corrected the OPF serialization so the spine explicitly references the NCX navigation document, and advanced the service-worker cache to writheon-shell-1.6.46. Full EPUBCheck and current-head CI are required to verify the final package.
