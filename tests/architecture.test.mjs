@@ -128,6 +128,14 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.38/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('publishing standards registry routes IngramSpark and Lulu ebook profiles to review-required rules',()=>{
+ assert.match(core,/destination==='ingramspark'\|\|destination==='lulu'/);
+ assert.match(core,/platform==='IngramSpark'\?'IngramSpark':'Lulu'/);
+ assert.match(core,/id:'ingram-ebook-files'.*product:'Ebook'/);
+ assert.match(core,/id:'lulu-ebook-epub'.*product:'Ebook'/);
+ assert.match(core,/EPUBCheck v5/);
+ assert.match(core,/destination==='ingramspark'\|\|destination==='lulu'/);
+});
 test('publishing destination choices enforce matching IngramSpark and Lulu print formats',()=>{
  assert.match(html,/value="ingramspark">IngramSpark/);
  assert.match(html,/value="lulu">Lulu/);
