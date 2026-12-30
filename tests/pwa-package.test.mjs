@@ -34,6 +34,7 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.deepEqual(manifest.icons,[],'no unapproved or damaged app icon is shipped');
     const indexHtml = await readFile(join(output,'index.html'),'utf8');
     assert.match(indexHtml,/class="brand-emblem-slot brand-wordmark"/);
+    assert.match(indexHtml,/Installation is paused until the approved Writheon app artwork is embedded/);
     assert.doesNotMatch(indexHtml,/writheon-emblem\.png/);
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
