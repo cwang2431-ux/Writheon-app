@@ -46,7 +46,7 @@ The layered Cover Design Studio supports adding, editing, duplicating, reorderin
 
 ## ISBN and publisher metadata
 
-The Prompt-to-Publishing profile can store an ISBN-10 or ISBN-13, publisher/imprint name and copyright year. These values are restored when the profile is reopened and are available to EPUB metadata export. WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles; never invent an ISBN. Confirm that the ISBN belongs to the exact edition and that you hold the required publishing rights.
+The Prompt-to-Publishing profile can store an ISBN-10 or ISBN-13, publisher/imprint name and copyright year. These values are restored when the profile is reopened and are written into the EPUB package metadata when a valid ISBN is supplied. Invalid or missing ISBN values are never substituted with invented identifiers; Writheon uses an internal URN only as the EPUB package identifier. WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles; never invent an ISBN. Confirm that the ISBN belongs to the exact edition and that you hold the required publishing rights.
 
 ## Publishing destination profiles
 
