@@ -48,6 +48,27 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
     assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
+    const nativeVoiceCheck = await page.evaluate(() => {
+      const synth=window.speechSynthesis;
+      const deviceVoice={name:'Android Device Test Voice',voiceURI:'android://device-test',lang:'en-US',default:true};
+      Object.defineProperty(synth,'getVoices',{configurable:true,value:()=>[deviceVoice]});
+      initDeviceVoices();
+      const choice=document.getElementById('deviceVoiceChoice');
+      const listed=[...choice.options].some(o=>o.value===deviceVoice.voiceURI);
+      choice.value=deviceVoice.voiceURI;
+      saveGlobalVoice();
+      let spoken=null;
+      const originalSpeak=synth.speak.bind(synth);
+      synth.speak=utterance=>{spoken=utterance;};
+      const started=speakText('Testing the selected Android device voice.','voiceStatus');
+      synth.speak=originalSpeak;
+      return {listed,preference:db.bookVoicePreference,started,voiceURI:spoken?.voice?.voiceURI||null};
+    });
+    assert.equal(nativeVoiceCheck.listed,true,'Voice Studio lists voices actually returned by the phone/browser TTS engine');
+    assert.equal(nativeVoiceCheck.preference,'android://device-test','selected device voice is saved by stable voice URI');
+    assert.equal(nativeVoiceCheck.started,true,'book narration starts through the device speech synthesis engine');
+    assert.equal(nativeVoiceCheck.voiceURI,'android://device-test','narration uses the exact selected device voice, not a fabricated voice list');
+
     const stickyGeometry = await page.evaluate(() => ({header:document.querySelector('.app-header').getBoundingClientRect().height,navTop:getComputedStyle(document.querySelector('.shell>nav')).top}));
     assert.equal(stickyGeometry.navTop,stickyGeometry.header+'px','sticky navigation begins below the complete mobile emblem header');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
