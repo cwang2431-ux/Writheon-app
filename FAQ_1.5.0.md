@@ -6,6 +6,10 @@ Manual writing, editing, project management, the manual cover canvas, cached sta
 ## Does 1.5.0 contain the complete Writheon blueprint?
 No. It is an additive architecture foundation. The full layer-based Design Studio, complete publishing standards catalogue, certified print/ebook production, full QAC, independent tamper-resistant Sheriff, complete automated workflow and all live integrations remain unfinished or uncertified. See `FEATURE_STATUS_1.5.0.txt`.
 
+## Does Writheon generate an ISBN?
+
+No. Writheon never invents or assigns an ISBN. The publishing profile stores an ISBN supplied by the author/publisher, and WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles. Confirm the ISBN is valid and registered to the correct edition before publishing.
+
 ## Can Writheon export an ebook front-cover JPG?
 
 Yes. Design Studio exports the composed front cover as a 1600 × 2560 pixel JPG, separately from the EPUB interior and PNG preview. This is an image export, not a certified publisher cover package; verify the current destination-specific requirements.
