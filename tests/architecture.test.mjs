@@ -128,6 +128,14 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.30/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('WQAC adds source URL, duplicate-source and short-draft checks without claiming semantic validation',()=>{
+ assert.match(html,/INVALID_SOURCE_URL/);
+ assert.match(html,/DUPLICATE_SOURCE_URL/);
+ assert.match(html,/SHORT_DRAFT/);
+ assert.match(html,/FIXME/);
+ assert.match(html,/truth, originality, plagiarism, legal rights, specialist accuracy, accessibility or publisher acceptance/);
+ assert.match(html,/full platform-specific QAC validation is not implemented/);
+});
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
  assert.ok(guide.includes('Home-screen installation is intentionally paused'));
  assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
