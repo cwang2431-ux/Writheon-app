@@ -33,6 +33,14 @@ test('EPUB export creates an EPUB 3 package with required mimetype, navigation, 
   for (const value of ['application/epub+zip','META-INF/container.xml','OEBPS/package.opf','OEBPS/nav.xhtml','OEBPS/toc.ncx','OEBPS/text/chapter-1.xhtml','<spine toc="ncx">','xml:lang="en-US"','<dc:language>en-US</dc:language>','<package xmlns="http://www.idpf.org/2007/opf" xmlns:dcterms="http://purl.org/dc/terms/" version="3.0" unique-identifier="bookid" xml:lang="en-US">','<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en-US">','Chapter One','navPoint id="navPoint-1" playOrder="1"','<content src="text/chapter-1.xhtml"/>']) assert.ok(archiveText.includes(value), 'EPUB contains '+value);
 });
 
+test('EPUB embeds saved front-cover artwork as a cover-image manifest item and first spine page',async()=>{
+ const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/f5sAAAAASUVORK5CYII=';
+ const blob=engine.epub({...sample,cover:{imageData:png}});
+ const result=await engine.verifyPackage(blob,'epub');
+ assert.equal(result.ok,true,JSON.stringify(result));
+ const archiveText=new TextDecoder().decode(new Uint8Array(await blob.arrayBuffer()));
+ for(const value of ['OEBPS/images/cover.png','OEBPS/cover.xhtml','properties="cover-image"','<itemref idref="cover-page"/>','<img src="images/cover.png"']) assert.ok(archiveText.includes(value),'EPUB contains '+value);
+});
 test('document export rejects an empty manuscript instead of producing a misleading file', () => {
   assert.throws(() => engine.docx({ title: 'Empty', author: 'Author', chapters: [], sections: {} }), /Add manuscript text/);
   assert.throws(() => engine.epub({ title: 'Empty', author: 'Author', chapters: [], sections: {} }), /Add manuscript text/);
