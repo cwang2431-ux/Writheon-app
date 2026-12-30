@@ -36,6 +36,23 @@ test('WQAC baseline only reports baseline-passed when no major/critical structur
   assert.ok(result.findings.every(x => x.severity === 'informational'));
 });
 
+test('WQAC rejects unsafe source URL schemes and flags duplicate source links',()=>{
+ const check=getFunction('buildWQACReport');
+ const base={title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:'A sufficiently complete chapter draft with several sentences for review.'}],sections:{copyright:{body:'Author supplied copyright notice.'}},sources:[{title:'Unsafe source',url:'javascript:alert(1)'}]};
+ const unsafe=check(base);
+ assert.ok(unsafe.findings.some(x=>x.code==='INVALID_SOURCE_URL'&&x.severity==='major'));
+ const duplicate=check({...base,sources:[{title:'Source one',url:'https://example.org/source'},{title:'Source two',url:'https://example.org/source/'}]});
+ assert.ok(duplicate.findings.some(x=>x.code==='DUPLICATE_SOURCE_URL'&&x.severity==='review'));
+});
+test('WQAC marks very short drafts as informational and catches FIXME placeholders',()=>{
+ const check=getFunction('buildWQACReport');
+ const base={title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:'A short draft.'}],sections:{copyright:{body:'Author supplied copyright notice.'}},sources:[]};
+ const short=check(base);
+ assert.equal(short.status,'baseline-passed');
+ assert.ok(short.findings.some(x=>x.code==='SHORT_DRAFT'&&x.severity==='informational'));
+ const placeholder=check({...base,chapters:[{title:'Chapter 1',body:'FIXME: verify this claim.'}]});
+ assert.ok(placeholder.findings.some(x=>x.code==='UNRESOLVED_PLACEHOLDER'&&x.severity==='major'));
+});
 test('secure AI routing maps Groq paths to the configured Worker and strips the provider secret', () => {
   const state = { ai:{ key:'must-not-be-sent', model:'test-model' }, integrations:{ aiMode:'worker', gatewayUrl:'https://worker.example', gatewayToken:'personal-token' } };
   const route = getFunction('aiEndpoint', { db:state });
