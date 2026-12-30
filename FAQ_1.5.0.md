@@ -6,6 +6,10 @@ Manual writing, editing, project management, the manual cover canvas, cached sta
 ## Does 1.5.0 contain the complete Writheon blueprint?
 No. It is an additive architecture foundation. The full layer-based Design Studio, complete publishing standards catalogue, certified print/ebook production, full QAC, independent tamper-resistant Sheriff, complete automated workflow and all live integrations remain unfinished or uncertified. See `FEATURE_STATUS_1.5.0.txt`.
 
+## Does Lulu always require an ISBN?
+
+No. Lulu Bookstore-only ebooks do not require an ISBN, but Lulu Retail Distribution requires an ISBN and accurate copyright-page metadata. Writheon now asks which Lulu channel is intended and applies the ISBN checks accordingly. IngramSpark distribution requires a separate ISBN for each format; eligibility for any platform-provided ISBN depends on the publisher's country and account.
+
 ## Does Writheon generate an ISBN?
 
 No. Writheon never invents or assigns an ISBN. The publishing profile stores an ISBN supplied by the author/publisher, and WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles. Confirm the ISBN is valid and registered to the correct edition before publishing. A valid supplied ISBN, publisher/imprint and copyright year are included in EPUB OPF metadata; without a valid ISBN, Writheon uses an internal URN only and does not claim a publisher-ready identifier. A valid supplied ISBN, publisher/imprint and copyright year are included in EPUB OPF metadata; without a valid ISBN, Writheon uses an internal URN only and does not claim a publisher-ready identifier.
