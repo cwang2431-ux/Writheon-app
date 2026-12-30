@@ -86,10 +86,10 @@ function getCoreFunction(name, extra={}) {
 
 test('WQAC validates supplied ISBN-10/13 checksums for IngramSpark and Lulu profiles',async()=>{
  const indexSource=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const scripts=[...indexSource.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match=>match[1]);
+ const scripts=[...indexSource.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\\S]*?)<\/script>/gi)].map(match=>match[1]);
  const script=scripts.find(value=>value.includes('function buildWQACReport'));
  assert.ok(script,'WQAC inline script exists');
- const line=script.split('\\n').find(value=>value.startsWith('function buildWQACReport('));
+ const line=script.split('\n').find(value=>value.startsWith('function buildWQACReport('));
  const check=new Function(line+'; return buildWQACReport;')();
  const base={title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter',body:'A short chapter draft.'}],sections:{copyright:{body:'Copyright.'}},sources:[],publishingProfile:{destination:'ingramspark',selectedOutputFormat:'IngramSpark ebook'}};
  const valid13=check({...base,publishingProfile:{...base.publishingProfile,isbn:'978-0-306-40615-7'}});
