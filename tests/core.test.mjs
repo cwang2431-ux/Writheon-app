@@ -485,3 +485,30 @@ test('WQAC detects repeated long paragraphs across chapter and saved-section bou
  const report=check({title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:repeated},{title:'Chapter 2',body:repeated}],sections:{copyright:{body:'Copyright.'}},sources:[]});
  assert.ok(report.findings.some(item=>item.code==='DUPLICATE_PARAGRAPH'&&item.severity==='major'));
 });
+
+test('WQAC flags citation-needed, needs-source and verification placeholders',()=>{
+ const check=getFunction('buildWQACReport');
+ const base={title:'Book',author:'Author',audience:'Readers',chapters:[{title:'Chapter 1',body:'A statement requiring review.'}],sections:{copyright:{body:'Copyright.'}},sources:[]};
+ const citation=check({...base,chapters:[{title:'Chapter 1',body:'A claim [CITATION NEEDED].'}]});
+ assert.ok(citation.findings.some(item=>item.code==='SOURCE_PLACEHOLDER'&&item.severity==='major'));
+ const source=check({...base,chapters:[{title:'Chapter 1',body:'A claim [NEEDS SOURCE].'}]});
+ assert.ok(source.findings.some(item=>item.code==='SOURCE_PLACEHOLDER'&&item.severity==='major'));
+ const verify=check({...base,chapters:[{title:'Chapter 1',body:'[VERIFY] this statement before release.'}]});
+ assert.ok(verify.findings.some(item=>item.code==='UNRESOLVED_PLACEHOLDER'&&item.severity==='major'));
+});
+test('Prompt-to-Publishing preflights the manuscript budget and preserves saved text on an over-limit response',()=>{
+ const draftStart=source.indexOf('async function draftNextChapter()');
+ const runStart=source.indexOf('async function runAI()',draftStart);
+ assert.ok(draftStart>=0&&runStart>draftStart,'chapter generation and AI apply functions are present');
+ const draft=source.slice(draftStart,runStart);
+ assert.match(draft,/remainingWords<=0/,'generation stops before starting another AI batch when the manuscript has no remaining budget');
+ assert.match(draft,/Math\.min\(plan\.batchTargets\[batchIndex\],batchBudget\.remainingWords\)/,'each batch is clamped to the remaining manuscript word budget');
+ const runEnd=source.indexOf('function queueChapterAutosave',runStart);
+ assert.ok(runEnd>runStart,'AI chapter apply path is bounded');
+ const apply=source.slice(runStart,runEnd);
+ const guard=apply.indexOf('if(budget&&!budget.allowed)');
+ const assignment=apply.indexOf('c.body=candidateBody');
+ assert.ok(guard>=0&&assignment>guard,'the manuscript ceiling is checked before the saved chapter body is replaced');
+ assert.match(apply,/previously saved chapter text is preserved/);
+ assert.doesNotMatch(apply,/candidateBody\.slice\(/,'over-limit output is rejected, not silently truncated');
+});
