@@ -19,10 +19,10 @@ Verified steps:
 - CI artifact: Writheon-PWA-1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44.zip
   Artifact ID: 18271992794
   Size: 197,815 bytes; 22 files; retained by GitHub Actions.
-- Isolated preview website job: pending at report time; no hosted deployment claimed.
+- Isolated GitHub Pages preview website job: SUCCESS. Environment URL reported by GitHub Actions: https://cwang2431-ux.github.io/Writheon-app/. Deployment corresponds to tested commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44 and is a preview deployment, not a final production release.
 - DOCX/EPUB export defaults now use Georgia 12.5 pt and 16.5 pt line spacing. Structural and CRC verification runs before requesting the browser download.
 INTERPRETATION
-The test job passed on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. No live GitHub Pages deployment, production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
+The test job passed on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. The GitHub Pages preview is deployed. No production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
 
 BRANDING INVESTIGATION AND CURRENT STATE
 - The previously committed emblem PNG had a damaged compressed image-data stream. Rewriting its CRC did not restore the image.
