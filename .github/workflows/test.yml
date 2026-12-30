@@ -12,8 +12,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: writheon-tests-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: false
+  group: writheon-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -24,6 +24,7 @@ jobs:
   test:
     name: Run Writheon Test Suite
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
     steps:
       - name: Download repository source
@@ -108,8 +109,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-playwright-chromium-
 
-      - name: Install Chromium for mobile smoke tests
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium headless shell for mobile smoke tests
+        timeout-minutes: 10
+        run: npx playwright install --with-deps --only-shell chromium
 
       - name: Run mobile browser smoke tests
         run: node --test tests/browser-smoke.test.mjs tests/navigation-browser.test.mjs tests/background-task-browser.test.mjs tests/storage-browser.test.mjs tests/undo-history-browser.test.mjs
