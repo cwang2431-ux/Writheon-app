@@ -33,3 +33,11 @@ LATEST AUTOMATED TEST STATUS
 - The local replacement candidate writheon-emblem-optimized.png was independently decoded and its RGBA pixels compared exactly with the uploaded source image. It has not yet been committed to GitHub.
 - Do not describe the current branch as fully passing or release-ready.
 - No live third-party deployment, physical Android acceptance or publisher acceptance is claimed.
+
+
+## Release safety correction — 2026-12-30
+- The binary at the previous approved-emblem path was found to have an invalid DEFLATE image-data stream. Correcting its PNG chunk CRCs did not restore the compressed image data.
+- To prevent a broken header image, broken offline cache install, or corrupt app icon, the damaged PNG has been removed from runtime references, the PWA manifest, service-worker precache, and release package.
+- The header currently shows a plain Writheon text wordmark only. No alternate emblem has been substituted.
+- The final approved emblem is NOT integrated in this working revision. The original intact image file must be supplied again before the exact artwork can be embedded and validated. This remains a release blocker.
+- The Android PWA manifest currently has no custom install icon until the approved artwork is restored. Do not describe the branding or install icon as complete.
