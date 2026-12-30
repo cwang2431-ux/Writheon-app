@@ -185,7 +185,7 @@
       checks.push(['content-types',types.includes('wordprocessingml.document.main+xml')],['document-body',document.includes('<w:body>')&&document.includes('<w:document')],['styles-part',styles.includes('<w:styles')],['office-document-relationship',rels.includes('word/document.xml')]);
     }else if(format==='epub'){
       const mimetype=entries[0],container=textOf('META-INF/container.xml'),opf=textOf('OEBPS/package.opf'),nav=textOf('OEBPS/nav.xhtml');
-      checks.push(['mimetype-first',mimetype.name==='mimetype'&&decoder.decode(mimetype.data)==='application/epub+zip'],['container-rootfile',container.includes('OEBPS/package.opf')],['epub3-package',opf.includes('version="3.0"')&&opf.includes('<manifest>')&&opf.includes('<spine>')],['dcterms-namespace',opf.includes('xmlns:dcterms="http://purl.org/dc/terms/"')&&opf.includes('property="dcterms:modified"')],['navigation-document',nav.includes('epub:type="toc"')]);
+      checks.push(['mimetype-first',mimetype.name==='mimetype'&&decoder.decode(mimetype.data)==='application/epub+zip'],['container-rootfile',container.includes('OEBPS/package.opf')],['epub3-package',opf.includes('version="3.0"')&&opf.includes('<manifest>')&&opf.includes('<spine')],['ncx-navigation',opf.includes('<spine toc="ncx">')&&seen.has('OEBPS/toc.ncx')],['dcterms-namespace',opf.includes('xmlns:dcterms="http://purl.org/dc/terms/"')&&opf.includes('property="dcterms:modified"')],['navigation-document',nav.includes('epub:type="toc"')]);
       const hrefs=[...opf.matchAll(/<item\b[^>]*\bhref="([^"]+)"/g)].map(match=>match[1]);
       const missingResources=hrefs.filter(href=>!seen.has('OEBPS/'+href));
       checks.push(['manifest-resources-present',missingResources.length===0]);
