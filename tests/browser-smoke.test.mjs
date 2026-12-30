@@ -36,6 +36,8 @@ test('Writheon loads the dashboard without an unapproved emblem and reopens from
     assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
     assert.equal(await page.locator('.app-header img').count(),0,'header displays no unapproved or substitute emblem');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
+    await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
+    assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
     await page.evaluate(() => newProject());
