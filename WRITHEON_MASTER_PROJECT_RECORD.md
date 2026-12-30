@@ -559,3 +559,15 @@ The dashboard and header no longer render the unapproved placeholder emblem. A f
 - These are cached review checklists, not live verified rules or technical preflight. The current Writheon EPUB output is not certified as compliant with either platform; every rule remains review-required and current account-specific requirements must be confirmed.
 - Added regression coverage and advanced the service-worker cache to writheon-shell-1.6.39. Full current-head CI remains required.
 - Official sources: IngramSpark https://www.ingramspark.com/plan-your-book/ebooks and Lulu https://help.lulu.com/en/support/solutions/articles/64000255463.
+
+
+### IngramSpark/Lulu ebook standards routing and branding gate verification passed — 30 December 2026
+
+GitHub Actions PR run 52645066321 completed successfully on commit `65b7045d5915fc9c9c052b8960abbbd79246862b2bae973f5a124df99251529a`:
+- Unit, architecture, export and gateway suite: 147 passed, 0 failed.
+- Cloudflare Worker/ Durable Object validation and SQLite task lifecycle passed.
+- Official EPUBCheck 5.4.0 passed; independent qpdf/Poppler PDF proof validation passed.
+- Mobile Playwright smoke suite: 5 passed, 0 failed.
+- Clean PWA package build/upload passed; artifact ID 18196132930, size 254,037 bytes.
+
+This verifies the first-class IngramSpark/Lulu ebook, paperback and hardcover profiles; Publishing Standards routing for the two ebook destinations to their review-required rule records; and the no-placeholder emblem/favicon UI gate. The profile and rule records are source-linked review checklists, not certified EPUB output or publisher acceptance. Physical Android and all external publisher acceptance tests remain outstanding. The package artifact is internal CI evidence only.
