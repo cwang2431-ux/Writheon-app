@@ -195,6 +195,7 @@ test('publishing profile captures ISBN, publisher and copyright metadata and WQA
  assert.match(html,/isbn10=/);
  assert.match(html,/isbn13=/);
  assert.match(html,/ISBN_REQUIRED_OR_INVALID/);
+ assert.match(html,/ISBN_INVALID/);
  assert.match(html,/Choose an IngramSpark ebook, paperback or hardcover format/);
  assert.match(html,/Choose a Lulu ebook, paperback or hardcover format/);
 });
