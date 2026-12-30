@@ -521,3 +521,12 @@ test('WQAC flags duplicate chapter titles after whitespace and case normalizatio
  ],sections:{copyright:{body:'Copyright.'}},sources:[]});
  assert.ok(report.findings.some(item=>item.code==='DUPLICATE_CHAPTER_TITLE'&&item.severity==='major'));
 });
+
+
+test('WQAC reports duplicate chapter titles once without duplicating the same finding',()=>{
+ const check=getFunction('buildWQACReport');
+ const result=check({title:'Test',author:'Author',audience:'Readers',chapters:[{title:'Repeated',body:'First chapter draft.'},{title:'Repeated',body:'Second chapter draft.'}],sections:{copyright:{body:'Copyright.'}},sources:[]});
+ const matches=result.findings.filter(item=>item.code==='DUPLICATE_CHAPTER_TITLE');
+ assert.equal(matches.length,1);
+ assert.equal(matches[0].severity,'major');
+});
