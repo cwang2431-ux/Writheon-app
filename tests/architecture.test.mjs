@@ -128,6 +128,13 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.39/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('Design Studio exports a separate front-cover JPG for ebook profile workflows',()=>{
+ assert.match(html,/downloadCoverArtworkJpg\(\)/);
+ assert.match(html,/Download JPG \(ebook cover\)/);
+ assert.match(html,/toDataURL\('image\/jpeg',0\.92\)/);
+ assert.match(html,/_ebook-cover\.jpg/);
+ assert.match(html,/not a publisher-certified cover/);
+});
 test('publishing standards registry routes IngramSpark and Lulu ebook profiles to review-required rules',()=>{
  assert.match(core,/destination==='ingramspark'\|\|destination==='lulu'/);
  assert.match(core,/platform=destination==='ingramspark'\?'IngramSpark':'Lulu'/);
