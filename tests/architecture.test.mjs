@@ -125,7 +125,7 @@ test('manuscript house-style defaults to Georgia 12.5pt with approximately 16.5p
  assert.ok(html.includes("Number(p.manuscriptStyle?.size||16.67)*.75"));
 });
 test('premium workspace and manuscript house-style changes advance the offline shell cache',()=>{
- assert.match(sw,/writheon-shell-1\.6\.46/);
+ assert.match(sw,/writheon-shell-1\.6\.47/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
 test('layered Cover Design Studio supports reordering and duplicating selected text layers',()=>{
