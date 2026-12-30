@@ -84,6 +84,26 @@ function getCoreFunction(name, extra={}) {
   return vm.runInContext(`${line}; ${name}`, context);
 }
 
+test('Publishing Standards handler routes IngramSpark and Lulu ebook profiles to ebook rules',()=>{
+ const start=coreSource.indexOf("departmentHandlers['publishing-standards']=function(event,pj){");
+ const end=coreSource.indexOf("\ndepartmentHandlers['character-development']",start);
+ assert.ok(start>=0&&end>start,'publishing standards handler is present');
+ const rules=[
+  {id:'ingram-ebook-files',platform:'IngramSpark',product:'Ebook',status:'official-cached-review-required',verified:'2026-12-30',source:'https://www.ingramspark.com/plan-your-book/ebooks',requirement:'EPUB and JPG.'},
+  {id:'lulu-ebook-epub',platform:'Lulu',product:'Ebook',status:'official-cached-review-required',verified:'2026-12-30',source:'https://help.lulu.com/en/support/solutions/articles/64000255463',requirement:'EPUBCheck v5.'}
+ ];
+ const handlers={};
+ const ensure=project=>{project.core=project.core||{};project.core.registry=project.core.registry||{};return {core:project.core};};
+ const now=()=> '2026-12-30T00:00:00.000Z';
+ const handler=new Function('departmentHandlers','ensure','RULES','now',coreSource.slice(start,end)+'; return departmentHandlers[\'publishing-standards\'];')(handlers,ensure,rules,now);
+ for(const [destination,format] of [['ingramspark','IngramSpark ebook'],['lulu','Lulu ebook']]){
+  const project={publishingProfile:{destination,selectedOutputFormat:format},core:{}};
+  const result=handler({id:'test-'+destination},project);
+  assert.equal(result.status,'completed');
+  assert.deepEqual(result.details.products,['Ebook']);
+  assert.equal(result.details.ruleCount,1);
+ }
+});
 test('workflow ensure safely repairs a project with a missing stages array', () => {
   const ensure = getCoreFunction('ensure', {
     VERSION:'1.5.0',
