@@ -52,6 +52,7 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
       const synth=window.speechSynthesis;
       const deviceVoice={name:'Android Device Test Voice',voiceURI:'android://device-test',lang:'en-US',default:true};
       Object.defineProperty(synth,'getVoices',{configurable:true,value:()=>[deviceVoice]});
+      window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;this.voice=null;this.rate=1;this.volume=1;}};
       initDeviceVoices();
       const choice=document.getElementById('deviceVoiceChoice');
       const listed=[...choice.options].some(o=>o.value===deviceVoice.voiceURI);
