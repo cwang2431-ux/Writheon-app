@@ -301,7 +301,9 @@ test('Voice Studio uses only installed device voices and does not expose simulat
  assert.doesNotMatch(html,/utterance\.pitch=/);
  assert.match(html,/db\.bookVoicePreference/);
  assert.match(html,/db\.guideVoicePreference/);
- // Legacy projects may contain old voice identities only in the migration guard; they are normalized to the neutral device default.\n assert.match(html,/\['autumn','diana','hannah','austin','daniel','troy'\]\.includes\(p\.voice\.name\)\)p\.voice\.name='system-default'/);\n assert.doesNotMatch(core,/provider:'groq-orpheus'|name:'hannah'|name:'autumn'|name:'diana'/);
+ // Legacy projects may contain old voice identities only in the migration guard; they are normalized to the neutral device default.
+ assert.match(html,/\['autumn','diana','hannah','austin','daniel','troy'\]\.includes\(p\.voice\.name\)\)p\.voice\.name='system-default'/);
+ assert.doesNotMatch(core,/provider:'groq-orpheus'|name:'hannah'|name:'autumn'|name:'diana'/);
 });
 
 test('every app button is actionable or explicitly disabled pending approved install artwork',()=>{
