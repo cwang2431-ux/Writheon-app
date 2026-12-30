@@ -27,7 +27,13 @@ function manuscriptProgress(chapters){
  }
  return {percent:Math.round(weighted/weightTotal),completedChapters,totalChapters:list.length,completedBatches,totalBatches};
 }
-function countWords(text){return String(text||'').trim()?(String(text).trim().match(/\\S+/g)||[]).length:0;}\nfunction checkManuscriptWordLimit(project,chapterIndex,candidateBody){\n const chapters=Array.isArray(project?.chapters)?project.chapters:[],cap=Math.min(30000,Math.max(1,Number(project?.production?.maximumWords||project?.wordTarget||30000)||30000));\n const currentWords=chapters.reduce((sum,chapter)=>sum+countWords(chapter?.body),0),oldBody=countWords(chapters[chapterIndex]?.body),candidateWords=countWords(candidateBody),projectedWords=currentWords-oldBody+candidateWords;\n return {allowed:projectedWords<=cap,maximumWords:cap,currentWords,previousChapterWords:oldBody,candidateChapterWords:candidateWords,projectedWords,remainingWords:Math.max(0,cap-currentWords)};\n}\nfunction projectStageProgress(stages){
+function countWords(text){return String(text||'').trim()?(String(text).trim().match(/\S+/g)||[]).length:0;}
+function checkManuscriptWordLimit(project,chapterIndex,candidateBody){
+ const chapters=Array.isArray(project?.chapters)?project.chapters:[],cap=Math.min(30000,Math.max(1,Number(project?.production?.maximumWords||project?.wordTarget||30000)||30000));
+ const currentWords=chapters.reduce((sum,chapter)=>sum+countWords(chapter?.body),0),oldBody=countWords(chapters[chapterIndex]?.body),candidateWords=countWords(candidateBody),projectedWords=currentWords-oldBody+candidateWords;
+ return {allowed:projectedWords<=cap,maximumWords:cap,currentWords,previousChapterWords:oldBody,candidateChapterWords:candidateWords,projectedWords,remainingWords:Math.max(0,cap-currentWords)};
+}
+function projectStageProgress(stages){
  const list=Array.isArray(stages)?stages:[],completed=list.filter(x=>x?.status==='completed').length;
  return {percent:list.length?Math.round(completed/list.length*100):0,completedStages:completed,totalStages:list.length};
 }

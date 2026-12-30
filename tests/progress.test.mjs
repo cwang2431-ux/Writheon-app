@@ -47,4 +47,20 @@ test('project stage progress uses verified completed stages only',()=>{
  assert.equal(result.completedStages,1);
  assert.equal(result.totalStages,3);
 });
-\ntest('manuscript word-limit check includes existing chapters and replaces the edited chapter count',()=>{\n const project={wordTarget:30000,production:{maximumWords:30000},chapters:[{body:Array(29990).fill('word').join(' ')},{body:'old chapter words'}]};\n const exact=progress.checkManuscriptWordLimit(project,1,Array(10).fill('new').join(' '));\n assert.equal(exact.projectedWords,30000);assert.equal(exact.allowed,true);assert.equal(exact.remainingWords,0);\n const over=progress.checkManuscriptWordLimit(project,1,Array(11).fill('new').join(' '));\n assert.equal(over.projectedWords,30001);assert.equal(over.allowed,false);\n});\n\ntest('manuscript word-limit check enforces the absolute 30000-word ceiling and handles empty projects',()=>{\n const project={wordTarget:45000,production:{maximumWords:45000},chapters:[{body:'one two'}]};\n const result=progress.checkManuscriptWordLimit(project,0,'one two three');\n assert.equal(result.maximumWords,30000);assert.equal(result.projectedWords,3);assert.equal(result.allowed,true);\n const full={wordTarget:30000,chapters:[{body:Array(30000).fill('x').join(' ')}]};\n assert.equal(progress.checkManuscriptWordLimit(full,0,Array(30001).fill('x').join(' ')).allowed,false);\n assert.equal(progress.checkManuscriptWordLimit({chapters:[]},0,'new words').projectedWords,2);\n});\n
+
+test('manuscript word-limit check includes existing chapters and replaces the edited chapter count',()=>{
+ const project={wordTarget:30000,production:{maximumWords:30000},chapters:[{body:Array(29990).fill('word').join(' ')},{body:'old chapter words'}]};
+ const exact=progress.checkManuscriptWordLimit(project,1,Array(10).fill('new').join(' '));
+ assert.equal(exact.projectedWords,30000);assert.equal(exact.allowed,true);assert.equal(exact.remainingWords,0);
+ const over=progress.checkManuscriptWordLimit(project,1,Array(11).fill('new').join(' '));
+ assert.equal(over.projectedWords,30001);assert.equal(over.allowed,false);
+});
+
+test('manuscript word-limit check enforces the absolute 30000-word ceiling and handles empty projects',()=>{
+ const project={wordTarget:45000,production:{maximumWords:45000},chapters:[{body:'one two'}]};
+ const result=progress.checkManuscriptWordLimit(project,0,'one two three');
+ assert.equal(result.maximumWords,30000);assert.equal(result.projectedWords,3);assert.equal(result.allowed,true);
+ const full={wordTarget:30000,chapters:[{body:Array(30000).fill('x').join(' ')}]};
+ assert.equal(progress.checkManuscriptWordLimit(full,0,Array(30001).fill('x').join(' ')).allowed,false);
+ assert.equal(progress.checkManuscriptWordLimit({chapters:[]},0,'new words').projectedWords,2);
+});
