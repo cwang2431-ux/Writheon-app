@@ -249,7 +249,7 @@ test('final completion gate remains blocked until full platform validation exist
  const project={core:{quality:{lastRun:{status:'baseline-passed'},fullPlatformValidation:false},workflow15:{completionNotified:false}}};
  completion(project);
  assert.equal(project.core.workflow15.completionNotified,false,'structural baseline alone cannot claim publication readiness');
- assert.ok(notices.some(item=>item.title==='Final approval pending'));
+ assert.ok(notices.some(item=>item.title==='Final approval unavailable'));
 });
 
 
