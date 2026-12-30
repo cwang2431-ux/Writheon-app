@@ -533,7 +533,10 @@ function buildProductionReadinessReport(pj,sourceEventId=null){
  if(profile.destination&&profile.selectedOutputFormat){
   if(!standards)add('review','PUBLISHING_STANDARDS_NOT_REVIEWED','No cached Publishing Standards review is recorded for the selected destination and product.','Publishing Standards');
   else if(standards.destination!==profile.destination||standards.selectedOutputFormat!==profile.selectedOutputFormat)add('blocking','PUBLISHING_STANDARDS_STALE','Publishing Standards review does not match the current destination or product.','Publishing Standards');
-  else if(standards.staleRuleCount)add('review','PUBLISHING_RULES_STALE','One or more cached publishing rules are stale and require current official-source verification.','Publishing Standards');
+  else {
+   if(standards.staleRuleCount)add('review','PUBLISHING_RULES_STALE','One or more cached publishing rules are stale and require current official-source verification.','Publishing Standards');
+   if(standards.additionalReviewCount)add('review','PUBLISHING_RULES_REQUIRE_REVIEW',standards.additionalReviewCount+' cached publisher rules require manual review; this checklist is not a compliance pass.','Publishing Standards');
+  }
  }
  let stageConsistency=[];
  for(let stage of activeStages(pj)){
