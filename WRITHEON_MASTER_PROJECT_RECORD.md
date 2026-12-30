@@ -616,3 +616,10 @@ GitHub Actions PR run 52645867599 completed successfully on commit `89bbf6657c05
 - Clean PWA package build/upload passed; artifact ID 18197737390, size 254,927 bytes.
 
 This verifies the tracked JPG export from the layered Cover Design Studio, layer move-up/move-down and duplicate controls, the prior IngramSpark/Lulu ebook rules routing and the no-placeholder-emblem/ no-favicon gate. It does not provide full Canva parity or publisher-certified cover packages. Physical Android acceptance remains outstanding.
+
+
+### Production readiness now surfaces publisher manual-review rules — 30 December 2026
+
+- Production Readiness previously reported stale publisher rules but could omit cached rules explicitly marked `official-cached-review-required`. It now emits `PUBLISHING_RULES_REQUIRE_REVIEW` with the number of rules requiring manual review and explicitly states that the checklist is not a compliance pass.
+- The finding remains a review severity, while mismatched destination/product evidence remains blocking and full platform validation remains unavailable. This prevents cached IngramSpark/Lulu ebook and print guidance from appearing as a clean baseline with no manual review notice.
+- Added architecture regression coverage and advanced the service-worker cache to writheon-shell-1.6.43. Current-head CI remains required.
