@@ -289,7 +289,9 @@ test('Prompt-to-Publishing enforces a hard 30,000-word plan ceiling and stops sa
  assert.match(html,/stopped rather than deleting or silently truncating text/);
 });
 test('Voice Studio uses only installed device voices and does not expose simulated voice-style presets',()=>{
- assert.match(html,/speechSynthesis\.getVoices\(\)/);
+ assert.match(html,/(?:speechSynthesis|synth)\.getVoices\(\)/,'voice choices must come directly from the browser/Android device TTS engine');
+  assert.match(html,/voiceURI\|\|v\.name/,'selected voices must be stored by their stable device voice URI when available');
+  assert.match(html,/synth\.speak\(utterance\)/,'narration must use the native speech synthesis engine');
  assert.match(html,/voiceschanged/);
  assert.match(html,/Refresh voices from my phone/);
  const voiceStart=html.indexOf('<section id="page-voice"');
