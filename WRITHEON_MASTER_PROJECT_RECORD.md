@@ -713,3 +713,8 @@ This run verifies EPUB 3 navigation plus NCX spine linkage, embedded saved cover
 
 - Added explicit help text below the ISBN field stating that IngramSpark and Lulu distribution profiles require a valid ISBN, and that Writheon never invents or assigns one. Missing/invalid ISBN remains a WQAC review finding.
 - Added regression coverage and advanced service-worker cache to writheon-shell-1.6.50. Current-head CI remains required.
+
+
+### ISBN input usability on Android — 30 December 2026
+
+The ISBN field now uses a text keyboard rather than numeric-only input because valid ISBN-10 values can end in `X`. Added a 17-character limit (enough for a hyphenated ISBN-13), regression assertion and cache version writheon-shell-1.6.51.
