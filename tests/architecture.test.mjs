@@ -228,7 +228,7 @@ test('WQAC adds source URL, duplicate-source and short-draft checks without clai
  assert.match(core,/full platform-specific QAC validation is not implemented/);
 });
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
- assert.ok(guide.includes('approved emblem is not embedded in this revision because the available PNG failed independent image decoding'));
+ assert.ok(guide.includes('exact owner-approved 500 × 500 logo source has been recovered from the Library and successfully decoded'));
  assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
  assert.ok(guide.includes('withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed'));
  assert.ok(guide.includes('Georgia at 12.5 pt'));
@@ -302,4 +302,25 @@ test('Voice Studio uses only installed device voices and does not expose simulat
  assert.match(html,/db\.bookVoicePreference/);
  assert.match(html,/db\.guideVoicePreference/);
  // Legacy projects may contain old voice identities only in the migration guard; they are normalized to the neutral device default.\n assert.match(html,/\['autumn','diana','hannah','austin','daniel','troy'\]\.includes\(p\.voice\.name\)\)p\.voice\.name='system-default'/);\n assert.doesNotMatch(core,/provider:'groq-orpheus'|name:'hannah'|name:'autumn'|name:'diana'/);
+});
+
+test('every app button is actionable or explicitly disabled pending approved install artwork',()=>{
+ const buttons=[...html.matchAll(/<button\\b([^>]*)>/gi)].map(match=>match[1]);
+ const unhandled=buttons.filter(attrs=>!/\\bonclick\\s*=/.test(attrs)&&!/\\btype\\s*=\\s*["']submit["']/i.test(attrs)&&!/\\bid\\s*=\\s*["']installAppBtn["']/i.test(attrs));
+ assert.deepEqual(unhandled,[],'no active button is missing an inline action');
+ const install=buttons.find(attrs=>/\\bid\\s*=\\s*["']installAppBtn["']/i.test(attrs));
+ assert.ok(install,'the PWA install control is present');
+ assert.match(install,/\\bdisabled\\b/,'install control stays disabled until the approved icon is integrated');
+ assert.match(html,/FINAL_HOME_ICON_APPROVED=false/,'the browser install prompt cannot bypass the artwork release gate');
+ const runtime=html+'\\n'+core;
+ const defined=new Set([...runtime.matchAll(/\\bfunction\\s+([A-Za-z_$][\\w$]*)\\s*\\(/g)].map(match=>match[1]));
+ for(const match of runtime.matchAll(/\\b(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=/g))defined.add(match[1]);
+ for(const match of runtime.matchAll(/\\bwindow\\.([A-Za-z_$][\\w$]*)\\s*=/g))defined.add(match[1]);
+ const nativeRoots=new Set(['document','location','window','event','this','WritheonNotifications']);
+ for(const attrs of buttons){
+  const handler=attrs.match(/\\bonclick\\s*=\\s*["']([^"']*)["']/i)?.[1];
+  if(!handler)continue;
+  const first=handler.trim().match(/^([A-Za-z_$][\\w$]*)\\s*\\(/);
+  if(first&&!nativeRoots.has(first[1]))assert.ok(defined.has(first[1]),'button handler '+first[1]+' must resolve to a loaded app/core function');
+ }
 });
