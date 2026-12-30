@@ -668,3 +668,8 @@ This run includes a behavioural test that constructs a Production Readiness repo
 ### EPUB NCX spine link correction — 30 December 2026
 
 A CI regression test caught that the NCX resource and navigation map were present in the EPUB manifest/archive, but the package OPF spine serialization still emitted a plain `<spine>` element rather than `toc="ncx"`. Corrected the OPF serialization so the spine explicitly references the NCX navigation document, and advanced the service-worker cache to writheon-shell-1.6.46. Full EPUBCheck and current-head CI are required to verify the final package.
+
+
+### EPUB verifier updated for NCX-linked spine — 30 December 2026
+
+The first NCX-enabled EPUB test run showed the package verifier still required the literal `<spine>` opening tag. EPUB 3 correctly uses `<spine toc="ncx">` when linking the backwards-compatible NCX document. Updated the verifier to accept a spine element with attributes and added an explicit NCX-navigation check requiring the spine reference and `OEBPS/toc.ncx` resource. Advanced the service-worker cache to writheon-shell-1.6.47. Current-head EPUBCheck and full CI remain required.
