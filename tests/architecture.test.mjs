@@ -151,6 +151,11 @@ test('Design Studio exports a separate front-cover JPG for ebook profile workflo
  assert.match(html,/_ebook-cover\.jpg/);
  assert.match(html,/not a publisher-certified cover/);
 });
+test('production readiness reports cached publisher rules that require manual review',()=>{
+ assert.match(core,/PUBLISHING_RULES_REQUIRE_REVIEW/);
+ assert.match(core,/additionalReviewCount\+' cached publisher rules require manual review/);
+ assert.match(core,/this checklist is not a compliance pass/);
+});
 test('publishing standards registry routes IngramSpark and Lulu ebook profiles to review-required rules',()=>{
  assert.match(core,/destination==='ingramspark'\|\|destination==='lulu'/);
  assert.match(core,/platform=destination==='ingramspark'\?'IngramSpark':'Lulu'/);
