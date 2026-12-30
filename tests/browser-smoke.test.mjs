@@ -748,7 +748,7 @@ test("Writheon loads the dashboard with Karl's exact approved emblem and reopens
     assert.deepEqual(manifest.icons[0],{src:'./writheon-emblem.png',sizes:'500x500',type:'image/png',purpose:'any'});
     const iconResponse = await page.request.get(`http://localhost:${address.port}/writheon-emblem.png`);
     assert.equal(iconResponse.status(),200,'the exact approved emblem is served to installed PWA clients');
-    assert.match(iconResponse.headers()['content-type'] || '',/image\\/png/);
+    assert.ok((iconResponse.headers()['content-type'] || '').includes('image/png'),'emblem response has the PNG content type');
     assert.equal(await page.locator('#updateBanner').count(),1,'update notice is present for service-worker upgrades');
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
     const workerSource = await page.evaluate(async () => await (await fetch('./service-worker.js')).text());
