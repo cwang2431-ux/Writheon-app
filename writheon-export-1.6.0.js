@@ -7,6 +7,13 @@
   const encoder = new TextEncoder();
   const xml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const cleanName = value => (String(value || 'Writheon-book').normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '') || 'Writheon-book');
+  function validIsbn(value) {
+    const isbn=String(value||'').replace(/[\s-]/g,'').toUpperCase();
+    if(/^\d{13}$/.test(isbn)){const sum=Array.from(isbn.slice(0,12)).reduce((total,ch,index)=>total+Number(ch)*(index%2?3:1),0);return (10-sum%10)%10===Number(isbn[12])?isbn:'';}
+    if(/^\d{9}[\dX]$/.test(isbn)){const sum=Array.from(isbn).reduce((total,ch,index)=>total+(10-index)*(ch==='X'?10:Number(ch)),0);return sum%11===0?isbn:'';}
+    return '';
+  }
+
   function imageFromDataUrl(value) {
     const match=String(value||'').match(/^data:image\/(png|jpeg|jpg);base64,([A-Za-z0-9+/=\r\n]+)$/i);
     if(!match)return null;
@@ -115,7 +122,7 @@
   }
 
   function epub(project) {
-    const parts=partsFor(project),stamp=new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),uid='urn:writheon:'+Date.now(),language=normalizeLanguage(project.language);
+    const parts=partsFor(project),stamp=new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),isbn=validIsbn(project.publishingProfile?.isbn),uid=isbn||'urn:writheon:'+Date.now(),language=normalizeLanguage(project.language);
     const manifest=[],spine=[],files=[{name:'mimetype',data:'application/epub+zip'}];
     files.push({name:'META-INF/container.xml',data:'<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'});
     parts.forEach((part,index)=>{
@@ -139,7 +146,7 @@
     const ncxPoints=parts.map((part,index)=>'<navPoint id="navPoint-'+(index+1)+'" playOrder="'+(index+1)+'"><navLabel><text>'+xml(part.title)+'</text></navLabel><content src="text/'+part.id+'.xhtml"/></navPoint>').join('');
     files.push({name:'OEBPS/toc.ncx',data:'<?xml version="1.0" encoding="UTF-8"?><ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="'+xml(language)+'"><head><meta name="dtb:uid" content="'+xml(uid)+'"/><meta name="dtb:depth" content="1"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>'+xml(project.title||'Untitled book')+'</text></docTitle><navMap>'+ncxPoints+'</navMap></ncx>'});
     files.push({name:'OEBPS/styles/book.css',data:'body{font-family:serif;line-height:1.5;margin:5%;}h1{text-align:center;page-break-before:always;font-size:1.5em;}p{margin:0 0 1em;text-indent:1.2em;}nav ol{list-style:none;} '});
-    files.push({name:'OEBPS/package.opf',data:'<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" xmlns:dcterms="http://purl.org/dc/terms/" version="3.0" unique-identifier="bookid" xml:lang="'+xml(language)+'"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+xml(uid)+'</dc:identifier><dc:title>'+xml(project.title||'Untitled book')+'</dc:title><dc:creator>'+xml(project.author||'')+'</dc:creator><dc:language>'+xml(language)+'</dc:language><meta property="dcterms:modified">'+stamp+'</meta></metadata><manifest>'+manifest.join('')+'</manifest><spine toc="ncx">'+spine.join('')+'</spine></package>'});
+    files.push({name:'OEBPS/package.opf',data:'<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" xmlns:dcterms="http://purl.org/dc/terms/" version="3.0" unique-identifier="bookid" xml:lang="'+xml(language)+'"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+xml(uid)+'</dc:identifier><dc:title>'+xml(project.title||'Untitled book')+'</dc:title><dc:creator>'+xml(project.author||'')+'</dc:creator>'+(project.publishingProfile?.publisherName?'<dc:publisher>'+xml(project.publishingProfile.publisherName)+'</dc:publisher>':'')+(project.publishingProfile?.copyrightYear?'<dc:date>'+xml(project.publishingProfile.copyrightYear)+'</dc:date>':'')+(isbn?'<meta property="identifier-type" refines="#bookid" scheme="onix:codelist5">'+(isbn.length===13?'15':'02')+'</meta>':'')+'<dc:language>'+xml(language)+'</dc:language><meta property="dcterms:modified">'+stamp+'</meta></metadata><manifest>'+manifest.join('')+'</manifest><spine toc="ncx">'+spine.join('')+'</spine></package>'});
     return zipStore(files);
   }
 
