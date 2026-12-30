@@ -19,8 +19,7 @@ test('release packager creates a directly deployable PWA folder without reposito
       'writheon-core-1.5.0.js','writheon-export-1.6.0.js',
       'writheon-manuscript-normalizer-1.0.0.js','writheon-print-pdf-1.0.0.js',
       'writheon-notifications-1.0.0.js','writheon-navigation-1.0.0.js',
-      'writheon-icon-192.png','writheon-icon-512.png',
-      'writheon-icon-maskable.svg','INSTALL-ON-ANDROID.txt','DEPLOYMENT.md'
+      'writheon-emblem.png','INSTALL-ON-ANDROID.txt','DEPLOYMENT.md'
     ]) assert.ok(names.includes(file), 'Missing release file: ' + file);
 
     assert.ok(!names.includes('.wrangler'));
@@ -32,12 +31,11 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.deepEqual(workerDir.sort(), ['worker.js','wrangler.toml']);
     const manifest = JSON.parse(await readFile(join(output,'manifest.webmanifest'),'utf8'));
     assert.equal(manifest.display,'standalone');
-    const maskable = manifest.icons.find(icon=>String(icon.purpose).includes('maskable'));
-    assert.ok(maskable,'manifest declares a maskable icon');
-    assert.equal(maskable.src,'./writheon-icon-maskable.svg');
-    const maskableSvg = await readFile(join(output,'writheon-icon-maskable.svg'),'utf8');
-    assert.match(maskableSvg,/<rect[^>]+fill="#08172d"/);
-    assert.match(maskableSvg,/<svg x="64" y="64" width="384" height="384"/);
+    assert.deepEqual(manifest.icons,[{src:'./writheon-emblem.png',sizes:'500x500',type:'image/png',purpose:'any'}]);
+    const emblem = await readFile(join(output,'writheon-emblem.png'));
+    assert.ok(emblem.length>10000,'complete approved emblem PNG is included in the release package');
+    const index = await readFile(join(output,'index.html'),'utf8');
+    assert.match(index,/src="\.\/writheon-emblem\.png"/);
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
     const referenced = [
