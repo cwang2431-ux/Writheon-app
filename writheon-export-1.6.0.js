@@ -7,6 +7,16 @@
   const encoder = new TextEncoder();
   const xml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const cleanName = value => (String(value || 'Writheon-book').normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '') || 'Writheon-book');
+  function imageFromDataUrl(value) {
+    const match=String(value||'').match(/^data:image\/(png|jpeg|jpg);base64,([A-Za-z0-9+/=\r\n]+)$/i);
+    if(!match)return null;
+    const mime=match[1].toLowerCase()==='png'?'image/png':'image/jpeg',extension=mime==='image/png'?'png':'jpg',encoded=match[2].replace(/\s+/g,''),alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const output=new Uint8Array(Math.floor(encoded.length*3/4)-(encoded.endsWith('==')?2:encoded.endsWith('=')?1:0));
+    let buffer=0,bits=0,index=0;
+    for(const character of encoded){if(character==='=')break;const value=alphabet.indexOf(character);if(value<0)return null;buffer=(buffer<<6)|value;bits+=6;if(bits>=8){bits-=8;output[index++]=(buffer>>bits)&255;}}
+    return {mime,extension,bytes:output.subarray(0,index)};
+  }
+
 
   function partsFor(project) {
     const result = [{id:'title-page',kind:'title',title:project.title || 'Untitled book',body:'By ' + (project.author || '')}];
@@ -115,6 +125,15 @@
       files.push({name:'OEBPS/'+href,data:xhtml(part.title,part.body,language)});
     });
     manifest.push('<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="css" href="styles/book.css" media-type="text/css"/>');
+    const coverImage=imageFromDataUrl(project.cover?.imageData);
+    if(coverImage){
+      const imagePath='images/cover.'+coverImage.extension;
+      manifest.push('<item id="cover-image" href="'+imagePath+'" media-type="'+coverImage.mime+'" properties="cover-image"/><item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml"/>');
+      files.push({name:'OEBPS/'+imagePath,data:coverImage.bytes});
+      files.push({name:'OEBPS/cover.xhtml',data:'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="'+xml(language)+'"><head><title>Cover</title><meta name="viewport" content="width=device-width, height=device-height"/></head><body><section epub:type="cover" xmlns:epub="http://www.idpf.org/2007/ops"><img src="'+imagePath+'" alt="Cover of '+xml(project.title||'Untitled book')+'"/></section></body></html>'});
+      spine.unshift('<itemref idref="cover-page"/>');
+    }
+
     const nav='<ol>'+parts.map((part,index)=>'<li><a href="text/'+part.id+'.xhtml">'+xml(part.title)+'</a></li>').join('')+'</ol>';
     files.push({name:'OEBPS/nav.xhtml',data:'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="'+xml(language)+'"><head><title>Contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1>'+nav+'</nav></body></html>'});
     const ncxPoints=parts.map((part,index)=>'<navPoint id="navPoint-'+(index+1)+'" playOrder="'+(index+1)+'"><navLabel><text>'+xml(part.title)+'</text></navLabel><content src="text/'+part.id+'.xhtml"/></navPoint>').join('');
