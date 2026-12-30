@@ -203,9 +203,20 @@
     return {ok:true,format,entryCount,entries:names,checks:checks.map(([name])=>name)};
   }
 
+  async function verifiedExport(project,format,filename) {
+    if(format!=='docx'&&format!=='epub')throw new Error('Unsupported document export format.');
+    const blob=format==='docx'?docx(project):epub(project);
+    const verification=await verifyPackage(blob,format);
+    if(!verification.ok)throw new Error('Export package verification failed: '+verification.reason+(verification.entry?' ('+verification.entry+')':''));
+    if(filename)download(blob,filename);
+    return {blob,verification};
+  }
+
   root.WritheonExport = {
     docx(project,filename){const blob=docx(project);if(filename)download(blob,filename);return blob;},
     epub(project,filename){const blob=epub(project);if(filename)download(blob,filename);return blob;},
+    docxVerified(project,filename){return verifiedExport(project,'docx',filename);},
+    epubVerified(project,filename){return verifiedExport(project,'epub',filename);},
     _zipStore:zipStore,
     verifyPackage,
     _partsFor:partsFor
