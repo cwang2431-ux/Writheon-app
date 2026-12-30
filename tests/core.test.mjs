@@ -84,6 +84,20 @@ function getCoreFunction(name, extra={}) {
   return vm.runInContext(`${line}; ${name}`, context);
 }
 
+test('Production Readiness reports cached publisher rules requiring manual review',()=>{
+ const start=coreSource.indexOf('function buildProductionReadinessReport(pj,sourceEventId=null){');
+ const end=coreSource.indexOf('\nwindow.w15BuildProductionReadinessReport',start);
+ assert.ok(start>=0&&end>start,'production readiness report builder is present');
+ const fingerprint=()=> 'stable';
+ const activeStages=()=>[];
+ const ensure=project=>({core:project.core});
+ const build=new Function('ensure','bookSectionsFingerprint','editingFingerprint','interiorDesignFingerprint','paginationFingerprint','coverDesignFingerprint','activeStages','stageCheck','productionReadinessFingerprint','now',coreSource.slice(start,end)+'; return buildProductionReadinessReport;')(ensure,fingerprint,fingerprint,fingerprint,fingerprint,fingerprint,activeStages,()=>({ok:true,msg:'ok'}),fingerprint,()=> '2026-12-30T00:00:00.000Z');
+ const project={publishingProfile:{destination:'ingramspark',selectedOutputFormat:'IngramSpark ebook'},core:{quality:{lastRun:{status:'baseline-passed',projectFingerprint:'stable'}},bookSections:{lastReview:{fingerprint:'stable',blockingFindingCount:0}},editing:{lastReview:{fingerprint:'stable',blockingFindingCount:0}},interiorDesign:{lastReview:{fingerprint:'stable',blockingFindingCount:0}},pagination:{lastReview:{fingerprint:'stable',blockingFindingCount:0}},coverDesign:{lastReview:{fingerprint:'stable',blockingFindingCount:0}},registry:{publishingStandardsReview:{destination:'ingramspark',selectedOutputFormat:'IngramSpark ebook',staleRuleCount:0,additionalReviewCount:2}}}};
+ const report=build(project);
+ assert.equal(report.status,'review-required');
+ assert.ok(report.findings.some(item=>item.code==='PUBLISHING_RULES_REQUIRE_REVIEW'&&item.severity==='review'));
+ assert.ok(report.findings.some(item=>item.message.includes('2 cached publisher rules require manual review')));
+});
 test('Publishing Standards handler routes IngramSpark and Lulu ebook profiles to ebook rules',()=>{
  const start=coreSource.indexOf("departmentHandlers['publishing-standards']=function(event,pj){");
  const end=coreSource.indexOf("\ndepartmentHandlers['character-development']",start);
