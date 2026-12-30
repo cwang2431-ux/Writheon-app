@@ -485,3 +485,12 @@ LATEST WQAC GOVERNANCE AND STRUCTURAL CHECK UPDATE — 2026-12-30
 - Renamed the Quality Control action from “Independent baseline inspection” to “WQAC structural baseline inspection”. The page now explicitly states that the current deterministic browser-side checks are not an independent auditor, avoiding an overstated assurance claim.
 - Added a regression assertion for the exact wording and advanced the service-worker cache to writheon-shell-1.6.33.
 - Current branch has expanded structural WQAC checks and the Integrity Charter. Full semantic validation, independent audit and platform-specific release certification remain unimplemented and must continue to block publication clearance.
+
+
+### Explicit IngramSpark and Lulu profile choices — 30 December 2026
+
+- Added first-class IngramSpark and Lulu destinations to the Prompt-to-Publishing profile selector, with explicit paperback and hardcover print-format choices.
+- Added strict destination/product matching to both the automatic plan workflow and the offline manual profile-save action. IngramSpark/Lulu profile options are limited to those print products; no ebook distribution support is implied. Platform-specific format strings cannot be saved under the independent/local-printer destination.
+- Updated User Guide and FAQ to state that these are profile/workflow choices only, not publisher certification or current template compliance.
+- Added regression coverage for the destination selectors and mismatch guards; advanced the service-worker shell cache to writheon-shell-1.6.34.
+- Current-head CI and full publishing-rule coverage remain required. Do not claim full IngramSpark/Lulu compliance based on these profile controls.
