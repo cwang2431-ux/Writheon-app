@@ -8,7 +8,7 @@ No. It is an additive architecture foundation. The full layer-based Design Studi
 
 ## Does Writheon generate an ISBN?
 
-No. Writheon never invents or assigns an ISBN. The publishing profile stores an ISBN supplied by the author/publisher, and WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles. Confirm the ISBN is valid and registered to the correct edition before publishing. A valid supplied ISBN, publisher/imprint and copyright year are included in EPUB OPF metadata; without a valid ISBN, Writheon uses an internal URN only and does not claim a publisher-ready identifier.
+No. Writheon never invents or assigns an ISBN. The publishing profile stores an ISBN supplied by the author/publisher, and WQAC flags a missing or invalid ISBN for IngramSpark and Lulu profiles. Confirm the ISBN is valid and registered to the correct edition before publishing. A valid supplied ISBN, publisher/imprint and copyright year are included in EPUB OPF metadata; without a valid ISBN, Writheon uses an internal URN only and does not claim a publisher-ready identifier. A valid supplied ISBN, publisher/imprint and copyright year are included in EPUB OPF metadata; without a valid ISBN, Writheon uses an internal URN only and does not claim a publisher-ready identifier.
 
 ## Can Writheon export an ebook front-cover JPG?
 
