@@ -31,11 +31,10 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.deepEqual(workerDir.sort(), ['worker.js','wrangler.toml']);
     const manifest = JSON.parse(await readFile(join(output,'manifest.webmanifest'),'utf8'));
     assert.equal(manifest.display,'standalone');
-    assert.deepEqual(manifest.icons,[{src:'./writheon-emblem.png',sizes:'500x500',type:'image/png',purpose:'any'}]);
-    const emblem = await readFile(join(output,'writheon-emblem.png'));
-    assert.ok(emblem.length>10000,'complete approved emblem PNG is included in the release package');
+    assert.deepEqual(manifest.icons,[],'no unapproved or damaged app icon is shipped');
     const indexHtml = await readFile(join(output,'index.html'),'utf8');
-    assert.match(indexHtml,/src="\.\/writheon-emblem\.png"/);
+    assert.match(indexHtml,/class="brand-emblem-slot brand-wordmark"/);
+    assert.doesNotMatch(indexHtml,/writheon-emblem\\.png/);
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
     const referenced = [
