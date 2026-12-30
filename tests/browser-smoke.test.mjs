@@ -37,6 +37,7 @@ test('Writheon loads the dashboard with Karl's exact approved emblem and reopens
     assert.equal(await emblem.count(),1,'header displays the owner-approved Writheon emblem');
     assert.equal(await emblem.getAttribute('src'),'./writheon-emblem.png');
     assert.equal(await emblem.getAttribute('alt'),'Writheon — Create☆Write☆Publish');
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'./writheon-emblem.png','browser tab icon uses the same approved artwork');
     assert.deepEqual(await emblem.evaluate(img=>({loaded:img.complete,width:img.naturalWidth,height:img.naturalHeight})),{loaded:true,width:500,height:500},'the complete 500 × 500 emblem loads without cropping or missing assets');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
