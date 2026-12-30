@@ -4,25 +4,44 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-complete-build
 
 LATEST AUTOMATED RESULT
-GitHub Actions run: 52775061988
-Commit: 6cc4eb59e0a9e278917c2bbf9a5744be7cbf8e19fa10472126459d4957fec8e
-Result: 160 tests; 159 passed; 1 failed.
-Failure: tests/png-integrity.test.mjs — committed writheon-emblem.png has an invalid PNG chunk CRC (IDAT).
-The preview deployment job was skipped because the test job failed.
+GitHub Actions run: 52820471181
+Commit: e95c05dbb7b52d22208af7da0833bcdee9e278426a486466fbf24430b2a7d3b4
+Workflow result: SUCCESS
 
-EMBLEM INVESTIGATION
-The user approved the exact Writheon emblem artwork on 2026-12-30 and explicitly prohibited altering it. A locally prepared 500×500 PNG replacement was independently decoded and compared pixel-for-pixel against the uploaded source; the RGBA pixels match exactly. The local candidate has not yet been committed. The committed branch asset remains invalid and must be replaced before release.
+Verified steps:
+- Unit, architecture, export and gateway tests: 160 passed; 0 failed.
+- Cloudflare Worker and Durable Object bundle validation: passed.
+- SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
+- Official EPUBCheck 5.4.0 fixture validation: passed.
+- Semantic PDF proof and independent parser validation: passed.
+- Mobile browser smoke tests (Playwright/Chromium): 5 passed; 0 failed.
+- PWA packaging script: 13 referenced assets verified; release folder built.
+- CI artifact: Writheon-PWA-64a7e3646a59a044da0f2bdca1a36e4c4a78adf82d392e8253d98acc3290ac95.zip
+  Artifact ID: 18270025994
+  Size: 197,269 bytes; 22 files; retained by GitHub Actions.
+- Isolated preview website job: skipped.
 
 INTERPRETATION
-159 passing tests are useful evidence but do not make this a passing release. Do not merge, deploy or package a release from the failing head. The next required action is to commit the verified replacement PNG as a binary Git blob, rerun the full workflow, and inspect the resulting test and deployment outcomes.
+The automated suite passes on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. No live GitHub Pages deployment, production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
+
+BRANDING INVESTIGATION AND CURRENT STATE
+- The previously committed emblem PNG had a damaged compressed image-data stream. Rewriting its CRC did not restore the image.
+- The damaged image was removed from runtime references, service-worker precache and release packaging to prevent a broken visual or install asset.
+- Header currently shows only the Writheon text wordmark. No replacement artwork has been substituted.
+- PWA manifest icons array is empty; custom install icon is not present.
+- Exact approved emblem integration remains blocked until the intact original image is supplied again and independently decoded/validated.
+- Do not alter or approximate the approved artwork.
 
 NOT COMPLETED / NOT CERTIFIED
-- Physical Android installation and real-device acceptance.
-- Live GitHub Pages deployment of this branch.
-- Cloudflare Worker deployment, live Groq API, CORS and production security test.
-- OpenAI provider integration.
-- Full semantic, factual, plagiarism/originality, legal, mathematical, scientific and accessibility QAC.
-- Complete and current publisher standards catalogue.
-- Production DOCX/EPUB/interior PDF, full print-wrap PDF and PDF preflight.
-- Complete automated/hybrid department handoffs, durable cloud task queue and cross-device sync.
-- KDP upload/previewer, print-shop and publisher acceptance.
+- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC.
+- Full publisher standards coverage for every product variation and platform.
+- Production DOCX/EPUB and complete print interior typesetting; current EPUBCheck run validates a fixture only.
+- Printer-template-driven certified cover PDFs, barcode, CMYK/PDF-X and complete preflight; current paperback wrap is a formula-based draft.
+- Hardcover and IngramSpark full-wrap support.
+- Complete automated/hybrid department handoffs and cross-device sync.
+- OpenAI provider integration and secure multi-provider control centre.
+- Live Cloudflare deployment, production API/CORS/security tests.
+- Real Android installation/offline/voice/microphone acceptance and live KDP/print-shop/publisher acceptance.
+
+RELEASE DECISION
+NOT RELEASE-READY. Do not merge, publicly deploy or hand over a final PWA until the remaining functional, publishing, branding, security and device acceptance blockers are resolved and verified.

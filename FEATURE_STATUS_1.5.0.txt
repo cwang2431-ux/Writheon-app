@@ -1,43 +1,50 @@
 WRITHEON 1.5.0 — FEATURE STATUS
+Last reviewed: 2026-12-30
+Repository: cwang2431-ux/Writheon-app
+Working branch: writheon-complete-build
 
-IMPLEMENTED IN SOURCE
+IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - Additive 1.5.0 project-core migration; legacy local project storage key preserved.
 - System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
 - Offline publishing-profile save action and built-in Offline FAQ page.
-- Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
-- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
+- Manual Character Bible and Narrative Architecture screens; saved character/narrative context is included in AI writing prompts.
+- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu products.
 - QAC report handoff and local Sheriff consistency audit.
-- Offline manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
-- KDP/Lulu paperback planning calculator using documented spine factors and outer bleed.
-- Formula-based 300-PPI KDP/Lulu paperback full-wrap PDF draft with back/spine/front composition and blank barcode reserve; explicitly not printer-certified.
-- Verified local-save revision checks, save-only versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
-- Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide; browser/device speech recognition is separate and permission-dependent.
-- User-approved Writheon emblem artwork supplied on 2026-12-30. A locally verified, pixel-identical 500×500 PNG replacement is prepared; GitHub still contains a PNG failing the committed CRC integrity test, so emblem replacement is not yet integrated.
-- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.2.
-- Updated service-worker cache includes 1.5.0 module.
+- Manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
+- KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
+- Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
+- Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
+- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.59.
+- Header currently uses the plain Writheon text wordmark. No substitute artwork is used.
+
+CURRENT AUTOMATED VERIFICATION
+- GitHub Actions run 52820471181 on commit e95c05dbb7b52d22208af7da0833bcdee9e278426a486466fbf24430b2a7d3b4: SUCCESS.
+- Unit, architecture, export and gateway tests: 160 passed, 0 failed.
+- Cloudflare Worker and Durable Object bundle validation: passed.
+- SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
+- Official EPUBCheck fixture validation: passed (1 test).
+- Independent semantic PDF proof and parser validation: passed.
+- Mobile browser smoke tests: 5 passed, 0 failed.
+- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 197,269 bytes; artifact ID 18270025994).
+- The isolated preview deployment job was skipped. No hosted deployment is claimed.
+- This passing automated run verifies the current tested branch snapshot; it does not certify every feature or a production release.
 
 NOT IMPLEMENTED / NOT CERTIFIED
-- Full semantic/factual/originality/legal/math/science/accessibility QAC.
-- Full publisher-specific standards for every product variation and every supported platform.
-- Full layer-based professional Design Studio and AI artwork.
-- Exact printer-template import and certified print-wrap output; barcode generation, CMYK/PDF-X and safe-area preflight; hardcover/IngramSpark full-wrap support. Current KDP/Lulu paperback PDF is only a formula-based draft.
-- Production-grade DOCX/EPUB exports and full interior typesetting.
+- Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
+- Complete, current publisher standards for every product variation and every supported platform.
+- Full professional layer-based Design Studio and AI artwork workflow.
+- Exact printer-template import and certified print-wrap output; barcode generation, CMYK/PDF-X and safe-area preflight; hardcover and IngramSpark full-wrap support.
+- Production-grade DOCX/EPUB export and complete interior typesetting. EPUB validation currently tests a fixture, not every user manuscript.
 - Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
-- Real-device Android, browser, live API, live KDP/print-shop acceptance tests.
+- OpenAI provider integration, secure multi-provider control centre, persistent cloud jobs and cross-device sync.
+- Real-device Android acceptance, live API/CORS/security tests, live KDP/print-shop and publisher acceptance.
 
-LATEST AUTOMATED TEST STATUS
-- GitHub Actions run 52775061988 on branch writheon-complete-build: 160 tests, 159 passed, 1 failed.
-- Sole failure: tests/png-integrity.test.mjs detects a CRC mismatch in the committed writheon-emblem.png IDAT chunk.
-- The workflow's preview deployment job was skipped because the test job failed.
-- The local replacement candidate writheon-emblem-optimized.png was independently decoded and its RGBA pixels compared exactly with the uploaded source image. It has not yet been committed to GitHub.
-- Do not describe the current branch as fully passing or release-ready.
-- No live third-party deployment, physical Android acceptance or publisher acceptance is claimed.
+BRANDING AND INSTALLATION BLOCKER
+- The previously committed emblem image was found to have a damaged compressed image-data stream. Correcting its PNG checksum did not repair the data.
+- The damaged image was removed from the header, service-worker precache and release package. The header displays only the Writheon text wordmark.
+- The PWA manifest currently has an empty icons array. There is no custom install icon in this revision.
+- The exact owner-approved emblem must be supplied again as an intact source image before it can be embedded and validated. No redraw, recolour, crop, substitute or approximation is permitted.
+- Chrome may use a default icon when installing this temporary build.
 
-
-## Release safety correction — 2026-12-30
-- The binary at the previous approved-emblem path was found to have an invalid DEFLATE image-data stream. Correcting its PNG chunk CRCs did not restore the compressed image data.
-- To prevent a broken header image, broken offline cache install, or corrupt app icon, the damaged PNG has been removed from runtime references, the PWA manifest, service-worker precache, and release package.
-- The header currently shows a plain Writheon text wordmark only. No alternate emblem has been substituted.
-- The final approved emblem is NOT integrated in this working revision. The original intact image file must be supplied again before the exact artwork can be embedded and validated. This remains a release blocker.
-- The Android PWA manifest currently has no custom install icon until the approved artwork is restored. Do not describe the branding or install icon as complete.
+RELEASE RULE
+Do not merge, deploy publicly, or hand over a release package until all required product features, export gates, WQAC gates, exact branding, security checks and real-device acceptance criteria are satisfied. Do not describe proof-only exports or draft covers as printer-ready.
