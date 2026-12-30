@@ -1,7 +1,7 @@
 # Writheon User Guide — 1.6.0 completion branch
 
 ## Install Writheon on Android
-Open the hosted HTTPS Writheon site in Chrome on your Android phone. The app shell can cache after the first online visit. Home-screen installation is intentionally paused until Karl's exact approved W-and-book emblem and final app artwork are integrated; the current placeholder icon must not be treated as approved branding. Do not use an Android install menu as a workaround while the app's install gate is closed. AI features still require internet and a configured provider connection.
+Open the hosted HTTPS Writheon site in Chrome on your Android phone. The owner-approved Writheon emblem is now integrated into the development build and PWA manifest. Once the verified release package is hosted, Chrome can offer Install app; if no automatic prompt appears, open Chrome's ⋮ menu and choose Install app or Add to Home screen. The app shell can cache after the first successful online visit. AI features still require internet and a configured provider connection.
 
 ## Start and preserve projects
 Extract the PWA release archive and upload the contents of the extracted folder to an HTTPS static host. Keep all accompanying JavaScript, images, manifest and service-worker files together. Do not open `index.html` directly from the phone's file manager: the service worker and installation require HTTPS (localhost is permitted only for development). The 1.6.0 upgrade uses the existing local project store key and adds fields without intentionally replacing earlier projects. Export a project backup before upgrading.
