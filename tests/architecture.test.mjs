@@ -134,7 +134,7 @@ test('WQAC adds source URL, duplicate-source and short-draft checks without clai
  assert.match(html,/SHORT_DRAFT/);
  assert.match(html,/FIXME/);
  assert.match(html,/truth, originality, plagiarism, legal rights, specialist accuracy, accessibility or publisher acceptance/);
- assert.match(html,/full platform-specific QAC validation is not implemented/);
+ assert.match(core,/full platform-specific QAC validation is not implemented/);
 });
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
  assert.ok(guide.includes('Home-screen installation is intentionally paused'));
