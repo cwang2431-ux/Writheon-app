@@ -178,6 +178,15 @@ test('publishing destination choices enforce matching IngramSpark and Lulu print
  assert.match(core,/destination==='ingramspark'.*!profile\.selectedOutputFormat\.startsWith\('IngramSpark '\)/);
  assert.match(core,/destination==='lulu'.*!profile\.selectedOutputFormat\.startsWith\('Lulu '\)/);
 });
+test('Lulu publishing profile requires an explicit channel and applies ISBN rules conditionally',()=>{
+ assert.match(html,/id="promptLuluChannel"/);
+ assert.match(html,/Lulu Bookstore only \(ISBN not required\)/);
+ assert.match(html,/Lulu Retail Distribution \(ISBN required\)/);
+ assert.match(html,/LULU_DISTRIBUTION_CHANNEL_REQUIRED/);
+ assert.match(html,/profile.destination==='lulu'&&profile.luluDistributionChannel==='retail-distribution'/);
+ assert.match(html,/LULU_COPYRIGHT_METADATA_INCOMPLETE/);
+ assert.match(core,/profile.destination==='lulu'&&!\['bookstore-only','retail-distribution'\].includes\(profile.luluDistributionChannel\)/);
+});
 test('publishing profile captures ISBN, publisher and copyright metadata and WQAC validates ISBN',()=>{
  assert.match(html,/id="promptISBN" inputmode="text" maxlength="17"/);
  assert.match(html,/Writheon never invents or assigns one/);
