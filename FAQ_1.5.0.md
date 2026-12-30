@@ -6,6 +6,10 @@ Manual writing, editing, project management, the manual cover canvas, cached sta
 ## Does 1.5.0 contain the complete Writheon blueprint?
 No. It is an additive architecture foundation. The full layer-based Design Studio, complete publishing standards catalogue, certified print/ebook production, full QAC, independent tamper-resistant Sheriff, complete automated workflow and all live integrations remain unfinished or uncertified. See `FEATURE_STATUS_1.5.0.txt`.
 
+## Which publishing destinations are available?
+
+The prompt workflow distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu currently expose paperback and hardcover print profile selections only. The profile matching checks prevent choosing one platform's named format under another destination. They do not establish current platform compliance, and ebook distribution through these profiles is not represented as supported here.
+
 ## Does the KDP registry contain every KDP rule?
 No. It contains a source-linked starter set for Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. KDP rules vary by product and configuration and can change. Open the official links and verify current rules before submission. The registry must be expanded and tested before Writheon can claim complete KDP compliance.
 
