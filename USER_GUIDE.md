@@ -32,6 +32,10 @@ The System & Progress screen contains source-linked cached starter rules for KDP
 ## Manual Design Studio
 Open **Design Studio**. Choose pixel dimensions, import a local image if needed, choose fill/crop or contain, set the background and cover text, then save the editable composition. **Export front-cover PNG** creates a front-cover image. Effective DPI depends on the source image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
 
+## EPUB embedded cover image
+
+When a front-cover image has been saved in the project, the EPUB exporter now embeds it as a cover-image manifest resource and adds a dedicated cover page at the start of the reading order. If no cover image is saved, the EPUB remains text-only and the author should add a separate front-cover image where the selected publisher requires one.
+
 ## EPUB navigation compatibility
 
 Writheon EPUB exports now include both the EPUB 3 navigation document and a complete NCX navigation map with sequential chapter entries. This supports workflows that require NCX compatibility, including Lulu's published retail-distribution checklist. It does not guarantee acceptance: EPUBCheck and the destination's current rules must still be reviewed, and the separate ebook front-cover image and accurate ISBN/metadata are still required where applicable.
