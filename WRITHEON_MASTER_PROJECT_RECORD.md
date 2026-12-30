@@ -592,3 +592,15 @@ This verifies the first-class IngramSpark/Lulu ebook, paperback and hardcover pr
 - Added explicit Move Up, Move Down and Duplicate Layer controls to the layered Cover Design Studio. Reordering changes draw order; duplication copies the selected text layer, offsets its position slightly and selects the copy. Existing protected title/subtitle/author deletion behavior remains unchanged.
 - Added regression assertions for UI controls and core operations; updated User Guide and advanced the offline shell cache to writheon-shell-1.6.42.
 - This improves the manual layered composer but it is still not full Canva parity: no direct drag-to-position, shape library, vector path editor, arbitrary multi-image layer stack, text effects or publisher-template-safe-zone editor is claimed.
+
+
+### Front-cover JPG export and prior release-gate verification — 30 December 2026
+
+GitHub Actions PR run 52645647936 completed successfully on commit `204750d4d5ef57072fea1b50efdbfb2c9fd2a1251e626e6f7b4c831bb195fe40`:
+- Unit, architecture, export and gateway tests: 149 passed, 0 failed.
+- Worker/ Durable Object validation and SQLite task lifecycle passed.
+- EPUBCheck 5.4.0 and independent qpdf/Poppler PDF proof validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed.
+- PWA package built/uploaded; artifact ID 18196853855, size 254,650 bytes.
+
+This verifies the legacy Cover & Print Specifications front-cover JPG export action and the prior WQAC/publishing-profile/branding changes through commit 204750d. The later tracked JPG export in the layered Design Studio and layer reorder/duplicate controls were added afterward and still require their own current-head CI run.
