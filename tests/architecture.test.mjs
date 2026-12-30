@@ -125,12 +125,12 @@ test('manuscript house-style defaults to Georgia 12.5pt with approximately 16.5p
  assert.ok(html.includes("Number(p.manuscriptStyle?.size||16.67)*.75"));
 });
 test('premium workspace and manuscript house-style changes advance the offline shell cache',()=>{
- assert.match(sw,/writheon-shell-1\.6\.38/);
+ assert.match(sw,/writheon-shell-1\.6\.39/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
 test('publishing standards registry routes IngramSpark and Lulu ebook profiles to review-required rules',()=>{
  assert.match(core,/destination==='ingramspark'\|\|destination==='lulu'/);
- assert.match(core,/platform==='IngramSpark'\?'IngramSpark':'Lulu'/);
+ assert.match(core,/platform=destination==='ingramspark'\?'IngramSpark':'Lulu'/);
  assert.match(core,/id:'ingram-ebook-files'.*product:'Ebook'/);
  assert.match(core,/id:'lulu-ebook-epub'.*product:'Ebook'/);
  assert.match(core,/EPUBCheck v5/);
