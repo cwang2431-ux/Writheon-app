@@ -4,25 +4,25 @@ Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-complete-build
 
 LATEST AUTOMATED RESULT
-GitHub Actions run: 52820471181
-Commit: e95c05dbb7b52d22208af7da0833bcdee9e278426a486466fbf24430b2a7d3b4
-Workflow result: SUCCESS
+GitHub Actions run: 52827516182
+Commit: 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44
+Test job result: SUCCESS (full workflow's isolated preview job was still pending at report time)
 
 Verified steps:
-- Unit, architecture, export and gateway tests: 160 passed; 0 failed.
+- Unit, architecture, export and gateway tests: 162 passed; 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
-- Official EPUBCheck 5.4.0 fixture validation: passed.
+- Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Semantic PDF proof and independent parser validation: passed.
 - Mobile browser smoke tests (Playwright/Chromium): 5 passed; 0 failed.
 - PWA packaging script: 13 referenced assets verified; release folder built.
-- CI artifact: Writheon-PWA-64a7e3646a59a044da0f2bdca1a36e4c4a78adf82d392e8253d98acc3290ac95.zip
-  Artifact ID: 18270025994
-  Size: 197,269 bytes; 22 files; retained by GitHub Actions.
-- Isolated preview website job: skipped.
-
+- CI artifact: Writheon-PWA-1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44.zip
+  Artifact ID: 18271992794
+  Size: 197,815 bytes; 22 files; retained by GitHub Actions.
+- Isolated preview website job: pending at report time; no hosted deployment claimed.
+- DOCX/EPUB export defaults now use Georgia 12.5 pt and 16.5 pt line spacing. Structural and CRC verification runs before requesting the browser download.
 INTERPRETATION
-The automated suite passes on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. No live GitHub Pages deployment, production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
+The test job passed on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. No live GitHub Pages deployment, production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
 
 BRANDING INVESTIGATION AND CURRENT STATE
 - The previously committed emblem PNG had a damaged compressed image-data stream. Rewriting its CRC did not restore the image.
