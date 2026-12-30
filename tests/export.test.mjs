@@ -109,3 +109,14 @@ test('DOCX and EPUB exports use Writheon’s Georgia 12.5 pt and 16.5 pt default
   assert.ok(epub.checks.includes(check),'EPUB verification includes '+check);
  }
 });
+
+test('verified export APIs withhold download until package structure and CRC checks pass',async()=>{
+ const docx=await engine.docxVerified(sample);
+ const epub=await engine.epubVerified(sample);
+ assert.equal(docx.verification.ok,true,JSON.stringify(docx.verification));
+ assert.equal(epub.verification.ok,true,JSON.stringify(epub.verification));
+ assert.equal(docx.verification.format,'docx');
+ assert.equal(epub.verification.format,'epub');
+ assert.ok(docx.verification.checks.includes('default-line-spacing-16-5pt'));
+ assert.ok(epub.verification.checks.includes('default-line-spacing-16-5pt'));
+});
