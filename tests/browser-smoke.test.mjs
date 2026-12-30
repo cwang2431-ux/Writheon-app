@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'};
 
-test('Writheon loads the dashboard without an unapproved emblem and reopens from the offline shell on a phone-sized viewport', async () => {
+test('Writheon loads the dashboard with Karl's exact approved emblem and reopens from the offline shell on a phone-sized viewport', async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
@@ -33,8 +33,11 @@ test('Writheon loads the dashboard without an unapproved emblem and reopens from
     await page.waitForFunction(() => document.readyState === 'complete');
     await page.evaluate(() => closeGuide());
     assert.match(await page.title(),/Writheon/);
-    assert.equal((await page.locator('.brand-word').innerText()).split('\n')[0],'Writheon');
-    assert.equal(await page.locator('.app-header img').count(),0,'header displays no unapproved or substitute emblem');
+    const emblem = page.locator('.app-header img.header-emblem');
+    assert.equal(await emblem.count(),1,'header displays the owner-approved Writheon emblem');
+    assert.equal(await emblem.getAttribute('src'),'./writheon-emblem.png');
+    assert.equal(await emblem.getAttribute('alt'),'Writheon — Create☆Write☆Publish');
+    assert.deepEqual(await emblem.evaluate(img=>({loaded:img.complete,width:img.naturalWidth,height:img.naturalHeight})),{loaded:true,width:500,height:500},'the complete 500 × 500 emblem loads without cropping or missing assets');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
     assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
