@@ -86,7 +86,7 @@ function getCoreFunction(name, extra={}) {
 
 test('WQAC validates supplied ISBN-10/13 checksums for IngramSpark and Lulu profiles',async()=>{
  const indexSource=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const scripts=[...indexSource.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\\S]*?)<\/script>/gi)].map(match=>match[1]);
+ const scripts=[...indexSource.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(match=>match[1]);
  const script=scripts.find(value=>value.includes('function buildWQACReport'));
  assert.ok(script,'WQAC inline script exists');
  const line=script.split('\n').find(value=>value.startsWith('function buildWQACReport('));
