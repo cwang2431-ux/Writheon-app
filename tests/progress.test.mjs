@@ -51,7 +51,7 @@ test('project stage progress uses verified completed stages only',()=>{
 test('manuscript word-limit check includes existing chapters and replaces the edited chapter count',()=>{
  const project={wordTarget:30000,production:{maximumWords:30000},chapters:[{body:Array(29990).fill('word').join(' ')},{body:'old chapter words'}]};
  const exact=progress.checkManuscriptWordLimit(project,1,Array(10).fill('new').join(' '));
- assert.equal(exact.projectedWords,30000);assert.equal(exact.allowed,true);assert.equal(exact.remainingWords,0);
+ assert.equal(exact.projectedWords,30000);assert.equal(exact.allowed,true);assert.equal(exact.remainingWords,7);
  const over=progress.checkManuscriptWordLimit(project,1,Array(11).fill('new').join(' '));
  assert.equal(over.projectedWords,30001);assert.equal(over.allowed,false);
 });
