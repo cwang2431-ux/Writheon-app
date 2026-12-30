@@ -10,7 +10,7 @@ No. It is an additive architecture foundation. The full layer-based Design Studi
 No. It contains a source-linked starter set for Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print rules. KDP rules vary by product and configuration and can change. Open the official links and verify current rules before submission. The registry must be expanded and tested before Writheon can claim complete KDP compliance.
 
 ## Is the current QAC a full publishing approval?
-No. It is the existing deterministic structural baseline. It does not fully check factual accuracy, originality, plagiarism, legal compliance, math/science correctness, accessibility, final PDF internals or every publisher-specific rule. A baseline pass is not KDP acceptance.
+No. It is a deterministic structural baseline. It now also flags invalid non-HTTP(S) source URLs, duplicate source URLs, additional unresolved drafting markers and very short drafts for author review. It still does not verify that sources are real or support claims, nor does it validate factual accuracy, originality, plagiarism, legal compliance, math/science correctness, accessibility, final PDF internals or every publisher-specific rule. A baseline pass is not KDP acceptance.
 
 ## What does the Sheriff do in 1.5.0?
 The local Sheriff consistency audit compares available QAC evidence and selected workflow claims. It is not tamper-proof against a device owner or browser developer tools, and it is not a separate external audit service.
