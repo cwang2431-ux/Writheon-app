@@ -128,6 +128,18 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.33/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('publishing destination choices enforce matching IngramSpark and Lulu print formats',()=>{
+ assert.match(html,/value="ingramspark">IngramSpark/);
+ assert.match(html,/value="lulu">Lulu/);
+ assert.match(html,/IngramSpark paperback/);
+ assert.match(html,/IngramSpark hardcover/);
+ assert.match(html,/Lulu paperback/);
+ assert.match(html,/Lulu hardcover/);
+ assert.match(html,/destination==='ingramspark'.*!publishingProfile\.selectedOutputFormat\.startsWith\('IngramSpark '\)/);
+ assert.match(html,/destination==='lulu'.*!publishingProfile\.selectedOutputFormat\.startsWith\('Lulu '\)/);
+ assert.match(core,/destination==='ingramspark'.*!profile\.selectedOutputFormat\.startsWith\('IngramSpark '\)/);
+ assert.match(core,/destination==='lulu'.*!profile\.selectedOutputFormat\.startsWith\('Lulu '\)/);
+});
 test('WQAC UI accurately labels the current check as a structural baseline, not an independent auditor',()=>{
  assert.match(html,/WQAC structural baseline inspection/);
  assert.match(html,/It is not an independent auditor/);
