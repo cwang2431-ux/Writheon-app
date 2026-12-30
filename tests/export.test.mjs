@@ -98,3 +98,14 @@ test('package verifier rejects unsupported formats and malformed archives', asyn
   assert.equal((await engine.verifyPackage(valid, 'pdf')).reason, 'unsupported-format');
   assert.equal((await engine.verifyPackage(new Blob(['not a zip']), 'docx')).ok, false);
 });
+
+test('DOCX and EPUB exports use Writheon’s Georgia 12.5 pt and 16.5 pt default manuscript typography',async()=>{
+ const docx=await engine.verifyPackage(engine.docx(sample),'docx');
+ const epub=await engine.verifyPackage(engine.epub(sample),'epub');
+ assert.equal(docx.ok,true,JSON.stringify(docx));
+ assert.equal(epub.ok,true,JSON.stringify(epub));
+ for(const check of ['default-font-georgia','default-font-size-12-5pt','default-line-spacing-16-5pt']){
+  assert.ok(docx.checks.includes(check),'DOCX verification includes '+check);
+  assert.ok(epub.checks.includes(check),'EPUB verification includes '+check);
+ }
+});
