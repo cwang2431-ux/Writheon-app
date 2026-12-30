@@ -547,3 +547,12 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Do not mark branding implementation complete until the original asset is committed to the working branch, referenced by the app and manifest, included in the service-worker cache and PWA package, and visually checked in both themes and at Android icon sizes.
 
 **Implementation status at this record update:** owner approval and source image receipt confirmed; GitHub asset integration and visual/device acceptance remain pending. No claim of completed integration is made.
+
+
+## 24. CI checkpoint and PWA branding asset audit — 2026-12-30
+
+**CI evidence:** GitHub Actions run #2575 (run ID `52678584707`, checkpoint `7d5a8c3f9dfe8287ce9c9d5fece18009fecd7b7161dd3e87b9690ad19227b5bd`) completed successfully. The job passed unit, architecture, export and gateway tests; Cloudflare Worker and Durable Object bundle validation; local Durable Object lifecycle; official EPUBCheck 5.4.0; independent PDF parser checks; mobile Chromium smoke tests; and clean PWA package construction. The PWA archive was produced as workflow artifact `18209714329`. The isolated preview publish job was skipped because the current PR remains draft. This validates the tested checkpoint, not physical Android acceptance or production readiness.
+
+**PWA branding audit:** Inspection of the successful CI PWA archive confirms it still packages the previous `writheon-logo.svg`, `writheon-symbol.svg`, `writheon-app-icon.svg`, `writheon-icon-192.png`, `writheon-icon-512.png` and `writheon-icon-maskable.svg`. Those are not yet replaced by Karl's newly approved artwork. The app header also still renders the text-only Writheon title rather than the newly approved full emblem image. Therefore the official emblem integration remains **NOT IMPLEMENTED** and the existing PWA package is not the final branded build.
+
+**Next implementation gate:** The exact user-supplied 500 × 500 PNG must be committed as a repository asset without visual alteration. The app header, manifest icon declarations, service-worker shell cache and PWA package script must then point to the approved asset and appropriate full-artwork icon renditions. A fresh CI run must confirm the asset is present in the final archive, followed by visual checks at normal header scale and Android launcher icon scale in both themes. Do not close this item based on the documentation update or the passing pre-branding CI run.
