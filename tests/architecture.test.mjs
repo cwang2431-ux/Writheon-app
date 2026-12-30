@@ -228,7 +228,7 @@ test('WQAC adds source URL, duplicate-source and short-draft checks without clai
  assert.match(core,/full platform-specific QAC validation is not implemented/);
 });
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
- assert.ok(guide.includes('Home-screen installation is intentionally paused'));
+ assert.ok(guide.includes('owner-approved Writheon emblem is now integrated into the development build and PWA manifest'));
  assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
  assert.ok(guide.includes('withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed'));
  assert.ok(guide.includes('Georgia at 12.5 pt'));
