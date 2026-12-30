@@ -1,50 +1,47 @@
-WRITHEON 1.5.0 — FEATURE STATUS
-Last reviewed: 2026-12-30
+WRITHEON 1.5.0 — RELEASE TEST REPORT
+Report date: 2026-12-30
 Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-complete-build
 
-IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
-- Additive 1.5.0 project-core migration; legacy local project storage key preserved.
-- System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
-- Offline publishing-profile save action and built-in Offline FAQ page.
-- Manual Character Bible and Narrative Architecture screens; saved character/narrative context is included in AI writing prompts.
-- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu products.
-- QAC report handoff and local Sheriff consistency audit.
-- Manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
-- KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
-- Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
-- Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
-- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.60.
-- Header currently uses the plain Writheon text wordmark. No substitute artwork is used.
-- DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
+LATEST AUTOMATED RESULT
+GitHub Actions run: 52827516182
+Commit: 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44
+Test job result: SUCCESS (full workflow's isolated preview job was still pending at report time)
 
-CURRENT AUTOMATED VERIFICATION
-- Latest test job: GitHub Actions run 52827516182 on commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44; test job completed successfully.
-- Unit, architecture, export and gateway tests: 162 passed, 0 failed.
+Verified steps:
+- Unit, architecture, export and gateway tests: 162 passed; 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
-- Independent semantic PDF proof and parser validation: passed.
-- Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 197,815 bytes; artifact ID 18271992794).
-- Isolated GitHub Pages preview deployment completed successfully for tested commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
-- This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
-NOT IMPLEMENTED / NOT CERTIFIED
-- Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
-- Complete, current publisher standards for every product variation and every supported platform.
-- Full professional layer-based Design Studio and AI artwork workflow.
-- Exact printer-template import and certified print-wrap output; barcode generation, CMYK/PDF-X and safe-area preflight; hardcover and IngramSpark full-wrap support.
-- Production-grade DOCX/EPUB publishing exports and complete interior typesetting. The current DOCX/EPUB engines produce editable/reflowable manuscript files and verify archive structure/CRC; EPUBCheck currently validates a fixture, not every user manuscript. Full accessibility, font embedding, advanced layout and publisher-specific acceptance remain outstanding.
-- Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider integration, secure multi-provider control centre, persistent cloud jobs and cross-device sync.
-- Real-device Android acceptance, live API/CORS/security tests, live KDP/print-shop and publisher acceptance.
+- Semantic PDF proof and independent parser validation: passed.
+- Mobile browser smoke tests (Playwright/Chromium): 5 passed; 0 failed.
+- PWA packaging script: 13 referenced assets verified; release folder built.
+- CI artifact: Writheon-PWA-1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44.zip
+  Artifact ID: 18271992794
+  Size: 197,815 bytes; 22 files; retained by GitHub Actions.
+- Isolated GitHub Pages preview website job: SUCCESS. Environment URL reported by GitHub Actions: https://cwang2431-ux.github.io/Writheon-app/. Deployment corresponds to tested commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44 and is a preview deployment, not a final production release.
+- DOCX/EPUB export defaults now use Georgia 12.5 pt and 16.5 pt line spacing. Structural and CRC verification runs before requesting the browser download.
+INTERPRETATION
+The test job passed on the tested commit. This is meaningful regression evidence, not a declaration that Writheon is production-ready. The artifact is a CI test package and is not being handed over as the final app. The GitHub Pages preview is deployed. No production Cloudflare deployment, real Android device acceptance, KDP upload, print-shop acceptance or publisher acceptance is claimed.
 
-BRANDING AND INSTALLATION BLOCKER
-- The previously committed emblem image was found to have a damaged compressed image-data stream. Correcting its PNG checksum did not repair the data.
-- The damaged image was removed from the header, service-worker precache and release package. The header displays only the Writheon text wordmark.
-- The PWA manifest currently has an empty icons array. There is no custom install icon in this revision.
-- The exact owner-approved emblem must be supplied again as an intact source image before it can be embedded and validated. No redraw, recolour, crop, substitute or approximation is permitted.
-- Chrome may use a default icon when installing this temporary build.
+BRANDING INVESTIGATION AND CURRENT STATE
+- The previously committed emblem PNG had a damaged compressed image-data stream. Rewriting its CRC did not restore the image.
+- The damaged image was removed from runtime references, service-worker precache and release packaging to prevent a broken visual or install asset.
+- Header currently shows only the Writheon text wordmark. No replacement artwork has been substituted.
+- PWA manifest icons array is empty; custom install icon is not present.
+- Exact approved emblem integration remains blocked until the intact original image is supplied again and independently decoded/validated.
+- Do not alter or approximate the approved artwork.
 
-RELEASE RULE
-Do not merge, deploy publicly, or hand over a release package until all required product features, export gates, WQAC gates, exact branding, security checks and real-device acceptance criteria are satisfied. Do not describe proof-only exports or draft covers as printer-ready.
+NOT COMPLETED / NOT CERTIFIED
+- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC.
+- Full publisher standards coverage for every product variation and platform.
+- Production DOCX/EPUB and complete print interior typesetting; current EPUBCheck run validates a fixture only.
+- Printer-template-driven certified cover PDFs, barcode, CMYK/PDF-X and complete preflight; current paperback wrap is a formula-based draft.
+- Hardcover and IngramSpark full-wrap support.
+- Complete automated/hybrid department handoffs and cross-device sync.
+- OpenAI provider integration and secure multi-provider control centre.
+- Live Cloudflare deployment, production API/CORS/security tests.
+- Real Android installation/offline/voice/microphone acceptance and live KDP/print-shop/publisher acceptance.
+
+RELEASE DECISION
+NOT RELEASE-READY. Do not merge, publicly deploy or hand over a final PWA until the remaining functional, publishing, branding, security and device acceptance blockers are resolved and verified.
