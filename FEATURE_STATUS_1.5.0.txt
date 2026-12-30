@@ -27,7 +27,7 @@ CURRENT AUTOMATED VERIFICATION
 - Independent semantic PDF proof and parser validation: passed.
 - Mobile browser smoke tests: 5 passed, 0 failed.
 - PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 197,815 bytes; artifact ID 18271992794).
-- The isolated preview website job had not yet completed when this record was written. No hosted deployment is claimed.
+- Isolated GitHub Pages preview deployment completed successfully for tested commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
 - This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
