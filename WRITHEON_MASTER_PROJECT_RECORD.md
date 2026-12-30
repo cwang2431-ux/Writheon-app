@@ -478,3 +478,10 @@ LATEST WQAC GOVERNANCE AND STRUCTURAL CHECK UPDATE — 2026-12-30
 - Updated FAQ, README and User Guide. The header remains emblem-free and home-screen installation remains paused until the exact approved W-and-book artwork is integrated.
 - Service-worker cache: writheon-shell-1.6.32.
 - CI verification is pending for the combined code and documentation changes. These additions strengthen the structural baseline but do not constitute full semantic, factual, legal, originality, accessibility, specialist or publisher validation.
+
+
+### WQAC wording precision and offline refresh — 30 December 2026
+
+- Renamed the Quality Control action from “Independent baseline inspection” to “WQAC structural baseline inspection”. The page now explicitly states that the current deterministic browser-side checks are not an independent auditor, avoiding an overstated assurance claim.
+- Added a regression assertion for the exact wording and advanced the service-worker cache to writheon-shell-1.6.33.
+- Current branch has expanded structural WQAC checks and the Integrity Charter. Full semantic validation, independent audit and platform-specific release certification remain unimplemented and must continue to block publication clearance.
