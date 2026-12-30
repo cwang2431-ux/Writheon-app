@@ -140,9 +140,11 @@ test('publishing destination choices enforce matching IngramSpark and Lulu print
  assert.match(html,/value="ingramspark">IngramSpark/);
  assert.match(html,/value="lulu">Lulu/);
  assert.match(html,/IngramSpark paperback/);
- assert.match(html,/IngramSpark hardcover/);\n assert.match(html,/IngramSpark ebook/);
+ assert.match(html,/IngramSpark hardcover/);
+ assert.match(html,/IngramSpark ebook/);
  assert.match(html,/Lulu paperback/);
- assert.match(html,/Lulu hardcover/);\n assert.match(html,/Lulu ebook/);
+ assert.match(html,/Lulu hardcover/);
+ assert.match(html,/Lulu ebook/);
  assert.match(html,/destination==='ingramspark'.*!publishingProfile\.selectedOutputFormat\.startsWith\('IngramSpark '\)/);
  assert.match(html,/destination==='lulu'.*!publishingProfile\.selectedOutputFormat\.startsWith\('Lulu '\)/);
  assert.match(core,/destination==='ingramspark'.*!profile\.selectedOutputFormat\.startsWith\('IngramSpark '\)/);
