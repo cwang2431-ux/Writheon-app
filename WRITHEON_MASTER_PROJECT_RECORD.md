@@ -643,3 +643,15 @@ This run verifies the new `PUBLISHING_RULES_REQUIRE_REVIEW` finding in Productio
 - Added export regression checks for the NCX archive entry, sequential navigation points and chapter target. Updated the User Guide and advanced the service-worker cache to writheon-shell-1.6.44.
 - This directly addresses the NCX/navigation completeness item in Lulu's retail-distribution ebook checklist. It does not establish full compliance: EPUBCheck, accurate copyright/ISBN metadata, separate front-cover JPG, content rules and retailer acceptance still need review.
 - Official Lulu ebook requirements: https://help.lulu.com/en/support/solutions/articles/64000255463.
+
+
+### Publisher manual-review readiness behaviour verified — 30 December 2026
+
+GitHub Actions PR run 52646494869 completed successfully on commit `d4dc08ec219f377aa1837e2f17e4a9e830c977294478a4f6ae4602165d9c86c4`:
+- Unit, architecture, export and gateway tests: 152 passed, 0 failed.
+- Worker/ Durable Object validation and SQLite task lifecycle passed.
+- EPUBCheck 5.4.0 and independent qpdf/Poppler PDF validation passed.
+- Mobile Playwright smoke tests: 5 passed, 0 failed.
+- PWA package built/uploaded; artifact ID 18196922723, size 254,991 bytes.
+
+This run includes a behavioural test that constructs a Production Readiness report with two review-required publisher rules and verifies the report returns `review-required`, zero blocking findings, and the explicit manual-review warning. The later EPUB NCX and cover-image embedding changes are not included in this run and require separate current-head validation.
