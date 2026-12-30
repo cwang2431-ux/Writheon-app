@@ -764,3 +764,10 @@ GitHub Actions PR run 52649169503 completed successfully on commit `e46c653b0f57
 - Clean PWA package build/upload passed; artifact ID 18198672006, size 258,364 bytes.
 
 This run includes behavioural tests for Lulu Bookstore-only (no ISBN required), missing Lulu channel (blocked), Lulu Retail Distribution (valid ISBN plus copyright metadata), and ISBN-10/13 checksum handling. It also verifies EPUB metadata export and all prior WQAC/publishing/cover updates. It remains a development artifact, not a final release; Android device and retailer ingestion tests remain outstanding.
+
+
+### Direct touch/mouse cover-layer positioning — 30 December 2026
+
+- Added pointer-based hit testing and direct dragging for text layers in the layered Cover Design Studio. Pointer events work for mouse and touch; touch action is captured on the canvas so a drag moves the selected layer rather than scrolling the page.
+- Dragged layer coordinates are clamped to the canvas, persisted on pointer-up/cancel, and recorded in the project event log with truthful saved feedback. Existing manual X/Y controls remain available.
+- Added a Playwright phone-viewport drag test plus architecture assertions, updated User Guide and advanced cache to writheon-shell-1.6.55. Current-head CI remains required.
