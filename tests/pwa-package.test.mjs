@@ -34,8 +34,8 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.deepEqual(manifest.icons,[{src:'./writheon-emblem.png',sizes:'500x500',type:'image/png',purpose:'any'}]);
     const emblem = await readFile(join(output,'writheon-emblem.png'));
     assert.ok(emblem.length>10000,'complete approved emblem PNG is included in the release package');
-    const index = await readFile(join(output,'index.html'),'utf8');
-    assert.match(index,/src="\.\/writheon-emblem\.png"/);
+    const indexHtml = await readFile(join(output,'index.html'),'utf8');
+    assert.match(indexHtml,/src="\.\/writheon-emblem\.png"/);
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
     const referenced = [
