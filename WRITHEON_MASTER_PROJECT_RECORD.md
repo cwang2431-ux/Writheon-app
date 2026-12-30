@@ -538,3 +538,8 @@ GitHub Actions PR run 52644235415 completed successfully on commit `84a6af692c36
 - Clean PWA package build/upload passed; artifact ID 18196291919, size 253,431 bytes.
 
 This run verifies the final removal of the dashboard placeholder emblem and all related CSS, alongside the prior WQAC and IngramSpark/Lulu profile changes. Both header and dashboard now render without a substitute emblem. This remains a verified development artifact only, not the final user PWA. It does not include final approved artwork or physical Samsung Galaxy A05 acceptance.
+
+
+### Placeholder favicon removal — 30 December 2026
+
+The dashboard and header no longer render the unapproved placeholder emblem. A further review found the same placeholder was still linked as the browser tab favicon. Removed that link as well; the app uses no Writheon logo/emblem in the header, dashboard or browser favicon while Karl's exact approved W-and-book artwork remains pending. Added an architecture assertion and advanced the offline shell cache to writheon-shell-1.6.37. Manifest install icons remain behind the closed installation gate and must not be treated as approved brand artwork.
