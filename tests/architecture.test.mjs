@@ -128,6 +128,13 @@ test('premium workspace and manuscript house-style changes advance the offline s
  assert.match(sw,/writheon-shell-1\.6\.40/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
+test('layered Cover Design Studio exposes a tracked JPEG ebook-cover export',()=>{
+ assert.match(html,/w15ExportCoverJpg\(\)/);
+ assert.match(core,/window\.w15ExportCoverJpg=function\(\)/);
+ assert.match(core,/toBlob\(blob=>[\s\S]*?'image\/jpeg',0\.92\)/);
+ assert.match(core,/kind:'ebook-front-cover-jpg'/);
+ assert.match(core,/ebook-front-cover\.jpg/);
+});
 test('Design Studio exports a separate front-cover JPG for ebook profile workflows',()=>{
  assert.match(html,/downloadCoverArtworkJpg\(\)/);
  assert.match(html,/Download JPG \(ebook cover\)/);
