@@ -543,3 +543,10 @@ This run verifies the final removal of the dashboard placeholder emblem and all 
 ### Placeholder favicon removal — 30 December 2026
 
 The dashboard and header no longer render the unapproved placeholder emblem. A further review found the same placeholder was still linked as the browser tab favicon. Removed that link as well; the app uses no Writheon logo/emblem in the header, dashboard or browser favicon while Karl's exact approved W-and-book artwork remains pending. Added an architecture assertion and advanced the offline shell cache to writheon-shell-1.6.37. Manifest install icons remain behind the closed installation gate and must not be treated as approved brand artwork.
+
+
+### IngramSpark and Lulu ebook profile options — 30 December 2026
+
+- Expanded the explicit IngramSpark and Lulu destination selectors to include ebook alongside paperback and hardcover. Official platform materials describe ebook publishing/distribution for both services (IngramSpark publishing overview; Lulu product formats). These profile options only record intended channel and do not certify the EPUB package or current platform submission requirements.
+- Existing destination-prefix validation accepts the new ebook profile values; architecture regression coverage now checks both new options. User Guide and FAQ distinguish an intended ebook channel from platform-certified EPUB output.
+- Current-head CI is required. Official reference pages: https://www.ingramspark.com/plan-your-book and https://www.lulu.com/create.
