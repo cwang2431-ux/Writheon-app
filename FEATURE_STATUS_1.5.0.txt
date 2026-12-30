@@ -14,27 +14,27 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
 - Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
 - Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
-- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.59.
+- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.60.
 - Header currently uses the plain Writheon text wordmark. No substitute artwork is used.
+- DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- GitHub Actions run 52820471181 on commit e95c05dbb7b52d22208af7da0833bcdee9e278426a486466fbf24430b2a7d3b4: SUCCESS.
-- Unit, architecture, export and gateway tests: 160 passed, 0 failed.
+- Latest test job: GitHub Actions run 52827516182 on commit 1f45881cc3bdde44263ceda6d80e31a35b3698e9e8970d1b381b87f807457e44; test job completed successfully.
+- Unit, architecture, export and gateway tests: 162 passed, 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
-- Official EPUBCheck fixture validation: passed (1 test).
+- Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Independent semantic PDF proof and parser validation: passed.
 - Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 197,269 bytes; artifact ID 18270025994).
-- The isolated preview deployment job was skipped. No hosted deployment is claimed.
-- This passing automated run verifies the current tested branch snapshot; it does not certify every feature or a production release.
-
+- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 197,815 bytes; artifact ID 18271992794).
+- The isolated preview website job had not yet completed when this record was written. No hosted deployment is claimed.
+- This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
 - Complete, current publisher standards for every product variation and every supported platform.
 - Full professional layer-based Design Studio and AI artwork workflow.
 - Exact printer-template import and certified print-wrap output; barcode generation, CMYK/PDF-X and safe-area preflight; hardcover and IngramSpark full-wrap support.
-- Production-grade DOCX/EPUB export and complete interior typesetting. EPUB validation currently tests a fixture, not every user manuscript.
+- Production-grade DOCX/EPUB publishing exports and complete interior typesetting. The current DOCX/EPUB engines produce editable/reflowable manuscript files and verify archive structure/CRC; EPUBCheck currently validates a fixture, not every user manuscript. Full accessibility, font embedding, advanced layout and publisher-specific acceptance remain outstanding.
 - Complete end-to-end automated/hybrid department handoffs.
 - OpenAI provider integration, secure multi-provider control centre, persistent cloud jobs and cross-device sync.
 - Real-device Android acceptance, live API/CORS/security tests, live KDP/print-shop and publisher acceptance.
