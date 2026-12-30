@@ -98,6 +98,16 @@ test('WQAC validates supplied ISBN-10/13 checksums for IngramSpark and Lulu prof
  assert.equal(valid13.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),false);
  assert.equal(invalid13.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),true);
  assert.equal(valid10.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+ const luluBase={...base,publishingProfile:{destination:'lulu',selectedOutputFormat:'Lulu ebook',luluDistributionChannel:'bookstore-only',isbn:''}};
+ const bookstore=check(luluBase);
+ assert.equal(bookstore.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+ assert.equal(bookstore.findings.some(item=>item.code==='LULU_DISTRIBUTION_CHANNEL_REQUIRED'),false);
+ const noChannel=check({...luluBase,publishingProfile:{...luluBase.publishingProfile,luluDistributionChannel:''}});
+ assert.equal(noChannel.findings.some(item=>item.code==='LULU_DISTRIBUTION_CHANNEL_REQUIRED'),true);
+ const retailProfile={destination:'lulu',selectedOutputFormat:'Lulu ebook',luluDistributionChannel:'retail-distribution',isbn:'978-0-306-40615-7',publisherName:'Example Press',copyrightYear:'2026'};
+ const retail=check({...base,publishingProfile:retailProfile,sections:{copyright:{body:'Copyright 2026 Example Press. ISBN: 978-0-306-40615-7'}}});
+ assert.equal(retail.findings.some(item=>item.code==='ISBN_REQUIRED_OR_INVALID'),false);
+ assert.equal(retail.findings.some(item=>item.code==='LULU_COPYRIGHT_METADATA_INCOMPLETE'),false);
 });
 test('Production Readiness reports cached publisher rules requiring manual review',()=>{
  const start=coreSource.indexOf('function buildProductionReadinessReport(pj,sourceEventId=null){');
