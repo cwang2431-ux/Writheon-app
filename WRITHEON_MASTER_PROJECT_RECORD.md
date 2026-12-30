@@ -550,3 +550,12 @@ The dashboard and header no longer render the unapproved placeholder emblem. A f
 - Expanded the explicit IngramSpark and Lulu destination selectors to include ebook alongside paperback and hardcover. Official platform materials describe ebook publishing/distribution for both services (IngramSpark publishing overview; Lulu product formats). These profile options only record intended channel and do not certify the EPUB package or current platform submission requirements.
 - Existing destination-prefix validation accepts the new ebook profile values; architecture regression coverage now checks both new options. User Guide and FAQ distinguish an intended ebook channel from platform-certified EPUB output.
 - Current-head CI is required. Official reference pages: https://www.ingramspark.com/plan-your-book and https://www.lulu.com/create.
+
+
+### IngramSpark and Lulu ebook standards routing — 30 December 2026
+
+- Added source-linked review-required ebook rules for IngramSpark (EPUB interior, separate front-cover JPG, internal cover image, metadata match, ebook-specific ISBN) and Lulu (EPUB 3.3/EPUBCheck v5, navigation/NCX completeness, encoding, copyright metadata, RGB images and restrictions on interactive/fillable content).
+- Extended Publishing Standards department routing so explicit IngramSpark and Lulu destination profiles map ebook selections to the new Ebook rules and paperback/hardcover selections to the existing Print books rules. Generic other-platform matching is also product-aware.
+- These are cached review checklists, not live verified rules or technical preflight. The current Writheon EPUB output is not certified as compliant with either platform; every rule remains review-required and current account-specific requirements must be confirmed.
+- Added regression coverage and advanced the service-worker cache to writheon-shell-1.6.39. Full current-head CI remains required.
+- Official sources: IngramSpark https://www.ingramspark.com/plan-your-book/ebooks and Lulu https://help.lulu.com/en/support/solutions/articles/64000255463.
