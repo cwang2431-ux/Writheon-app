@@ -635,3 +635,11 @@ GitHub Actions PR run 52646351127 completed successfully on commit `05c49a4893d8
 - Clean PWA package build/upload passed; artifact ID 18197741190, size 254,991 bytes.
 
 This run verifies the new `PUBLISHING_RULES_REQUIRE_REVIEW` finding in Production Readiness, along with prior WQAC, IngramSpark/Lulu profile and ebook rules routing, layered cover JPG export, layer operations and emblem-free UI. The behavioral unit test added immediately after this commit is not included in this run and needs current-head CI.
+
+
+### EPUB 3 NCX navigation compatibility — 30 December 2026
+
+- The EPUB exporter previously emitted the EPUB 3 `nav.xhtml` document only. Added a complete `toc.ncx` file with one sequential `navPoint` for each exported section/chapter, registered it in the OPF manifest and linked it through `spine toc="ncx"` for backwards compatibility.
+- Added export regression checks for the NCX archive entry, sequential navigation points and chapter target. Updated the User Guide and advanced the service-worker cache to writheon-shell-1.6.44.
+- This directly addresses the NCX/navigation completeness item in Lulu's retail-distribution ebook checklist. It does not establish full compliance: EPUBCheck, accurate copyright/ISBN metadata, separate front-cover JPG, content rules and retailer acceptance still need review.
+- Official Lulu ebook requirements: https://help.lulu.com/en/support/solutions/articles/64000255463.
