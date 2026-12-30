@@ -718,3 +718,11 @@ This run verifies EPUB 3 navigation plus NCX spine linkage, embedded saved cover
 ### ISBN input usability on Android — 30 December 2026
 
 The ISBN field now uses a text keyboard rather than numeric-only input because valid ISBN-10 values can end in `X`. Added a 17-character limit (enough for a hyphenated ISBN-13), regression assertion and cache version writheon-shell-1.6.51.
+
+
+### Lulu distribution channel and conditional ISBN rules — 30 December 2026
+
+- Added a required Lulu channel selector: Lulu Bookstore only vs Lulu Retail Distribution. Prompt-to-Publishing and manual profile save stop until a Lulu channel is selected.
+- WQAC no longer incorrectly requires an ISBN for Lulu Bookstore-only sales. It requires a valid ISBN for IngramSpark distribution and Lulu Retail Distribution, and for Lulu Retail it also checks publisher/imprint, copyright year, copyright page presence and ISBN text on the copyright page.
+- Updated User Guide/FAQ. Official Lulu source states bookstore-only ebooks do not require ISBN, while Retail Distribution requires an ISBN and complete copyright metadata. Official IngramSpark materials require an ISBN per distributed format; free ISBN eligibility is limited to U.S. customers. Sources: https://help.lulu.com/en/support/solutions/articles/64000255463 and https://help.lulu.com/en/support/solutions/articles/64000255460 and https://www.ingramspark.com/free-isbns.
+- Added regression coverage and advanced service-worker cache to writheon-shell-1.6.52. Current-head CI remains required.
