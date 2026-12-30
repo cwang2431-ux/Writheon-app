@@ -126,7 +126,7 @@ test('manuscript house-style defaults to Georgia 12.5pt with approximately 16.5p
 });
 test('premium workspace and manuscript house-style changes advance the offline shell cache',()=>{
  assert.match(sw,/writheon-shell-1\.6\.\d+/);
- assert.match(sw,/\.\/writheon-emblem\.png/);
+ assert.doesNotMatch(sw,/\.\/writheon-emblem\.png/);
  assert.match(sw,/writheon-premium-layout-1\.0\.0\.css/);
 });
 test('Cover Design Studio binds pointer drag handlers and persists moved layer coordinates',()=>{
@@ -228,27 +228,25 @@ test('WQAC adds source URL, duplicate-source and short-draft checks without clai
  assert.match(core,/full platform-specific QAC validation is not implemented/);
 });
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
- assert.ok(guide.includes('owner-approved Writheon emblem is now integrated into the development build and PWA manifest'));
+ assert.ok(guide.includes('approved emblem is not embedded in this revision because the available PNG failed independent image decoding'));
  assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
  assert.ok(guide.includes('withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed'));
  assert.ok(guide.includes('Georgia at 12.5 pt'));
 });
-test('Karl-approved Writheon emblem is displayed intact and enables the PWA install pathway',()=>{
- const header=html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0]||'';
+test('Writheon header uses a text wordmark without substituting unapproved emblem artwork',()=>{
+ const header=html.match(/<header class="app-header">[\\s\\S]*?<\\/header>/)?.[0]||'';
  assert.ok(header,'Writheon header must exist');
- assert.match(header,/src="\.\/writheon-emblem\.png"/);
- assert.match(header,/alt="Writheon — Create☆Write☆Publish"/);
- assert.match(html,/FINAL_HOME_ICON_APPROVED=true/);
- assert.doesNotMatch(header,/Final app artwork pending/);
- assert.doesNotMatch(html,/src="writheon-symbol\.svg"/);
+ assert.match(header,/brand-emblem-slot brand-wordmark/);
+ assert.match(header,/>Writheon<\\/div>/);
+ assert.doesNotMatch(header,/writheon-emblem\\.png|writheon-symbol\\.svg/);
+ assert.match(html,/FINAL_HOME_ICON_APPROVED=false/);
 });
-test('PWA manifest and offline shell use the exact owner-approved emblem asset',()=>{
+test('PWA manifest and offline shell exclude the damaged, unverified emblem asset',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
  assert.equal(manifest.display,'standalone');
- assert.deepEqual(manifest.icons,[{src:'./writheon-emblem.png',sizes:'500x500',type:'image/png',purpose:'any'}]);
- assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/);
- assert.ok(sw.includes('./writheon-emblem.png'));
- assert.doesNotMatch(sw,/writheon-(logo|symbol|app-icon|icon-192|icon-512|icon-maskable)/);
+ assert.deepEqual(manifest.icons,[]);
+ assert.match(sw,/writheon-shell-\\d+\\.\\d+\\.\\d+/);
+ assert.doesNotMatch(sw,/writheon-emblem\\.png/);
 });
 test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded in the offline app shell',()=>{
  assert.match(normalizer,/WritheonManuscriptNormalizer/);
