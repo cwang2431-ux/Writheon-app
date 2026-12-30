@@ -23,15 +23,15 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- Latest full workflow: GitHub Actions run 52843257301 on commit 916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0; test and isolated preview-deployment jobs both completed successfully.
+- Latest full workflow: GitHub Actions run 52843764655 on commit 991bb96347592ddadd409641d68c41a110c2c0a6b8781fe1e3088a0955bd7229; test and isolated preview-deployment jobs both completed successfully.
 - Unit, architecture, export and gateway tests: 177 passed, 0 failed.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
 - Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
 - Independent semantic PDF proof and parser validation: passed.
 - Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 200,521 bytes; artifact ID 18279556563; SHA-256 a08cea752e8d1fa4f3fcc154d8a507a7f4aad000afa85bb2c37d3a43751ee560).
-- Isolated GitHub Pages preview deployment completed successfully for tested commit 916c9156685b59d5ac22fd9e52a9e3df14b298888be96b50d78a4eb7990f57f0. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
+- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 201,056 bytes; artifact ID 18279786272; SHA-256 564edf53ab513bd93de24df50e37497a9dc60edec4869bd558fe2c7a7faf81f7).
+- Isolated GitHub Pages preview deployment completed successfully for tested commit 991bb96347592ddadd409641d68c41a110c2c0a6b8781fe1e3088a0955bd7229. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
 - This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
