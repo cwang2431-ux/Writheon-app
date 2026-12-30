@@ -571,3 +571,10 @@ GitHub Actions PR run 52645066321 completed successfully on commit `65b7045d5915
 - Clean PWA package build/upload passed; artifact ID 18196132930, size 254,037 bytes.
 
 This verifies the first-class IngramSpark/Lulu ebook, paperback and hardcover profiles; Publishing Standards routing for the two ebook destinations to their review-required rule records; and the no-placeholder emblem/favicon UI gate. The profile and rule records are source-linked review checklists, not certified EPUB output or publisher acceptance. Physical Android and all external publisher acceptance tests remain outstanding. The package artifact is internal CI evidence only.
+
+
+### Ebook front-cover JPG export — 30 December 2026
+
+- Added a separate Design Studio “Download JPG (ebook cover)” action alongside the PNG preview. It exports the composed 1600 × 2560 canvas as JPEG quality 0.92 with an `_ebook-cover.jpg` filename.
+- Added regression coverage for the UI action, JPEG MIME type, dimensions and non-certification message. Updated User Guide/FAQ and advanced the service-worker cache to writheon-shell-1.6.40.
+- This helps prepare the separate front-cover image required by IngramSpark ebook uploads and supported by Lulu ebook workflows, but does not verify copyright/usage rights, colour profile, exact publisher acceptance or the EPUB interior. Current-head CI remains required.
