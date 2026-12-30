@@ -32,6 +32,10 @@ The System & Progress screen contains source-linked cached starter rules for KDP
 ## Manual Design Studio
 Open **Design Studio**. Choose pixel dimensions, import a local image if needed, choose fill/crop or contain, set the background and cover text, then save the editable composition. **Export front-cover PNG** creates a front-cover image. Effective DPI depends on the source image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
 
+## Ebook front-cover JPG export
+
+Design Studio can export the composed front cover as a separate JPG image at 1600 × 2560 pixels, in addition to the PNG preview. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
+
 ## Publishing destination profiles
 
 The initial publishing profile now distinguishes Amazon KDP, IngramSpark, Lulu and independent/local printers. IngramSpark and Lulu choices in this build include ebook, paperback and hardcover output profiles. Ebook choices identify the intended distribution channel; the current EPUB export is a reflowable manuscript file and is not a platform-certified upload package. The selected destination must match the selected product format; a platform-specific format cannot be saved under the local-printer destination. These are workflow/profile selections, not certified production rules. Always confirm the current official requirements for the exact product and template before export or submission.
