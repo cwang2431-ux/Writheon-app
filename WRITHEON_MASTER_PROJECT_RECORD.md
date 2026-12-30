@@ -726,3 +726,8 @@ The ISBN field now uses a text keyboard rather than numeric-only input because v
 - WQAC no longer incorrectly requires an ISBN for Lulu Bookstore-only sales. It requires a valid ISBN for IngramSpark distribution and Lulu Retail Distribution, and for Lulu Retail it also checks publisher/imprint, copyright year, copyright page presence and ISBN text on the copyright page.
 - Updated User Guide/FAQ. Official Lulu source states bookstore-only ebooks do not require ISBN, while Retail Distribution requires an ISBN and complete copyright metadata. Official IngramSpark materials require an ISBN per distributed format; free ISBN eligibility is limited to U.S. customers. Sources: https://help.lulu.com/en/support/solutions/articles/64000255463 and https://help.lulu.com/en/support/solutions/articles/64000255460 and https://www.ingramspark.com/free-isbns.
 - Added regression coverage and advanced service-worker cache to writheon-shell-1.6.52. Current-head CI remains required.
+
+
+### Lulu ISBN guidance correction — 30 December 2026
+
+The ISBN field helper text and User Guide now distinguish IngramSpark distribution and Lulu Retail Distribution (ISBN required) from Lulu Bookstore-only sales (ISBN not required). This aligns the UI copy with the channel-aware WQAC logic and the current official Lulu requirements. Cache advanced to writheon-shell-1.6.54; CI remains required.
