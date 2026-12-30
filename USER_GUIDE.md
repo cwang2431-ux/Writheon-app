@@ -32,6 +32,10 @@ The System & Progress screen contains source-linked cached starter rules for KDP
 ## Manual Design Studio
 Open **Design Studio**. Choose pixel dimensions, import a local image if needed, choose fill/crop or contain, set the background and cover text, then save the editable composition. **Export front-cover PNG** creates a front-cover image. Effective DPI depends on the source image's actual pixel dimensions and final printed size; enlarging an image does not create missing detail.
 
+## EPUB navigation compatibility
+
+Writheon EPUB exports now include both the EPUB 3 navigation document and a complete NCX navigation map with sequential chapter entries. This supports workflows that require NCX compatibility, including Lulu's published retail-distribution checklist. It does not guarantee acceptance: EPUBCheck and the destination's current rules must still be reviewed, and the separate ebook front-cover image and accurate ISBN/metadata are still required where applicable.
+
 ## Ebook front-cover JPG export
 
 The layered Cover Design Studio supports adding, editing, duplicating, reordering and deleting text layers, with separate title/subtitle/author layers, plus a JPG export at the selected canvas dimensions (default 1600 × 2560 pixels) and a PNG preview. The export is recorded as a download request in the project audit trail. This provides a front-cover image file for ebook workflow preparation. It does not create the EPUB interior, verify image rights or certify a publisher's exact image-size, colour or metadata requirements. Check the current IngramSpark or Lulu upload specification before submission.
