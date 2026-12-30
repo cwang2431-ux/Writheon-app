@@ -8,8 +8,8 @@ IMPLEMENTED IN SOURCE
 - Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
 - QAC report handoff and local Sheriff consistency audit.
 - Manual cover composer: image import, orientation/dimensions, fit, background, editable text layers with individual text/position/size/colour/alignment, protected title/subtitle/author layers, save composition and PNG export. This is not yet a full professional design system.
-- Official Writheon emblem: Karl-approved 500 × 500 PNG with gold circular calligraphic W, ornamental flourishes, blue Writheon script and white Create☆Write☆Publish tagline on black; integrated unchanged into the development app header and PWA manifest.
-- PWA manifest now declares the complete owner-approved 500 × 500 emblem PNG as its application icon; install approval gate is enabled in development source, pending fresh CI/package and physical Android acceptance.
+- Owner-approved Writheon emblem design is known and the local validated source asset is pixel-identical to Karl's supplied 500 × 500 image. IMPORTANT: the current committed GitHub PNG blob fails independent chunk-CRC/IDAT integrity validation and must be replaced from the validated source before release. Do not claim the repository asset is currently verified.
+- PWA manifest points to writheon-emblem.png, but the committed PNG currently fails strict binary integrity validation. App icon/manifest integration is present; asset release acceptance is blocked.
 - Service-worker cache version 1.6.3 includes the app shell, orchestration, DOCX/EPUB export and print-PDF proof modules; cache version is advanced to force existing installations to refresh stale cache-first assets.
 - User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
 - Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval, offline-shell reload and editable cover-layer save/reopen checks.
@@ -524,3 +524,10 @@ LATEST WQAC UPDATE — 2026-12-30
 - Structural baseline now flags invalid source URL schemes, duplicate source URLs, FIXME/TBC placeholders and very short drafts (informational review only). It explicitly disclaims semantic/factual/originality/legal/specialist/accessibility/publisher certification.
 - Final approval notification explicitly says full platform-specific validation is unavailable and clearance remains blocked.
 - Latest code/docs require current-head CI and physical-device acceptance. No final release is approved.
+
+
+## Binary asset integrity gate — 2026-12-30
+- Independently inspected the committed `writheon-emblem.png` at branch head before release. The blob is 10,387 bytes and declares 500 × 500 indexed PNG dimensions, but its IDAT CRC does not match and the stream ends with a truncated chunk/missing IEND. A permissive browser decoder is not sufficient evidence of valid PNG integrity.
+- Added `tests/png-integrity.test.mjs` and registered it in CI. It checks the PNG signature, first IHDR, 500 × 500 dimensions, every chunk CRC, IDAT zlib decompression, a valid empty IEND and exact end-of-file.
+- The current branch is expected to fail this newly added release gate until the binary is replaced. The validated local source `writheon-emblem-optimized.png` was independently decoded and confirmed pixel-identical to the supplied `1000059173.png`; it is not yet safely transferred into the GitHub blob.
+- Do not create or distribute a release package until the corrected repository blob passes the strict integrity test and extracted package verification.
