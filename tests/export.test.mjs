@@ -33,6 +33,14 @@ test('EPUB export creates an EPUB 3 package with required mimetype, navigation, 
   for (const value of ['application/epub+zip','META-INF/container.xml','OEBPS/package.opf','OEBPS/nav.xhtml','OEBPS/toc.ncx','OEBPS/text/chapter-1.xhtml','<spine toc="ncx">','xml:lang="en-US"','<dc:language>en-US</dc:language>','<package xmlns="http://www.idpf.org/2007/opf" xmlns:dcterms="http://purl.org/dc/terms/" version="3.0" unique-identifier="bookid" xml:lang="en-US">','<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en-US">','Chapter One','navPoint id="navPoint-1" playOrder="1"','<content src="text/chapter-1.xhtml"/>']) assert.ok(archiveText.includes(value), 'EPUB contains '+value);
 });
 
+test('EPUB OPF uses a valid author-supplied ISBN and includes publisher/copyright metadata',async()=>{
+ const profile={isbn:'978-0-306-40615-7',publisherName:'Example Press',copyrightYear:'2026'};
+ const blob=engine.epub({...sample,publishingProfile:profile});
+ const result=await engine.verifyPackage(blob,'epub');
+ assert.equal(result.ok,true,JSON.stringify(result));
+ const archiveText=new TextDecoder().decode(new Uint8Array(await blob.arrayBuffer()));
+ for(const value of ['<dc:identifier id="bookid">9780306406157</dc:identifier>','<dc:publisher>Example Press</dc:publisher>','<dc:date>2026</dc:date>','scheme="onix:codelist5">15</meta>','<meta name="dtb:uid" content="9780306406157"']) assert.ok(archiveText.includes(value),'EPUB metadata contains '+value);
+});
 test('EPUB embeds saved front-cover artwork as a cover-image manifest item and first spine page',async()=>{
  const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/f5sAAAAASUVORK5CYII=';
  const blob=engine.epub({...sample,cover:{imageData:png}});
