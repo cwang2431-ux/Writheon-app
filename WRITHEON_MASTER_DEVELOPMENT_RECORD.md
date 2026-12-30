@@ -531,3 +531,19 @@ This does not change production-readiness status.
   - Push workflow also successfully published the isolated GitHub Pages preview.
 
 **Verification boundary:** These checks establish sequential workflow prerequisites, evidence invalidation and the tested browser recovery path. Pagination is still a structural report and manual proofing checklist, not actual page layout, page-number calculation or rendered PDF inspection. Cover review remains a front-cover composition review, not a print-wrap or publisher certification. Production readiness remains **NOT APPROVED**; PR #3 remains draft/open/unmerged and `main` remains unchanged.
+
+
+## 23. Owner-approved official Writheon emblem — 2026-12-30
+
+Karl supplied and explicitly approved the official Writheon emblem artwork. This approval supersedes every earlier logo/emblem direction in this record and in earlier mockups.
+
+**Authoritative source artwork:** the user-uploaded 500 × 500 PNG supplied in the 2026-12-30 conversation (original upload filename: `1000059173.png`). It is a black square containing the gold circular calligraphic W monogram and gold ornamental flourishes, the blue Writheon script wordmark, and the white `Create☆Write☆Publish` tagline with gold dots.
+
+**Binding use requirements:**
+- Use the exact supplied artwork. Do not redraw, trace, recreate, reinterpret, recolour, crop, distort, rearrange, replace, or add/remove any part of it.
+- Preserve the black background, all lettering, flourishes, proportions, colours and spacing.
+- Use the supplied artwork as the source for app branding and appropriate PWA icon assets. Any technical format/size conversion must be lossless and preserve the complete visible artwork; retain the original PNG as the source of truth.
+- Do not use the previous blue-page/wings emblem, temporary emblem, or any invented substitute.
+- Do not mark branding implementation complete until the original asset is committed to the working branch, referenced by the app and manifest, included in the service-worker cache and PWA package, and visually checked in both themes and at Android icon sizes.
+
+**Implementation status at this record update:** owner approval and source image receipt confirmed; GitHub asset integration and visual/device acceptance remain pending. No claim of completed integration is made.
