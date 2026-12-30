@@ -700,3 +700,10 @@ This run verifies EPUB 3 navigation plus NCX spine linkage, embedded saved cover
 - Added ISBN normalization and checksum validation (ISBN-10 and ISBN-13) in the EPUB exporter. A valid supplied ISBN becomes the EPUB package identifier and NCX `dtb:uid`, with the ONIX identifier-type refinement (02 for ISBN-10, 15 for ISBN-13).
 - Added optional `dc:publisher` and `dc:date` metadata from the saved publisher/imprint and copyright-year profile fields. Invalid/missing ISBNs are not fabricated; Writheon falls back to its internal URN, while WQAC flags missing/invalid ISBN for IngramSpark/Lulu profiles.
 - Added export regression coverage, updated User Guide/FAQ and advanced the service-worker cache to writheon-shell-1.6.48. Full current-head EPUBCheck/CI is required.
+
+
+### Author-supplied ISBN and publisher metadata in EPUB — 30 December 2026
+
+- Added ISBN normalization and checksum validation (ISBN-10 and ISBN-13) in the EPUB exporter. A valid supplied ISBN becomes the EPUB package identifier and NCX `dtb:uid`, with the ONIX identifier-type refinement (02 for ISBN-10, 15 for ISBN-13).
+- Added optional `dc:publisher` and `dc:date` metadata from the saved publisher/imprint and copyright-year profile fields. Invalid/missing ISBNs are not fabricated; Writheon falls back to its internal URN, while WQAC flags missing/invalid ISBN for IngramSpark/Lulu profiles.
+- Aligned manual profile-save validation with the ebook formats. Added export regression coverage, updated User Guide/FAQ and advanced the service-worker cache to writheon-shell-1.6.49. Full current-head EPUBCheck/CI is required.
