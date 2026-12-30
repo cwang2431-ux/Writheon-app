@@ -512,3 +512,12 @@ test('Prompt-to-Publishing preflights the manuscript budget and preserves saved 
  assert.match(apply,/previously saved chapter text is preserved/);
  assert.doesNotMatch(apply,/candidateBody\.slice\(/,'over-limit output is rejected, not silently truncated');
 });
+
+test('WQAC flags duplicate chapter titles after whitespace and case normalization',()=>{
+ const check=getFunction('buildWQACReport');
+ const report=check({title:'Book',author:'Author',audience:'Readers',chapters:[
+  {title:'Chapter One',body:'First chapter text.'},
+  {title:' chapter   one ',body:'Second chapter text.'}
+ ],sections:{copyright:{body:'Copyright.'}},sources:[]});
+ assert.ok(report.findings.some(item=>item.code==='DUPLICATE_CHAPTER_TITLE'&&item.severity==='major'));
+});
