@@ -9,6 +9,8 @@ test('PDF 2.0 proof embeds four licensed Noto Serif faces and preserves Unicode'
  assert.equal(result.report.productionReady,false);
  assert.equal(result.report.fontEmbedded,true);
  assert.match(result.report.font,/Noto Serif/);
+ const faceNames=Object.values((await createPrintEngine()).context.WritheonPrintFontBytes).map(bytes=>context.fontkit.create(bytes).postscriptName);
+ assert.equal(new Set(faceNames).size,4,'each embedded style has a distinct PostScript name');
  assert.ok(result.bytes.length>10000);
  const raw=new TextDecoder('latin1').decode(result.bytes);
  assert.match(raw,/\/FontFile2/);
