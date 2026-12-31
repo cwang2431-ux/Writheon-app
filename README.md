@@ -41,17 +41,19 @@ See `FEATURE_STATUS_1.5.0.txt`, `RELEASE_TEST_REPORT_1.5.0.txt`, `ARCHITECTURE_1
 
 ## Latest automated verification — 2026-12-31
 
-Exact tested head: `0670c441f5dde32685c11b089fff84780dfca58f8c069cfe843591548579f58b`.
+Exact tested head: `eae2f981a4ce23cef0c19e2a4af5e03f2a6ad18dcf156f2ad154dc3e15cfcf08`.
 
-- Push workflow run [52887238685](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52887238685) and pull-request workflow run [52887245755](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52887245755) passed.
-- 182 Node unit/architecture/export/gateway tests passed; 0 failed.
+- Push workflow run [52888263584](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52888263584) and pull-request workflow run [52888269292](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52888269292) passed.
+- 183 Node unit/architecture/export/gateway tests passed; 0 failed, including a new print-proof pagination regression test for isolated paragraph lines.
 - Local SQLite Durable Object lifecycle test: 1 passed.
 - Official EPUBCheck 5.4.0 fixture validation passed.
 - Independent qpdf and Poppler PDF proof checks passed.
 - Chromium mobile-browser smoke tests: 5 passed; 0 failed.
 - Clean PWA package build and asset verification passed (13 referenced assets).
 - Push run's isolated GitHub Pages preview deployment succeeded. This does not merge the branch or change `main`.
-- CI release-folder artifact ID: `18297713574`; ZIP size 202,414 bytes. This is a test artifact, not the final installable PWA.
+- CI release-folder artifact ID: `18297618593`; ZIP size 202,598 bytes. This is a test artifact, not the final installable PWA.
+
+The print-proof engine now keeps paragraph continuations together more carefully at page boundaries and moves headings when fewer than two following text lines can fit. This remains a limited proof engine: Helvetica base fonts are not embedded, and this change does not make the PDF production-ready.
 
 The package deliberately contains no approved emblem/icon assets, the manifest has `icons: []`, and the install prompt remains disabled. The Android installation guide, User Guide and deployment guide state that this build is for hosted preview/testing and is not ready for home-screen installation. Simulated Chromium testing is not physical Android acceptance.
 
