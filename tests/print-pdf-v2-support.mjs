@@ -11,6 +11,8 @@ export async function createPrintEngine(){
     const source=await readFile(new URL(file,vendorRoot),'utf8');
     vm.runInContext(source,context,{filename:file,timeout:30000});
   }
+  const normalizer=await readFile(new URL('writheon-manuscript-normalizer-1.0.0.js',sourceRoot),'utf8');
+  vm.runInContext(normalizer,context,{filename:'writheon-manuscript-normalizer-1.0.0.js'});
   const legacy=await readFile(new URL('writheon-print-pdf-1.0.0.js',sourceRoot),'utf8');
   vm.runInContext(legacy,context,{filename:'writheon-print-pdf-1.0.0.js'});
   const v2=await readFile(new URL('writheon-print-pdf-2.0.0.js',sourceRoot),'utf8');
@@ -23,5 +25,5 @@ export async function createPrintEngine(){
 }
 
 export function sampleProject(body='Café, naïve résumé — “quoted text”; Greek Ω and Cyrillic Ж.'){
-  return {title:'Unicode Print Proof',author:'Karl Wong',design:{trim:'6 × 9 in'},sections:{},chapters:[{title:'A Measured Chapter',body}]};
+  return {title:'Unicode Print Proof',author:'Karl Wong',design:{trim:'6 × 9 in'},sections:{},manuscriptHTML:'<h1>A Measured Chapter</h1><p>Regular text; <strong>bold text</strong>; <em>italic text</em>; <strong><em>bold italic</em></strong>. '+body+'</p>',chapters:[{title:'A Measured Chapter',body}]};
 }
