@@ -130,7 +130,7 @@ jobs:
   deploy-preview:
     name: Publish isolated Writheon preview website
     needs: test
-    if: github.ref == 'refs/heads/writheon-complete-build'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/writheon-complete-build'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
