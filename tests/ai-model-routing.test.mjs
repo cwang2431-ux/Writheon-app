@@ -71,8 +71,8 @@ test('tool-call and filtered responses explain why no final text is available',(
  assert.throws(()=>parseCompletion({choices:[{message:{content:null},finish_reason:'content_filter'}]},128),/filtered this response/);
 });
 test('the configured GPT-OSS model is the Groq-hosted model ID, not a direct OpenAI API route',()=>{
- assert.match(html,/id="modelId" value="openai\\/gpt-oss-120b"/);
- assert.match(html,/not <code>openai\\/gpt-oss-120120b<\\/code>/);
- assert.match(html,/api\\.groq\\.com\\/openai\\/v1\\/chat\\/completions/);
- assert.doesNotMatch(html,/https:\\/\\/api\\.openai\\.com\\/v1/);
+ assert.ok(html.includes('id="modelId" value="openai/gpt-oss-120b"'));
+ assert.ok(html.includes('not <code>openai/gpt-oss-120120b</code>'));
+ assert.ok(html.includes('api.groq.com/openai/v1/chat/completions'));
+ assert.ok(!html.includes('https://api.openai.com/v1'));
 });
