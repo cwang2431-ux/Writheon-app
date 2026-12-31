@@ -607,7 +607,7 @@ function narrateText(id){let text=document.getElementById(id)?.value||'';if(!tex
 function startNarration(){let source=document.getElementById('voiceSource').value,text='';if(source==='chapterBody'){let p=project(),i=Number(document.getElementById('voiceChapterSelect')?.value??p?.voice?.chapterIndex??selectedChapter);text=p?.chapters?.[i]?.body||'';}else if(source==='custom')text=document.getElementById('voiceCustom').value;else text=fullText();if(!text.trim()){document.getElementById('voiceStatus').textContent='There is no text to narrate. Select a chapter with text or choose another source.';return}speakText(text,'voiceStatus')}
 
 let activeDictation=null;
-let groqRecorder=null,groqRecordingStream=null,groqRecordingChunks=[],groqRecordingTimer=null;
+let groqRecorder=null,groqRecordingStream=null,groqRecordingChunks=[],groqRecordingTimer=null,groqRecordingFailed=false;
 function groqRecordingMime(){if(!window.MediaRecorder)return '';return ['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'].find(type=>MediaRecorder.isTypeSupported(type))||'';}
 function setGroqDictationButton(recording){let button=document.getElementById('groqDictationBtn');if(button){button.textContent=recording?'Stop recording':'Start Groq voice dictation';button.classList.toggle('danger',recording);}}
 async function toggleGroqDictation(){
@@ -623,16 +623,23 @@ async function toggleGroqDictation(){
  try{
   if(status)status.textContent='Requesting microphone access…';
   groqRecordingStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  groqRecordingChunks=[];
+  groqRecordingChunks=[];groqRecordingFailed=false;
   groqRecorder=new MediaRecorder(groqRecordingStream,{mimeType:mime,audioBitsPerSecond:64000});
   groqRecorder.ondataavailable=event=>{if(event.data&&event.data.size)groqRecordingChunks.push(event.data);};
-  groqRecorder.onerror=event=>{if(status)status.textContent='Audio recording failed: '+(event.error?.message||event.error?.name||'unknown recording error')+'. Your chapter text was not changed.';};
+  groqRecorder.onerror=event=>{
+   groqRecordingFailed=true;
+   if(status)status.textContent='Audio recording failed: '+(event.error?.message||event.error?.name||'unknown recording error')+'. The incomplete recording will be discarded; your chapter text was not changed.';
+   try{if(groqRecorder&&groqRecorder.state==='recording')groqRecorder.stop();}catch(error){}
+  };
   groqRecorder.onstop=()=>{
+   const failed=groqRecordingFailed;
    const blob=new Blob(groqRecordingChunks,{type:mime});
    groqRecordingChunks=[];
    if(groqRecordingStream)groqRecordingStream.getTracks().forEach(track=>track.stop());
    groqRecordingStream=null;groqRecorder=null;setGroqDictationButton(false);
    if(groqRecordingTimer){clearTimeout(groqRecordingTimer);groqRecordingTimer=null;}
+   groqRecordingFailed=false;
+   if(failed){groqRecordingChunks=[];return;}
    if(!blob.size){if(status)status.textContent='No audio was captured. Your chapter was not changed.';return;}
    if(blob.size>9*1024*1024){if(status)status.textContent='Recording exceeded the 9 MB upload limit. Shorten the recording and try again.';return;}
    void transcribeGroqRecording(blob,mime);
