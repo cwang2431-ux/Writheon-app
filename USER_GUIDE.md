@@ -76,7 +76,19 @@ The Full Manuscript Editor defaults to Georgia at 12.5 pt (16.67 CSS pixels) wit
 
 ## Text-only print PDF proof
 
-The text-only PDF proof defaults to 12.5 pt body size and 16.5 pt line spacing. It currently uses standard Helvetica base fonts, not embedded Georgia; DOCX and EPUB use the Georgia house style. The proof does not include images, tables, footnotes or complete production composition, and it has no full independent print preflight. Do not submit it as a printer-ready interior.
+The general text-only PDF proof defaults to 12.5 pt body size and 16.5 pt line spacing. It currently uses standard Helvetica base fonts, not embedded Georgia; DOCX and EPUB use the Georgia house style. The proof does not include images, tables, footnotes or complete production composition, and it has no full independent print preflight. Do not submit it as a printer-ready interior.
+
+### KDP paperback layout proof — limited no-bleed profile
+
+On the Publishing screen, use one of the two KDP paperback proof actions:
+- **White paper** for a black-ink, white-paper paperback.
+- **Cream paper** for a black-ink, cream-paper paperback.
+
+The current profile supports only **5 × 8 in** and **6 × 9 in**, left-to-right, with **no interior bleed**. Set the book's trim size in the publishing/design settings before exporting. Writheon paginates the saved manuscript, applies the KDP inside-gutter threshold for the resulting page count, uses a 0.25 in outside margin and a 0.7 in top/bottom margin, and pads the final PDF to an even page count. The profile source and calculated values are recorded in the proof report.
+
+The profile rejects unsupported trim sizes, RTL, bleed, page counts below 24 and page counts beyond the conservative profile limit. If the page-count/gutter calculation does not converge, it uses the largest supported gutter rather than risking an undersized gutter.
+
+**This is still a layout proof, not a KDP-ready interior.** It uses standard Helvetica base fonts rather than embedded licensed Georgia; it does not include images, tables, footnotes, bleed or complete production composition. It has not passed full independent print preflight or KDP Previewer acceptance. KDP also requires embedded fonts and at least 300 DPI images where images are used. Check the current [official KDP paperback submission guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950) and review the final PDF in KDP Previewer before any submission.
 
 ## Paperback full-wrap PDF draft
 
