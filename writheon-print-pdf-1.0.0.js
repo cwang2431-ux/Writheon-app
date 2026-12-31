@@ -171,7 +171,7 @@
   });
   objects[pagesId-1]='<< /Type /Pages /Count '+pageIds.length+' /Kids ['+pageIds.map(id=>id+' 0 R').join(' ')+'] >>';
   objects[catalogId-1]='<< /Type /Catalog /Pages '+pagesId+' 0 R >>';
-  const infoId=add('<< /Title '+pdfString(p.title||'Writheon Print Proof')+' /Author '+pdfString(p.author||'')+' /Creator (Writheon Print Proof Engine 1.1.0) >>');
+  const infoId=add('<< /Title '+pdfString(p.title||'Writheon Print Proof')+' /Author '+pdfString(p.author||'')+' /Creator (Writheon Print Proof Engine 1.2.0) >>');
   let output='%PDF-1.4\n%Writheon\n',offsets=[0];
   objects.forEach((obj,i)=>{offsets.push(encoder.encode(output).length);output+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';});
   const xref=encoder.encode(output).length;output+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
@@ -196,9 +196,12 @@
     targetPages=actualPages;
    }
    if(!stable){
-    profile=resolveKdpPaperbackProfile({trim:project.design?.trim,paper:options.paper,ink:options.ink,pageCount:Math.max(24,targetPages),bleed:options.bleed,readingDirection:'ltr'});
-    profile=Object.freeze({...profile,gutterInches:largestGutter});
-    layout=makeLayout(project,{...options,profile:undefined,marginInches:profile.outsideMarginInches,verticalMarginInches:profile.verticalMarginInches,gutterInches:profile.gutterInches,readingDirection:profile.readingDirection});
+    // If the page-count/gutter calculation oscillates at a threshold, use the
+    // largest supported gutter rather than risk undersizing the binding margin.
+    layout=makeLayout(project,{...options,profile:undefined,marginInches:0.25,verticalMarginInches:0.7,gutterInches:0.875,readingDirection:'ltr'});
+    const finalPages=layout.pages.length+(layout.pages.length%2);
+    const verified=resolveKdpPaperbackProfile({trim:project.design?.trim,paper:options.paper,ink:options.ink,pageCount:finalPages,bleed:options.bleed,readingDirection:'ltr'});
+    profile=Object.freeze({...verified,gutterInches:0.875,conservativeGutter:true});
    }
    if(layout.pages.length%2)layout.pages.push({lines:[],number:layout.pages.length+1,intentionallyBlank:true});
    layout.profile=profile;
