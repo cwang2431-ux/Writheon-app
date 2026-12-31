@@ -13,5 +13,7 @@ test('offline User Guide accurately distinguishes verified DOCX/EPUB exports fro
   assert.doesNotMatch(html,/does not certify KDP-ready DOCX, EPUB or print PDF/);
   assert.match(guide,/layered front-cover Design Studio and structurally verified DOCX\/EPUB exports/);
   assert.match(guide,/Canva connection is owner-confirmed as an existing feature to preserve/);
+  assert.match(guide,/## Android access and installation status/);
+  assert.match(guide,/direct install prompt remains deliberately disabled/);
   assert.doesNotMatch(guide,/does not include a complete layered cover editor.*production EPUB\/DOCX engine/);
 });
