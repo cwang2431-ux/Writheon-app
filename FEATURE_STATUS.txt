@@ -55,3 +55,14 @@ This entry supersedes the earlier same-day notes that said the approved artwork 
 ## Publisher print research reference — 31 December 2026
 
 Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` with official-source requirements for KDP paperback and case-laminate hardcover, IngramSpark, and Lulu. The reference distinguishes platform-specific bleed, wrap, hinge, safety, spine, barcode, image, colour, and PDF rules. It explicitly requires a final paginated interior and the publisher's current title-specific template before claiming a cover is ready. This is research documentation only; production print interiors, cover PDF generation, template-based preflight and publisher proof acceptance are still not implemented.
+
+
+## Paperback spine-text guardrails — 31 December 2026
+
+- The paperback measurement planner still requires the final interior page count, explicitly including title/copyright/dedication/contents/acknowledgements and other front/back matter.
+- Added `getCoverSpineTextGuidance()`: KDP paperback estimates now flag that spine text is not permitted below 79 pages and, at 79 pages or more, remind the user to keep spine text at least 0.0625 in from both spine edges and follow the current template.
+- Lulu estimates now show the separate retail-distribution warning: no spine text below 100 pages for that channel. The planner does not overblock other Lulu products/channels; the current title-specific template remains authoritative.
+- Added `tests/cover-spine-policy.test.mjs` for KDP 78/79-page behavior, Lulu's distribution warning, and persistence/display of the guidance.
+- Push CI [52999873617](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) and PR CI [52999880612](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999880612) passed all 21 test-job steps. Pages deployment was skipped.
+- Artifact [18342839347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617): 26 files, 392,702 bytes, SHA-256 `7ece1639fa1896df063c34363cc911d4b51bf9850460ed37d38fce4e9ce0bf27`. Downloaded and inspected; approved master logo checksum and all three manifest icons remain intact, install button remains wired, and both spine-text policies are included.
+- This remains a planning estimate. It does not generate a publisher-ready cover PDF, validate a publisher template, confirm barcode placement, or replace the external preview/proof process.

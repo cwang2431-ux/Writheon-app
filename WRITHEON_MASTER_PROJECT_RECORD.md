@@ -59,3 +59,12 @@ The approved logo transfer is complete and this record supersedes earlier same-d
 ### Publisher print research reference — 31 December 2026
 
 Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` as an official-source engineering reference for KDP paperback/hardcover, IngramSpark, and Lulu. It records the platform-specific differences and requires exact current templates after the complete interior is paginated. This does not upgrade the existing proof-only PDF export or certify publisher readiness. Production print export, template-based cover generation/preflight and proof acceptance remain open.
+
+
+### Paperback spine-text guardrails — 31 December 2026
+
+- Added publisher-specific guidance to the paperback calculator. KDP spine text is flagged as unavailable below 79 pages; at 79+ pages, the UI reminds authors of the 0.0625 in edge clearance and current-template requirement. Lulu retail distribution warns against spine text below 100 pages without applying that channel rule to all Lulu products.
+- Final page count input continues to require all front/body/back matter. Unit tests cover the KDP 78/79 boundary and Lulu distribution warning.
+- Push run [52999873617](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) and PR run [52999880612](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999880612) passed all 21 test-job steps.
+- Artifact [18342839347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) was downloaded and inspected: 26 files, 392,702 bytes, SHA-256 `7ece1639fa1896df063c34363cc911d4b51bf9850460ed37d38fce4e9ce0bf27`. Original logo checksum and manifest icons remain intact.
+- The planner remains a paperback estimate, not a production cover export or publisher approval. Exact templates and external preview/proof are still required.
