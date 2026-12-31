@@ -27,7 +27,7 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
  try{
   await page.addInitScript(()=>{
    window.__audioTrackStops=0;
-   window.__transcriptionRequest=null;
+   window.__transcriptionRequest=null;\n   window.__transcriptionRequests=0;\n   window.__recorders=[];
    Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia:async()=>({getTracks:()=>[{stop:()=>window.__audioTrackStops++}]})}});
    window.MediaRecorder=class{
     static isTypeSupported(type){return type==='audio/webm;codecs=opus';}
@@ -71,6 +71,16 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
   assert.equal(result.request.type,'audio/webm;codecs=opus');
   assert.ok(result.request.size>0);
   assert.equal(result.button,'Start Groq voice dictation');
+  await page.getByRole('button',{name:'Start Groq voice dictation'}).click();
+  await page.waitForFunction(()=>document.getElementById('groqDictationBtn')?.textContent==='Stop recording');
+  await page.evaluate(()=>window.__recorders.at(-1).fail());
+  await page.waitForFunction(()=>document.getElementById('voiceStatus')?.textContent.includes('incomplete recording will be discarded'));
+  const failed=await page.evaluate(()=>({text:document.getElementById('chapterBody').value,saved:project().chapters[0].body,stops:window.__audioTrackStops,requests:window.__transcriptionRequests,button:document.getElementById('groqDictationBtn').textContent}));
+  assert.equal(failed.text,result.text,'a failed recording does not alter the visible chapter');
+  assert.equal(failed.saved,result.saved,'a failed recording does not alter saved chapter text');
+  assert.equal(failed.stops,2,'microphone track is also released after a recorder error');
+  assert.equal(failed.requests,1,'incomplete audio is not uploaded after a recorder error');
+  assert.equal(failed.button,'Start Groq voice dictation');
   assert.deepEqual(errors,[],'recording and transcription produce no uncaught browser errors');
  }finally{
   await context.close();
