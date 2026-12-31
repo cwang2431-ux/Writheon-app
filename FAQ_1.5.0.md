@@ -69,3 +69,8 @@ Open **Character & Narrative**. Add a profile for each major character and fill 
 
 ## Does Writheon automatically verify character consistency?
 Not yet. The saved Character Bible and narrative controls are supplied to the manuscript-writing prompt, but full independent scene-by-scene character psychology and continuity validation remains a required future QAC capability.
+
+
+## Does Writheon now create a KDP paperback interior PDF?
+
+It can create a **limited KDP layout proof**, not a production-ready interior. The first profile supports 5 × 8 in or 6 × 9 in trim, black ink, white or cream paper, left-to-right reading and no interior bleed. It calculates the inside gutter from the computed page count and pads the final page count to even. It rejects unsupported settings. The PDF still uses unembedded Helvetica base fonts and does not handle images, tables, footnotes, bleed or full preflight. It must not be submitted as a printer-ready file. Verify the current [KDP paperback guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950) and inspect in KDP Previewer.
