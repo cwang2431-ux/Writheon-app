@@ -34,7 +34,7 @@ test('AI request routes use the matching task model rather than the global model
 });
 
 
-const endpointHelper=html.match(/function aiEndpoint\(path\)\{[^}]*\}/)?.[0];
+const endpointHelper=html.match(/function aiEndpoint\(path\)\{[\s\S]*?return path;\}/)?.[0];
 assert.ok(endpointHelper,'the app exposes its gateway URL router');
 function routeAI(url,mode='worker'){
  const context={db:{integrations:{aiMode:mode,gatewayUrl:url,gatewayToken:'test-token'}}};
