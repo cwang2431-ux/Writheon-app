@@ -66,8 +66,8 @@ test('semantic article boundaries start a new page without losing heading or bod
  const base=sampleProject();
  const manuscriptHTML='<article><h1>Opening Section</h1><p>Opening section content is preserved.</p></article><article><h1>Second Section</h1><p>Second section content is preserved.</p></article>';
  const result=await engine.create({...base,manuscriptHTML,chapters:[]});
- const first=result.layout.pages[0].lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join('');
- const second=result.layout.pages[1].lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join('');
+ const first=result.layout.pages[1].lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join('');
+ const second=result.layout.pages[2].lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join('');
  assert.match(first,/Opening Section/);
  assert.match(first,/Opening section content is preserved/);
  assert.doesNotMatch(first,/Second Section/);
