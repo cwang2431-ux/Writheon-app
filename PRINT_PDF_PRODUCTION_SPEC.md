@@ -57,7 +57,7 @@ The renderer must be deterministic for a fixed manuscript revision, profile, fon
 
 ## 4A. Implemented engineering slice — KDP paperback no-bleed layout profile
 
-Implementation status (2026-12-31): `writheon-print-pdf-1.0.0.js` exposes a versioned `kdp-paperback` proof profile and the publishing screen exposes white-paper and cream-paper proof actions.
+Implementation status (2026-12-31): `writheon-print-pdf-2.0.0.js` now supersedes the legacy ASCII/Helvetica writer in the browser. It uses locally packaged `pdf-lib` 1.17.1 and `@pdf-lib/fontkit` 1.1.1, embeds four statically-instanced Noto Serif faces (Regular, Bold, Italic and Bold Italic) under the SIL Open Font License 1.1, and measures line wrapping with the same font faces used for drawing. The reproducible asset build pins Google Fonts source commit `d50d12f162efc7bde4ce60f64b03949c56c9f317` and FontTools 4.69.1. The PWA package and service worker include the libraries and font files for offline export. The publishing screen retains white-paper and cream-paper KDP proof actions.
 
 Supported subset:
 - KDP paperback; black ink; white or cream paper.
@@ -68,9 +68,9 @@ Supported subset:
 - Layout is recalculated against the computed page count. The final page count is padded to even; if the page-count/gutter calculation does not converge, the renderer uses the largest supported 0.875 in gutter and revalidates the resulting page count.
 - Profile metadata records version, source URL, verification date, paper, ink, trim, page count, gutter and margin inputs.
 
-Official source: https://kdp.amazon.com/en_US/help/topic/G201857950 (accessed 2026-12-31). The source states the gutter thresholds, 0.25 in outside margin for no-bleed interiors, minimum 24 pages, 7 pt minimum font size, embedded fonts, and 300 DPI minimum image resolution. Current implementation is deliberately limited to text-only no-bleed proofs. It does not yet embed fonts, place images, support bleed, tables or footnotes, run full independent preflight, or prove acceptance in KDP Previewer. It must remain labelled proof-only.
+Official source: https://kdp.amazon.com/en_US/help/topic/G201857950 (accessed 2026-12-31). The source states the gutter thresholds, 0.25 in outside margin for no-bleed interiors, minimum 24 pages, 7 pt minimum font size, embedded fonts, and 300 DPI minimum image resolution. Current implementation now embeds licensed Noto Serif faces and has passed independent font-resource and Unicode text-extraction checks. It remains deliberately limited to text-only no-bleed proofs. It does not place images, support bleed, tables or footnotes, run full production preflight, or prove acceptance in KDP Previewer. It must remain labelled proof-only.
 
-Current implementation limitation (verified against the writer source): the proof engine accepts ASCII characters only and rejects non-ASCII input. It uses standard unembedded Helvetica base fonts. Do not describe its output as Unicode-complete or as containing embedded Georgia/Noto fonts. Unicode support and licensed embedded fonts remain separate implementation requirements.
+Current implementation limitation: the v2 proof embeds four licensed Noto Serif faces and supports the glyphs present in those faces, including the tested accented Latin, Greek and Cyrillic characters. It explicitly rejects unsupported glyphs rather than dropping or substituting them. Noto Serif is not Georgia: DOCX/EPUB and the editor's Georgia house style are unchanged, while this print proof uses the openly licensed Noto Serif family so it can embed its font program lawfully. This is not universal Unicode coverage or proof of complex-script shaping; unsupported scripts remain blocked.
 
 Regression coverage added:
 - Every gutter threshold boundary (24, 150/151, 300/301, 500/501, 700/701, 828).
@@ -118,4 +118,4 @@ A print PDF cannot receive a Writheon production-ready status unless all applica
 
 ## 8. Explicit limitations
 
-This document is a specification, not a completed production PDF engine, not a validated publisher standards catalogue, and not a production certificate. The current text-only proof defaults to 12.5 pt body size and 16.5 pt line spacing to match the Writheon house-style metrics, but uses standard Helvetica base fonts rather than embedded Georgia. It remains proof-only. Browser Print / Save as PDF remains a manual fallback only. The current app's rough page estimate must never be used for spine calculation or final margin selection.
+This document is a specification, not a production certificate. The current text-only proof defaults to 12.5 pt body size and 16.5 pt line spacing, embeds four licensed Noto Serif faces, and uses measured font advances for wrapping. It is not Georgia and does not yet provide image/table/footnote composition, bleed, PDF/X, CMYK, full independent print preflight, page-by-page visual review or publisher preview acceptance. It remains proof-only. Browser Print / Save as PDF remains a manual fallback only. The current app's rough page estimate must never be used for spine calculation or final margin selection.
