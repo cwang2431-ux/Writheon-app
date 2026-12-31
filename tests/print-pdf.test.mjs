@@ -194,3 +194,13 @@ test('applies a versioned KDP profile after pagination and pads the final page c
 test('rejects a KDP profile when the manuscript layout is below the publisher minimum',()=>{
  assert.throws(()=>engine.create(project,{profile:'kdp-paperback',paper:'white',ink:'black'}),/at least 24 pages/);
 });
+
+
+test('recalculates the KDP gutter from the actual even-padded page count above 150 pages',()=>{
+ const manyChapters=Array.from({length:150},(_,i)=>({title:'Chapter '+(i+1),body:'A short chapter for page-count threshold validation.'}));
+ const result=engine.create({...project,sections:{},chapters:manyChapters},{profile:'kdp-paperback',paper:'white',ink:'black'});
+ assert.equal(result.report.pageCount,152);
+ assert.equal(result.report.profile.pageCountUsedForMargins,152);
+ assert.equal(result.report.profile.gutterInches,0.5);
+ assert.equal(result.layout.marginsPt.inside,36,'the 151–300 page tier uses a 0.5 inch inside gutter');
+});
