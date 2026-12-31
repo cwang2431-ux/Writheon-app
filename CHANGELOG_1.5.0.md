@@ -99,3 +99,10 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Transcripts are inserted into the open chapter and saved. Authors must review names, punctuation and transcription accuracy.
 - Added Worker and mobile-browser regression tests for authorization, upload validation, transcription forwarding, transcript insertion, persistence and microphone cleanup.
 - Automated tests use a mocked Groq upstream. Live Groq deployment/account use and physical Android microphone acceptance remain pending; usage limits and charges may apply.
+
+
+## PWA refresh and voice status accessibility — 31 December 2026
+- Bumped the offline app-shell cache to `writheon-shell-1.6.67` so installed clients receive the updated Groq Whisper controls and scripts.
+- Added a regression assertion for the cache-version change and included it in the main CI unit-test command.
+- Marked Voice Studio dictation status as a polite live region for assistive technologies.
+- Latest push and PR workflows passed all 22 stages; 215 unit/architecture/export/gateway tests and eight mobile browser tests passed.
