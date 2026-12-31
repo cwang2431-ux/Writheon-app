@@ -65,3 +65,13 @@ KDP PAPERBACK PROFILE — 31 DECEMBER 2026
 - Gutter thresholds: 0.375 in (24–150), 0.5 in (151–300), 0.625 in (301–500), 0.75 in (501–700), 0.875 in (701–828); outside 0.25 in; top/bottom 0.7 in.
 - Profile source: https://kdp.amazon.com/en_US/help/topic/G201857950, checked 2026-12-31.
 - The output remains proof-only. Four Noto Serif font faces are embedded and independently verified, but the output remains text-only and lacks images, tables, footnotes, bleed, PDF/X/CMYK, full independent production preflight and publisher preview acceptance. Noto Serif is not Georgia; physical print acceptance remains mandatory.
+
+
+LATEST AUTOMATED VERIFICATION — 31 DECEMBER 2026
+- Tested source head: `5e29ece218bbd215c6c894764b76d2b4c29421a1b55b1c4926ca11c0ade916f0`.
+- Push [53044004019](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044004019) and PR [53044011425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044011425) both passed all 17 main test/build stages. Pages publishing was skipped.
+- Unit/architecture/export/gateway: 209 passed, 0 failed; local SQLite Durable Object lifecycle: 1 passed; EPUBCheck 5.4.0: 0 fatals/errors/warnings/infos; independent PDF inspection and five mobile Chromium smoke tests passed.
+- Targeted semantic-heading keep-with-next regression passed. Clean PWA packaging verified 26 referenced assets.
+- CI artifact 18362067155: 2,011,978 bytes; SHA-256 `8beb7c6f05aba540a55475d21dc62f119c5cba0d23b49cf4569b4f22bfd9b3fc`. Verification artifact only, not final PWA handoff.
+- PR #3 remains draft/open/unmerged; production main and public Pages remain untouched. Live Groq/Worker, traceable Canva acceptance, physical Samsung acceptance and production publishing requirements remain outstanding.
+- AI routing remains Groq-only. Gemini is not integrated; no provider change was made.
