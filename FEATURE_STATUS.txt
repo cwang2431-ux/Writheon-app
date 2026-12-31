@@ -549,3 +549,16 @@ LATEST CI AND PACKAGE AUDIT — 2026-12-30
 - The push workflow's isolated GitHub Pages preview deployment succeeded. This does not change main or constitute production release.
 - Canva remains owner-confirmed as an existing integration to preserve, but no concrete code/configuration entry point or automated test has yet been identified in the tracked branch. Treat this as unresolved traceability, not proof of absence.
 - Exact approved emblem remains validated locally but has not been transferred into the repository package. Physical Android acceptance, live Worker/Groq validation, full print production and full semantic/specialist QAC remain open. Production readiness: NOT APPROVED.
+
+
+
+LATEST VERIFIED CI AND PACKAGE AUDIT — 2026-12-31
+- Exact tested head: 08d5cc069d1d3d8fe287fe86bf6e28f27a3ec576b2736768f31200547208aae3.
+- Push run 52878680948 and pull-request run 52878685316 completed successfully. Push test job and isolated preview deployment both passed; PR test job passed.
+- 180 Node unit/architecture/export/gateway tests passed (0 failed); local SQLite Durable Object lifecycle test 1 passed; official EPUBCheck 5.4.0 fixture passed; independent qpdf/Poppler PDF proof checks passed; Chromium mobile-browser smoke tests 5 passed (0 failed).
+- CI package artifact ID 18294605411; 201,932-byte ZIP; SHA-256 6175dcb52387978962073cdca9e3c388d2fc1fd89d1fb9032d071d17048576eb; 22 files; 687,362 bytes uncompressed; 13 referenced assets verified.
+- Exact artifact inspected after download. Manifest icons remain empty. No approved emblem/icon asset is included. Android install guide, User Guide and deployment guide now explicitly identify this as a hosted preview/testing package, not a home-screen-installable build. The install prompt remains disabled.
+- Regression coverage now prevents the generated Android installation guide and deployment instructions from claiming that this build is installable before the approved emblem is integrated.
+- Isolated GitHub Pages preview deployment succeeded for the tested branch. PR #3 remains draft/open/unmerged; main remains unchanged.
+- Canva is owner-confirmed as an existing integration to preserve. No removal/replacement is authorised; its concrete tracked-code entry point and end-to-end acceptance path remain an investigation/verification item.
+- Exact approved emblem remains recovered and validated locally but not integrated into the repository. Physical Samsung Android acceptance, live Worker/Groq validation, OpenAI provider integration, production print pipeline, complete semantic/specialist QAC and publisher acceptance remain open. Production readiness: NOT APPROVED.
