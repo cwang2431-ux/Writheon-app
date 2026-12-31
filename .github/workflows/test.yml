@@ -10,6 +10,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      confirm_public_pages_publish:
+        description: 'I explicitly approve publishing this development build to the public GitHub Pages URL.'
+        required: true
+        type: boolean
+        default: false
 
 concurrency:
   group: writheon-tests-${{ github.workflow }}-${{ github.ref }}
@@ -128,9 +134,9 @@ jobs:
           retention-days: 90
 
   deploy-preview:
-    name: Publish isolated Writheon preview website
+    name: Publish GitHub Pages site (explicit confirmation required)
     needs: test
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/writheon-complete-build'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/writheon-complete-build' && inputs.confirm_public_pages_publish == true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
