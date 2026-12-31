@@ -1,3 +1,9 @@
+## Current development status — 31 December 2026
+
+The current development branch was verified at `8e960385408fde0ce43a9b651ccd7c3a053fbc901d372393b37ae470df9305ac`. Push workflow [53006423099](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53006423099) passed all 17 main workflow steps, including unit/architecture/export/gateway tests, Cloudflare Worker and Durable Object bundle validation, local SQLite task lifecycle, official EPUBCheck fixture validation, independent PDF inspection, mobile Chromium smoke tests, PWA packaging and artifact upload. The public Pages job was skipped by the explicit-confirmation guard. Older sections below are historical snapshots and may describe earlier branding, packaging and workflow states. Current blockers remain live provider deployment, traceable Canva handoff acceptance, physical Android acceptance, production-grade print exports and publisher acceptance. PR #3 remains draft and unmerged; production `main` is unchanged. No final PWA handoff or production deployment is authorized.
+
+---
+
 # Writheon — Write, Create, Publish
 
 Writheon is an offline-first writing and publishing workspace. This repository contains the browser application, local project storage and recovery, book-planning and manuscript workflows, a partial layered Cover Design Studio, publishing-profile controls, a Groq gateway starter, DOCX/EPUB manuscript exports, documentation and automated tests.
