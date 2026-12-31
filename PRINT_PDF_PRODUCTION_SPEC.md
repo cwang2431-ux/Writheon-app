@@ -107,7 +107,7 @@ A print PDF cannot receive a Writheon production-ready status unless all applica
 
 - Each supported trim size, with and without bleed.
 - Page counts immediately below, at and above every gutter threshold.
-- Odd/even page count; LTR and supported RTL profiles.
+- Odd/even page count; LTR profiles, plus explicit rejection tests for RTL until bidirectional ordering and script shaping are implemented.
 - Long chapters, short chapters, long headings, widow/orphan edge cases and recto chapter starts.
 - Unicode, accented characters, punctuation, symbols and missing-glyph fallback.
 - Tables spanning pages, large images, captions, lists, block quotes and footnotes/endnotes.
@@ -118,4 +118,4 @@ A print PDF cannot receive a Writheon production-ready status unless all applica
 
 ## 8. Explicit limitations
 
-This document is a specification, not a production certificate. The current text-only proof defaults to 12.5 pt body size and 16.5 pt line spacing, embeds four licensed Noto Serif faces, and uses measured font advances for wrapping. It is not Georgia and does not yet provide image/table/footnote composition, bleed, PDF/X, CMYK, full independent print preflight, page-by-page visual review or publisher preview acceptance. It remains proof-only. Browser Print / Save as PDF remains a manual fallback only. The current app's rough page estimate must never be used for spine calculation or final margin selection.
+This document is a specification, not a production certificate. The current text-only proof defaults to 12.5 pt body size and 16.5 pt line spacing, embeds four licensed Noto Serif faces, and uses measured font advances for wrapping. It is not Georgia and does not yet provide RTL bidirectional ordering or script shaping; RTL requests are rejected. It also does not provide image/table/footnote composition, bleed, PDF/X, CMYK, full independent print preflight, page-by-page visual review or publisher preview acceptance. It remains proof-only. Browser Print / Save as PDF remains a manual fallback only. The current app's rough page estimate must never be used for spine calculation or final margin selection.
