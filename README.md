@@ -32,7 +32,7 @@ The completion branch adds editable DOCX and reflowable EPUB 3 manuscript export
 
 ## Current verification and remaining blockers
 
-Latest full automated workflow: GitHub Actions run `52843764655`, commit `991bb96347592ddadd409641d68c41a110c2c0a6b8781fe1e3088a0955bd7229`. The unit/architecture/export/gateway suite passed 177 tests with zero failures. The workflow also passed the SQLite Durable Object lifecycle, official EPUBCheck 5.4.0 fixture, independent PDF proof inspection, five mobile Chromium smoke tests, PWA packaging and isolated GitHub Pages preview deployment. The CI archive is not a final release. These are controlled automated checks; they do not replace physical Android acceptance or live provider/publisher testing.
+Latest verified workflow at this section's update: push run `52887238685` and pull-request run `52887245755`, both for commit `0670c441f5dde32685c11b089fff84780dfca58f8c069cfe843591548579f58b`. The Node unit/architecture/export/gateway suite passed 182 tests with zero failures; the local SQLite Durable Object lifecycle test passed 1 test; and the five Chromium mobile-browser smoke tests passed. Official EPUBCheck 5.4.0, independent qpdf/Poppler PDF proof inspection, clean PWA packaging and the isolated preview deployment also passed in the push run. These are automated checks, not physical Samsung acceptance, live provider acceptance or publisher certification.
 
 Writheon is not release-ready. Outstanding work includes integration of the exact approved logo and verified PWA icons; production-grade interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; full semantic/factual/originality/legal/science/math/accessibility WQAC; complete current publisher standards; complete professional cover/design capabilities; live AI backend deployment and real-provider acceptance; real Android install/offline/voice/microphone acceptance; and live retailer/print-shop acceptance. The isolated preview and CI archive are not final deliverables.
 
@@ -41,18 +41,18 @@ See `FEATURE_STATUS_1.5.0.txt`, `RELEASE_TEST_REPORT_1.5.0.txt`, `ARCHITECTURE_1
 
 ## Latest automated verification — 2026-12-31
 
-Exact tested head: `08d5cc069d1d3d8fe287fe86bf6e28f27a3ec576b2736768f31200547208aae3`.
+Exact tested head: `0670c441f5dde32685c11b089fff84780dfca58f8c069cfe843591548579f58b`.
 
-- Push workflow run [52878680948](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52878680948) and pull-request workflow run [52878685316](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52878685316) passed.
-- 180 Node unit/architecture/export/gateway tests passed; 0 failed.
+- Push workflow run [52887238685](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52887238685) and pull-request workflow run [52887245755](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52887245755) passed.
+- 182 Node unit/architecture/export/gateway tests passed; 0 failed.
 - Local SQLite Durable Object lifecycle test: 1 passed.
 - Official EPUBCheck 5.4.0 fixture validation passed.
 - Independent qpdf and Poppler PDF proof checks passed.
 - Chromium mobile-browser smoke tests: 5 passed; 0 failed.
 - Clean PWA package build and asset verification passed (13 referenced assets).
 - Push run's isolated GitHub Pages preview deployment succeeded. This does not merge the branch or change `main`.
-- CI artifact ID: `18294605411`; 201,932-byte ZIP; SHA-256 `6175dcb52387978962073cdca9e3c388d2fc1fd89d1fb9032d071d17048576eb`; 22 files; 687,362 bytes uncompressed.
+- CI release-folder artifact ID: `18297713574`; ZIP size 202,414 bytes. This is a test artifact, not the final installable PWA.
 
-The exact CI archive was downloaded and inspected. It contains no emblem/icon files, the manifest intentionally has `icons: []`, and the install prompt remains disabled. The Android installation guide, User Guide and deployment guide now explicitly state that this build is for hosted preview/testing and is not ready for home-screen installation. This artifact is a verification package, not the final installable PWA and not physical Android acceptance.
+The package deliberately contains no approved emblem/icon assets, the manifest has `icons: []`, and the install prompt remains disabled. The Android installation guide, User Guide and deployment guide state that this build is for hosted preview/testing and is not ready for home-screen installation. Simulated Chromium testing is not physical Android acceptance.
 
-Writheon is still not release-ready. Remaining blockers include integration of the exact approved emblem and verified PWA icons; physical Android acceptance; live Worker/Groq validation; OpenAI provider integration; production interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; complete current publisher standards; full semantic/factual/originality/legal/science/math/accessibility QAC; and live retailer/print-shop acceptance. Canva remains owner-confirmed as an existing integration to preserve; its tracked-code entry point and end-to-end acceptance path still need traceability. PR #3 remains draft/open/unmerged and `main` remains unchanged. Production readiness: **NOT APPROVED**.
+Writheon is still not release-ready. Remaining blockers include integration of the exact approved emblem and verified PWA icons; physical Android acceptance; live Worker/Groq validation; OpenAI provider integration; production interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; complete current publisher standards; full semantic/factual/originality/legal/science/math/accessibility QAC; and live retailer/print-shop acceptance. Canva is owner-confirmed as an existing integration and must be preserved; its exact tracked-code entry point and end-to-end acceptance path still need traceability before functionality can be certified. PR #3 remains draft/open/unmerged and `main` remains unchanged. Production readiness: **NOT APPROVED**.
