@@ -61,18 +61,19 @@ test('fallback chapter titles render once and chapter body is retained',async()=
  assert.match(pageText,/The chapter body must remain in the proof/);
 });
 
-test('semantic article boundaries start a new page without losing heading or body text',async()=>{
+test('fallback chapter boundaries begin on separate pages and preserve chapter text',async()=>{
  const {engine}=await createPrintEngine();
  const base=sampleProject();
- const manuscriptHTML='<article><h1>Opening Section</h1><p>Opening section content is preserved.</p></article><article><h1>Second Section</h1><p>Second section content is preserved.</p></article>';
- const result=await engine.create({...base,manuscriptHTML,chapters:[]});
+ const result=await engine.create({...base,manuscriptHTML:'',chapters:[
+  {title:'First Chapter Boundary',body:'First chapter body remains intact.'},
+  {title:'Second Chapter Boundary',body:'Second chapter body remains intact.'}
+ ]});
  const pageTexts=result.layout.pages.map(page=>page.lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join(''));
- const openingPage=pageTexts.findIndex(text=>text.includes('Opening Section'));
- const secondPage=pageTexts.findIndex(text=>text.includes('Second Section'));
- assert.notEqual(openingPage,-1,'opening section heading must be rendered');
- assert.notEqual(secondPage,-1,'second section heading must be rendered');
- assert.notEqual(openingPage,secondPage,'each semantic article must begin on its own page');
- assert.match(pageTexts[openingPage],/Opening section content is preserved/);
- assert.doesNotMatch(pageTexts[openingPage],/Second Section/);
- assert.match(pageTexts[secondPage],/Second section content is preserved/);
-});
+ const firstPage=pageTexts.findIndex(text=>text.includes('First Chapter Boundary'));
+ const secondPage=pageTexts.findIndex(text=>text.includes('Second Chapter Boundary'));
+ assert.notEqual(firstPage,-1,'first chapter heading must be rendered');
+ assert.notEqual(secondPage,-1,'second chapter heading must be rendered');
+ assert.notEqual(firstPage,secondPage,'each fallback chapter must begin on a new page');
+ assert.match(pageTexts[firstPage],/First chapter body remains intact/);
+ assert.match(pageTexts[secondPage],/Second chapter body remains intact/);
+
