@@ -79,6 +79,7 @@ Official references:
 2. Store publisher profiles separately: platform, binding, trim, paper/ink, page count, bleed, wrap, hinge, safe areas, spine rules, barcode geometry, resolution, colour space, and PDF requirements.
 3. Retrieve or import the actual current template for the selected title. The template's measured dimensions override a generic formula.
 4. Keep separate calculation paths for KDP paperback, KDP case-laminate hardcover, IngramSpark, and Lulu. Never reuse a paperback formula for hardcover or transfer one publisher's geometry to another.
+   - Current Writheon draft-export safeguard: KDP spine title/author text is included from 80 pages (conservative relative to KDP's 79-page eligibility); Lulu automatic spine text is suppressed below 100 pages because the UI does not yet identify sales channel. This is a conservative draft policy, not a universal publisher rule.
 5. Export the full cover as a single-page PDF and the interior as a separate PDF. Validate page dimensions against the template, embedded fonts, image resolution, bleed, safe areas, spine/hinge clearance, barcode reserve, flattening, and absence of template marks/security.
 6. Distinguish Writheon's structural preflight from the publisher's own previewer and physical proof. Writheon must not display “publisher approved” or “print ready” until the exact template-based checks and external proof review have been completed.
 

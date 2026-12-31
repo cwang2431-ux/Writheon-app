@@ -66,3 +66,14 @@ Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` with official-source requirements for 
 - Push CI [52999873617](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) and PR CI [52999880612](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999880612) passed all 21 test-job steps. Pages deployment was skipped.
 - Artifact [18342839347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617): 26 files, 392,702 bytes, SHA-256 `7ece1639fa1896df063c34363cc911d4b51bf9850460ed37d38fce4e9ce0bf27`. Downloaded and inspected; approved master logo checksum and all three manifest icons remain intact, install button remains wired, and both spine-text policies are included.
 - This remains a planning estimate. It does not generate a publisher-ready cover PDF, validate a publisher template, confirm barcode placement, or replace the external preview/proof process.
+
+
+## Full-wrap spine-text export gate — 31 December 2026
+
+- The full-wrap PDF draft now consumes the saved publisher-specific `spineTextDraftAllowed` flag rather than using one hard-coded 80-page condition for every publisher.
+- KDP paperback: title/author spine text is eligible from 79 pages according to KDP, but Writheon conservatively includes it in its draft only from 80 pages. The 0.0625 in spine-edge clearance reminder remains.
+- Lulu: because the app does not currently distinguish direct-print and retail-distribution channels, the draft suppresses automatic spine text below 100 pages. The template for the selected Lulu product/channel remains authoritative.
+- Older projects without the saved flag safely omit automatic spine text until the user recalculates the cover specifications.
+- Push CI [53000909783](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) and PR CI [53000916121](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000916121) passed all 21 test-job steps. Pages deployment was skipped.
+- Artifact [18345600128](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783): 26 files, 392,842 bytes, SHA-256 `784ef4126f3d91917d27610812d598f17c66c1e14c837e879fa60a5ef685187d`. Downloaded and inspected; exact master logo, all icons, working install button, and both planner/export spine gates are present.
+- This remains a non-certified paperback draft. It does not replace the exact current printer template, barcode validation, colour/PDF preflight or external proof.

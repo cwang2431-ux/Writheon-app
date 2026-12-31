@@ -68,3 +68,12 @@ Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` as an official-source engineering refe
 - Push run [52999873617](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) and PR run [52999880612](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999880612) passed all 21 test-job steps.
 - Artifact [18342839347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) was downloaded and inspected: 26 files, 392,702 bytes, SHA-256 `7ece1639fa1896df063c34363cc911d4b51bf9850460ed37d38fce4e9ce0bf27`. Original logo checksum and manifest icons remain intact.
 - The planner remains a paperback estimate, not a production cover export or publisher approval. Exact templates and external preview/proof are still required.
+
+
+### Full-wrap spine-text export gate — 31 December 2026
+
+- The paperback full-wrap PDF draft now uses the saved publisher-specific `spineTextDraftAllowed` flag. KDP title/author spine text is included only from 80 pages (conservative; KDP eligibility begins at 79). Lulu automatic spine text is suppressed below 100 pages because the app does not identify the sales channel; the actual product template is authoritative.
+- Old project calculations without this saved flag omit automatic spine text until recalculated.
+- Push run [53000909783](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) and PR run [53000916121](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000916121) passed all 21 test-job steps.
+- Artifact [18345600128](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) was downloaded and inspected: 26 files, 392,842 bytes, SHA-256 `784ef4126f3d91917d27610812d598f17c66c1e14c837e879fa60a5ef685187d`. Original logo and all three PWA icons remain intact.
+- The export remains an uncertified paperback draft. Exact templates, barcode, colour, PDF preflight and publisher proof acceptance remain required.
