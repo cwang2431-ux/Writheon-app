@@ -19,7 +19,8 @@ test('PDF 2.0 proof embeds four licensed Noto Serif faces and preserves Unicode'
 test('measured line widths never exceed the printable content width',async()=>{
  const {engine}=await createPrintEngine();
  const body=Array.from({length:100},(_,i)=>'Paragraph '+i+' — proportional typography, café naïve résumé, Ω and Ж.').join('\n\n');
- const result=await engine.create(sampleProject(body));
+ const base=sampleProject();
+ const result=await engine.create({...base,manuscriptHTML:'',chapters:[{title:'Long chapter',body}]});
  assert.ok(result.report.pageCount>2);
  for(const page of result.layout.pages)for(const line of page.lines)assert.ok(line.width<=result.layout.contentWidth+0.05,'line overflow: '+line.width+' > '+result.layout.contentWidth);
 });
@@ -31,7 +32,9 @@ test('unsupported glyphs fail with an explicit blocker instead of being dropped'
 
 test('KDP proof remains even-page padded and explicitly proof-only',async()=>{
  const {engine}=await createPrintEngine();
- const result=await engine.create(sampleProject('A short but complete proof paragraph.'),{profile:'kdp-paperback',paper:'white',ink:'black',bleed:false});
+ const base=sampleProject('A short but complete proof paragraph.');
+ const chapters=Array.from({length:24},(_,i)=>({title:'Chapter '+(i+1),body:'A complete chapter with enough text to create a real chapter page.'}));
+ const result=await engine.create({...base,manuscriptHTML:'',chapters},{profile:'kdp-paperback',paper:'white',ink:'black',bleed:false});
  assert.equal(result.report.productionReady,false);
  assert.equal(result.report.pageCount%2,0);
  assert.equal(result.report.profile.bleed,false);
