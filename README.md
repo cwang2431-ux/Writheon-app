@@ -39,10 +39,20 @@ Writheon is not release-ready. Outstanding work includes integration of the exac
 See `FEATURE_STATUS_1.5.0.txt`, `RELEASE_TEST_REPORT_1.5.0.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md`, `THIRD_PARTY_SETUP.md` and `PRINT_PDF_PRODUCTION_SPEC.md` for detailed status, instructions and acceptance criteria.
 
 
-## Latest automated verification — 2026-12-30
+## Latest automated verification — 2026-12-31
 
-The current development head is ce6495b9f1f6f116ff51dceb4cd482dbd475842b34d5670a3502eb0860831857. Push run [52867237347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52867237347) and PR run [52867245115](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52867245115) passed the full test job. The run verified 179 automated tests, a local SQLite Durable Object lifecycle test, official EPUBCheck 5.4.0, independent PDF proof inspection, Chromium mobile-browser checks and PWA packaging. The push run also published the isolated preview. The PR preview job was skipped by design.
+Exact tested head: `08d5cc069d1d3d8fe287fe86bf6e28f27a3ec576b2736768f31200547208aae3`.
 
-The exact CI archive was inspected: 22 files, 201,040-byte ZIP, 13 referenced assets verified. The manifest still has no icons, so installation remains paused pending integration of the exact owner-approved emblem. This is not a final PWA or physical Android acceptance. PR #3 remains draft/unmerged and main remains untouched.
+- Push workflow run [52878680948](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52878680948) and pull-request workflow run [52878685316](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52878685316) passed.
+- 180 Node unit/architecture/export/gateway tests passed; 0 failed.
+- Local SQLite Durable Object lifecycle test: 1 passed.
+- Official EPUBCheck 5.4.0 fixture validation passed.
+- Independent qpdf and Poppler PDF proof checks passed.
+- Chromium mobile-browser smoke tests: 5 passed; 0 failed.
+- Clean PWA package build and asset verification passed (13 referenced assets).
+- Push run's isolated GitHub Pages preview deployment succeeded. This does not merge the branch or change `main`.
+- CI artifact ID: `18294605411`; 201,932-byte ZIP; SHA-256 `6175dcb52387978962073cdca9e3c388d2fc1fd89d1fb9032d071d17048576eb`; 22 files; 687,362 bytes uncompressed.
 
-Writheon is still not release-ready. Remaining blockers include exact emblem integration, tracing and testing Karl's existing Canva connection, physical Android acceptance, live Worker/Groq validation, production interior/full-wrap/preflight, publisher acceptance and complete semantic/specialist QAC. See FEATURE_STATUS.txt and RELEASE_TEST_REPORT.txt for the exact evidence and limits.
+The exact CI archive was downloaded and inspected. It contains no emblem/icon files, the manifest intentionally has `icons: []`, and the install prompt remains disabled. The Android installation guide, User Guide and deployment guide now explicitly state that this build is for hosted preview/testing and is not ready for home-screen installation. This artifact is a verification package, not the final installable PWA and not physical Android acceptance.
+
+Writheon is still not release-ready. Remaining blockers include integration of the exact approved emblem and verified PWA icons; physical Android acceptance; live Worker/Groq validation; OpenAI provider integration; production interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; complete current publisher standards; full semantic/factual/originality/legal/science/math/accessibility QAC; and live retailer/print-shop acceptance. Canva remains owner-confirmed as an existing integration to preserve; its tracked-code entry point and end-to-end acceptance path still need traceability. PR #3 remains draft/open/unmerged and `main` remains unchanged. Production readiness: **NOT APPROVED**.
