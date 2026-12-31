@@ -9,8 +9,8 @@ Writheon is a static Progressive Web App. The repository includes `vercel.json`,
 3. Keep the Production Branch set to `main`. Do not change it to the development branch.
 4. Vercel reads `vercel.json`, runs `bash scripts/package-pwa.sh`, and publishes `dist/Writheon-PWA`.
 5. Create a Preview Deployment from `writheon-complete-build`.
-6. Open the preview URL over HTTPS on Android Chrome. Confirm the app loads and the service worker controls the page. Do not expect or test home-screen installation in this build: the approved emblem is not yet embedded, the manifest has no icons, and the install prompt is intentionally disabled.
-7. Test project creation, backup export/import, offline reload, and the portrait and landscape layouts before considering a release.
+6. Open the preview URL over HTTPS on Android Chrome. Confirm the approved Writheon logo appears, the service worker controls the page, and the manifest icons load. Use the Install Writheon banner when Chrome offers it, or open Chrome's ⋮ menu and choose Install app or Add to Home screen.
+7. Test project creation, backup export/import, offline reload, voice/microphone behavior, and portrait/landscape layouts on the physical target phone. Automated browser checks are not a substitute for Samsung-device acceptance. A preview deployment is not production approval.
 
 ## Release protection
 

@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'};
 
-test("Writheon loads the dashboard with unapproved artwork withheld and reopens from the offline shell on a phone-sized viewport", async () => {
+test("Writheon loads with the exact approved brand artwork and reopens from the offline shell on a phone-sized viewport", async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
@@ -33,17 +33,17 @@ test("Writheon loads the dashboard with unapproved artwork withheld and reopens 
     await page.waitForFunction(() => document.readyState === 'complete');
     await page.evaluate(() => closeGuide());
     assert.match(await page.title(),/Writheon/);
-    const headerWordmark = page.locator('.app-header .brand-wordmark');
-    assert.equal(await headerWordmark.count(),1,'header displays the approved Writheon text wordmark while the damaged emblem is withheld');
-    assert.equal((await headerWordmark.innerText()).trim(),'Writheon','the temporary wordmark uses the correct product name');
-    assert.equal(await page.locator('.app-header img').count(),0,'no damaged or substitute artwork is displayed in the header');
-    assert.equal(await page.locator('link[rel="icon"]').count(),0,'no unapproved browser-tab artwork is referenced');
+    const headerLogo = page.locator('.app-header .header-emblem');
+    assert.equal(await headerLogo.count(),1,'header displays the exact approved Writheon artwork');
+    assert.equal(await headerLogo.getAttribute('src'),'assets/writheon-logo-master.png');
+    assert.equal(await headerLogo.evaluate(img=>img.naturalWidth),500,'header artwork loads at its verified original width');
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'icons/writheon-icon-192.png','browser-tab icon uses the approved artwork derivative');
     await page.locator('#writheonThemeToggle').click();
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-dark')),true,'dark mode activates');
-    assert.equal((await headerWordmark.innerText()).trim(),'Writheon','the wordmark remains present in dark mode');
+    assert.equal(await headerLogo.isVisible(),true,'approved artwork remains visible in dark mode');
     await page.locator('#writheonThemeToggle').click();
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-light')),true,'light mode activates');
-    assert.equal((await headerWordmark.innerText()).trim(),'Writheon','the wordmark remains present in light mode');
+    assert.equal(await headerLogo.isVisible(),true,'approved artwork remains visible in light mode');
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'new sessions open the dashboard');
     await page.evaluate(() => { showPage('settings'); showPage('voice'); saveVoiceAndReturn(); });
     assert.equal(await page.locator('#page-settings').isVisible(),true,'saving a device voice returns to the screen from which Voice Studio was opened');
@@ -771,7 +771,10 @@ test("Writheon loads the dashboard with unapproved artwork withheld and reopens 
 
     const manifest = await page.evaluate(async () => await (await fetch('./manifest.webmanifest')).json());
     assert.equal(manifest.display,'standalone');
-    assert.deepEqual(manifest.icons,[],'the PWA manifest withholds custom icons until Karl’s intact approved source image is restored');
+    assert.equal(manifest.icons.length,3,'the manifest includes approved any-purpose and maskable install icons');
+    assert.ok(manifest.icons.some(icon=>icon.purpose==='maskable'));
+    assert.equal(await page.request.get('http://localhost:'+address.port+'/assets/writheon-logo-master.png').then(response=>response.status()),200,'master logo is served locally');
+    assert.equal(await page.request.get('http://localhost:'+address.port+'/icons/writheon-icon-maskable-512.png').then(response=>response.status()),200,'maskable icon is served locally');
     assert.equal(await page.request.get(`http://localhost:${address.port}/writheon-emblem.png`).then(response=>response.status()),404,'the damaged emblem asset is not shipped or served');
     assert.equal(await page.locator('#updateBanner').count(),1,'update notice is present for service-worker upgrades');
     assert.equal(await page.locator('#updateBanner').isVisible(),false,'update notice stays hidden until a new service worker takes control');
@@ -808,7 +811,7 @@ test("Writheon loads the dashboard with unapproved artwork withheld and reopens 
     assert.ok(layeredDesign.some(layer => layer.text === 'Custom subtitle layer'),'custom layer text is saved in the project');
     await page.evaluate(() => showPage('dashboard'));
     assert.equal(await page.locator('#page-dashboard').isVisible(),true);
-    assert.equal(await page.locator('#page-dashboard .dash-brand img').count(),0,'dashboard displays no unapproved placeholder emblem');
+    assert.equal(await page.locator('.app-header .header-emblem').evaluate(img=>img.naturalWidth),500,'approved artwork remains intact after navigating between departments');
     const resumeProjectId = await page.evaluate(() => project().id);
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null,{timeout:10000});
@@ -827,6 +830,7 @@ test("Writheon loads the dashboard with unapproved artwork withheld and reopens 
     await page.reload({waitUntil:'domcontentloaded'});
     assert.match(await page.title(),/Writheon/);
     assert.equal(await page.locator('#page-dashboard').isVisible(),true,'the dashboard remains the saved startup workspace after an offline reload');
+    assert.equal(await page.locator('.app-header .header-emblem').evaluate(img=>img.naturalWidth),500,'approved logo remains available after offline reload from the app shell cache');
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
     await page.setViewportSize({width:844,height:390});

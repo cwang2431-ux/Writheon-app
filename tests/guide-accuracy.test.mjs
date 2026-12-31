@@ -14,6 +14,9 @@ test('offline User Guide accurately distinguishes verified DOCX/EPUB exports fro
   assert.match(guide,/layered front-cover Design Studio and structurally verified DOCX\/EPUB exports/);
   assert.match(guide,/Canva connection is owner-confirmed as an existing feature to preserve/);
   assert.match(guide,/## Android access and installation status/);
-  assert.match(guide,/direct install prompt remains deliberately disabled/);
+  assert.match(html,/const FINAL_HOME_ICON_APPROVED=true/);
+  assert.match(html,/assets\/writheon-logo-master\.png/);
+  assert.match(guide,/approved 500 × 500 Writheon logo/);
+  assert.match(guide,/installable PWA preview/);
   assert.doesNotMatch(guide,/does not include a complete layered cover editor.*production EPUB\/DOCX engine/);
 });

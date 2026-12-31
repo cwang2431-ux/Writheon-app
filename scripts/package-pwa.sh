@@ -6,7 +6,7 @@ DEST="${1:-$ROOT/dist/Writheon-PWA}"
 STAGE="$DEST"
 
 rm -rf "$STAGE"
-mkdir -p "$STAGE/cloudflare-groq-gateway"
+mkdir -p "$STAGE/cloudflare-groq-gateway" "$STAGE/assets" "$STAGE/icons"
 
 # Runtime files loaded by index.html, manifest.webmanifest and service-worker.js.
 RUNTIME_FILES=(
@@ -31,6 +31,18 @@ for file in "${RUNTIME_FILES[@]}"; do
   cp "$ROOT/$file" "$STAGE/$file"
 done
 
+# Ship the exact owner-approved master artwork and proportional install icons.
+BRAND_FILES=(
+  assets/writheon-logo-master.png
+  icons/writheon-icon-192.png
+  icons/writheon-icon-512.png
+  icons/writheon-icon-maskable-512.png
+)
+for file in "${BRAND_FILES[@]}"; do
+  test -s "$ROOT/$file" || { echo "Missing required approved brand asset: $file" >&2; exit 1; }
+  cp "$ROOT/$file" "$STAGE/$file"
+done
+
 # Include only deployable gateway source/configuration, never Wrangler's local state.
 cp "$ROOT/cloudflare-groq-gateway/worker.js" "$STAGE/cloudflare-groq-gateway/worker.js"
 cp "$ROOT/cloudflare-groq-gateway/wrangler.toml" "$STAGE/cloudflare-groq-gateway/wrangler.toml"
@@ -40,30 +52,31 @@ for file in README.md USER_GUIDE.md FAQ_1.5.0.md THIRD_PARTY_SETUP.md DEPLOYMENT
 done
 
 cat > "$STAGE/INSTALL-ON-ANDROID.txt" <<'EOF'
-WRITHEON — ANDROID PREVIEW / INSTALLATION STATUS
+WRITHEON — ANDROID PWA INSTALLATION
 
-IMPORTANT: Writheon is a Progressive Web App (PWA), not an APK.
+Writheon is an installable Progressive Web App (PWA), not an APK.
+Use the hosted HTTPS website; opening index.html directly from Downloads
+does not support service workers or installation.
 
-THIS BUILD IS NOT YET READY FOR HOME-SCREEN INSTALLATION.
-The approved Writheon app emblem has not yet been embedded and verified.
-The manifest intentionally ships with no app icons, and Writheon keeps
-its installation prompt disabled. Do not treat Chrome's Install app or
-Add to Home screen menu as a supported installation path for this build.
+INSTALL ON ANDROID
+1. Open the Writheon HTTPS address in Chrome while online.
+2. Wait for the app to finish loading and its service worker to become ready.
+   The first successful online visit caches the app shell and approved artwork.
+3. Use the Install Writheon banner when Chrome offers the install prompt.
+   If no banner prompt appears, open Chrome's ⋮ menu and choose
+   Install app or Add to Home screen.
+4. Confirm the installation and launch Writheon from the home screen/app list.
+5. Test opening the app offline after the first online visit.
 
-You may host the package on an HTTPS static website for preview and
-testing. Keep every package file together in the same folder. Do not
-open index.html directly from your phone's Downloads folder.
+AI manuscript generation and Prompt-to-Publishing require an internet
+connection and a separately configured AI provider/gateway. Project data
+is stored locally in the browser; export backups regularly.
 
-The service worker requires HTTPS (localhost is permitted only for
-development). After the first successful online visit, the app shell
-can be cached for offline reopening. AI features require internet and
-a separately configured AI provider/gateway.
+This is an installable preview build. Physical Samsung-device acceptance,
+live AI-provider validation, production print preflight and publisher
+acceptance are still separate release checks. Installation does not mean
+the product has production or publisher approval.
 
-INSTALLATION INSTRUCTIONS WILL BE UPDATED AFTER THE APPROVED EMBLEM
-IS INTEGRATED, THE MANIFEST ICONS ARE VERIFIED, AND THE FINAL PWA
-INSTALLATION TEST PASSES.
-
-PROJECT DATA IS LOCAL TO THE BROWSER/DEVICE. Export backups regularly.
 This package does not include a deployed AI backend or provider API key.
 See THIRD_PARTY_SETUP.md before configuring an AI connection.
 EOF
@@ -76,6 +89,12 @@ const root = process.argv[2];
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+const crypto = require('node:crypto');
+const logo = fs.readFileSync(path.join(root, 'assets/writheon-logo-master.png'));
+const logoSha256 = crypto.createHash('sha256').update(logo).digest('hex');
+if (logoSha256 !== '89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c') throw new Error('Approved Writheon logo checksum mismatch: ' + logoSha256);
+if (!html.includes('assets/writheon-logo-master.png') || !html.includes('FINAL_HOME_ICON_APPROVED=true')) throw new Error('App does not reference the verified approved logo or install gate.');
+if (!Array.isArray(manifest.icons) || manifest.icons.length !== 3) throw new Error('Manifest must contain all three approved PWA icons.');
 const refs = [
   ...[...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(x => x[1]),
   ...[...sw.matchAll(/['"]\.\/(.*?)['"]/g)].map(x => x[1]).filter(Boolean),
