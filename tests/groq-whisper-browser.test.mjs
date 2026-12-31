@@ -98,6 +98,7 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
     button:document.getElementById('groqDictationBtn')?.textContent||''
    };
   });
+  assert.match(failed.status,/Audio recording failed:.*incomplete recording will be discarded/i,'recorder error status is visible: '+failed.status);
   assert.equal(failed.text,result.text,'a failed recording does not alter the visible chapter');
   assert.equal(failed.saved,result.saved,'a failed recording does not alter saved chapter text');
   assert.equal(failed.stops,2,'microphone track is also released after a recorder error');
