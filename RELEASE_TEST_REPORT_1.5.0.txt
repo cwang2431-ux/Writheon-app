@@ -56,3 +56,17 @@ LATEST FOLLOW-UP — 31 December 2026
 - The earlier archive-inspection note refers to artifact 18345251743 from run 53002192620, not this latest run. No final PWA handoff is authorized.
 - PR #3 remains draft/open/unmerged. Production `main` is unchanged. Do not deploy publicly or merge without Karl's explicit approval.
 - Remaining external/acceptance blockers include live Groq/Cloudflare account deployment and completion, a traceable Canva integration path and end-to-end test, physical Samsung acceptance, production interior PDF and publisher-template cover pipelines, full semantic WQAC, and live retailer acceptance.
+
+
+LATEST VERIFICATION — 31 DECEMBER 2026 (PAGINATION REGRESSION)
+
+- Tested code/test commit: 99c3ea86eabd86d148eb8f718a8bc9d09b7e060f5d48ed8663ef6256c49250a6.
+- GitHub Actions push run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/53013575903
+- Result: all 17 main workflow stages passed. Unit/architecture/export/gateway tests, Worker and Durable Object bundle validation, local SQLite task lifecycle, official EPUBCheck 5.4.0 fixture validation, independent PDF inspection, mobile Chromium smoke tests, clean PWA packaging and artifact upload all passed. The public Pages publishing job was skipped.
+- Pagination correction: a paragraph remainder that would otherwise split as two lines plus a one-line orphan is moved intact to the next page when the remaining capacity is too small. A semantic-HTML regression fixture forces a three-line paragraph across a page boundary and asserts that no page receives only one marker line.
+- PWA CI artifact: ID 18350266014; name Writheon-PWA-99c3ea86eabd86d148eb8f718a8bc9d09b7e060f5d48ed8663ef6256c49250a6; 393,401 bytes; GitHub SHA-256 digest 4e589d5e717b7bbe66e16e57fe8efa5f854171a2ccb809e1a3f200ceb61f573b; expires 31 March 2027.
+- Independent archive inspection: 26 files; downloaded archive SHA-256 exactly matches GitHub's digest. The packaged 51,140-byte master logo retains approved SHA-256 89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c.
+- This archive is a CI verification artifact, not final production handoff. PR #3 remains draft/open/unmerged; production main is unchanged. No Pages deployment or merge was performed.
+
+RELEASE DECISION
+NOT RELEASE-READY. Automated CI does not substitute for live Groq/Worker account validation, traceable Canva integration acceptance, physical Samsung Android acceptance, production-grade print interiors, publisher-specific covers, or publisher/retailer acceptance.
