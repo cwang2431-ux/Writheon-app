@@ -38,7 +38,7 @@ for file in "${RUNTIME_FILES[@]}"; do
 done
 
 # Ship the pinned PDF libraries and all four static, licensed font faces.
-for file in vendor/pdf-lib-1.17.1.min.js vendor/pdf-lib-fontkit-1.1.1.umd.min.js; do
+for file in vendor/pdf-lib-1.17.1.min.js vendor/pdf-lib-fontkit-1.1.1.umd.min.js vendor/LICENSE-pdf-lib.txt vendor/LICENSE-fontkit.txt; do
   test -s "$ROOT/$file" || { echo "Missing local PDF renderer dependency: $file" >&2; exit 1; }
   cp "$ROOT/$file" "$STAGE/$file"
 done
