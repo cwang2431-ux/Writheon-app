@@ -155,3 +155,42 @@ test('keeps semantic headings with at least two following paragraph lines near a
  }
  assert.equal(exercised,true,'the fixture must exercise a heading moved from a nearly full page');
 });
+
+
+test('resolves current KDP paperback gutter thresholds by final page count',()=>{
+ const resolve=engine.resolveKdpPaperbackProfile;
+ const cases=[[24,0.375],[150,0.375],[151,0.5],[300,0.5],[301,0.625],[500,0.625],[501,0.75],[700,0.75],[701,0.875],[828,0.875]];
+ for(const [pages,gutter] of cases){
+  const profile=resolve({trim:'6 × 9 in',paper:'white',ink:'black',pageCount:pages});
+  assert.equal(profile.gutterInches,gutter,'page count '+pages);
+  assert.equal(profile.status,'profiled-proof-only');
+  assert.equal(profile.source,'https://kdp.amazon.com/en_US/help/topic/G201857950');
+ }
+ assert.throws(()=>resolve({pageCount:23}),/at least 24 pages/);
+ assert.throws(()=>resolve({pageCount:829}),/conservative maximum/);
+ assert.throws(()=>resolve({pageCount:777,paper:'cream'}),/conservative maximum/);
+ assert.throws(()=>resolve({pageCount:150,bleed:true}),/bleed is not yet implemented/);
+ assert.throws(()=>resolve({pageCount:150,readingDirection:'rtl'}),/left-to-right/);
+ assert.throws(()=>resolve({pageCount:150,trim:'7 × 10 in'}),/supports only/);
+});
+
+test('applies a versioned KDP profile after pagination and pads the final page count to even',()=>{
+ const manyChapters=Array.from({length:24},(_,i)=>({title:'Chapter '+(i+1),body:'A short chapter for profile pagination.'}));
+ const result=engine.create({...project,sections:{},chapters:manyChapters},{profile:'kdp-paperback',paper:'white',ink:'black'});
+ assert.equal(result.report.status,'proof-only');
+ assert.equal(result.report.productionReady,false);
+ assert.equal(result.report.profile.id,'kdp-paperback-black-white-no-bleed');
+ assert.equal(result.report.profile.gutterInches,0.375);
+ assert.equal(result.report.profile.outsideMarginInches,0.25);
+ assert.equal(result.report.profile.bleed,false);
+ assert.equal(result.report.pageCount%2,0,'KDP page count must be even');
+ assert.equal(result.layout.profile.version,'2026-12-31.1');
+ assert.ok(result.report.blockers.some(x=>x.code==='FONT_NOT_EMBEDDED'));
+ assert.ok(result.report.blockers.some(x=>x.code==='PUBLISHER_PROFILE_UNVERIFIED'));
+ const pdf=new TextDecoder('latin1').decode(result.bytes);
+ assert.match(pdf,new RegExp('/Type /Pages /Count '+result.report.pageCount));
+});
+
+test('rejects a KDP profile when the manuscript layout is below the publisher minimum',()=>{
+ assert.throws(()=>engine.create(project,{profile:'kdp-paperback',paper:'white',ink:'black'}),/at least 24 pages/);
+});
