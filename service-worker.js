@@ -71,7 +71,8 @@ self.addEventListener('fetch', event => {
     request.destination === 'script' ||
     request.destination === 'style' ||
     request.destination === 'image' ||
-    url.pathname.endsWith('.webmanifest');
+    url.pathname.endsWith('.webmanifest') ||
+    url.pathname.endsWith('.ttf');
 
   if (!isCacheable) return;
 
