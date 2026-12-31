@@ -228,7 +228,7 @@ test('WQAC adds source URL, duplicate-source and short-draft checks without clai
  assert.match(core,/full platform-specific QAC validation is not implemented/);
 });
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
- assert.ok(guide.includes('exact owner-approved 500 × 500 logo source has been recovered from the Library and successfully decoded'));
+ assert.ok(guide.includes('Karl supplied the authoritative 500 × 500 Writheon logo directly in the conversation on 31 December 2026; its original PNG checksum was verified'));
  assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
  assert.ok(guide.includes('withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed'));
  assert.ok(guide.includes('Georgia at 12.5 pt'));
