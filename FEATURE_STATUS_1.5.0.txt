@@ -55,10 +55,11 @@ RELEASE RULE
 Do not merge, deploy publicly, or hand over a release package until all required product features, export gates, WQAC gates, exact branding, security checks and real-device acceptance criteria are satisfied. Do not describe proof-only exports or draft covers as printer-ready.
 
 
-## Current-head verification update — 31 December 2026
+## Latest verification record — 31 December 2026
 
-- Current development branch head before this documentation update: `8e960385408fde0ce43a9b651ccd7c3a053fbc901d372393b37ae470df9305ac`.
-- Push workflow [53006423099](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53006423099) completed successfully. All 17 main workflow steps passed: unit/architecture/export/gateway tests; Cloudflare Worker and Durable Object bundle validation; local SQLite Durable Object lifecycle; official EPUBCheck fixture validation; independent PDF inspection; mobile Chromium smoke tests; clean PWA packaging and artifact upload. The public Pages deployment job was skipped by the explicit-confirmation guard.
-- The earlier archive-inspection note refers to artifact 18345251743 from run 53002192620, not this latest run. No final PWA handoff is authorized.
-- PR #3 remains draft/open/unmerged. Production `main` is unchanged. Do not deploy publicly or merge without Karl's explicit approval.
-- Remaining external/acceptance blockers include live Groq/Cloudflare account deployment and completion, a traceable Canva integration path and end-to-end test, physical Samsung acceptance, production interior PDF and publisher-template cover pipelines, full semantic WQAC, and live retailer acceptance.
+- Code/test head `e313c413110d1266764b5a79dc8c787442590bae53abb354ac21ddb4fe031c4a`: push run [53016137721](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016137721) and PR run [53016144225](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016144225) passed all 17 main workflow stages.
+- Documentation head `d502dba52e3fdcab5371157c1966db7ec3a9f8c1af67787d21f3c9af1d730591): push run [53016516936](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016516936) and PR run [53016520535](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016520535) passed all 17 main workflow stages.
+- Unit/architecture/export/gateway suite: 192 passed, 0 failed; local SQLite Durable Object lifecycle, EPUBCheck 5.4.0 fixture, independent PDF parser checks and five mobile Chromium smoke tests passed.
+- Latest verified CI package artifact: ID `18350559160`, 26 files, 393,613 bytes, SHA-256 `0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0`. The archive was independently downloaded and verified; master logo SHA-256 remains `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- The public Pages job was skipped. PR #3 remains draft/open/unmerged; production `main` is unchanged. No production deployment or final PWA handoff is authorized.
+- External acceptance blockers remain live Groq/Cloudflare account validation, traceable Canva handoff acceptance, physical Samsung Android testing, production print interiors and publisher-specific covers, full semantic/specialist QAC, and publisher/retailer acceptance.
