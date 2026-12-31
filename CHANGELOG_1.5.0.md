@@ -106,3 +106,6 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Added a regression assertion for the cache-version change and included it in the main CI unit-test command.
 - Marked Voice Studio dictation status as a polite live region for assistive technologies.
 - Latest push and PR workflows passed all 22 stages; 215 unit/architecture/export/gateway tests and eight mobile browser tests passed.
+
+
+- Hardened Groq voice recording failure handling: incomplete recordings are discarded, microphone tracks are released, and existing manuscript text is preserved. Added a browser regression for the failure path.
