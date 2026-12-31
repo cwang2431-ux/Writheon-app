@@ -142,3 +142,60 @@ test('rejects unapproved push endpoints before forwarding subscription data', as
   assert.equal(response.status,400);
   assert.equal(forwarded,false);
 });
+
+
+test('Groq audio transcription route requires multipart upload and rejects invalid audio requests', async () => {
+  const wrongType = await worker.fetch(new Request('https://worker.example/api/groq/openai/v1/audio/transcriptions',{
+    method:'POST',headers:{...headers,'Content-Type':'application/json'},body:'{}'
+  }),env);
+  assert.equal(wrongType.status,415);
+  const form = new FormData();
+  form.append('file',new Blob(['audio bytes'],{type:'audio/webm'}),'recording.webm');
+  form.append('model','not-a-whisper-model');
+  const wrongModel = await worker.fetch(new Request('https://worker.example/api/groq/openai/v1/audio/transcriptions',{
+    method:'POST',headers,body:form
+  }),env);
+  assert.equal(wrongModel.status,400);
+  const noFile = await worker.fetch(new Request('https://worker.example/api/groq/openai/v1/audio/transcriptions',{
+    method:'POST',headers,body:new FormData()
+  }),env);
+  assert.equal(noFile.status,400);
+});
+
+test('Groq audio transcription forwards bounded audio to Whisper without exposing the provider key', async () => {
+  const oldFetch = globalThis.fetch;
+  let captured;
+  globalThis.fetch = async (url,options) => {
+    const form = options.body;
+    captured = {url,method:options.method,authorization:options.headers.Authorization,model:form.get('model'),filename:form.get('file').name,type:form.get('file').type,language:form.get('language'),responseFormat:form.get('response_format')};
+    return new Response(JSON.stringify({text:'The chapter begins with a new idea.'}),{status:200,headers:{'Content-Type':'application/json'}});
+  };
+  try {
+    const form = new FormData();
+    form.append('file',new Blob(['recorded audio sample'],{type:'audio/webm'}),'writheon.webm');
+    form.append('model','whisper-large-v3-turbo');
+    form.append('language','en');
+    const response = await worker.fetch(new Request('https://worker.example/api/groq/openai/v1/audio/transcriptions',{
+      method:'POST',headers,body:form
+    }),env);
+    assert.equal(response.status,200);
+    assert.deepEqual(await response.json(),{text:'The chapter begins with a new idea.'});
+    assert.equal(captured.url,'https://api.groq.com/openai/v1/audio/transcriptions');
+    assert.equal(captured.method,'POST');
+    assert.equal(captured.authorization,'Bearer '+env.GROQ_API_KEY);
+    assert.equal(captured.model,'whisper-large-v3-turbo');
+    assert.equal(captured.filename,'writheon.webm');
+    assert.equal(captured.type,'audio/webm');
+    assert.equal(captured.language,'en');
+    assert.equal(captured.responseFormat,'json');
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('Groq audio transcription route enforces the personal gateway token before reading uploads', async () => {
+  const form = new FormData();
+  form.append('file',new Blob(['audio'],{type:'audio/webm'}),'recording.webm');
+  const response = await worker.fetch(new Request('https://worker.example/api/groq/openai/v1/audio/transcriptions',{
+    method:'POST',headers:{Origin:'https://writheon.example'},body:form
+  }),env);
+  assert.equal(response.status,401);
+});
