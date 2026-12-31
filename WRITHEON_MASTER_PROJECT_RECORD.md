@@ -778,3 +778,12 @@ This run includes behavioural tests for Lulu Bookstore-only (no ISBN required), 
 Karl supplied the correct logo image directly in the conversation. The exact original file is `1000059173.png`, 500 × 500 RGBA PNG, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`. It shows the black square, fine gold circular border, flowing gold W monogram, gold ornamental flourishes, blue Writheon script and white “Create☆Write☆Publish” tagline with gold dots. This source supersedes all earlier mistaken image identifications.
 
 The uploaded original has been decoded and checksum-verified in the working container. It is not yet committed to the runtime repository or included in the PWA artifact. Do not use a derivative, redraw or substitute. Keep manifest icons empty and installation disabled until the exact binary is integrated and independently checksum-verified in the repository and clean release package. This correction does not change the release gate or claim a new CI pass.
+
+
+## Release verification update — 31 December 2026
+
+- Source commit tested: `fad7df58e47d785aa7a357e68fd4f2f75ffb28ef8d84da30f6ea6acd7b59cb2b`.
+- GitHub Actions push run `52982416088` and pull-request run `52982421856` both completed successfully. Verified job steps include unit/architecture/export/gateway tests, Cloudflare Worker and Durable Object bundle validation, SQLite Durable Object lifecycle, official EPUBCheck 5.4.0, independent PDF semantic inspection, mobile Chromium smoke tests, clean PWA package build/upload, and isolated GitHub Pages preview deployment.
+- Downloaded and inspected artifact `18336938444` (`Writheon-PWA-fad7df58.zip`): 203,264 bytes; SHA-256 `53dc73896a21ab0168dfa1fb6aa179039e6cc90b6173a3fcdc39b7b25dd13644`; 22 files.
+- Artifact inspection confirms `manifest.webmanifest` still has `icons: []`; `INSTALL-ON-ANDROID.txt` explicitly states this build is not ready for home-screen installation and that the install prompt remains disabled. No approved logo asset is present in the archive. This is a deliberate fail-safe, not an install-ready release.
+- Preview deployment success is not production deployment, Android device acceptance, live AI-provider validation, or publisher-certified print preflight. PR #3 remains open/draft; production branch untouched.
