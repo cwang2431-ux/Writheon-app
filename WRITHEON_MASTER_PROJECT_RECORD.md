@@ -26,3 +26,18 @@
 - Pull-request CI run [52994763052](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52994763052) passed all 21 test-job steps, including a new regression check for Prompt-to-Publishing: without a configured AI provider, the plan button must re-enable, show a clear setup message and preserve the prompt. Mobile Chromium smoke tests and clean PWA packaging passed; preview deployment was skipped for the PR event.
 - Artifact [18342382391](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52994763052): 203,264 bytes, 22 files, SHA-256 `ae885e0584c6144d718ee5ef50baff87b95fde39292d326c05593dd56299e383`. Archive inspection confirms no logo/emblem file, an empty manifest icon list and a disabled install gate. It is not the final installable PWA.
 - The exact approved logo is still not committed to the repository. Canva preservation and end-to-end traceability remain open. PR #3 remains draft/open/unmerged; production `main` remains unchanged at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
+
+
+### Superseding logo and PWA verification — 31 December 2026
+
+The approved logo transfer is complete and this record supersedes earlier same-day notes that said the logo was not yet committed.
+
+- Exact original artwork is committed at `assets/writheon-logo-master.png`: 500×500 RGBA, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`. The source bytes are unchanged.
+- Proportional 192px, 512px and maskable 512px icons are committed under `icons/`. The maskable variant preserves the complete design with black padding and no crop.
+- Header, favicon, Apple touch icon, manifest and service-worker cache now reference the approved artwork or its proportional derivatives. Cache version is `writheon-shell-1.6.64`; `FINAL_HOME_ICON_APPROVED=true`.
+- The package script now copies the master and all icons and refuses to build if the master SHA-256 is not exact or the manifest is missing any icon. Tests verify original dimensions/hash, icon signatures/dimensions, manifest entries, package inclusion and offline cache references.
+- Android installation instructions now describe Chrome's Install app/Add to Home screen path. This is an installable PWA preview, not production approval; physical Samsung-device acceptance is still required.
+- CI run [52996063284](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284) passed all 21 test-job steps on code/test head `fdd1a624fbf79f24dd3c7ad19a5d05c4eb4ad14e976149b45ba84daafa963549`. The PR preview deployment job was skipped.
+- Inspected artifact [18342716417](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284): 26 files, 391,236 bytes, SHA-256 `d6c15e52be78ca229a6d352634a6c20687d8ec7c2fa99b01bc51dfdd85826708`. The archive contains the exact master PNG and all icon assets; package checks passed.
+- Temporary logo-transfer workflow removed. PR #3 remains draft/open/unmerged; production `main` remains unchanged at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
+- Remaining gates: physical Android acceptance; live AI-provider deployment/testing; Canva end-to-end traceability; production print interior and publisher-specific cover/preflight work; publisher acceptance.

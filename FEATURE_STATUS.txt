@@ -23,3 +23,17 @@
 - Pull-request CI run [52994763052](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52994763052) passed all 21 test-job steps on this exact head, including the new Prompt-to-Publishing regression case. The test verifies that when no AI provider is configured, the Create book plan button returns to an enabled state, displays the configuration requirement, and retains the user's prompt. Mobile Chromium smoke tests and the clean PWA package build also passed. Preview deployment was skipped for the pull-request event.
 - Artifact [18342382391](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52994763052) was downloaded and inspected: 22 files, 203,264 bytes, SHA-256 `ae885e0584c6144d718ee5ef50baff87b95fde39292d326c05593dd56299e383`. It remains a guarded preview: no logo/emblem asset, manifest `icons: []`, install prompt disabled, and Android guide says not ready for home-screen installation.
 - The approved PNG remains locally checksum-verified but is not committed. Logo/icon integration and install readiness remain blocked. PR #3 remains draft/open/unmerged; production `main` remains unchanged. Production readiness: NOT APPROVED.
+
+
+## Superseding logo and PWA verification — 31 December 2026
+
+This entry supersedes the earlier same-day notes that said the approved artwork had not yet been committed.
+
+- Exact owner-approved master artwork is now committed at `assets/writheon-logo-master.png`, unchanged at 500×500 RGBA, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- Proportional icon assets are committed: `icons/writheon-icon-192.png`, `icons/writheon-icon-512.png`, and `icons/writheon-icon-maskable-512.png`. The maskable variant retains the complete artwork within a black safe-area canvas; no crop, redraw or substitution was used.
+- The application header now displays the exact master PNG. The manifest provides 192px, 512px and maskable 512px icons. The service worker caches the master and all three icons, and its cache version is `writheon-shell-1.6.64`.
+- `FINAL_HOME_ICON_APPROVED=true`; the install flow is no longer blocked by missing artwork. The Android guide now gives Chrome install steps and identifies this as an installable preview. Physical Samsung-device acceptance remains outstanding.
+- CI run [52996063284](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284) passed all 21 test-job steps on the application/test commit `fdd1a624fbf79f24dd3c7ad19a5d05c4eb4ad14e976149b45ba84daafa963549`. This includes architecture, package, exact PNG checksum, manifest, offline cache and mobile Chromium checks. Preview deployment was skipped for the pull-request event.
+- Artifact [18342716417](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284) was downloaded and inspected: 26 files, 391,236 bytes, archive SHA-256 `d6c15e52be78ca229a6d352634a6c20687d8ec7c2fa99b01bc51dfdd85826708`. Inspection confirms the master logo checksum, manifest icon entries, header reference, install gate and service-worker cache entries.
+- The one-time transfer workflow was removed after successful transfer. Production `main` remains unchanged. PR #3 remains draft/open/unmerged.
+- This is not final product approval: physical Android acceptance, live AI-provider validation, Canva end-to-end traceability, production print preflight, publisher-specific cover templates and publisher acceptance remain open.
