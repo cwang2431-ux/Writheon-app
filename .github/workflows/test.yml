@@ -110,7 +110,7 @@ jobs:
           pdfinfo /tmp/writheon-embedded-font-proof.pdf | awk '/^Pages:/ { if ($2 < 2) exit 1; found=1 } END { if (!found) exit 1 }'
           pdfinfo /tmp/writheon-embedded-font-proof.pdf | grep -E '^Page size:.*432 x 648 pts'
           pdffonts /tmp/writheon-embedded-font-proof.pdf | tee /tmp/writheon-pdffonts.txt
-          awk 'NR > 2 { if ($4 != "yes" || $6 != "yes") exit 1; count++ } END { print "Embedded font faces:", count; if (count < 4) exit 1 }' /tmp/writheon-pdffonts.txt
+          awk 'NR > 2 { if ($(NF-4) != "yes" || $(NF-2) != "yes") exit 1; count++ } END { print "Embedded Unicode font faces:", count; if (count < 4) exit 1 }' /tmp/writheon-pdffonts.txt
           pdftotext /tmp/writheon-embedded-font-proof.pdf /tmp/writheon-embedded-font-proof.txt
           grep -Fq "Café" /tmp/writheon-embedded-font-proof.txt
           grep -Fq "naïve" /tmp/writheon-embedded-font-proof.txt
