@@ -19,17 +19,27 @@ test('KDP paperback blocks spine text below 79 pages',()=>{
 test('KDP paperback allows spine text from 79 pages with the correct safe-area warning',()=>{
  const result=guidance('Amazon KDP',79);
  assert.equal(result.allowed,true);
+ assert.equal(result.draftAllowed,false,'the draft exporter waits for the conservative 80-page threshold');
  assert.match(result.message,/0\.0625 in from both spine edges/);
+ assert.equal(guidance('Amazon KDP',80).draftAllowed,true);
 });
 
 test('Lulu retail distribution warns about its 100-page spine-text threshold without overblocking other channels',()=>{
  const result=guidance('Lulu',90);
  assert.equal(result.allowed,null);
- assert.match(result.message,/retail distribution.*below 100 pages/);
+ assert.equal(result.draftAllowed,false,'the Lulu draft exporter suppresses spine text below 100 pages');
+ assert.match(result.message,/retail distribution requires at least 100 pages/);
+ assert.equal(guidance('Lulu',100).draftAllowed,true);
 });
 
 test('the paperback calculator stores and displays publisher spine-text guidance',()=>{
  assert.match(html,/const spineGuidance=getCoverSpineTextGuidance\(platform,pages\)/);
  assert.match(html,/spineTextAllowed:spineGuidance\.allowed/);
  assert.match(html,/Spine text guidance: '\+spineGuidance\.message/);
+});
+
+test('the full-wrap PDF exporter uses the saved publisher-specific spine-text gate',()=>{
+ const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
+ assert.match(core,/calc\\.spineTextDraftAllowed===true/);
+ assert.doesNotMatch(core,/calc\\.spineWidthInches>=0\\.25&&pages>=80/);
 });

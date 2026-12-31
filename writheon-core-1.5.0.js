@@ -847,7 +847,7 @@ window.w15BuildFullWrapPdf=async function(){
   }
   const barcodeW=2.0*ppi,barcodeH=1.2*ppi;
   ctx.fillStyle='#ffffff';ctx.fillRect(backX+panelW-barcodeW-margin*0.25,backY+panelH-barcodeH-margin*0.25,barcodeW,barcodeH);
-  if(calc.spineWidthInches>=0.25&&pages>=80){
+  if(calc.spineWidthInches>=0.25&&calc.spineTextDraftAllowed===true){
    ctx.save();ctx.translate(spineX+spineW/2,heightPx/2);ctx.rotate(-Math.PI/2);
    ctx.fillStyle=textColor;ctx.textAlign='center';ctx.textBaseline='middle';
    const spineTitle=String(pj.title||'').trim(),spineAuthor=String(pj.author||'').trim(),maxSpineLength=panelH-ppi;
