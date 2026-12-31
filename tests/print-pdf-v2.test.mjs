@@ -76,4 +76,4 @@ test('fallback chapter boundaries begin on separate pages and preserve chapter t
  assert.notEqual(firstPage,secondPage,'each fallback chapter must begin on a new page');
  assert.match(pageTexts[firstPage],/First chapter body remains intact/);
  assert.match(pageTexts[secondPage],/Second chapter body remains intact/);
-
+});
