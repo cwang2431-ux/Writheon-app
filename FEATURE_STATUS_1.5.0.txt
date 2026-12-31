@@ -121,3 +121,9 @@ LATEST VERIFIED SOURCE CHECKPOINT — 31 DECEMBER 2026
 - CI artifact [18365148965](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053518010/artifacts/18365148965): 2,015,403 bytes; SHA-256 `de55a8f448cf7b6d062a9a64be14b0f06f1c45b5f33abcdfea2885b83e15283a`. This is a verification artifact, not the final PWA handoff.
 - Live Groq account transcription and deployed Worker remain unverified; automated tests use a mocked upstream. Physical Samsung acceptance, Canva traceability, production print interiors/covers and full semantic/specialist QAC remain release blockers.
 - PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched.
+
+
+RECORDER FAILURE SAFETY — VERIFIED ON `87ce4a20f73f0008880fa1119c7f9706a005701ef12bba9f5d10aae9de4732ea`
+- MediaRecorder errors now discard incomplete audio, stop/release the microphone stream, reset the recording control and preserve the existing chapter. Incomplete recordings are not sent to Groq.
+- The Groq Whisper browser regression simulates a recorder failure after a successful transcription and verifies no second upload occurs, manuscript text remains unchanged, and microphone tracks are released.
+- Push workflow [53054188345](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53054188345) passed all 22 main stages; 215 unit/architecture/export/gateway tests, one local Durable Object lifecycle test and eight mobile browser tests passed. The PR workflow was still running browser setup at the time of the checkpoint.
