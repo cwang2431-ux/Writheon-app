@@ -60,8 +60,17 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
    persist();
    showPage('voice');
   });
+  const waitForRecordingStart=async()=>{
+   await page.waitForFunction(()=>{
+    const button=document.getElementById('groqDictationBtn');
+    const status=document.getElementById('voiceStatus')?.textContent||'';
+    return button?.textContent==='Stop recording'||/Microphone recording requires|browser does not support audio recording|Connect Groq first|Direct Groq mode needs|Requesting microphone access|Microphone access/i.test(status);
+   },{timeout:90000});
+   const state=await page.evaluate(()=>({button:document.getElementById('groqDictationBtn')?.textContent,status:document.getElementById('voiceStatus')?.textContent||''}));
+   assert.equal(state.button,'Stop recording','Groq recorder did not enter recording state: '+state.status+' · browser errors: '+errors.join(' | '));
+  };
   await page.getByRole('button',{name:'Start Groq voice dictation'}).click();
-  await page.waitForFunction(()=>document.getElementById('groqDictationBtn')?.textContent==='Stop recording');
+  await waitForRecordingStart();
   await page.getByRole('button',{name:'Stop recording'}).click();
   await page.waitForFunction(()=>{const text=document.getElementById('voiceStatus')?.textContent||'';return text.includes('Groq Whisper transcription complete')||text.includes('Groq dictation did not complete')||text.includes('No audio was captured')||text.includes('recording limit');},{timeout:8000});
   const result=await page.evaluate(()=>({status:document.getElementById('voiceStatus').textContent,text:document.getElementById('chapterBody').value,saved:project().chapters[0].body,stops:window.__audioTrackStops,request:window.__transcriptionRequest,button:document.getElementById('groqDictationBtn').textContent}));
@@ -76,7 +85,7 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
   assert.ok(result.request.size>0);
   assert.equal(result.button,'Start Groq voice dictation');
   await page.getByRole('button',{name:'Start Groq voice dictation'}).click();
-  await page.waitForFunction(()=>document.getElementById('groqDictationBtn')?.textContent==='Stop recording');
+  await waitForRecordingStart();
   await page.evaluate(()=>window.__recorders.at(-1).fail());
   await page.waitForFunction(()=>document.getElementById('voiceStatus')?.textContent.includes('incomplete recording will be discarded'));
   const failed=await page.evaluate(()=>({text:document.getElementById('chapterBody').value,saved:project().chapters[0].body,stops:window.__audioTrackStops,requests:window.__transcriptionRequests,button:document.getElementById('groqDictationBtn').textContent}));
