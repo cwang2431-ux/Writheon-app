@@ -27,7 +27,9 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
  try{
   await page.addInitScript(()=>{
    window.__audioTrackStops=0;
-   window.__transcriptionRequest=null;\n   window.__transcriptionRequests=0;\n   window.__recorders=[];
+   window.__transcriptionRequest=null;
+   window.__transcriptionRequests=0;
+   window.__recorders=[];
    Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia:async()=>({getTracks:()=>[{stop:()=>window.__audioTrackStops++}]})}});
    window.MediaRecorder=class{
     static isTypeSupported(type){return type==='audio/webm;codecs=opus';}
