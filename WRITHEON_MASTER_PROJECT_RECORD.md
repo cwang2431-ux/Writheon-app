@@ -771,3 +771,10 @@ This run includes behavioural tests for Lulu Bookstore-only (no ISBN required), 
 - Added pointer-based hit testing and direct dragging for text layers in the layered Cover Design Studio. Pointer events work for mouse and touch; touch action is captured on the canvas so a drag moves the selected layer rather than scrolling the page.
 - Dragged layer coordinates are clamped to the canvas, persisted on pointer-up/cancel, and recorded in the project event log with truthful saved feedback. Existing manual X/Y controls remain available.
 - Added a Playwright phone-viewport drag test plus architecture assertions, updated User Guide and advanced cache to writheon-shell-1.6.55. Current-head CI remains required.
+
+
+### Authoritative Writheon logo source corrected — 31 December 2026
+
+Karl supplied the correct logo image directly in the conversation. The exact original file is `1000059173.png`, 500 × 500 RGBA PNG, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`. It shows the black square, fine gold circular border, flowing gold W monogram, gold ornamental flourishes, blue Writheon script and white “Create☆Write☆Publish” tagline with gold dots. This source supersedes all earlier mistaken image identifications.
+
+The uploaded original has been decoded and checksum-verified in the working container. It is not yet committed to the runtime repository or included in the PWA artifact. Do not use a derivative, redraw or substitute. Keep manifest icons empty and installation disabled until the exact binary is integrated and independently checksum-verified in the repository and clean release package. This correction does not change the release gate or claim a new CI pass.
