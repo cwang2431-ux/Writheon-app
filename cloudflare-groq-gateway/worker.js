@@ -533,7 +533,7 @@ export default {
     let upstreamBody;
     if (isTranscription) {
       const contentType = request.headers.get('Content-Type') || '';
-      if (!/^multipart\\/form-data(?:\\s*;|$)/i.test(contentType)) {
+      if (!/^multipart\/form-data(?:\s*;|$)/i.test(contentType)) {
         return json({ error: { message: 'Audio transcription requires multipart/form-data.' } }, 415, corsHeaders(origin));
       }
       const length = Number(request.headers.get('Content-Length') || 0);
@@ -552,7 +552,7 @@ export default {
       }
       const mime = String(file.type || '').toLowerCase();
       if (!['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/mp3','audio/wav','audio/x-wav','audio/flac'].includes(mime) &&
-          !/\\.(webm|ogg|mp4|m4a|mp3|mpeg|mpga|wav|flac)$/i.test(file.name || '')) {
+          !/\.(webm|ogg|mp4|m4a|mp3|mpeg|mpga|wav|flac)$/i.test(file.name || '')) {
         return json({ error: { message: 'Unsupported audio format. Record WebM or use MP3, MP4/M4A, OGG, WAV or FLAC.' } }, 415, corsHeaders(origin));
       }
       const model = String(incoming.get('model') || 'whisper-large-v3-turbo');
@@ -573,7 +573,7 @@ export default {
       if (prompt) upstreamBody.append('prompt', prompt);
     } else if (request.method === 'POST') {
       const contentType = request.headers.get('Content-Type') || '';
-      if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+      if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
         return json({ error: { message: 'Content-Type must be application/json.' } }, 415, corsHeaders(origin));
       }
       const length = Number(request.headers.get('Content-Length') || 0);
