@@ -46,7 +46,12 @@ test('release packager creates a directly deployable PWA folder without reposito
     for (const file of new Set(referenced)) {
       assert.ok((await stat(join(output,file))).isFile(), 'Missing PWA asset: '+file);
     }
-    assert.match(await readFile(join(output,'INSTALL-ON-ANDROID.txt'),'utf8'),/HTTPS/);
+    const installGuide = await readFile(join(output,'INSTALL-ON-ANDROID.txt'),'utf8');
+    assert.match(installGuide,/THIS BUILD IS NOT YET READY FOR HOME-SCREEN INSTALLATION/);
+    assert.match(installGuide,/manifest intentionally ships with no app icons/);
+    assert.match(installGuide,/INSTALLATION INSTRUCTIONS WILL BE UPDATED AFTER THE APPROVED EMBLEM/);
+    assert.doesNotMatch(installGuide,/choose Chrome menu > Install app/i);
+    assert.match(installGuide,/HTTPS/);
     assert.match(await readFile(join(output,'DEPLOYMENT.md'),'utf8'),/Preview Deployment/);
   } finally {
     await rm(destination,{recursive:true,force:true});
