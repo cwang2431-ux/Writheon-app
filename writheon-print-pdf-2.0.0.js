@@ -115,7 +115,7 @@
    let x=leftMargin(page.number)+indent;
    if(align==='center')x+=(contentWidth-indent-lineWidth)/2;
    if(align==='right')x+=contentWidth-indent-lineWidth;
-   page.lines.push({runs:(runs||[]).map(r=>({text:r.text,marks:r.marks||{}})),x,y,size,align});
+   page.lines.push({runs:(runs||[]).map(r=>({text:r.text,marks:r.marks||{}})),x,y,size,align,width:lineWidth});
    y-=leading+after;
   };
   const capacity=()=>page?Math.max(0,Math.floor((y-(vertical+leading))/leading)+1):0;
@@ -164,7 +164,7 @@
    addParagraph(lines,fontSize,indent,fontSize*.35,isQuote?'left':part.align||'left');
   });
   pages.forEach(pg=>{const footer='Page '+pg.number;pg.footer=footer;});
-  return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside},richText:true};
+  return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside},contentWidth,richText:true};
  }
  async function buildPdf(layout,project,bytes){
   const PDFLib=root.PDFLib,fontkit=root.fontkit;
