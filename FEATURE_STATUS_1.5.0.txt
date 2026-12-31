@@ -75,3 +75,13 @@ LATEST AUTOMATED VERIFICATION — 31 DECEMBER 2026
 - CI artifact 18362067155: 2,011,978 bytes; SHA-256 `8beb7c6f05aba540a55475d21dc62f119c5cba0d23b49cf4569b4f22bfd9b3fc`. Verification artifact only, not final PWA handoff.
 - PR #3 remains draft/open/unmerged; production main and public Pages remain untouched. Live Groq/Worker, traceable Canva acceptance, physical Samsung acceptance and production publishing requirements remain outstanding.
 - AI routing remains Groq-only. Gemini is not integrated; no provider change was made.
+
+
+LATEST AUTOMATED VERIFICATION — MICROPHONE PERMISSION REGRESSION (31 DECEMBER 2026)
+- Tested source head: `9924f2ebd26423712058270272055d268993cd9a2ca9d7d3649d65324ea6e4ca`.
+- Push [53047916720](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047916720) and PR [53047921996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047921996) both passed all 17 main workflow stages.
+- 209 unit/architecture/export/gateway tests passed; Worker and local SQLite lifecycle checks passed; EPUBCheck 5.4.0 and independent PDF checks passed; mobile Chromium and clean PWA package checks passed.
+- New browser regression `tests/microphone-permission-browser.test.mjs` covers denied/granted microphone permission in both User Guide dictation and Voice Studio chapter dictation, recognition gating, and release of temporary permission-probe tracks. Browser step passed in both workflows.
+- CI artifact 18363587140: 2,011,975 bytes; SHA-256 `1859ede56bb782f6651884d129f5b4833523be5b0880093adc59420116b3c1e9`. Verification artifact only; not final handoff.
+- Pages publishing skipped; PR #3 remains draft/open/unmerged; production main unchanged. Physical Samsung testing, live Groq/Worker acceptance, traceable Canva acceptance and production publishing checks remain outstanding.
+- AI routing remains Groq-only; Gemini is not integrated.
