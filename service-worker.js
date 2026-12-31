@@ -1,4 +1,4 @@
-const CACHE_NAME = 'writheon-shell-1.6.65';
+const CACHE_NAME = 'writheon-shell-1.6.66';
 const CACHE_PREFIX = 'writheon-shell-';
 
 const APP_SHELL = [
@@ -14,6 +14,15 @@ const APP_SHELL = [
   './writheon-export-1.6.0.js',
   './writheon-manuscript-normalizer-1.0.0.js',
   './writheon-print-pdf-1.0.0.js',
+  './writheon-print-pdf-2.0.0.js',
+  './vendor/pdf-lib-1.17.1.min.js',
+  './vendor/pdf-lib-fontkit-1.1.1.umd.min.js',
+  './assets/fonts/NotoSerif-Regular.ttf',
+  './assets/fonts/NotoSerif-Bold.ttf',
+  './assets/fonts/NotoSerif-Italic.ttf',
+  './assets/fonts/NotoSerif-BoldItalic.ttf',
+  './assets/fonts/OFL.txt',
+  './assets/fonts/BUILD-MANIFEST.json',
   './writheon-backup-1.0.0.js',
   './writheon-navigation-1.0.0.js',
   './writheon-storage-1.0.0.js',
