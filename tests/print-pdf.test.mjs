@@ -133,3 +133,25 @@ test('keeps a three-line semantic paragraph together when only two lines remain 
  }
  assert.equal(exercised,true,'the fixture must force the marker paragraph across a physical page boundary');
 });
+
+
+test('keeps semantic headings with at least two following paragraph lines near a page boundary',()=>{
+ const body=Array.from({length:90},(_,i)=>'bodyword'+i).join(' ');
+ let exercised=false;
+ for(let count=1;count<=700&&!exercised;count++){
+  const filler=Array.from({length:count},()=> 'filler').join(' ');
+  const candidate={...project,manuscriptHTML:'<p>'+filler+'</p><h2>KEEPWITHNEXT</h2><p>'+body+'</p>',chapters:[],sections:{}};
+  const layout=engine.makeLayout(candidate);
+  const pageIndex=layout.pages.findIndex(page=>page.lines.some(line=>(line.runs||[]).some(run=>run.text.includes('KEEPWITHNEXT'))));
+  if(pageIndex<1)continue;
+  const page=layout.pages[pageIndex];
+  const headingIndex=page.lines.findIndex(line=>(line.runs||[]).some(run=>run.text.includes('KEEPWITHNEXT')));
+  const previousLines=layout.pages[pageIndex-1].lines.filter(line=>!line.footer);
+  const followingLines=page.lines.slice(headingIndex+1).filter(line=>!line.footer);
+  if(headingIndex===0&&previousLines.length>=30){
+   exercised=true;
+   assert.ok(followingLines.length>=2,'a heading moved off a nearly full page must remain with at least two following paragraph lines');
+  }
+ }
+ assert.equal(exercised,true,'the fixture must exercise a heading moved from a nearly full page');
+});
