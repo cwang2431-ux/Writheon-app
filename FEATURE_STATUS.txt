@@ -7,3 +7,12 @@
 - Latest artifact `18338032213`: 203,264 bytes; SHA-256 `9b78159983feb9cdb172343f79026b13e1e7cb79d11bf3f08c284451ad6f62f2`; 22 files.
 - Direct ZIP inspection reconfirms `manifest.webmanifest` has `icons: []`, no logo/icon/brand/emblem asset is included, and `INSTALL-ON-ANDROID.txt` explicitly says this build is not ready for home-screen installation. Installation remains disabled.
 - This is a successfully tested preview package, not the final installable PWA. No physical Android acceptance, live AI-provider validation, production print preflight or publisher acceptance is claimed. PR #3 remains open/draft/unmerged; `main` remains unchanged. Production readiness: NOT APPROVED.
+
+
+## Follow-up release-gate verification — 31 December 2026
+- Current development branch head: `4cb7ff23021c0516d18cdaa7f58258926778422ce119b03f5fd70decd59e8346`.
+- Pull-request test run [52990738785](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52990738785) completed successfully on this exact head. All 21 job steps passed, including unit/architecture/export/gateway checks, local Durable Object lifecycle, official EPUBCheck, independent PDF inspection, mobile Chromium smoke tests, clean PWA packaging and artifact upload. The preview deployment job was skipped because this was a pull-request event; no new preview deployment is claimed.
+- The package test deliberately asserts that `manifest.webmanifest` has an empty `icons` array and that the install prompt remains disabled. Therefore the green CI result confirms the current preview build's safeguards, not PWA install readiness.
+- The exact owner-approved PNG remains verified locally but is not committed to this branch. No substitute or temporary SVG has been promoted as the approved artwork. The logo, manifest icon entries, service-worker icon cache and install gate remain release blockers.
+- Canva preservation check: the user guide records Karl's confirmation that the Canva connection is an existing feature and must be preserved. The current `index.html` and `writheon-core-1.5.0.js` source review did not expose a Canva-specific integration entry point or OAuth/SDK identifier; the guide and architecture documents continue to mark end-to-end traceability/testing as outstanding. Do not replace the claimed connection with the manual cover canvas.
+- Pull request #3 remains draft/open/unmerged. Production `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`. Production readiness: NOT APPROVED.
