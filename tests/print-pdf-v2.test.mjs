@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { createPrintEngine,sampleProject } from './print-pdf-v2-support.mjs';
 
 test('PDF 2.0 proof embeds four licensed Noto Serif faces and preserves Unicode',async()=>{
- const {engine}=await createPrintEngine();
+ const {engine,context}=await createPrintEngine();
  const result=await engine.create(sampleProject());
  assert.equal(result.report.status,'proof-only');
  assert.equal(result.report.productionReady,false);
  assert.equal(result.report.fontEmbedded,true);
  assert.match(result.report.font,/Noto Serif/);
- const faceNames=Object.values((await createPrintEngine()).context.WritheonPrintFontBytes).map(bytes=>context.fontkit.create(bytes).postscriptName);
+ const faceNames=Object.values(context.WritheonPrintFontBytes).map(bytes=>context.fontkit.create(bytes).postscriptName);
  assert.equal(new Set(faceNames).size,4,'each embedded style has a distinct PostScript name');
  assert.ok(result.bytes.length>10000);
  const raw=new TextDecoder('latin1').decode(result.bytes);
