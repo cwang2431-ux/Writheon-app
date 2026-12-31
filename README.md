@@ -39,22 +39,22 @@ Writheon is not release-ready. Outstanding work includes integration of the exac
 See `FEATURE_STATUS_1.5.0.txt`, `RELEASE_TEST_REPORT_1.5.0.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md`, `THIRD_PARTY_SETUP.md` and `PRINT_PDF_PRODUCTION_SPEC.md` for detailed status, instructions and acceptance criteria.
 
 
-## Latest automated verification — 2026-12-31
+## Latest automated verification — 2026-12-31 (gateway fix)
 
-Exact tested head: `eae2f981a4ce23cef0c19e2a4af5e03f2a6ad18dcf156f2ad154dc3e15cfcf08`.
+Exact tested head: `b8e5d481925d1594f9c74dec7492e5ef29ad87ebe3c7257cff24d23751eeb20b`.
 
-- Push workflow run [52888263584](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52888263584) and pull-request workflow run [52888269292](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52888269292) passed.
-- 183 Node unit/architecture/export/gateway tests passed; 0 failed, including a new print-proof pagination regression test for isolated paragraph lines.
-- Local SQLite Durable Object lifecycle test: 1 passed.
+- Push workflow run [52889521524](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52889521524) and pull-request workflow run [52889526674](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52889526674) both completed successfully.
+- Node unit/architecture/export/gateway suite: 186 passed, 0 failed.
+- Local SQLite Durable Object lifecycle: 1 passed.
 - Official EPUBCheck 5.4.0 fixture validation passed.
-- Independent qpdf and Poppler PDF proof checks passed.
-- Chromium mobile-browser smoke tests: 5 passed; 0 failed.
-- Clean PWA package build and asset verification passed (13 referenced assets).
-- Push run's isolated GitHub Pages preview deployment succeeded. This does not merge the branch or change `main`.
-- CI release-folder artifact ID: `18297618593`; ZIP size 202,598 bytes. This is a test artifact, not the final installable PWA.
+- Independent qpdf/Poppler PDF proof checks passed.
+- Chromium mobile-browser smoke tests: 5 passed, 0 failed (simulated browser testing, not physical Android acceptance).
+- Clean PWA package build passed; all 13 referenced package assets were verified.
+- Isolated preview deployment completed in the push workflow. This does not merge or deploy production and does not change `main`.
+- Push-run CI artifact ID: `18299170398`, ZIP 202,806 bytes. PR-run artifact ID: `18298836158`, ZIP 202,806 bytes. These are CI verification archives, not the final approved installable PWA.
 
-The print-proof engine now keeps paragraph continuations together more carefully at page boundaries and moves headings when fewer than two following text lines can fit. This remains a limited proof engine: Helvetica base fonts are not embedded, and this change does not make the PDF production-ready.
+The AI gateway URL handler now removes all trailing slash characters when saving a Worker URL and when constructing the gateway route. Regression tests cover repeated trailing slashes, a single trailing slash, and direct-provider routing. This verifies URL construction, not a live deployed Worker or live Groq account.
 
-The package deliberately contains no approved emblem/icon assets, the manifest has `icons: []`, and the install prompt remains disabled. The Android installation guide, User Guide and deployment guide state that this build is for hosted preview/testing and is not ready for home-screen installation. Simulated Chromium testing is not physical Android acceptance.
+The package still has no exact approved emblem/icon assets; `manifest.webmanifest` remains `icons: []`, and the install prompt remains disabled. The SVG W/book icon files in the repository are not the approved original emblem and must not be substituted. Physical Android acceptance remains outstanding.
 
-Writheon is still not release-ready. Remaining blockers include integration of the exact approved emblem and verified PWA icons; physical Android acceptance; live Worker/Groq validation; OpenAI provider integration; production interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; complete current publisher standards; full semantic/factual/originality/legal/science/math/accessibility QAC; and live retailer/print-shop acceptance. Canva is owner-confirmed as an existing integration and must be preserved; its exact tracked-code entry point and end-to-end acceptance path still need traceability before functionality can be certified. PR #3 remains draft/open/unmerged and `main` remains unchanged. Production readiness: **NOT APPROVED**.
+Writheon remains **NOT APPROVED for production release**. Outstanding blockers include the exact approved emblem and verified PWA icons; live Worker/Groq validation; physical Samsung Android installation/offline/voice/microphone acceptance; production interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; independent print preflight and required colour/bleed/barcode checks; full semantic/factual/originality/legal/science/math/accessibility QAC; current publisher standards and live retailer/print-shop acceptance. Canva remains an owner-confirmed existing integration and must be preserved; its tracked-code entry point and end-to-end acceptance path still need traceability. PR #3 remains draft/open/unmerged and `main` remains unchanged.
