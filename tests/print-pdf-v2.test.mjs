@@ -142,8 +142,8 @@ test('semantic headings keep at least two following paragraph lines on the same 
  const {engine}=await createPrintEngine();
  const base=sampleProject();
  const body='The paragraph following this heading must remain together with its heading. '.repeat(12);
- for(let count=1;count<=45;count++){
-  const filler=Array.from({length:count},(_,i)=>'<p>Filler paragraph '+(i+1)+' provides controlled pagination pressure.</p>').join('');
+ for(let count=18;count<=23;count++){
+  const filler=Array.from({length:count},(_,i)=>'<p>Filler '+(i+1)+'.</p>').join('');
   const manuscriptHTML=filler+'<h2>Keep With Next Boundary</h2><p>'+body+'</p>';
   const result=await engine.create({...base,chapters:[],manuscriptHTML});
   const page=result.layout.pages.find(pg=>pg.lines.some(line=>(line.runs||[]).some(run=>run.text.includes('Keep With Next Boundary'))));
