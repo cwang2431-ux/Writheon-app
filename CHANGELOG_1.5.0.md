@@ -90,3 +90,12 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 - Kept manual-workspace tasks outside automatic execution and added startup recovery for persisted queued tasks and expired handler leases. Persistent background execution and OS notifications remain future work.
 
 - Added automatic-mode startup recovery for persisted queued tasks and expired five-minute worker leases.
+
+
+## Groq Whisper dictation — 31 December 2026
+
+- Added a dedicated Writing Studio audio-recording path using browser MediaRecorder and Groq Whisper `whisper-large-v3-turbo`; the Worker also permits `whisper-large-v3`.
+- Added authenticated multipart audio forwarding through the existing personal Cloudflare Worker. The provider key remains server-side in Worker mode. Uploads are validated and capped; recordings stop automatically after 60 seconds. Device speech recognition remains available as a fallback.
+- Transcripts are inserted into the open chapter and saved. Authors must review names, punctuation and transcription accuracy.
+- Added Worker and mobile-browser regression tests for authorization, upload validation, transcription forwarding, transcript insertion, persistence and microphone cleanup.
+- Automated tests use a mocked Groq upstream. Live Groq deployment/account use and physical Android microphone acceptance remain pending; usage limits and charges may apply.
