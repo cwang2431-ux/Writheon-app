@@ -74,3 +74,10 @@ Not yet. The saved Character Bible and narrative controls are supplied to the ma
 ## Does Writheon now create a KDP paperback interior PDF?
 
 It can create a **limited KDP layout proof**, not a production-ready interior. The first profile supports 5 × 8 in or 6 × 9 in trim, black ink, white or cream paper, left-to-right reading and no interior bleed. It calculates the inside gutter from the computed page count and pads the final page count to even. It embeds licensed Noto Serif fonts and rejects unsupported glyphs. It does not handle images, tables, footnotes, bleed, PDF/X, CMYK or full preflight. It must not be submitted as a printer-ready file. Verify the current [KDP paperback guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950) and inspect in KDP Previewer.
+
+
+## Can Writheon dictate chapters using Groq?
+
+Yes. Writing Studio now has a **Start Groq voice dictation** control. Allow microphone access, record up to 60 seconds, then stop. Writheon sends the recording through your configured Groq connection using Whisper `whisper-large-v3-turbo`, inserts the returned transcript into the open chapter and saves it. Review the transcript before using it. This requires HTTPS, an internet connection and a configured Groq gateway or direct Groq connection. Groq account limits and charges may apply. The device-dictation fallback remains available; the User Guide's dictation still uses browser speech recognition.
+
+In private Worker mode, the Groq provider key remains in the Worker secret store. The personal gateway token is still visible to the owner of the browser and is not multi-user authentication. Do not expose this personal Worker as a public service.
