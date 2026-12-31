@@ -68,3 +68,8 @@ test('notification destinations outside the registered PWA scope fall back safel
     'https://cwang2431-ux.github.io/Writheon-app/'
   ]);
 });
+
+test('service-worker shell cache version advances for the Groq Whisper application update', () => {
+  const source = fs.readFileSync(new URL('../service-worker.js', import.meta.url), 'utf8');
+  assert.match(source, /const CACHE_NAME = 'writheon-shell-1\\.6\\.67';/);
+});
