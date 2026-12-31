@@ -6,7 +6,12 @@ DEST="${1:-$ROOT/dist/Writheon-PWA}"
 STAGE="$DEST"
 
 rm -rf "$STAGE"
-mkdir -p "$STAGE/cloudflare-groq-gateway" "$STAGE/assets" "$STAGE/icons"
+mkdir -p "$STAGE/cloudflare-groq-gateway" "$STAGE/assets/fonts" "$STAGE/icons" "$STAGE/vendor"
+
+# The release package must contain all local PDF libraries and static font faces.
+if [[ ! -s "$ROOT/vendor/pdf-lib-1.17.1.min.js" || ! -s "$ROOT/vendor/pdf-lib-fontkit-1.1.1.umd.min.js" || ! -s "$ROOT/assets/fonts/NotoSerif-Regular.ttf" || ! -s "$ROOT/assets/fonts/NotoSerif-Bold.ttf" || ! -s "$ROOT/assets/fonts/NotoSerif-Italic.ttf" || ! -s "$ROOT/assets/fonts/NotoSerif-BoldItalic.ttf" ]]; then
+  bash "$ROOT/scripts/build-print-assets.sh"
+fi
 
 # Runtime files loaded by index.html, manifest.webmanifest and service-worker.js.
 RUNTIME_FILES=(
@@ -18,6 +23,7 @@ RUNTIME_FILES=(
   writheon-export-1.6.0.js
   writheon-manuscript-normalizer-1.0.0.js
   writheon-print-pdf-1.0.0.js
+  writheon-print-pdf-2.0.0.js
   writheon-backup-1.0.0.js
   writheon-navigation-1.0.0.js
   writheon-storage-1.0.0.js
@@ -109,6 +115,9 @@ if (missing.length) {
   process.exit(1);
 }
 if (manifest.display !== 'standalone') throw new Error('PWA manifest is not standalone.');
+for (const file of ['writheon-print-pdf-2.0.0.js','vendor/pdf-lib-1.17.1.min.js','vendor/pdf-lib-fontkit-1.1.1.umd.min.js','assets/fonts/NotoSerif-Regular.ttf','assets/fonts/NotoSerif-Bold.ttf','assets/fonts/NotoSerif-Italic.ttf','assets/fonts/NotoSerif-BoldItalic.ttf','assets/fonts/OFL.txt','assets/fonts/BUILD-MANIFEST.json']) {
+  if (!fs.existsSync(path.join(root,file))) throw new Error('Missing embedded-font PDF runtime asset: '+file);
+}
 console.log('PWA package assets verified:', [...new Set(refs)].length, 'references.');
 NODE
 
