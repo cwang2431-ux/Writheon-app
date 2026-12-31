@@ -33,7 +33,7 @@ BRANDING INVESTIGATION AND CURRENT STATE
 - Do not alter or approximate the approved artwork.
 
 NOT COMPLETED / NOT CERTIFIED
-- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC. New deterministic checks detect numbered citation/source-register gaps, repeated long paragraphs across chapter/section boundaries, duplicate chapter titles, and citation/source-needed/verification placeholders. Prompt-to-Publishing checks the remaining 30,000-word budget before each batch and rejects over-limit output without truncating saved text. The text-only PDF proof now uses 12.5 pt/16.5 pt metrics but remains Helvetica/non-embedded and proof-only. Four dedicated model-routing tests verify per-task overrides and global-default fallback; OpenAI provider support remains outstanding. These checks do not establish truth or source validity.
+- Full semantic, factual, originality/plagiarism, legal, mathematical, scientific and accessibility WQAC. New deterministic checks detect numbered citation/source-register gaps, repeated long paragraphs across chapter/section boundaries, duplicate chapter titles, and citation/source-needed/verification placeholders. Prompt-to-Publishing checks the remaining 30,000-word budget before each batch and rejects over-limit output without truncating saved text. The text-only PDF proof now uses 12.5 pt/16.5 pt metrics and embeds four licensed Noto Serif faces with measured wrapping and tested accented Latin/Greek/Cyrillic extraction. It remains proof-only and is not Georgia. Four dedicated model-routing tests verify per-task overrides and global-default fallback; OpenAI provider support remains outstanding. These checks do not establish truth or source validity.
 - Full publisher standards coverage for every product variation and platform.
 - Production DOCX/EPUB and complete print interior typesetting; current EPUBCheck run validates a fixture only.
 - Printer-template-driven certified cover PDFs, barcode, CMYK/PDF-X and complete preflight; current paperback wrap is a formula-based draft.
@@ -92,5 +92,15 @@ ENGINEERING CHANGE — KDP PAPERBACK LAYOUT PROFILE (31 DECEMBER 2026)
 - Applies KDP gutter thresholds from computed page count: 0.375 in (24–150), 0.5 in (151–300), 0.625 in (301–500), 0.75 in (501–700), 0.875 in (701–828). Outside margin 0.25 in; top/bottom margin 0.7 in; even-page padding.
 - Rejects unsupported trim, bleed, RTL, below-minimum and above-conservative-maximum page counts. Non-convergent page-count/gutter calculation falls back to the largest supported gutter and revalidates.
 - Tests 143–145 cover gutter thresholds, profile application/even-page padding and below-minimum rejection.
-- This is a layout proof only. Helvetica base fonts remain unembedded; images, tables, footnotes, bleed, full preflight and KDP Previewer acceptance remain outstanding. Never label this PDF production-ready.
+- This is a layout proof only. Four licensed Noto Serif faces are embedded and independently verified; images, tables, footnotes, bleed, PDF/X/CMYK, full production preflight and KDP Previewer acceptance remain outstanding. Noto Serif is not Georgia. Never label this PDF production-ready.
 - Official source: https://kdp.amazon.com/en_US/help/topic/G201857950 (accessed 2026-12-31).
+
+## Embedded-font PDF renderer verification — 31 December 2026
+
+- Branch head: 425575e9d8e132e5fb82b2ac708a00879acbe98c0588fe93463342c4d1832e4e.
+- Push workflow 53030447484 and pull-request workflow 53030455395 both completed successfully. All 200 unit/architecture/export/gateway tests passed; the local SQLite Durable Object lifecycle test passed; official EPUBCheck 5.4.0 passed; five mobile Chromium smoke tests passed; clean PWA packaging and artifact upload passed. GitHub Pages publishing was skipped.
+- New PDF renderer uses pinned local pdf-lib 1.17.1 and @pdf-lib/fontkit 1.1.1. Four statically-instanced Noto Serif faces are built from Google Fonts source commit d50d12f162efc7bde4ce60f64b03949c56c9f317, with FontTools 4.69.1 and the included SIL Open Font License 1.1 text.
+- Independent proof: 13 pages at 6 × 9 in; qpdf structural check passed; Poppler text extraction preserved accented Latin, Greek and Cyrillic samples; pdffonts confirmed four distinct embedded Unicode font resources. Unsupported glyphs fail explicitly. The output remains proof-only.
+- Offline packaging: service worker cache writheon-shell-1.6.66 includes the local libraries and font files; .ttf requests are intercepted by the service worker. PWA package tests verify all renderer assets are included.
+- CI artifact 18356319438: 2,009,795 bytes; SHA-256 ffd8fb8b9c02790e8de2b194e045161f1cd909bc43564a7aacb847d4823bd662. Verification artifact only, not final user handoff.
+- Limitations remain: Noto Serif is not Georgia; text-only composition; no images, tables, footnotes, bleed, PDF/X, CMYK, full production preflight, KDP Previewer acceptance or physical print acceptance. Do not represent this proof as printer-ready.
