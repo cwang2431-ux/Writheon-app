@@ -51,3 +51,26 @@ test('right-to-left manuscripts fail closed until bidirectional shaping is imple
  await assert.rejects(()=>engine.create({...base,design:{...base.design,readingDirection:'rtl'}}),/Right-to-left PDF composition is not supported yet/);
  await assert.rejects(()=>engine.create(base,{readingDirection:'rtl'}),/Right-to-left PDF composition is not supported yet/);
 });
+
+test('fallback chapter titles render once and chapter body is retained',async()=>{
+ const {engine}=await createPrintEngine();
+ const base=sampleProject();
+ const result=await engine.create({...base,manuscriptHTML:'',chapters:[{title:'A Distinct Chapter Heading',body:'The chapter body must remain in the proof.'}]});
+ const pageText=result.layout.pages.flatMap(page=>page.lines).map(line=>(line.runs||[]).map(run=>run.text).join('')).join('\n');
+ assert.equal(pageText.split('A Distinct Chapter Heading').length-1,1,'chapter heading must not be duplicated');
+ assert.match(pageText,/The chapter body must remain in the proof/);
+});
+
+test('semantic article boundaries start a new page without losing heading or body text',async()=>{
+ const {engine}=await createPrintEngine();
+ const base=sampleProject();
+ const manuscriptHTML='<article><h1>Opening Section</h1><p>Opening section content is preserved.</p></article><article><h1>Second Section</h1><p>Second section content is preserved.</p></article>';
+ const result=await engine.create({...base,manuscriptHTML,chapters:[]});
+ const first=result.layout.pages[0].lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join('');
+ const second=result.layout.pages[1].lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join('');
+ assert.match(first,/Opening Section/);
+ assert.match(first,/Opening section content is preserved/);
+ assert.doesNotMatch(first,/Second Section/);
+ assert.match(second,/Second Section/);
+ assert.match(second,/Second section content is preserved/);
+});
