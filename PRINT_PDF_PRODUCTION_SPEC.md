@@ -70,6 +70,8 @@ Supported subset:
 
 Official source: https://kdp.amazon.com/en_US/help/topic/G201857950 (accessed 2026-12-31). The source states the gutter thresholds, 0.25 in outside margin for no-bleed interiors, minimum 24 pages, 7 pt minimum font size, embedded fonts, and 300 DPI minimum image resolution. Current implementation is deliberately limited to text-only no-bleed proofs. It does not yet embed fonts, place images, support bleed, tables or footnotes, run full independent preflight, or prove acceptance in KDP Previewer. It must remain labelled proof-only.
 
+Current implementation limitation (verified against the writer source): the proof engine accepts ASCII characters only and rejects non-ASCII input. It uses standard unembedded Helvetica base fonts. Do not describe its output as Unicode-complete or as containing embedded Georgia/Noto fonts. Unicode support and licensed embedded fonts remain separate implementation requirements.
+
 Regression coverage added:
 - Every gutter threshold boundary (24, 150/151, 300/301, 500/501, 700/701, 828).
 - Rejection below 24 pages, beyond conservative page limits, unsupported trim, RTL and bleed.
