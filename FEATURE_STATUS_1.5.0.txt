@@ -14,26 +14,20 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - Deterministic WQAC checks for the hard 30,000-word combined manuscript/section ceiling, unresolved placeholders including citation-needed/source-needed/verify markers, numbered citation/source-register gaps, duplicate long paragraphs across chapter/section boundaries, duplicate chapter-title detection, ISBN checksums, and basic source URL/source-register structure. Generation preflights and clamps each batch to the remaining word budget; over-limit AI output is rejected without truncating saved text. This remains a structural baseline, not semantic or factual verification.
 - Manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
 - KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
-- Limited text-only PDF proof engine defaults to 12.5 pt body size and 16.5 pt line spacing, but uses standard Helvetica base fonts rather than embedded Georgia; no images or complete production preflight. It remains proof-only.
+- General text-only PDF proof remains available. A versioned KDP paperback no-bleed layout profile now supports 5 × 8 in and 6 × 9 in, black ink, white/cream paper and LTR only; it calculates page-count-dependent gutters after pagination, applies 0.25 in outside / 0.7 in top-bottom margins, pads to even pages and rejects unsupported settings. Still text-only with unembedded Helvetica; no images, tables, footnotes, bleed or full production preflight. Proof-only.
 - Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
 - Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
 - Optional Groq model overrides per task group: planning, chapter writing, manuscript editing, front/back matter and cover copy. Each task uses one model at a time; blank overrides fall back to the saved default model. OpenAI provider integration is not implemented.
-- PWA service-worker shell and offline caching. Latest verified cache identifier: writheon-shell-1.6.64.
+- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.65.
 - Exact owner-approved master logo is committed at `assets/writheon-logo-master.png` and used unchanged in the header; proportional 192 px, 512 px and maskable 512 px icons are included in the manifest, favicon/touch-icon references and service-worker package.
 - DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- Latest verified code/test head: e313c413110d1266764b5a79dc8c787442590bae53abb354ac21ddb4fe031c4a. Push run 53016137721 and pull-request run 53016144225 both passed all 17 main workflow stages. A subsequent documentation-only head d502dba52e3fdcab5371157c1966db7ec3a9f8c1af67787d21f3c9af1d730591 also passed push run 53016516936 and pull-request run 53016520535.
-- Unit, architecture, export and gateway tests: 192 passed, 0 failed, including semantic paragraph widow/orphan and heading keep-with-next regression coverage.
-- Cloudflare Worker and Durable Object bundle validation: passed.
-- SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
-- Official EPUBCheck 5.4.0 controlled fixture validation: passed.
-- Independent semantic PDF proof and qpdf/Poppler parser inspection: passed.
-- Mobile Chromium smoke tests: 5 passed, 0 failed. This is browser simulation, not physical Samsung acceptance.
-- PWA packaging verified 17 asset references and produced a 26-file CI artifact: 393,613 bytes; artifact ID 18350559160; SHA-256 0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0. The downloaded archive was independently checked and matched the digest.
-- The packaged master logo is 51,140 bytes and retains the approved SHA-256 89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c. The three manifest icons, manifest, service worker and user guide are present.
-- Public Pages publishing was skipped in all these verification runs. PR #3 remains draft/open/unmerged; production main is unchanged. CI artifacts are verification packages, not final production handoff.
-- Automated evidence verifies controlled fixtures and browser workflows only; it does not certify every user manuscript or production release.
+- Latest KDP profile implementation and UI commit is being verified by the current GitHub Actions run; see the latest run link in the README and PR #3 once it completes.
+- The prior verified baseline at code head e313c413110d1266764b5a79dc8c787442590bae53abb354ac21ddb4fe031c4a passed all 17 main workflow stages. Unit/architecture/export/gateway: 192 passed, 0 failed; local Durable Object lifecycle, EPUBCheck 5.4.0 fixture, independent PDF inspection and five mobile Chromium smoke tests passed.
+- The KDP profile change adds tests for every current KDP gutter threshold, minimum/maximum supported page counts, no-bleed/LTR/trim restrictions, profile application and even-page padding. The complete suite passed 195 tests in the first verification run; the cache-bumped final head is being reverified.
+- The previous CI package contained 26 files and retained the exact approved master logo. The current print-engine update bumps the service-worker cache to `writheon-shell-1.6.65` so installed PWAs can retrieve the new module.
+- Production remains not release-ready: no embedded licensed Georgia font, image/table/footnote layout, interior bleed, full PDF preflight, KDP Previewer acceptance, production-grade cover templates, live gateway validation or physical Samsung acceptance.
 NOT IMPLEMENTED / NOT CERTIFIED
 - Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC and independent specialist validation.
 - Complete, continuously refreshed publisher standards for every product variation, locale, trim, binding, paper and ink option.
@@ -63,3 +57,11 @@ Do not merge, deploy publicly, or hand over a release package until all required
 - Latest verified CI package artifact: ID `18350559160`, 26 files, 393,613 bytes, SHA-256 `0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0`. The archive was independently downloaded and verified; master logo SHA-256 remains `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
 - The public Pages job was skipped. PR #3 remains draft/open/unmerged; production `main` is unchanged. No production deployment or final PWA handoff is authorized.
 - External acceptance blockers remain live Groq/Cloudflare account validation, traceable Canva handoff acceptance, physical Samsung Android testing, production print interiors and publisher-specific covers, full semantic/specialist QAC, and publisher/retailer acceptance.
+
+
+KDP PAPERBACK PROFILE — 31 DECEMBER 2026
+- Added `resolveKdpPaperbackProfile` and the Publishing-screen white-paper / cream-paper proof actions.
+- Supported only: KDP paperback, 5 × 8 in or 6 × 9 in, black ink, white or cream paper, LTR, no interior bleed.
+- Gutter thresholds: 0.375 in (24–150), 0.5 in (151–300), 0.625 in (301–500), 0.75 in (501–700), 0.875 in (701–828); outside 0.25 in; top/bottom 0.7 in.
+- Profile source: https://kdp.amazon.com/en_US/help/topic/G201857950, checked 2026-12-31.
+- The output remains a proof only. Helvetica base fonts are not embedded; images, tables, footnotes, bleed and full independent preflight are not implemented. Publisher preview and physical print acceptance remain mandatory.
