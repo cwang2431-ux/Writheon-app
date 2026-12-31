@@ -118,3 +118,16 @@ ENGINEERING CHANGE — KDP PAPERBACK LAYOUT PROFILE (31 DECEMBER 2026)
 
 RELEASE DECISION
 NOT RELEASE-READY. Existing external, live-service, Canva traceability, physical-device and production publishing blockers remain open.
+
+
+## Latest verification — 31 December 2026 (microphone permission regression)
+
+- Tested source head: `9924f2ebd26423712058270272055d268993cd9a2ca9d7d3649d65324ea6e4ca`.
+- Push workflow [53047916720](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047916720) and PR workflow [53047921996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047921996) both completed successfully; all 17 main test/build stages passed and Pages publishing was skipped.
+- Unit/architecture/export/gateway suite: 209 passed, 0 failed. Worker/Durable Object bundle validation and local SQLite lifecycle passed. EPUBCheck 5.4.0, independent PDF checks, mobile Chromium tests and clean PWA package build/upload passed.
+- Added `tests/microphone-permission-browser.test.mjs` and wired it into the mobile browser test step. The browser test exercises permission-denied and permission-granted behavior for both User Guide dictation and chapter Voice Studio dictation; it verifies recognition does not start on denial, starts after permission is granted, and temporary permission-probe microphone tracks are stopped. The full mobile-browser step passed in both workflows.
+- CI artifact [18363587140](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047921996/artifacts/18363587140): 2,011,975 bytes; SHA-256 `1859ede56bb782f6651884d129f5b4833523be5b0880093adc59420116b3c1e9`; expires 31 March 2027. This is a CI verification artifact, not the final PWA handoff.
+- PR #3 remains draft/open/unmerged; production `main` remains unchanged. No Pages deployment occurred. Live Groq/Cloudflare account acceptance, physical Samsung acceptance and publisher acceptance are not implied.
+
+RELEASE DECISION
+NOT RELEASE-READY. External live-service, Canva traceability, physical-device and production publishing blockers remain open.
