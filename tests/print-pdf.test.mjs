@@ -106,3 +106,13 @@ test('uses the Writheon 12.5 pt and 16.5 pt house-style metrics in the text-only
  assert.equal(result.report.lineSpacingPt,16.5);
  assert.equal(result.report.font,'Helvetica standard base fonts (not embedded)');
 });
+
+test('avoids one-line paragraph orphans at PDF page boundaries',()=>{
+ const longParagraph=Array.from({length:420},(_,i)=>'paragraphword'+i).join(' ');
+ const layout=engine.makeLayout({...project,sections:{},chapters:[{title:'Long chapter',body:longParagraph}]});
+ assert.ok(layout.pages.length>=3,'the fixture spans multiple pages');
+ const contentPages=layout.pages.slice(1).map(page=>page.lines.filter(line=>!line.footer));
+ for(let i=1;i<contentPages.length;i++){
+  assert.ok(contentPages[i].length>=2,'continued paragraph page '+(i+2)+' must not contain only one line');
+ }
+});
