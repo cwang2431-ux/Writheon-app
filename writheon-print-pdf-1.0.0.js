@@ -82,7 +82,12 @@
     if(capacity<2&&remaining>1){newPage();capacity=lineCapacity();}
     let take=Math.min(remaining,capacity);
     // Keep at least two paragraph lines together across a page boundary.
-    if(remaining>capacity&&remaining-capacity===1)take=Math.max(2,capacity-2);
+    if(remaining>capacity&&remaining-capacity===1){
+     // A two-line remainder cannot be split 2+1 without stranding a widow.
+     // Move the whole short remainder to the next page instead.
+     if(capacity<=2){newPage();capacity=lineCapacity();}
+     else take=Math.max(2,capacity-2);
+    }
     if(take<1){newPage();continue;}
     for(let i=0;i<take;i++){
      const isLast=cursor+i===lines.length-1;
