@@ -83,3 +83,14 @@ FOLLOW-UP VERIFICATION — 31 DECEMBER 2026 (HEADING KEEP-WITH-NEXT)
 - PWA package: 26 files; 393,613 bytes; artifact ID 18350559160; SHA-256 0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0; expiry 31 March 2027.
 - Independently downloaded archive matched GitHub's SHA-256. The exact 51,140-byte approved master logo retained SHA-256 89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c. The package includes the manifest, service worker, user guide and three PWA icons.
 - This is still a CI verification artifact, not final handoff or production acceptance. No merge or Pages deployment was performed.
+
+
+ENGINEERING CHANGE — KDP PAPERBACK LAYOUT PROFILE (31 DECEMBER 2026)
+
+- Added versioned `kdp-paperback` profile to the print proof engine and separate white-paper / cream-paper proof actions to the Publishing screen.
+- Supported scope: 5 × 8 in and 6 × 9 in; black ink; white or cream paper; left-to-right; no interior bleed.
+- Applies KDP gutter thresholds from computed page count: 0.375 in (24–150), 0.5 in (151–300), 0.625 in (301–500), 0.75 in (501–700), 0.875 in (701–828). Outside margin 0.25 in; top/bottom margin 0.7 in; even-page padding.
+- Rejects unsupported trim, bleed, RTL, below-minimum and above-conservative-maximum page counts. Non-convergent page-count/gutter calculation falls back to the largest supported gutter and revalidates.
+- Tests 143–145 cover gutter thresholds, profile application/even-page padding and below-minimum rejection.
+- This is a layout proof only. Helvetica base fonts remain unembedded; images, tables, footnotes, bleed, full preflight and KDP Previewer acceptance remain outstanding. Never label this PDF production-ready.
+- Official source: https://kdp.amazon.com/en_US/help/topic/G201857950 (accessed 2026-12-31).
