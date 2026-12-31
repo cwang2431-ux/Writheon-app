@@ -94,3 +94,27 @@ test('all composed text stays inside the printable page rectangle',async()=>{
   }
  }
 });
+
+test('KDP paperback gutter profile uses every documented page-count band',async()=>{
+ const {engine}=await createPrintEngine();
+ const expected=new Map([[24,0.375],[150,0.375],[151,0.5],[300,0.5],[301,0.625],[500,0.625],[501,0.75],[700,0.75],[701,0.875],[828,0.875]]);
+ for(const [pageCount,gutter] of expected){
+  const profile=engine.resolveKdpPaperbackProfile({trim:'6 × 9 in',paper:'white',ink:'black',pageCount,bleed:false,readingDirection:'ltr'});
+  assert.equal(profile.gutterInches,gutter,'unexpected gutter at '+pageCount+' pages');
+  assert.equal(profile.pageCount,pageCount);
+ }
+});
+test('KDP paperback profile rejects page counts outside its validated range',async()=>{
+ const {engine}=await createPrintEngine();
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({pageCount:23,paper:'white',ink:'black'}),/at least 24 pages/);
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({pageCount:829,paper:'white',ink:'black'}),/conservative maximum/);
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({pageCount:777,paper:'cream',ink:'black'}),/conservative maximum/);
+});
+test('KDP paperback profile rejects unsupported bleed, trim, ink and reading direction',async()=>{
+ const {engine}=await createPrintEngine();
+ const base={pageCount:120,paper:'white',ink:'black'};
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({...base,bleed:true}),/bleed is not yet implemented/);
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({...base,trim:'8.5 × 11 in'}),/supports only/);
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({...base,ink:'colour'}),/black ink/);
+ assert.throws(()=>engine.resolveKdpPaperbackProfile({...base,readingDirection:'rtl'}),/left-to-right/);
+});
