@@ -85,3 +85,13 @@ LATEST AUTOMATED VERIFICATION — MICROPHONE PERMISSION REGRESSION (31 DECEMBER 
 - CI artifact 18363587140: 2,011,975 bytes; SHA-256 `1859ede56bb782f6651884d129f5b4833523be5b0880093adc59420116b3c1e9`. Verification artifact only; not final handoff.
 - Pages publishing skipped; PR #3 remains draft/open/unmerged; production main unchanged. Physical Samsung testing, live Groq/Worker acceptance, traceable Canva acceptance and production publishing checks remain outstanding.
 - AI routing remains Groq-only; Gemini is not integrated.
+
+
+LATEST AUTOMATED VERIFICATION — PROJECT CREATION REGRESSION (31 DECEMBER 2026)
+- Tested source head: `6ad474b87da31f6c301f4ff006dff4bb5a9ef9578520be68f6567dff62b48382`.
+- Push [53048297461](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048297461) and PR [53048302386](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048302386) both passed all 17 main workflow stages.
+- New browser regression `tests/project-creation-browser.test.mjs` passed: creates from Project Home and My Projects, confirms distinct project IDs and immediate persistence, reloads and verifies both projects survive. No uncaught browser errors.
+- Microphone permission regression also passed for both dictation paths. Unit/architecture/export/gateway suite: 209 passed; Worker and SQLite lifecycle checks, EPUBCheck 5.4.0, independent PDF checks, mobile Chromium suite and PWA packaging passed.
+- Push artifact 18364341463: 2,011,975 bytes; SHA-256 `158a64ed56071982048a981aed9de5e7c8b4a992a308ee70500c3c139e893c92`. Verification artifact only, not final handoff.
+- Pages publishing skipped; PR #3 remains draft/open/unmerged; production main unchanged. Live Groq/Worker, traceable Canva, physical Samsung and production publisher acceptance remain outstanding.
+- AI routing remains Groq-only; Gemini is not integrated.
