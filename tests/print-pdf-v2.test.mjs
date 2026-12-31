@@ -136,3 +136,20 @@ test('semantic article boundaries start distinct pages and preserve inline empha
  assert.ok(runs.some(run=>run.text==='bold wording'&&run.marks.bold),'semantic bold emphasis is retained');
  assert.ok(runs.some(run=>run.text==='italic wording'&&run.marks.italic),'semantic italic emphasis is retained');
 });
+
+
+test('semantic headings keep at least two following paragraph lines on the same page',async()=>{
+ const {engine}=await createPrintEngine();
+ const base=sampleProject();
+ const body='The paragraph following this heading must remain together with its heading. '.repeat(12);
+ for(let count=1;count<=45;count++){
+  const filler=Array.from({length:count},(_,i)=>'<p>Filler paragraph '+(i+1)+' provides controlled pagination pressure.</p>').join('');
+  const manuscriptHTML=filler+'<h2>Keep With Next Boundary</h2><p>'+body+'</p>';
+  const result=await engine.create({...base,chapters:[],manuscriptHTML});
+  const page=result.layout.pages.find(pg=>pg.lines.some(line=>(line.runs||[]).some(run=>run.text.includes('Keep With Next Boundary'))));
+  assert.ok(page,'the semantic heading must be rendered for filler count '+count);
+  const headingIndex=page.lines.findIndex(line=>(line.runs||[]).some(run=>run.text.includes('Keep With Next Boundary')));
+  const followingBodyLines=page.lines.slice(headingIndex+1).filter(line=>(line.runs||[]).some(run=>run.text.trim()));
+  assert.ok(followingBodyLines.length>=2,'heading must retain at least two following paragraph lines on its page (filler count '+count+')');
+ }
+});
