@@ -88,7 +88,10 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     assert.equal(await page.locator('.app-header').isVisible(),true,'the mobile app header remains visible after voice selection');
     const mobileWidth = await page.evaluate(() => ({viewport:window.innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(mobileWidth.document <= mobileWidth.viewport + 1, `mobile layout overflows horizontally: ${mobileWidth.document}px > ${mobileWidth.viewport}px`);
-    await page.evaluate(() => newProject());
+    await page.evaluate(() => showPage('dashboard'));
+    await page.locator('#page-dashboard button').filter({hasText:'Create new project'}).click();
+    assert.equal(await page.locator('#page-director').isVisible(),true,'the visible Create new project button opens the Book Director');
+    assert.equal(await page.evaluate(() => !!project()),true,'the visible project-creation action selects the new project');
     const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedBeforeReload.projects.length,1,'new project is saved locally');
     assert.equal(savedBeforeReload.projects[0].title,'Untitled project');
