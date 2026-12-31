@@ -135,7 +135,7 @@ jobs:
         run: npx playwright install --with-deps --only-shell chromium
 
       - name: Run mobile browser smoke tests
-        run: node --test tests/browser-smoke.test.mjs tests/navigation-browser.test.mjs tests/background-task-browser.test.mjs tests/storage-browser.test.mjs tests/undo-history-browser.test.mjs tests/microphone-permission-browser.test.mjs tests/project-creation-browser.test.mjs
+        run: node --test tests/browser-smoke.test.mjs tests/navigation-browser.test.mjs tests/background-task-browser.test.mjs tests/storage-browser.test.mjs tests/undo-history-browser.test.mjs tests/microphone-permission-browser.test.mjs tests/project-creation-browser.test.mjs tests/groq-whisper-browser.test.mjs
 
       - name: Build clean, directly deployable Writheon PWA folder
         run: bash scripts/package-pwa.sh "$RUNNER_TEMP/writheon-release"
