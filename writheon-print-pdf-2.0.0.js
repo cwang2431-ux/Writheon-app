@@ -156,7 +156,7 @@
     lines.forEach((line,i)=>addLine(line,size,0,i===0?7:2,part.align||'left'));
     return;
    }
-   if(part.kind==='title'||part.kind==='chapter'||part.kind==='section')return;
+   if(part.kind==='title')return;
    const isList=part.kind==='list-item',isQuote=part.kind==='blockquote',indent=isList?fontSize*1.5:isQuote?fontSize*2:0;
    let runs=part.runs||plainRuns(part.body||'');
    if(isList)runs=[{text:'• ',marks:{}},...runs];
