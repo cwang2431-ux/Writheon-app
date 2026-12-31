@@ -173,3 +173,11 @@ RECORDER FAILURE SAFETY — VERIFIED ON `87ce4a20f73f0008880fa1119c7f9706a005701
 - MediaRecorder errors now discard incomplete audio, stop/release the microphone stream, reset the recording control and preserve the existing chapter. Incomplete recordings are not sent to Groq.
 - The Groq Whisper browser regression simulates a recorder failure after a successful transcription and verifies no second upload occurs, manuscript text remains unchanged, and microphone tracks are released.
 - Push workflow [53054188345](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53054188345) passed all 22 main stages; 215 unit/architecture/export/gateway tests, one local Durable Object lifecycle test and eight mobile browser tests passed. The PR workflow was still running browser setup at the time of the checkpoint.
+
+
+STORAGE QUOTA FAILURE REGRESSION — VERIFIED 31 DECEMBER 2026
+- Added a real mobile Chromium regression that simulates a `QuotaExceededError` while saving an edited project. It verifies that Writheon reports the failed save (never "Saved locally"), preserves the last successfully persisted project snapshot, keeps the unsaved edit visible in the current session, and raises no uncaught browser exception.
+- Source/test head: `2b85abcaf0e7e3d772d3e63c0b85e8841afd9cd0bd8045705ce65f6cde4b3d60`.
+- Push workflow [53055392291](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291) and PR workflow [53055396660](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055396660) both passed all 22 workflow stages. Unit/architecture/export/gateway suite: 215 passed, 0 failed; local Durable Object lifecycle: 1 passed; mobile browser suite: 9 passed, 0 failed. EPUBCheck, independent PDF validation and clean PWA packaging passed.
+- CI artifact [18367297549](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291/artifacts/18367297549): 2,015,477 bytes; SHA-256 `efc4c112c93c29203c30ce7860c67e34bf21e3fae4a4c02b705ff0bbe1c6ce26`. CI verification artifact only, not final PWA handoff.
+- This test verifies truthful failure reporting and preservation of the last durable snapshot; it does not provide cloud backup or guarantee the unsaved edit survives a browser restart. Storage quota recovery remains a user action.
