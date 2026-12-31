@@ -44,7 +44,7 @@ Partly. The Design Studio supports editable text layers, image import, text posi
 
 ## Does the text-only print PDF proof use Georgia?
 
-No. The proof defaults to a 12.5 pt body size and 16.5 pt line spacing, but it uses standard Helvetica base fonts rather than embedded Georgia. DOCX and EPUB exports use the Georgia house style. The PDF proof is text-only, does not embed licensed fonts or images, and is not a production-ready print interior.
+No. The proof uses 12.5 pt body size and 16.5 pt line spacing and embeds four licensed Noto Serif faces (Regular, Bold, Italic and Bold Italic). DOCX and EPUB retain the Georgia house style. Noto Serif is not Georgia. The PDF proof is text-only, has no images/tables/footnotes/bleed or full print preflight, and is not a production-ready interior.
 
 ## Can Writheon export a paperback full-wrap PDF?
 Yes, it can create a 300-PPI formula-based full-wrap PDF draft for Amazon KDP and Lulu paperback editions. It includes back, spine and front panels and reserves a blank barcode area. It does not import the printer's exact template, add a barcode, validate all safe areas or colour requirements, or certify acceptance. Hardcover, IngramSpark and other printers are not supported by this calculator. Always compare the draft with the latest official template and publisher previewer.
@@ -73,4 +73,4 @@ Not yet. The saved Character Bible and narrative controls are supplied to the ma
 
 ## Does Writheon now create a KDP paperback interior PDF?
 
-It can create a **limited KDP layout proof**, not a production-ready interior. The first profile supports 5 × 8 in or 6 × 9 in trim, black ink, white or cream paper, left-to-right reading and no interior bleed. It calculates the inside gutter from the computed page count and pads the final page count to even. It rejects unsupported settings. The PDF still uses unembedded Helvetica base fonts and does not handle images, tables, footnotes, bleed or full preflight. It must not be submitted as a printer-ready file. Verify the current [KDP paperback guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950) and inspect in KDP Previewer.
+It can create a **limited KDP layout proof**, not a production-ready interior. The first profile supports 5 × 8 in or 6 × 9 in trim, black ink, white or cream paper, left-to-right reading and no interior bleed. It calculates the inside gutter from the computed page count and pads the final page count to even. It embeds licensed Noto Serif fonts and rejects unsupported glyphs. It does not handle images, tables, footnotes, bleed, PDF/X, CMYK or full preflight. It must not be submitted as a printer-ready file. Verify the current [KDP paperback guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950) and inspect in KDP Previewer.
