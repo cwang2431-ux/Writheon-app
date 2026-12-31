@@ -45,3 +45,9 @@ test('KDP proof remains even-page padded and explicitly proof-only',async()=>{
  assert.equal(result.report.pageCount%2,0);
  assert.equal(result.report.profile.bleed,false);
 });
+test('right-to-left manuscripts fail closed until bidirectional shaping is implemented',async()=>{
+ const {engine}=await createPrintEngine();
+ const base=sampleProject('A short right-to-left proof fixture.');
+ await assert.rejects(()=>engine.create({...base,design:{...base.design,readingDirection:'rtl'}}),/Right-to-left PDF composition is not supported yet/);
+ await assert.rejects(()=>engine.create(base,{readingDirection:'rtl'}),/Right-to-left PDF composition is not supported yet/);
+});
