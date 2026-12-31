@@ -48,7 +48,7 @@
   for(const [key,data] of Object.entries(bytes))fonts[key]=fontkit.create(data);
   const missing=new Map();
   for(const part of parts){
-   const runs=part.runs||plainRuns(part.body||part.title||'');
+   const runs=part.runs||[...plainRuns(part.title||''),...plainRuns(part.body||'')];
    for(const run of runs){
     const face=fonts[styleKey(run.marks)];
     for(const ch of String(run.text||'')){
