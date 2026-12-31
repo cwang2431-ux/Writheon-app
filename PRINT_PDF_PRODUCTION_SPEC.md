@@ -1,6 +1,6 @@
 # Writheon Print PDF Production Specification
 
-Status: engineering specification — implementation and acceptance remain outstanding.
+Status: engineering specification with a limited KDP paperback no-bleed layout-profile implementation; production implementation and acceptance remain outstanding.
 Prepared: 2026-12-27
 Scope: print interior PDF first; paperback/hardcover full-wrap cover is a separate production pipeline.
 
@@ -52,6 +52,28 @@ Recommended separation of concerns:
 7. **Evidence report** — records the exact source revision, profile version, renderer version, PDF hash, page count, checks, warnings, blocking findings and explicit user-approved exceptions.
 
 The renderer must be deterministic for a fixed manuscript revision, profile, fonts and assets. Re-running without source changes must not unexpectedly change pagination.
+
+
+
+## 4A. Implemented engineering slice — KDP paperback no-bleed layout profile
+
+Implementation status (2026-12-31): `writheon-print-pdf-1.0.0.js` exposes a versioned `kdp-paperback` proof profile and the publishing screen exposes white-paper and cream-paper proof actions.
+
+Supported subset:
+- KDP paperback; black ink; white or cream paper.
+- 5 × 8 in and 6 × 9 in trim only.
+- No interior bleed; left-to-right only.
+- Page-count-dependent gutter thresholds from the current official KDP paperback submission guidance: 0.375 in (24–150), 0.5 in (151–300), 0.625 in (301–500), 0.75 in (501–700), and 0.875 in (701–828).
+- Outside margin set to 0.25 in; top/bottom margin set to 0.7 in. The PDF page box remains the selected trim size because this profile is no-bleed.
+- Layout is recalculated against the computed page count. The final page count is padded to even; if the page-count/gutter calculation does not converge, the renderer uses the largest supported 0.875 in gutter and revalidates the resulting page count.
+- Profile metadata records version, source URL, verification date, paper, ink, trim, page count, gutter and margin inputs.
+
+Official source: https://kdp.amazon.com/en_US/help/topic/G201857950 (accessed 2026-12-31). The source states the gutter thresholds, 0.25 in outside margin for no-bleed interiors, minimum 24 pages, 7 pt minimum font size, embedded fonts, and 300 DPI minimum image resolution. Current implementation is deliberately limited to text-only no-bleed proofs. It does not yet embed fonts, place images, support bleed, tables or footnotes, run full independent preflight, or prove acceptance in KDP Previewer. It must remain labelled proof-only.
+
+Regression coverage added:
+- Every gutter threshold boundary (24, 150/151, 300/301, 500/501, 700/701, 828).
+- Rejection below 24 pages, beyond conservative page limits, unsupported trim, RTL and bleed.
+- Profile application after pagination, even-page padding, metadata and persistent proof-only blockers.
 
 ## 5. Full-wrap cover is a separate dependent pipeline
 
