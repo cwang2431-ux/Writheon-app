@@ -1,10 +1,10 @@
 WRITHEON 1.5.0 — FEATURE STATUS
-Last reviewed: 2026-12-30
+Last reviewed: 2026-12-31
 Repository: cwang2431-ux/Writheon-app
 Working branch: writheon-complete-build
 
 IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
-- Canva connection: existing integration is retained as implemented; it is not an outstanding build item. This records the owner's confirmation and does not claim a new integration test.
+- Canva connection: Karl confirms an existing integration and it must be preserved. The current packaged runtime has no traceable Canva-specific entry point or end-to-end acceptance evidence; do not replace it with a generic link or manual canvas.
 - Additive 1.5.0 project-core migration; legacy local project storage key preserved.
 - System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
 - Offline publishing-profile save action and built-in Offline FAQ page.
@@ -18,38 +18,39 @@ IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
 - Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
 - Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
 - Optional Groq model overrides per task group: planning, chapter writing, manuscript editing, front/back matter and cover copy. Each task uses one model at a time; blank overrides fall back to the saved default model. OpenAI provider integration is not implemented.
-- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.62.
-- Header currently uses the plain Writheon text wordmark. No substitute artwork is used.
+- PWA service-worker shell and offline caching. Latest verified cache identifier: writheon-shell-1.6.64.
+- Exact owner-approved master logo is committed at `assets/writheon-logo-master.png` and used unchanged in the header; proportional 192 px, 512 px and maskable 512 px icons are included in the manifest, favicon/touch-icon references and service-worker package.
 - DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
 CURRENT AUTOMATED VERIFICATION
-- Latest full workflow: GitHub Actions run 52843764655 on commit 991bb96347592ddadd409641d68c41a110c2c0a6b8781fe1e3088a0955bd7229; test and isolated preview-deployment jobs both completed successfully.
-- Unit, architecture, export and gateway tests: 177 passed, 0 failed.
+- Latest verified code/test head: e313c413110d1266764b5a79dc8c787442590bae53abb354ac21ddb4fe031c4a. Push run 53016137721 and pull-request run 53016144225 both passed all 17 main workflow stages. A subsequent documentation-only head d502dba52e3fdcab5371157c1966db7ec3a9f8c1af67787d21f3c9af1d730591 also passed push run 53016516936 and pull-request run 53016520535.
+- Unit, architecture, export and gateway tests: 192 passed, 0 failed, including semantic paragraph widow/orphan and heading keep-with-next regression coverage.
 - Cloudflare Worker and Durable Object bundle validation: passed.
 - SQLite Durable Object task lifecycle in local Wrangler runtime: passed.
-- Official EPUBCheck 5.4.0 fixture validation: passed (1 test).
-- Independent semantic PDF proof and parser validation: passed.
-- Mobile browser smoke tests: 5 passed, 0 failed.
-- PWA packaging script verified 13 asset references and produced a CI artifact (22 files; 201,056 bytes; artifact ID 18279786272; SHA-256 564edf53ab513bd93de24df50e37497a9dc60edec4869bd558fe2c7a7faf81f7).
-- Isolated GitHub Pages preview deployment completed successfully for tested commit 991bb96347592ddadd409641d68c41a110c2c0a6b8781fe1e3088a0955bd7229. Preview URL: https://cwang2431-ux.github.io/Writheon-app/. This is a preview build, not a production release.
-- This automated evidence verifies tested fixtures and browser workflows; it does not certify every feature or a production release.
+- Official EPUBCheck 5.4.0 controlled fixture validation: passed.
+- Independent semantic PDF proof and qpdf/Poppler parser inspection: passed.
+- Mobile Chromium smoke tests: 5 passed, 0 failed. This is browser simulation, not physical Samsung acceptance.
+- PWA packaging verified 17 asset references and produced a 26-file CI artifact: 393,613 bytes; artifact ID 18350559160; SHA-256 0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0. The downloaded archive was independently checked and matched the digest.
+- The packaged master logo is 51,140 bytes and retains the approved SHA-256 89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c. The three manifest icons, manifest, service worker and user guide are present.
+- Public Pages publishing was skipped in all these verification runs. PR #3 remains draft/open/unmerged; production main is unchanged. CI artifacts are verification packages, not final production handoff.
+- Automated evidence verifies controlled fixtures and browser workflows only; it does not certify every user manuscript or production release.
 NOT IMPLEMENTED / NOT CERTIFIED
-- Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC.
-- Complete, current publisher standards for every product variation and every supported platform.
-- Full professional layer-based Design Studio and AI artwork workflow.
-- Exact printer-template import and certified print-wrap output; barcode generation, CMYK/PDF-X and safe-area preflight; hardcover and IngramSpark full-wrap support.
-- Production-grade DOCX/EPUB publishing exports and complete interior typesetting. The current DOCX/EPUB engines produce editable/reflowable manuscript files and verify archive structure/CRC; EPUBCheck currently validates a fixture, not every user manuscript. Full accessibility, font embedding, advanced layout and publisher-specific acceptance remain outstanding.
-- Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider integration, secure multi-provider control centre, persistent cloud jobs and cross-device sync.
-- Real-device Android acceptance, live API/CORS/security tests, live KDP/print-shop and publisher acceptance.
-
-BRANDING AND INSTALLATION BLOCKER
-- The previously committed emblem image was found to have a damaged compressed image-data stream. Correcting its PNG checksum did not repair the data.
-- The damaged image was removed from the header, service-worker precache and release package. The header displays only the Writheon text wordmark.
-- The PWA manifest currently has an empty icons array. There is no custom install icon in this revision.
-- The exact owner-approved source image has been recovered from the user's Library as `1000059173(1).png`; it decodes successfully as a 500 × 500 RGBA PNG (SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`). It is not yet committed to the runtime repository; the manifest remains without custom icons until that exact source asset is integrated and verified. No redraw, recolour, crop, substitute or approximation is permitted.
-- Chrome may use a default icon when installing this temporary build.
-
+- Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC and independent specialist validation.
+- Complete, continuously refreshed publisher standards for every product variation, locale, trim, binding, paper and ink option.
+- Full professional layer-based Design Studio, advanced object editing, licensed asset provenance and complete AI artwork workflow.
+- Exact printer-template-driven paperback/hardcover/IngramSpark/Lulu wrap generation, barcode, CMYK/PDF-X and independent print preflight.
+- Production-grade print interior PDF: embedded licensed fonts, full pagination, headers/footers, complex images/tables/footnotes, final PDF preflight and publisher acceptance.
+- Direct OpenAI API provider integration and secure multi-provider control centre. Current routing is Groq only.
+- Live Groq/Cloudflare Worker deployment, credential-backed account completion, production CORS/security/rate-limit tests and live service acceptance.
+- Traceable Canva handoff entry point and end-to-end acceptance evidence; preserve Karl's owner-confirmed integration while investigating.
+- Physical Android installation/offline/save/restore/voice/microphone acceptance on Karl's Samsung Galaxy A05.
+- Cross-device cloud sync with conflict-safe merges, durable background behavior after app closure, and publisher/retailer acceptance.
+BRANDING AND INSTALLATION STATUS
+- The exact owner-approved master image is integrated unchanged at `assets/writheon-logo-master.png`: 500 × 500 RGBA, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- Proportional derivatives are packaged as `icons/writheon-icon-192.png`, `icons/writheon-icon-512.png` and `icons/writheon-icon-maskable-512.png`. The manifest references all three; the header uses the exact master; the favicon/touch icon and service worker reference the approved artwork/derivatives.
+- The package script verifies the original master hash and the icon references. CI and independent archive inspection confirm the master is byte-identical to the approved source.
+- This verifies source/package integrity, not physical-device visual acceptance. Do not redraw, recolour, crop, distort or substitute the master artwork.
+- Current service-worker cache identifier: `writheon-shell-1.6.64`.
 RELEASE RULE
 Do not merge, deploy publicly, or hand over a release package until all required product features, export gates, WQAC gates, exact branding, security checks and real-device acceptance criteria are satisfied. Do not describe proof-only exports or draft covers as printer-ready.
 
