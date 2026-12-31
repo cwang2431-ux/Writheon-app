@@ -70,3 +70,16 @@ LATEST VERIFICATION — 31 DECEMBER 2026 (PAGINATION REGRESSION)
 
 RELEASE DECISION
 NOT RELEASE-READY. Automated CI does not substitute for live Groq/Worker account validation, traceable Canva integration acceptance, physical Samsung Android acceptance, production-grade print interiors, publisher-specific covers, or publisher/retailer acceptance.
+
+
+FOLLOW-UP VERIFICATION — 31 DECEMBER 2026 (HEADING KEEP-WITH-NEXT)
+
+- Tested head: e313c413110d1266764b5a79dc8c787442590bae53abb354ac21ddb4fe031c4a.
+- Push run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016137721
+- Pull-request run: https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016144225
+- Both runs passed all 17 main workflow stages; public Pages publishing was skipped.
+- Unit/architecture/export/gateway suite: 192 passed, 0 failed. New test 142 exercises a semantic heading near a nearly full page and verifies that it remains with at least two following paragraph lines.
+- Local SQLite Durable Object lifecycle: 1 passed. Official EPUBCheck 5.4.0 fixture validation, independent qpdf/Poppler PDF inspection and five mobile Chromium smoke tests passed.
+- PWA package: 26 files; 393,613 bytes; artifact ID 18350559160; SHA-256 0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0; expiry 31 March 2027.
+- Independently downloaded archive matched GitHub's SHA-256. The exact 51,140-byte approved master logo retained SHA-256 89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c. The package includes the manifest, service worker, user guide and three PWA icons.
+- This is still a CI verification artifact, not final handoff or production acceptance. No merge or Pages deployment was performed.
