@@ -228,24 +228,29 @@ test('WQAC adds source URL, duplicate-source and short-draft checks without clai
  assert.match(core,/full platform-specific QAC validation is not implemented/);
 });
 test('User Guide accurately documents voice, install and QAC release limitations',()=>{
- assert.ok(guide.includes('Karl supplied the authoritative 500 × 500 Writheon logo directly in the conversation on 31 December 2026; its original PNG checksum was verified'));
+ assert.ok(guide.includes('The app header now uses the exact owner-approved 500 × 500 Writheon logo'));
+ assert.ok(guide.includes('installable PWA preview'));
  assert.ok(guide.includes('does not provide a general Android TTS permission prompt'));
  assert.ok(guide.includes('withholds the final completion and publication-clearance state until full platform-specific QAC validation is implemented and passed'));
  assert.ok(guide.includes('Georgia at 12.5 pt'));
 });
-test('Writheon header uses a text wordmark without substituting unapproved emblem artwork',()=>{
+test('Writheon header uses the exact owner-approved brand artwork',()=>{
  const header=html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0]||'';
  assert.ok(header,'Writheon header must exist');
- assert.match(header,/brand-emblem-slot brand-wordmark/);
- assert.match(header,/>Writheon<\/div>/);
+ assert.match(header,/brand-emblem-slot/);
+ assert.match(header,/src="assets\/writheon-logo-master\.png"/);
  assert.doesNotMatch(header,/writheon-emblem\.png|writheon-symbol\.svg/);
- assert.match(html,/FINAL_HOME_ICON_APPROVED=false/);
+ assert.match(html,/FINAL_HOME_ICON_APPROVED=true/);
 });
-test('PWA manifest and offline shell exclude the damaged, unverified emblem asset',()=>{
+test('PWA manifest and offline shell include the approved brand artwork and install icons',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
  assert.equal(manifest.display,'standalone');
- assert.deepEqual(manifest.icons,[]);
+ assert.equal(manifest.icons.length,3);
+ assert.ok(manifest.icons.some(icon=>icon.purpose==='maskable'));
  assert.match(sw,/writheon-shell-\d+\.\d+\.\d+/);
+ assert.match(sw,/assets\/writheon-logo-master\.png/);
+ assert.match(sw,/icons\/writheon-icon-192\.png/);
+ assert.match(sw,/icons\/writheon-icon-maskable-512\.png/);
  assert.doesNotMatch(sw,/writheon-emblem\.png/);
 });
 test('semantic manuscript normalizer is a DOM-free, safe allowlist parser loaded in the offline app shell',()=>{
@@ -306,14 +311,15 @@ test('Voice Studio uses only installed device voices and does not expose simulat
  assert.doesNotMatch(core,/provider:'groq-orpheus'|name:'hannah'|name:'autumn'|name:'diana'/);
 });
 
-test('every app button is actionable or explicitly disabled pending approved install artwork',()=>{
+test('every app button is actionable and install waits for browser readiness',()=>{
  const buttons=[...html.matchAll(/<button\b([^>]*)>/gi)].map(match=>match[1]);
  const unhandled=buttons.filter(attrs=>!/\bonclick\s*=/.test(attrs)&&!/\btype\s*=\s*["']submit["']/i.test(attrs)&&!/\bid\s*=\s*["']installAppBtn["']/i.test(attrs));
  assert.deepEqual(unhandled,[],'no active button is missing an inline action');
  const install=buttons.find(attrs=>/\bid\s*=\s*["']installAppBtn["']/i.test(attrs));
  assert.ok(install,'the PWA install control is present');
- assert.match(install,/\bdisabled\b/,'install control stays disabled until the approved icon is integrated');
- assert.match(html,/FINAL_HOME_ICON_APPROVED=false/,'the browser install prompt cannot bypass the artwork release gate');
+ assert.match(install,/\bdisabled\b/,'install control starts disabled until the browser reports install readiness');
+ assert.match(html,/FINAL_HOME_ICON_APPROVED=true/,'the install gate is enabled only after approved artwork is embedded');
+ assert.match(html,/beforeinstallprompt/,'the app waits for the browser install event before enabling the button');
  const runtime=html+'\n'+core;
  const defined=new Set([...runtime.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\(/g)].map(match=>match[1]));
  for(const match of runtime.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/g))defined.add(match[1]);
