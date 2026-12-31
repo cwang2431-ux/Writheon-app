@@ -39,6 +39,10 @@ Official references:
 - [Create a Hardcover Cover](https://kdp.amazon.com/en_US/help/topic/GDTKFJPNQCBTMRV6)
 - [Format Your Hardcover](https://kdp.amazon.com/en_US/help/topic/GKYZRXFBZH2LDXAK)
 
+### Lulu paperback spine estimate
+
+Lulu's general paperback calculator publishes the estimate `(page count ÷ 444) + 0.06 in`. This is a planning formula only; the custom template generated for the actual project remains authoritative for the final cover dimensions and channel-specific layout.
+
 ## IngramSpark
 
 - **Files:** two separate PDFs: one complete interior and one complete cover. The cover PDF combines back, spine, and front.
