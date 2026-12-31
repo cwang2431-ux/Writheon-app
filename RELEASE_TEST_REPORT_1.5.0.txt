@@ -145,3 +145,14 @@ NOT RELEASE-READY. External live-service, Canva traceability, physical-device an
 
 RELEASE DECISION
 NOT RELEASE-READY. External live-service, Canva traceability, physical-device and production publishing blockers remain open.
+
+
+## Latest Groq Whisper dictation verification — 31 December 2026
+
+- Tested source head: `c7c097b85c607ae7ca274b60e5325061b4e9fb830389981242f497b50139304a`.
+- Push workflow [53052713425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425) completed successfully: all 22 main job stages passed. Unit/architecture/export/gateway suite: 212 passed, 0 failed; local SQLite Durable Object lifecycle, Worker bundle validation, official EPUBCheck 5.4.0, independent PDF inspection, all eight mobile Chromium browser tests, clean PWA packaging and artifact upload passed. The Pages deployment job was skipped.
+- Added authenticated Groq Whisper audio transcription route, with 10 MB request and 9 MB file caps, MIME/extension validation, allowed Whisper model IDs, language/prompt bounds and server-side provider-key forwarding. Writing Studio records up to 60 seconds, uploads via the saved Groq connection, inserts the transcript into the active chapter and saves it. Device dictation remains as a fallback.
+- Browser regression confirms microphone capture, authenticated multipart upload, expected `whisper-large-v3-turbo` model, transcript insertion, chapter persistence and microphone track release. Worker tests confirm upload validation, authentication, forwarding and response handling.
+- The live Groq upstream was mocked in CI. A deployed Worker, authorized Groq account transcription and physical Samsung acceptance remain unverified.
+- CI artifact [18366765059](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425/artifacts/18366765059): 2,014,537 bytes; SHA-256 `8eb1408995d2a47ffb619f158d5e9a25bc407f70e1aa60de833e34f59d12394f`. Verification artifact only; not final PWA handoff.
+- PR #3 remains draft/open/unmerged. Production `main` and public Pages remain unchanged.
