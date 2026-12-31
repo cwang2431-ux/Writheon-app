@@ -50,3 +50,8 @@ This entry supersedes the earlier same-day notes that said the approved artwork 
 - Pages publishing is now manual-only and requires `workflow_dispatch` with the explicit boolean input `confirm_public_pages_publish=true`. Ordinary pushes skip the Pages job. No further Pages deployment is authorised without Karl's explicit approval.
 - PR #3 remains draft/open/unmerged. Production `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
 - Remaining release blockers: Canva integration entry point and end-to-end acceptance evidence; direct OpenAI API provider if required; live Groq/Worker deployment and account test; physical Samsung acceptance; production print interiors and publisher-specific cover templates/preflight; broader semantic/factual/originality/legal/accessibility review; publisher acceptance.
+
+
+## Publisher print research reference — 31 December 2026
+
+Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` with official-source requirements for KDP paperback and case-laminate hardcover, IngramSpark, and Lulu. The reference distinguishes platform-specific bleed, wrap, hinge, safety, spine, barcode, image, colour, and PDF rules. It explicitly requires a final paginated interior and the publisher's current title-specific template before claiming a cover is ready. This is research documentation only; production print interiors, cover PDF generation, template-based preflight and publisher proof acceptance are still not implemented.

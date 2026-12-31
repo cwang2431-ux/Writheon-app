@@ -54,3 +54,8 @@ The approved logo transfer is complete and this record supersedes earlier same-d
 - The Pages workflow now requires a manual `workflow_dispatch` and the explicit `confirm_public_pages_publish=true` input; push runs skip publishing. Do not deploy further without Karl's approval.
 - PR #3 remains draft/open/unmerged; `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
 - Remaining blockers: Canva traceability and acceptance, live Groq/Worker validation, physical Android acceptance, production print and publisher-specific covers/preflight, expanded specialist review, and publisher acceptance.
+
+
+### Publisher print research reference — 31 December 2026
+
+Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` as an official-source engineering reference for KDP paperback/hardcover, IngramSpark, and Lulu. It records the platform-specific differences and requires exact current templates after the complete interior is paginated. This does not upgrade the existing proof-only PDF export or certify publisher readiness. Production print export, template-based cover generation/preflight and proof acceptance remain open.
