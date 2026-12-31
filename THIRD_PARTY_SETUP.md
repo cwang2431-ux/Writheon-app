@@ -73,3 +73,10 @@ The GitHub Pages website and address must remain unchanged until the full Writhe
 ## Current limitations
 
 No live provider test or Worker deployment is claimed until the workflow is run with the required account secrets and Writheon passes its in-app connection test. The full blueprint still requires OpenAI and multi-provider control, durable cloud tasks, cross-device project sync, full production export/preflight, complete QAC/Sheriff validation, the full Design Studio, complete department handoffs and real-device/publisher acceptance.
+
+
+## Groq model ID and completion diagnostics
+
+The current default model ID is `openai/gpt-oss-120b`. The `openai/` prefix is the model namespace; this model is served through Groq's API endpoint, not through the OpenAI API. The similar-looking string `openai/gpt-oss-120120b` is not the documented model ID. Groq sets model availability, account rate limits and token pricing; do not assume this model provides unlimited free usage. The current Writheon build does not include a direct OpenAI API provider connection.
+
+Prompt-to-Publishing now reports the provider's completion finish reason when no final text is returned. A `length` finish reason points to the configured completion-token limit; tool-call and filtered responses receive separate actionable messages. The parser accepts both normal string content and text-block arrays, and it never substitutes hidden reasoning for final answer text.

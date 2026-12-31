@@ -51,3 +51,28 @@ test('direct mode keeps the provider URL unchanged',()=>{
 test('saved gateway URL normalization removes repeated trailing slashes',()=>{
  assert.ok(html.includes(".trim().replace(/\\/+$/,'')"),'gateway URL save path strips all trailing slashes');
 });
+
+const completionHelper=html.match(/function extractChatCompletionText\(response,maxTokens=5000\)\{[\s\S]*?return text\.trim\(\);\}/)?.[0];
+assert.ok(completionHelper,'Prompt-to-Publishing exposes a testable final-text parser');
+function parseCompletion(response,maxTokens=5000){
+ const context={};
+ vm.runInNewContext(completionHelper,context);
+ return context.extractChatCompletionText(response,maxTokens);
+}
+test('completion parser accepts standard string and text-block responses',()=>{
+ assert.equal(parseCompletion({choices:[{message:{content:'  Ready  '},finish_reason:'stop'}]}),'Ready');
+ assert.equal(parseCompletion({choices:[{message:{content:[{type:'text',text:'Plan '},{type:'text',text:'ready'}]},finish_reason:'stop'}]}),'Plan ready');
+});
+test('completion-limit responses produce an actionable error, not a generic empty-text message',()=>{
+ assert.throws(()=>parseCompletion({choices:[{message:{content:null,reasoning:'must not be exposed'},finish_reason:'length'}]},128),/128-token completion limit/);
+});
+test('tool-call and filtered responses explain why no final text is available',()=>{
+ assert.throws(()=>parseCompletion({choices:[{message:{content:null},finish_reason:'tool_calls'}]},128),/tool call instead of plain text/);
+ assert.throws(()=>parseCompletion({choices:[{message:{content:null},finish_reason:'content_filter'}]},128),/filtered this response/);
+});
+test('the configured GPT-OSS model is the Groq-hosted model ID, not a direct OpenAI API route',()=>{
+ assert.match(html,/id="modelId" value="openai\\/gpt-oss-120b"/);
+ assert.match(html,/not <code>openai\\/gpt-oss-120120b<\\/code>/);
+ assert.match(html,/api\\.groq\\.com\\/openai\\/v1\\/chat\\/completions/);
+ assert.doesNotMatch(html,/https:\\/\\/api\\.openai\\.com\\/v1/);
+});
