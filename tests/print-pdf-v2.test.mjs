@@ -14,6 +14,10 @@ test('PDF 2.0 proof embeds four licensed Noto Serif faces and preserves Unicode'
  assert.match(raw,/\/FontFile2/);
  assert.match(raw,/\/ToUnicode/);
  assert.equal(result.report.pageCount,result.layout.pages.length);
+ const runs=result.layout.pages.flatMap(page=>page.lines).flatMap(line=>line.runs);
+ assert.ok(runs.some(run=>run.marks.bold),'bold emphasis is preserved');
+ assert.ok(runs.some(run=>run.marks.italic),'italic emphasis is preserved');
+ assert.ok(runs.some(run=>run.marks.bold&&run.marks.italic),'combined bold-italic emphasis is preserved');
 });
 
 test('measured line widths never exceed the printable content width',async()=>{
