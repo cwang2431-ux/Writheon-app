@@ -318,6 +318,7 @@ test('every app button is actionable and install waits for browser readiness',()
  const install=buttons.find(attrs=>/\bid\s*=\s*["']installAppBtn["']/i.test(attrs));
  assert.ok(install,'the PWA install control is present');
  assert.match(install,/\bdisabled\b/,'install control starts disabled until the browser reports install readiness');
+ assert.match(install,/onclick="installWritheon\(\)"/,'install control must invoke its working prompt handler when enabled');
  assert.match(html,/FINAL_HOME_ICON_APPROVED=true/,'the install gate is enabled only after approved artwork is embedded');
  assert.match(html,/beforeinstallprompt/,'the app waits for the browser install event before enabling the button');
  const runtime=html+'\n'+core;
