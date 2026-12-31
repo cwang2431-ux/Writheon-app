@@ -62,7 +62,7 @@ Exact tested head: `b8e5d481925d1594f9c74dec7492e5ef29ad87ebe3c7257cff24d23751ee
 
 The AI gateway URL handler now removes all trailing slash characters when saving a Worker URL and when constructing the gateway route. Regression tests cover repeated trailing slashes, a single trailing slash, and direct-provider routing. This verifies URL construction, not a live deployed Worker or live Groq account.
 
-The exact approved 500 × 500 PNG emblem has now been recovered from Karl's Library and visually inspected. Its source SHA-256 is `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`. However, the binary has not yet been committed into this repository or converted into verified PWA icon assets; `manifest.webmanifest` therefore remains `icons: []`, and the install prompt remains disabled. The SVG W/book icon files in the repository are not the approved original emblem and must not be substituted. The next branding step is a lossless, proportion-preserving icon integration and manifest/package verification. Physical Android acceptance remains outstanding.
+The exact approved 500 × 500 PNG emblem is committed at `assets/writheon-logo-master.png` and retained byte-identically (SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`). Proportional 192 px, 512 px and maskable 512 px derivatives are included and referenced by the manifest; physical Android visual acceptance remains outstanding.
 
 Writheon remains **NOT APPROVED for production release**. Outstanding blockers include the exact approved emblem and verified PWA icons; live Worker/Groq validation; physical Samsung Android installation/offline/voice/microphone acceptance; production interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; independent print preflight and required colour/bleed/barcode checks; full semantic/factual/originality/legal/science/math/accessibility QAC; current publisher standards and live retailer/print-shop acceptance. Canva remains an owner-confirmed existing integration and must be preserved; its tracked-code entry point and end-to-end acceptance path still need traceability. PR #3 remains draft/open/unmerged and `main` remains unchanged.
 
@@ -70,3 +70,11 @@ Writheon remains **NOT APPROVED for production release**. Outstanding blockers i
 ## Latest documentation verification — 2026-12-31
 
 The README and release-status documentation update at commit `589e1f8d3daaf6828d67dcb94c735707ed0252de89f1b1071b7a8fc509ae2975` passed GitHub Actions push workflow run [52891842607](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52891842607). This was a documentation-only verification; it does not change the code-test counts or clear the production blockers listed above. Pull request #3 remains open and draft, and `main` remains unchanged.
+
+
+## KDP paperback layout profile — 2026-12-31
+
+The print proof engine now has a versioned, source-linked KDP paperback no-bleed layout profile. The publishing screen exposes separate white-paper and cream-paper proof actions. Supported scope is black ink, 5 × 8 in or 6 × 9 in trim, left-to-right and no interior bleed. It applies KDP's page-count-dependent gutter thresholds after pagination, 0.25 in outside margin, 0.7 in top/bottom margin, and even-page padding. Unsupported settings are rejected. Automated tests cover every gutter threshold and the minimum/maximum profile limits.
+
+This is not a production-ready interior. It remains text-only, uses unembedded Helvetica base fonts, and lacks image/table/footnote/bleed composition, full PDF preflight and KDP Previewer acceptance. See `PRINT_PDF_PRODUCTION_SPEC.md` and `USER_GUIDE.md` for exact boundaries. Official source: https://kdp.amazon.com/en_US/help/topic/G201857950.
+
