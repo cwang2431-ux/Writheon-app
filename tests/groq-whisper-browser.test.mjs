@@ -67,7 +67,7 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
   assert.equal(result.request.method,'POST');
   assert.equal(result.request.token,'browser-test-token');
   assert.equal(result.request.model,'whisper-large-v3-turbo');
-  assert.equal(result.request.type,'audio/webm');
+  assert.equal(result.request.type,'audio/webm;codecs=opus');
   assert.ok(result.request.size>0);
   assert.equal(result.button,'Start Groq voice dictation');
   assert.deepEqual(errors,[],'recording and transcription produce no uncaught browser errors');
