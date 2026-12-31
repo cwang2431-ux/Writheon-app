@@ -115,6 +115,13 @@ test("Writheon loads the dashboard with unapproved artwork withheld and reopens 
     assert.equal(savedPromptDraft.chapterCount,8);
     const restoredPromptDraft = await page.evaluate(() => {document.getElementById('masterPrompt').value='';renderPromptStudio();return document.getElementById('masterPrompt').value;});
     assert.equal(restoredPromptDraft,savedPromptDraft.text,'reopening Prompt-to-Publishing restores the saved prompt draft');
+    assert.equal(await page.evaluate(() => aiIsConfigured()),false,'a fresh browser profile has no assumed AI credentials');
+    const planButton = page.locator('#planPromptBtn');
+    await planButton.click();
+    await page.waitForFunction(() => document.getElementById('planPromptBtn')?.disabled === false);
+    assert.equal(await planButton.isDisabled(),false,'a missing AI connection never leaves Create book plan from prompt stuck in a disabled state');
+    assert.match(await page.locator('#promptPlanStatus').innerText(),/AI connection is not configured|Configure and test the AI connection/i,'Prompt-to-Publishing explains the exact setup requirement when generation cannot start');
+    assert.equal(await page.locator('#masterPrompt').inputValue(),savedPromptDraft.text,'a failed planning attempt preserves the user's prompt');
     await page.evaluate(() => showPage('director'));
     await page.locator('#pTitle').fill('Dependency Title Test');
     const planSaveOnly = await page.evaluate(() => w15SaveCurrentStageData({id:'plan',label:'Book Blueprint'},false));
