@@ -77,3 +77,20 @@ test('fallback chapter boundaries begin on separate pages and preserve chapter t
  assert.match(pageTexts[firstPage],/First chapter body remains intact/);
  assert.match(pageTexts[secondPage],/Second chapter body remains intact/);
 });
+
+test('all composed text stays inside the printable page rectangle',async()=>{
+ const {engine}=await createPrintEngine();
+ const base=sampleProject();
+ const body=Array.from({length:180},(_,i)=>'Paragraph '+(i+1)+' keeps measured typography within the printable rectangle. Café naïve résumé Ω Ж.').join('\n\n');
+ const result=await engine.create({...base,manuscriptHTML:'',chapters:[{title:'Geometry Boundary Review',body}]});
+ const vertical=0.7*72,top=result.layout.heightPt-vertical;
+ assert.ok(result.report.pageCount>3,'fixture must exercise multiple page breaks');
+ for(const page of result.layout.pages){
+  for(const line of page.lines){
+   assert.ok(line.y>=vertical+result.layout.leading-0.1,'baseline crossed bottom text boundary on page '+page.number+': '+line.y);
+   assert.ok(line.y<=top+0.1,'baseline crossed top text boundary on page '+page.number+': '+line.y);
+   assert.ok(line.x>=0,'text begins outside the page on page '+page.number);
+   assert.ok(line.x+line.width<=result.layout.widthPt+0.1,'text ends outside the page on page '+page.number);
+  }
+ }
+});
