@@ -42,7 +42,7 @@ test('release packager creates a directly deployable PWA folder without reposito
     const fonts = await readdir(join(output,'assets/fonts'));
     for (const file of ['NotoSerif-Regular.ttf','NotoSerif-Bold.ttf','NotoSerif-Italic.ttf','NotoSerif-BoldItalic.ttf','OFL.txt','BUILD-MANIFEST.json']) assert.ok(fonts.includes(file),'Missing offline font asset: '+file);
     const vendor = await readdir(join(output,'vendor'));
-    assert.deepEqual(vendor.sort(),['pdf-lib-1.17.1.min.js','pdf-lib-fontkit-1.1.1.umd.min.js']);
+    assert.deepEqual(vendor.sort(),['LICENSE-fontkit.txt','LICENSE-pdf-lib.txt','pdf-lib-1.17.1.min.js','pdf-lib-fontkit-1.1.1.umd.min.js']);
     const indexHtml = await readFile(join(output,'index.html'),'utf8');
     assert.match(indexHtml,/src="assets\/writheon-logo-master\.png"/);
     assert.match(indexHtml,/const FINAL_HOME_ICON_APPROVED=true/);
