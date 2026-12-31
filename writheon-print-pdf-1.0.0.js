@@ -1,4 +1,4 @@
-/* Writheon print PDF proof engine 1.1.0.
+/* Writheon print PDF proof engine 1.2.0.
  * Deterministic text PDF proof. Uses the sanitized manuscript AST when available,
  * preserving heading, paragraph, list, quotation, alignment and inline emphasis.
  * Still proof-only: standard unembedded fonts, ASCII-only, no images/tables/footnotes,
@@ -7,6 +7,8 @@
 (function(root){
  'use strict';
  const PT=72,encoder=new TextEncoder();
+ const KDP_SOURCE='https://kdp.amazon.com/en_US/help/topic/G201857950';
+ const KDP_PROFILE_VERSION='2026-12-31.1';
  const TRIMS={'6 × 9 in':[6,9],'5 × 8 in':[5,8],'5.5 × 8.5 in':[5.5,8.5],'7 × 10 in':[7,10],'8.5 × 11 in':[8.5,11]};
  const clean=s=>String(s??'').replace(/\r/g,'').replace(/[\t ]+/g,' ').trim();
  const ascii=s=>{const v=String(s??'').replace(/[\r\n]/g,' ');for(const ch of v){if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)throw new Error('This proof engine currently supports ASCII characters only. Unsupported character: '+ch);}return v;};
@@ -53,18 +55,32 @@
   });
   return lines.filter((line,i)=>line.length||i===0);
  }
+
+ function resolveKdpPaperbackProfile(input={}){
+  const trim=input.trim||'6 × 9 in',paper=String(input.paper||'white').toLowerCase(),ink=String(input.ink||'black').toLowerCase();
+  const pageCount=Math.ceil(Number(input.pageCount||0)),bleed=!!input.bleed,direction=String(input.readingDirection||'ltr').toLowerCase();
+  if(!['6 × 9 in','5 × 8 in'].includes(trim))throw new Error('The initial KDP paperback profile supports only 6 × 9 in and 5 × 8 in trim sizes.');
+  if(ink!=='black'||!['white','cream'].includes(paper))throw new Error('The initial KDP paperback profile supports black ink with white or cream paper only.');
+  if(bleed)throw new Error('KDP interior bleed is not yet implemented in the PDF writer. Select no bleed for this proof.');
+  if(direction!=='ltr')throw new Error('This initial KDP paperback profile supports left-to-right books only.');
+  if(!Number.isInteger(pageCount)||pageCount<24)throw new Error('KDP paperback interiors require at least 24 pages; the current layout has '+pageCount+'.');
+  const maxPages=paper==='cream'?776:828;
+  if(pageCount>maxPages)throw new Error('The current profile cannot verify this page count. Its conservative maximum is '+maxPages+' pages for '+paper+' paper.');
+  const gutter=pageCount<=150?0.375:pageCount<=300?0.5:pageCount<=500?0.625:pageCount<=700?0.75:0.875;
+  return Object.freeze({id:'kdp-paperback-black-'+paper+'-no-bleed',version:KDP_PROFILE_VERSION,source:KDP_SOURCE,sourceVerifiedAt:'2026-12-31',trim,paper,ink,bleed:false,readingDirection:'ltr',pageCount,gutterInches:gutter,outsideMarginInches:0.25,verticalMarginInches:0.7,minimumFontSizePt:7,minimumImageDpi:300,minimumPageCount:24,maximumPageCount:maxPages,pageSizeInches:TRIMS[trim].slice(),pageSizeRule:'single-page PDF equals selected trim; no bleed',status:'profiled-proof-only'});
+ }
  function makeLayout(p,opts={}){
   const trim=TRIMS[p.design?.trim]||TRIMS['6 × 9 in'],width=trim[0]*PT,height=trim[1]*PT;
   const fontSize=Math.max(8,Math.min(14,Number(opts.fontSize||12.5))),leading=Number(opts.leadingPt||(fontSize===12.5?16.5:fontSize*1.32));
-  const outside=Number(opts.marginInches||0.7)*PT,inside=Number(opts.gutterInches||0.375)*PT;
+  const outside=Number(opts.marginInches??0.7)*PT,inside=Number(opts.gutterInches??0.375)*PT,vertical=Number(opts.verticalMarginInches??outside/PT)*PT;
   const direction=String(opts.readingDirection||p.design?.readingDirection||'ltr').toLowerCase()==='rtl'?'rtl':'ltr';
   const contentWidth=width-inside-outside;
-  if(contentWidth<=fontSize*8||height<=outside*2+leading*4)throw new Error('The selected margins leave insufficient printable area.');
+  if(contentWidth<=fontSize*8||height<=vertical*2+leading*4)throw new Error('The selected margins leave insufficient printable area.');
   const parts=partsFor(p),pages=[];let page=null,y=0;
   const leftMargin=number=>{const odd=number%2===1;return direction==='rtl'?(odd?outside:inside):(odd?inside:outside);};
-  const newPage=()=>{page={lines:[],number:pages.length+1};pages.push(page);y=height-outside;};
+  const newPage=()=>{page={lines:[],number:pages.length+1};pages.push(page);y=height-vertical;};
   const addLine=(runs,size=fontSize,indent=0,after=0,align='left')=>{
-   if(!page)newPage();if(y<outside+leading)newPage();
+   if(!page)newPage();if(y<vertical+leading)newPage();
    const textLength=runs.reduce((n,r)=>n+r.text.length,0),approx=textLength*size*.52;
    let x=leftMargin(page.number)+indent;
    if(align==='center')x+=(contentWidth-indent-approx)/2;
@@ -72,7 +88,7 @@
    page.lines.push({runs:runs.map(r=>({text:r.text,marks:r.marks||{}})),x,y,size,align});
    y-=leading+after;
   };
-  const lineCapacity=()=>page?Math.max(0,Math.floor((y-(outside+leading))/leading)+1):0;
+  const lineCapacity=()=>page?Math.max(0,Math.floor((y-(vertical+leading))/leading)+1):0;
   const addParagraph=(lines,size,indent,after,align)=>{
    if(!lines.length){addLine([],size,indent,after,align);return;}
    let cursor=0;
@@ -120,7 +136,7 @@
    const lines=wrapRuns(runs,max);
    addParagraph(lines,fontSize,indent,fontSize*.35,isQuote?'left':part.align||'left');
   });
-  pages.forEach(pg=>{const footer='Page '+pg.number;pg.lines.push({footer,x:(width-footer.length*2.2)/2,y:outside*.45,size:8});});
+  pages.forEach(pg=>{const footer='Page '+pg.number;pg.lines.push({footer,x:(width-footer.length*2.2)/2,y:vertical*.45,size:8});});
   return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside},richText:!!semanticParts(p)};
  }
  function buildPdf(layout,p){
@@ -163,16 +179,38 @@
   output+='trailer\n<< /Size '+(objects.length+1)+' /Root '+catalogId+' 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
   return encoder.encode(output);
  }
+ 
  function create(project,options={}){
   if(!project||typeof project!=='object')throw new Error('Open a project before creating a print proof.');
-  const layout=makeLayout(project,options),bytes=buildPdf(layout,project);
+  let layout,profile=null;
+  if(options.profile==='kdp-paperback'){
+   let targetPages=makeLayout(project,{...options,profile:undefined,marginInches:0.25,verticalMarginInches:0.7,gutterInches:0.375}).pages.length;
+   let stable=false,largestGutter=0.375;
+   for(let pass=0;pass<8;pass++){
+    const expectedPages=targetPages+(targetPages%2);
+    profile=resolveKdpPaperbackProfile({trim:project.design?.trim,paper:options.paper,ink:options.ink,pageCount:expectedPages,bleed:options.bleed,readingDirection:options.readingDirection||project.design?.readingDirection});
+    largestGutter=Math.max(largestGutter,profile.gutterInches);
+    layout=makeLayout(project,{...options,profile:undefined,marginInches:profile.outsideMarginInches,verticalMarginInches:profile.verticalMarginInches,gutterInches:profile.gutterInches,readingDirection:profile.readingDirection});
+    const actualPages=layout.pages.length+(layout.pages.length%2);
+    if(actualPages===expectedPages){stable=true;break;}
+    targetPages=actualPages;
+   }
+   if(!stable){
+    profile=resolveKdpPaperbackProfile({trim:project.design?.trim,paper:options.paper,ink:options.ink,pageCount:Math.max(24,targetPages),bleed:options.bleed,readingDirection:'ltr'});
+    profile=Object.freeze({...profile,gutterInches:largestGutter});
+    layout=makeLayout(project,{...options,profile:undefined,marginInches:profile.outsideMarginInches,verticalMarginInches:profile.verticalMarginInches,gutterInches:profile.gutterInches,readingDirection:profile.readingDirection});
+   }
+   if(layout.pages.length%2)layout.pages.push({lines:[],number:layout.pages.length+1,intentionallyBlank:true});
+   layout.profile=profile;
+  }else layout=makeLayout(project,options);
+  const bytes=buildPdf(layout,project);
   const blockers=[
    {code:'FONT_NOT_EMBEDDED',message:'The proof uses standard PDF base fonts; licensed font embedding is not implemented.'},
    {code:'TEXT_ONLY_ASSETS',message:'Images, tables, footnotes, and complex page composition are not included.'},
    {code:'NO_INDEPENDENT_PREFLIGHT',message:'No independent PDF preflight, font audit or visual page inspection has been run.'},
-   {code:'PUBLISHER_PROFILE_UNVERIFIED',message:'The selected trim size is not a verified, current publisher/product profile.'}
+   {code:'PUBLISHER_PROFILE_UNVERIFIED',message:profile?'A versioned KDP paperback layout profile was applied, but this proof has not passed production preflight or publisher preview.':'The selected trim size is not a verified, current publisher/product profile.'}
   ];
-  return {blob:new Blob([bytes],{type:'application/pdf'}),bytes,layout,report:{status:'proof-only',productionReady:false,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Helvetica standard base fonts (not embedded)',fontSizePt:layout.fontSize,lineSpacingPt:layout.leading,richTextPreserved:layout.richText,blockers}};
+  return {blob:new Blob([bytes],{type:'application/pdf'}),bytes,layout,report:{status:'proof-only',productionReady:false,profile:profile?{id:profile.id,version:profile.version,source:profile.source,sourceVerifiedAt:profile.sourceVerifiedAt,pageCountUsedForMargins:profile.pageCount,gutterInches:profile.gutterInches,outsideMarginInches:profile.outsideMarginInches,paper:profile.paper,ink:profile.ink,bleed:profile.bleed}:null,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Helvetica standard base fonts (not embedded)',fontSizePt:layout.fontSize,lineSpacingPt:layout.leading,richTextPreserved:layout.richText,blockers}};
  }
- root.WritheonPrintPdf={create,makeLayout,_partsFor:partsFor};
+ root.WritheonPrintPdf={create,makeLayout,resolveKdpPaperbackProfile,_partsFor:partsFor};
 })(typeof globalThis!=='undefined'?globalThis:window);
