@@ -591,3 +591,12 @@ LOGO SOURCE CORRECTION — 2026-12-31
 - Visual identity: black square background; fine gold circular border; flowing gold W monogram and gold ornamental flourishes; blue “Writheon” script; white “Create☆Write☆Publish” tagline with gold dots. This exact uploaded artwork supersedes any earlier image identification.
 - The source file has been independently decoded and its checksum verified in the working container. It is not yet committed to this repository or included in the PWA artifact. No derivative, substitute or redrawn logo may be used. Manifest icons remain empty and the installation gate remains closed until exact binary integration and repository/package checksum tests pass.
 - This correction changes the identity of the approved source only; it does not change release readiness. Current branch head at time of note: `3c119ceeee9ad959fc0d277e36de9a1b2940a6b6dd7a730707914f17cd054b9a`. No CI result is claimed for this documentation note.
+
+
+## Release verification update — 31 December 2026
+
+- Source commit tested: `fad7df58e47d785aa7a357e68fd4f2f75ffb28ef8d84da30f6ea6acd7b59cb2b`.
+- GitHub Actions push run `52982416088` and pull-request run `52982421856` both completed successfully. Verified job steps include unit/architecture/export/gateway tests, Cloudflare Worker and Durable Object bundle validation, SQLite Durable Object lifecycle, official EPUBCheck 5.4.0, independent PDF semantic inspection, mobile Chromium smoke tests, clean PWA package build/upload, and isolated GitHub Pages preview deployment.
+- Downloaded and inspected artifact `18336938444` (`Writheon-PWA-fad7df58.zip`): 203,264 bytes; SHA-256 `53dc73896a21ab0168dfa1fb6aa179039e6cc90b6173a3fcdc39b7b25dd13644`; 22 files.
+- Artifact inspection confirms `manifest.webmanifest` still has `icons: []`; `INSTALL-ON-ANDROID.txt` explicitly states this build is not ready for home-screen installation and that the install prompt remains disabled. No approved logo asset is present in the archive. This is a deliberate fail-safe, not an install-ready release.
+- Preview deployment success is not production deployment, Android device acceptance, live AI-provider validation, or publisher-certified print preflight. PR #3 remains open/draft; production branch untouched.
