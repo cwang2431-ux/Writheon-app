@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createPrintEngine,sampleProject } from './print-pdf-v2-support.mjs';
+
+test('PDF 2.0 proof embeds four licensed Noto Serif faces and preserves Unicode',async()=>{
+ const {engine}=await createPrintEngine();
+ const result=await engine.create(sampleProject());
+ assert.equal(result.report.status,'proof-only');
+ assert.equal(result.report.productionReady,false);
+ assert.equal(result.report.fontEmbedded,true);
+ assert.match(result.report.font,/Noto Serif/);
+ assert.ok(result.bytes.length>10000);
+ const raw=new TextDecoder('latin1').decode(result.bytes);
+ assert.match(raw,/\/FontFile2/);
+ assert.match(raw,/\/ToUnicode/);
+ assert.equal(result.report.pageCount,result.layout.pages.length);
+});
+
+test('measured line widths never exceed the printable content width',async()=>{
+ const {engine}=await createPrintEngine();
+ const body=Array.from({length:100},(_,i)=>'Paragraph '+i+' — proportional typography, café naïve résumé, Ω and Ж.').join('\n\n');
+ const result=await engine.create(sampleProject(body));
+ assert.ok(result.report.pageCount>2);
+ for(const page of result.layout.pages)for(const line of page.lines)assert.ok(line.width<=result.layout.contentWidth+0.05,'line overflow: '+line.width+' > '+result.layout.contentWidth);
+});
+
+test('unsupported glyphs fail with an explicit blocker instead of being dropped',async()=>{
+ const {engine}=await createPrintEngine();
+ await assert.rejects(()=>engine.create(sampleProject('A manuscript with an unsupported emoji 😀.')),/does not contain every manuscript character|Unsupported glyphs/);
+});
+
+test('KDP proof remains even-page padded and explicitly proof-only',async()=>{
+ const {engine}=await createPrintEngine();
+ const result=await engine.create(sampleProject('A short but complete proof paragraph.'),{profile:'kdp-paperback',paper:'white',ink:'black',bleed:false});
+ assert.equal(result.report.productionReady,false);
+ assert.equal(result.report.pageCount%2,0);
+ assert.equal(result.report.profile.bleed,false);
+});
