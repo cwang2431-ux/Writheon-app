@@ -40,6 +40,6 @@ test('the paperback calculator stores and displays publisher spine-text guidance
 
 test('the full-wrap PDF exporter uses the saved publisher-specific spine-text gate',()=>{
  const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
- assert.match(core,/calc\\.spineTextDraftAllowed===true/);
- assert.doesNotMatch(core,/calc\\.spineWidthInches>=0\\.25&&pages>=80/);
+ assert.ok(core.includes('calc.spineTextDraftAllowed===true'));
+ assert.ok(!core.includes('calc.spineWidthInches>=0.25&&pages>=80'));
 });
