@@ -5,7 +5,7 @@
 - **pdf-lib 1.17.1** — MIT License. Source: https://github.com/Hopding/pdf-lib
 - **@pdf-lib/fontkit 1.1.1** — MIT License. Source: https://github.com/Hopding/fontkit
 
-The exact pinned browser distributions are included under `vendor/`. Their package licences are MIT; the upstream repositories and package metadata are the authoritative licence records.
+The exact pinned browser distributions are included under `vendor/`. Their full MIT licence texts are included as `vendor/LICENSE-pdf-lib.txt` and `vendor/LICENSE-fontkit.txt`. Upstream repositories and package metadata remain the authoritative licence records.
 
 ## Noto Serif font family
 
