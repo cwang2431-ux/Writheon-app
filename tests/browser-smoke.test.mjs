@@ -852,6 +852,14 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     assert.equal(await page.locator('.app-header .header-emblem').evaluate(img=>img.naturalWidth),500,'approved logo remains available after offline reload from the app shell cache');
     const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('writheon_foundation_v01')));
     assert.equal(savedAfterReload.projects.length,1,'saved project survives offline reload');
+
+    const offlinePdfProof = await page.evaluate(async () => {
+      const result = await WritheonPrintPdf.create({title:'Offline PDF Proof',author:'Test Author',design:{trim:'6 × 9 in'},sections:{},chapters:[{title:'Offline Chapter',body:'The embedded Noto Serif faces must load from the service-worker cache.'}]});
+      return {type:result.blob.type,size:result.bytes.length,fontEmbedded:result.report.fontEmbedded};
+    });
+    assert.equal(offlinePdfProof.type,'application/pdf','PDF export works after the app has reopened offline');
+    assert.ok(offlinePdfProof.size>500,'offline PDF export produces a non-empty file');
+    assert.equal(offlinePdfProof.fontEmbedded,true,'offline PDF export loads all embedded font assets from the service-worker cache');
     await page.setViewportSize({width:844,height:390});
     const landscapeLayout=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
     assert.ok(landscapeLayout.document<=landscapeLayout.viewport+1,'landscape layout has no horizontal page overflow: '+JSON.stringify(landscapeLayout));
