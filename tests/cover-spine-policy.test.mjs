@@ -43,3 +43,10 @@ test('the full-wrap PDF exporter uses the saved publisher-specific spine-text ga
  assert.ok(core.includes('calc.spineTextDraftAllowed===true'));
  assert.ok(!core.includes('calc.spineWidthInches>=0.25&&pages>=80'));
 });
+
+test('full-wrap audit and UI status record whether spine text was included or suppressed',()=>{
+ const core=fs.readFileSync(new URL('../writheon-core-1.5.0.js',import.meta.url),'utf8');
+ assert.ok(core.includes('spineTextIncluded:result.spineTextIncluded'));
+ assert.ok(core.includes('Automatic spine text was '));
+ assert.ok(core.includes('spineTextIncluded:result.spineTextIncluded,certified:false'));
+});

@@ -847,7 +847,8 @@ window.w15BuildFullWrapPdf=async function(){
   }
   const barcodeW=2.0*ppi,barcodeH=1.2*ppi;
   ctx.fillStyle='#ffffff';ctx.fillRect(backX+panelW-barcodeW-margin*0.25,backY+panelH-barcodeH-margin*0.25,barcodeW,barcodeH);
-  if(calc.spineWidthInches>=0.25&&calc.spineTextDraftAllowed===true){
+  const spineTextIncluded=calc.spineWidthInches>=0.25&&calc.spineTextDraftAllowed===true;
+  if(spineTextIncluded){
    ctx.save();ctx.translate(spineX+spineW/2,heightPx/2);ctx.rotate(-Math.PI/2);
    ctx.fillStyle=textColor;ctx.textAlign='center';ctx.textBaseline='middle';
    const spineTitle=String(pj.title||'').trim(),spineAuthor=String(pj.author||'').trim(),maxSpineLength=panelH-ppi;
@@ -859,8 +860,8 @@ window.w15BuildFullWrapPdf=async function(){
   const jpeg=await new Promise((resolve,reject)=>wrap.toBlob(blob=>blob?resolve(blob):reject(new Error('The browser could not encode the full-wrap artwork.')),'image/jpeg',0.96));
   const bytes=new Uint8Array(await jpeg.arrayBuffer()),pageWidthPt=calc.spreadWidthInches*72,pageHeightPt=calc.spreadHeightInches*72,blob=pdfFromJpeg(bytes,widthPx,heightPx,pageWidthPt,pageHeightPt);
   restoreCanvas();
-  const result={ok:true,blob,filename:(pj.title||'writheon-book').replace(/[^a-z0-9-_]+/gi,'-')+'-paperback-full-wrap-draft.pdf',widthInches:calc.spreadWidthInches,heightInches:calc.spreadHeightInches,spineWidthInches:calc.spineWidthInches,pixelsPerInch:ppi,barcodeReserved:true,certified:false};
-  const status=$('w15FullWrapStatus');if(status)status.textContent='Full-wrap PDF draft created at 300 PPI with a blank barcode reserve. This is not printer-certified; compare it with the latest official printer template before upload.';
+  const result={ok:true,blob,filename:(pj.title||'writheon-book').replace(/[^a-z0-9-_]+/gi,'-')+'-paperback-full-wrap-draft.pdf',widthInches:calc.spreadWidthInches,heightInches:calc.spreadHeightInches,spineWidthInches:calc.spineWidthInches,spineTextIncluded,pixelsPerInch:ppi,barcodeReserved:true,certified:false};
+  const status=$('w15FullWrapStatus');if(status)status.textContent='Full-wrap PDF draft created at 300 PPI with a blank barcode reserve. Automatic spine text '+(spineTextIncluded?'included':'suppressed by publisher rule')+'. This is not printer-certified; compare it with the latest official printer template before upload.';
   return result;
  }catch(error){restoreCanvas();return fail('Full-wrap PDF draft could not be created: '+String(error?.message||error));}
 };
@@ -871,12 +872,12 @@ window.w15ExportFullWrapPdf=async function(){
  let url='',anchor=null;
  try{
   url=URL.createObjectURL(result.blob);anchor=document.createElement('a');anchor.href=url;anchor.download=result.filename;anchor.style.display='none';document.body.appendChild(anchor);anchor.click();
-  pj.core.integrity.lastExportAttempt={kind:'paperback-full-wrap-pdf-draft',status:'download-requested',at:now(),filename:result.filename,widthInches:result.widthInches,heightInches:result.heightInches,spineWidthInches:result.spineWidthInches,pixelsPerInch:result.pixelsPerInch,barcodeReserved:true,certified:false};
-  log(pj,'export-requested','export-engine','Requested formula-based paperback full-wrap PDF draft',{filename:result.filename,platform:pj.cover.platform,dimensions:[result.widthInches,result.heightInches],spineWidth:result.spineWidthInches,pixelsPerInch:result.pixelsPerInch,certified:false});
+  pj.core.integrity.lastExportAttempt={kind:'paperback-full-wrap-pdf-draft',status:'download-requested',at:now(),filename:result.filename,widthInches:result.widthInches,heightInches:result.heightInches,spineWidthInches:result.spineWidthInches,pixelsPerInch:result.pixelsPerInch,barcodeReserved:true,spineTextIncluded:result.spineTextIncluded,certified:false};
+  log(pj,'export-requested','export-engine','Requested formula-based paperback full-wrap PDF draft',{filename:result.filename,platform:pj.cover.platform,dimensions:[result.widthInches,result.heightInches],spineWidth:result.spineWidthInches,pixelsPerInch:result.pixelsPerInch,spineTextIncluded:result.spineTextIncluded,certified:false});
   if(!persist15())return {ok:false,message:'The export request was made, but its audit record could not be verified in browser storage.'};
-  notify('Full-wrap PDF requested','Check browser downloads. This is a formula-based production draft with a blank barcode reserve, not a printer-certified file. Verify it against the latest official cover template.');
-  const status=$('w15FullWrapStatus');if(status)status.textContent='Download requested: '+result.filename+'. Verify the PDF against the latest official printer template before upload.';
-  return {ok:true,filename:result.filename,certified:false};
+  notify('Full-wrap PDF requested','Check browser downloads. Automatic spine text was '+(result.spineTextIncluded?'included':'suppressed by publisher rule')+'. This is a formula-based draft with a blank barcode reserve, not a printer-certified file. Verify it against the latest official cover template.');
+  const status=$('w15FullWrapStatus');if(status)status.textContent='Download requested: '+result.filename+'. Automatic spine text '+(result.spineTextIncluded?'included':'suppressed by publisher rule')+'. Verify the PDF against the latest official printer template before upload.';
+  return {ok:true,filename:result.filename,spineTextIncluded:result.spineTextIncluded,certified:false};
  }catch(error){notify('Full-wrap PDF download failed',String(error?.message||error));return {ok:false,message:String(error?.message||error)};}
  finally{if(anchor)anchor.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),2000);}
 };
