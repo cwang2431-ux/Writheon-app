@@ -519,34 +519,73 @@ export default {
     }
 
     const path = url.pathname.slice(prefix.length);
-    if (!['/openai/v1/models', '/openai/v1/chat/completions'].includes(path)) {
+    const transcriptionPath = '/openai/v1/audio/transcriptions';
+    const isTranscription = path === transcriptionPath;
+    if (!['/openai/v1/models', '/openai/v1/chat/completions', transcriptionPath].includes(path)) {
       return json({ error: { message: 'This gateway route is not enabled.' } }, 404, corsHeaders(origin));
     }
     if ((path.endsWith('/models') && request.method !== 'GET') ||
-        (path.endsWith('/chat/completions') && request.method !== 'POST')) {
+        ((path.endsWith('/chat/completions') || isTranscription) && request.method !== 'POST')) {
       return json({ error: { message: 'Method not allowed.' } }, 405, corsHeaders(origin));
     }
 
     let body;
-    if (request.method === 'POST') {
+    let upstreamBody;
+    if (isTranscription) {
       const contentType = request.headers.get('Content-Type') || '';
-      if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+      if (!/^multipart\\/form-data(?:\\s*;|$)/i.test(contentType)) {
+        return json({ error: { message: 'Audio transcription requires multipart/form-data.' } }, 415, corsHeaders(origin));
+      }
+      const length = Number(request.headers.get('Content-Length') || 0);
+      if (Number.isFinite(length) && length > 10 * 1024 * 1024) {
+        return json({ error: { message: 'Audio upload exceeds the 10 MB limit.' } }, 413, corsHeaders(origin));
+      }
+      let incoming;
+      try { incoming = await request.formData(); }
+      catch { return json({ error: { message: 'Audio upload must be a valid multipart form.' } }, 400, corsHeaders(origin)); }
+      const file = incoming.get('file');
+      if (!(file instanceof File) || file.size < 1) {
+        return json({ error: { message: 'Choose a non-empty audio recording before transcription.' } }, 400, corsHeaders(origin));
+      }
+      if (file.size > 9 * 1024 * 1024) {
+        return json({ error: { message: 'Audio file exceeds the 9 MB file limit.' } }, 413, corsHeaders(origin));
+      }
+      const mime = String(file.type || '').toLowerCase();
+      if (!['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/mp3','audio/wav','audio/x-wav','audio/flac'].includes(mime) &&
+          !/\\.(webm|ogg|mp4|m4a|mp3|mpeg|mpga|wav|flac)$/i.test(file.name || '')) {
+        return json({ error: { message: 'Unsupported audio format. Record WebM or use MP3, MP4/M4A, OGG, WAV or FLAC.' } }, 415, corsHeaders(origin));
+      }
+      const model = String(incoming.get('model') || 'whisper-large-v3-turbo');
+      if (!['whisper-large-v3-turbo','whisper-large-v3'].includes(model)) {
+        return json({ error: { message: 'Choose whisper-large-v3-turbo or whisper-large-v3.' } }, 400, corsHeaders(origin));
+      }
+      const language = String(incoming.get('language') || '');
+      if (language && !/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(language)) {
+        return json({ error: { message: 'Language must be a short language code such as en or en-US.' } }, 400, corsHeaders(origin));
+      }
+      const prompt = String(incoming.get('prompt') || '');
+      if (prompt.length > 1000) return json({ error: { message: 'Transcription prompt exceeds the 1,000 character limit.' } }, 400, corsHeaders(origin));
+      upstreamBody = new FormData();
+      upstreamBody.append('file', file, file.name || 'writheon-recording.webm');
+      upstreamBody.append('model', model);
+      upstreamBody.append('response_format', 'json');
+      if (language) upstreamBody.append('language', language);
+      if (prompt) upstreamBody.append('prompt', prompt);
+    } else if (request.method === 'POST') {
+      const contentType = request.headers.get('Content-Type') || '';
+      if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
         return json({ error: { message: 'Content-Type must be application/json.' } }, 415, corsHeaders(origin));
       }
       const length = Number(request.headers.get('Content-Length') || 0);
       if (Number.isFinite(length) && length > MAX_BODY_BYTES) {
         return json({ error: { message: 'Request body exceeds the gateway 900 KB limit.' } }, 413, corsHeaders(origin));
       }
-
       const raw = await request.text();
       if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
         return json({ error: { message: 'Request body exceeds the gateway 900 KB limit.' } }, 413, corsHeaders(origin));
       }
-      try {
-        body = JSON.parse(raw);
-      } catch {
-        return json({ error: { message: 'Request body must be valid JSON.' } }, 400, corsHeaders(origin));
-      }
+      try { body = JSON.parse(raw); }
+      catch { return json({ error: { message: 'Request body must be valid JSON.' } }, 400, corsHeaders(origin)); }
       const validationError = validChatBody(body);
       if (validationError) return json({ error: { message: validationError } }, 400, corsHeaders(origin));
     }
@@ -561,7 +600,7 @@ export default {
           'Authorization': 'Bearer ' + env.GROQ_API_KEY,
           ...(body ? { 'Content-Type': 'application/json' } : {})
         },
-        body: body ? JSON.stringify(body) : undefined,
+        body: isTranscription ? upstreamBody : (body ? JSON.stringify(body) : undefined),
         signal: controller.signal
       });
     } catch (error) {
