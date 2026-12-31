@@ -153,7 +153,12 @@
    if(part.kind==='heading'){
     const size=part.level===1?16:part.level===2?14:part.level===3?12:11;
     const lines=wrapRuns(part.runs||plainRuns(part.body||''),contentWidth,size,fonts);
-    if(page&&page.lines.length&&capacity()<lines.length+2)newPage();
+    // Keep the heading with enough room for the next paragraph's widow/orphan
+    // rules: a three-line paragraph needs three available lines, otherwise the
+    // paragraph paginator moves the whole block and strands the heading.
+    const headingSpacing=7+Math.max(0,lines.length-1)*2;
+    const keepWithNextCapacity=lines.length+3+Math.ceil(headingSpacing/leading);
+    if(page&&page.lines.length&&capacity()<keepWithNextCapacity)newPage();
     lines.forEach((line,i)=>addLine(line,size,0,i===0?7:2,part.align||'left'));
     return;
    }
