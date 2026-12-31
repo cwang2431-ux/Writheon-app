@@ -131,3 +131,17 @@ NOT RELEASE-READY. Existing external, live-service, Canva traceability, physical
 
 RELEASE DECISION
 NOT RELEASE-READY. External live-service, Canva traceability, physical-device and production publishing blockers remain open.
+
+
+## Latest verification — 31 December 2026 (project creation and persistence)
+
+- Tested source head: `6ad474b87da31f6c301f4ff006dff4bb5a9ef9578520be68f6567dff62b48382`.
+- Push workflow [53048297461](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048297461) and PR workflow [53048302386](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048302386) both completed successfully; all 17 main test/build stages passed and Pages publishing was skipped.
+- Added `tests/project-creation-browser.test.mjs` and included it in the mobile browser regression step. It creates a project from Project Home, creates a second distinct project from My Projects, verifies both are persisted before navigation, reloads the app and confirms both projects remain available with no uncaught browser errors. This test passed in both workflows.
+- The previously added microphone permission browser regression also passed in both workflows, covering denied/granted permission for User Guide and chapter dictation, recognition gating and temporary microphone track release.
+- The 209 unit/architecture/export/gateway tests, Worker and local SQLite lifecycle checks, EPUBCheck 5.4.0, independent PDF inspection, mobile Chromium suite and clean PWA packaging/upload all passed.
+- Push artifact [18364341463](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048297461/artifacts/18364341463): 2,011,975 bytes; SHA-256 `158a64ed56071982048a981aed9de5e7c8b4a992a308ee70500c3c139e893c92`; expires 31 March 2027. PR artifact [18363677672](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048302386/artifacts/18363677672): 2,011,974 bytes; SHA-256 `06c747e6934875ec81226b6526ac04bf293115397b4856cca6373a45c55a7e02`. Both are CI verification artifacts, not final PWA handoff.
+- PR #3 remains draft/open/unmerged; production `main` remains unchanged. Pages publishing was skipped. Live Groq/Cloudflare account acceptance, physical Samsung acceptance and publisher acceptance are not implied.
+
+RELEASE DECISION
+NOT RELEASE-READY. External live-service, Canva traceability, physical-device and production publishing blockers remain open.
