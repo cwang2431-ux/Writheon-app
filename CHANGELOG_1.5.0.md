@@ -109,3 +109,11 @@ See `FEATURE_STATUS.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md` and `FAQ_1.5.
 
 
 - Hardened Groq voice recording failure handling: incomplete recordings are discarded, microphone tracks are released, and existing manuscript text is preserved. Added a browser regression for the failure path.
+
+
+STORAGE QUOTA FAILURE REGRESSION — VERIFIED 31 DECEMBER 2026
+- Added a real mobile Chromium regression that simulates a `QuotaExceededError` while saving an edited project. It verifies that Writheon reports the failed save (never "Saved locally"), preserves the last successfully persisted project snapshot, keeps the unsaved edit visible in the current session, and raises no uncaught browser exception.
+- Source/test head: `2b85abcaf0e7e3d772d3e63c0b85e8841afd9cd0bd8045705ce65f6cde4b3d60`.
+- Push workflow [53055392291](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291) and PR workflow [53055396660](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055396660) both passed all 22 workflow stages. Unit/architecture/export/gateway suite: 215 passed, 0 failed; local Durable Object lifecycle: 1 passed; mobile browser suite: 9 passed, 0 failed. EPUBCheck, independent PDF validation and clean PWA packaging passed.
+- CI artifact [18367297549](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291/artifacts/18367297549): 2,015,477 bytes; SHA-256 `efc4c112c93c29203c30ce7860c67e34bf21e3fae4a4c02b705ff0bbe1c6ce26`. CI verification artifact only, not final PWA handoff.
+- This test verifies truthful failure reporting and preservation of the last durable snapshot; it does not provide cloud backup or guarantee the unsaved edit survives a browser restart. Storage quota recovery remains a user action.
