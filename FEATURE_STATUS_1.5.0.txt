@@ -101,3 +101,12 @@ VOICE DICTATION IMPLEMENTATION BOUNDARY
 - Browser dictation uses browser-provided SpeechRecognition / webkitSpeechRecognition after explicit microphone permission checks. It is not Groq Whisper and does not upload audio to the Groq API.
 - The new permission regression tests verify denied/granted behavior, recognition gating and temporary microphone track release. Physical Android microphone acceptance remains outstanding.
 - Groq audio transcription is a separate capability and is not implemented in this branch. Do not label current dictation Groq-powered.
+
+
+## GROQ WHISPER DICTATION — IMPLEMENTED IN DEVELOPMENT BRANCH (31 DECEMBER 2026)
+- Writing Studio has a dedicated Groq Whisper recorder and a separate device-dictation fallback. Browser MediaRecorder records WebM/Opus audio, caps recording at 60 seconds and client upload at 9 MB, and releases microphone tracks after recording.
+- Authenticated Worker route `/api/groq/openai/v1/audio/transcriptions` validates multipart input, file size/type, allowed Whisper model IDs, optional language and prompt lengths, then forwards audio to Groq with the server-side `GROQ_API_KEY`. Default: `whisper-large-v3-turbo`; `whisper-large-v3` is also permitted. The response is inserted into the open chapter and saved; user review is required.
+- Direct-mode calls use the configured Groq API key in the browser and remain less secure. Worker mode keeps the provider key server-side. The personal gateway token is browser-visible and is not multi-user authentication.
+- Push workflow [53052713425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425) passed all 22 main job stages. Unit/architecture/export/gateway: 212 passed, 0 failed; local SQLite task lifecycle, Worker bundle, EPUBCheck 5.4.0, independent PDF inspection, all 8 mobile-browser tests, clean PWA packaging and artifact upload passed. Browser test specifically exercised recording, authenticated multipart submission, transcript insertion, chapter save and microphone track release.
+- CI artifact [18366765059](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425/artifacts/18366765059): 2,014,537 bytes; SHA-256 `8eb1408995d2a47ffb619f158d5e9a25bc407f70e1aa60de833e34f59d12394f`. This is a CI verification artifact, not final PWA handoff.
+- Live Groq transcription, live Worker deployment and physical Samsung acceptance remain unverified. CI used a mocked Groq response; do not describe this as a live account test. Groq charges/quotas apply.
