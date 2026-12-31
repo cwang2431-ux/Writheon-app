@@ -37,6 +37,16 @@ for file in "${RUNTIME_FILES[@]}"; do
   cp "$ROOT/$file" "$STAGE/$file"
 done
 
+# Ship the pinned PDF libraries and all four static, licensed font faces.
+for file in vendor/pdf-lib-1.17.1.min.js vendor/pdf-lib-fontkit-1.1.1.umd.min.js; do
+  test -s "$ROOT/$file" || { echo "Missing local PDF renderer dependency: $file" >&2; exit 1; }
+  cp "$ROOT/$file" "$STAGE/$file"
+done
+for file in assets/fonts/NotoSerif-Regular.ttf assets/fonts/NotoSerif-Bold.ttf assets/fonts/NotoSerif-Italic.ttf assets/fonts/NotoSerif-BoldItalic.ttf assets/fonts/OFL.txt assets/fonts/BUILD-MANIFEST.json; do
+  test -s "$ROOT/$file" || { echo "Missing licensed PDF font asset: $file" >&2; exit 1; }
+  cp "$ROOT/$file" "$STAGE/$file"
+done
+
 # Ship the exact owner-approved master artwork and proportional install icons.
 BRAND_FILES=(
   assets/writheon-logo-master.png
