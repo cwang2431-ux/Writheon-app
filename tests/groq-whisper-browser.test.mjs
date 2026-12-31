@@ -61,7 +61,8 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
   await page.getByRole('button',{name:'Stop recording'}).click();
   await page.waitForFunction(()=>{const text=document.getElementById('voiceStatus')?.textContent||'';return text.includes('Groq Whisper transcription complete')||text.includes('Groq dictation did not complete')||text.includes('No audio was captured')||text.includes('recording limit');},{timeout:8000});
   const result=await page.evaluate(()=>({status:document.getElementById('voiceStatus').textContent,text:document.getElementById('chapterBody').value,saved:project().chapters[0].body,stops:window.__audioTrackStops,request:window.__transcriptionRequest,button:document.getElementById('groqDictationBtn').textContent}));
-  assert.match(result.status,/Groq Whisper transcription complete/,result.status+' · browser errors: '+errors.join(' | '));\n  assert.match(result.text,/A verified Groq speech transcript/);
+  assert.match(result.status,/Groq Whisper transcription complete/,result.status+' · browser errors: '+errors.join(' | '));
+  assert.match(result.text,/A verified Groq speech transcript/);
   assert.equal(result.saved,result.text,'transcript is saved into the active chapter');
   assert.equal(result.stops,1,'microphone track is stopped after recording');
   assert.equal(result.request.method,'POST');
