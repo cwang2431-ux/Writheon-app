@@ -77,3 +77,11 @@ Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` as an official-source engineering refe
 - Push run [53000909783](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) and PR run [53000916121](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000916121) passed all 21 test-job steps.
 - Artifact [18345600128](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) was downloaded and inspected: 26 files, 392,842 bytes, SHA-256 `784ef4126f3d91917d27610812d598f17c66c1e14c837e879fa60a5ef685187d`. Original logo and all three PWA icons remain intact.
 - The export remains an uncertified paperback draft. Exact templates, barcode, colour, PDF preflight and publisher proof acceptance remain required.
+
+
+### Full-wrap spine decision audit — 31 December 2026
+
+- The full-wrap draft returns `spineTextIncluded`; the export audit record, project event log, notification and status text expose whether automatic spine text was included or suppressed by the publisher-specific policy.
+- Push run [53001776587](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587) and PR run [53001781362](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001781362) passed all 21 test-job steps.
+- Artifact [18344567489](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587) was downloaded and inspected: 26 files, 392,930 bytes, SHA-256 `905ba9147112bd8de2788e04c5cbf3a39152825761944d1aa47646ebea079322`. Original logo and all PWA icons remain intact.
+- This audit does not certify the cover or replace the publisher's exact template and preview/proof.

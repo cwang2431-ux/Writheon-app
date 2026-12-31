@@ -77,3 +77,11 @@ Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` with official-source requirements for 
 - Push CI [53000909783](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) and PR CI [53000916121](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000916121) passed all 21 test-job steps. Pages deployment was skipped.
 - Artifact [18345600128](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783): 26 files, 392,842 bytes, SHA-256 `784ef4126f3d91917d27610812d598f17c66c1e14c837e879fa60a5ef685187d`. Downloaded and inspected; exact master logo, all icons, working install button, and both planner/export spine gates are present.
 - This remains a non-certified paperback draft. It does not replace the exact current printer template, barcode validation, colour/PDF preflight or external proof.
+
+
+## Full-wrap spine decision audit — 31 December 2026
+
+- The full-wrap draft result now returns `spineTextIncluded`; the last-export audit record and project event log record the same decision. The status and notification explicitly state whether automatic spine text was included or suppressed by the saved publisher policy.
+- This prevents the draft from silently applying or omitting spine text without telling the author. The PDF remains an uncertified formula-based draft with a blank barcode reserve.
+- Push CI [53001776587](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587) and PR CI [53001781362](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001781362) passed all 21 test-job steps.
+- Artifact [18344567489](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587): 26 files, 392,930 bytes, SHA-256 `905ba9147112bd8de2788e04c5cbf3a39152825761944d1aa47646ebea079322`. Downloaded and inspected; exact master logo, icons, install action, saved spine gate and full-wrap audit fields are present.
