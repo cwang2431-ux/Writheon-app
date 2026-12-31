@@ -1,6 +1,6 @@
 # Writheon User Guide — 1.6.0 completion branch
 
-## Install Writheon on Android
+## Android access and installation status
 Open the hosted HTTPS Writheon site in Chrome on your Android phone. The header currently shows the Writheon text wordmark only; no substitute emblem is used. The exact owner-approved 500 × 500 logo source has been recovered from the Library and successfully decoded, but it has not yet been integrated into the runtime repository. The PWA manifest therefore has no custom install icon, and Writheon's direct install prompt remains deliberately disabled until the approved artwork is integrated and verified. The app shell can cache after the first successful online visit. AI features still require internet and a configured provider connection.
 
 ## Start and preserve projects
