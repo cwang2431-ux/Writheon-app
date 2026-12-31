@@ -104,3 +104,17 @@ ENGINEERING CHANGE — KDP PAPERBACK LAYOUT PROFILE (31 DECEMBER 2026)
 - Offline packaging: service worker cache writheon-shell-1.6.66 includes the local libraries and font files; .ttf requests are intercepted by the service worker. PWA package tests verify all renderer assets are included.
 - CI artifact 18356319438: 2,009,795 bytes; SHA-256 ffd8fb8b9c02790e8de2b194e045161f1cd909bc43564a7aacb847d4823bd662. Verification artifact only, not final user handoff.
 - Limitations remain: Noto Serif is not Georgia; text-only composition; no images, tables, footnotes, bleed, PDF/X, CMYK, full production preflight, KDP Previewer acceptance or physical print acceptance. Do not represent this proof as printer-ready.
+
+
+## Latest verification — 31 December 2026 (semantic heading pagination)
+
+- Tested source head: `5e29ece218bbd215c6c894764b76d2b4c29421a1b55b1c4926ca11c0ade916f0`.
+- Push workflow [53044004019](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044004019) and pull-request workflow [53044011425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044011425) both completed successfully. All 17 main test/build stages passed; the Pages publishing job was skipped.
+- Unit/architecture/export/gateway suite: 209 passed, 0 failed. Local SQLite Durable Object lifecycle: 1 passed. Official EPUBCheck 5.4.0 reported 0 fatals, 0 errors, 0 warnings and 0 infos. Five mobile Chromium smoke tests passed.
+- Added a targeted semantic-heading regression fixture to verify that a heading is not stranded at a page bottom when the following paragraph must move to preserve its minimum following lines. The renderer's keep-with-next capacity calculation and the regression test passed in both workflows.
+- Independent PDF proof inspection, pinned PDF renderer/font build, clean PWA package validation (26 referenced assets) and artifact upload passed.
+- CI artifact [18362067155](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044004019/artifacts/18362067155): 2,011,978 bytes; SHA-256 `8beb7c6f05aba540a55475d21dc62f119c5cba0d23b49cf4569b4f22bfd9b3fc`; expires 31 March 2027. CI verification artifact only; not final PWA handoff.
+- Pages publishing was skipped. PR #3 remains draft/open/unmerged; production `main` remains unchanged. No live Groq account, Cloudflare Worker deployment, physical Samsung acceptance or publisher acceptance is implied by CI.
+
+RELEASE DECISION
+NOT RELEASE-READY. Existing external, live-service, Canva traceability, physical-device and production publishing blockers remain open.
