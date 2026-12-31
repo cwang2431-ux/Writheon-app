@@ -40,22 +40,28 @@ for file in README.md USER_GUIDE.md FAQ_1.5.0.md THIRD_PARTY_SETUP.md DEPLOYMENT
 done
 
 cat > "$STAGE/INSTALL-ON-ANDROID.txt" <<'EOF'
-WRITHEON — ANDROID INSTALLATION
+WRITHEON — ANDROID PREVIEW / INSTALLATION STATUS
 
 IMPORTANT: Writheon is a Progressive Web App (PWA), not an APK.
 
-1. Extract this package. Keep all files together in the same folder.
-2. Upload the CONTENTS of this folder to an HTTPS static website.
-   Do not open index.html directly from your phone's Downloads folder.
-3. On Android, open the website address in Chrome while online.
-4. Wait for Writheon to load. Then choose Chrome menu > Install app
-   (or Add to Home screen, depending on the Chrome version).
-5. Launch Writheon from its new home-screen icon.
+THIS BUILD IS NOT YET READY FOR HOME-SCREEN INSTALLATION.
+The approved Writheon app emblem has not yet been embedded and verified.
+The manifest intentionally ships with no app icons, and Writheon keeps
+its installation prompt disabled. Do not treat Chrome's Install app or
+Add to Home screen menu as a supported installation path for this build.
 
-The service worker and PWA installation require HTTPS (localhost is
-permitted only for development). The app shell can work offline after
-the first successful online load, but AI features require internet and
+You may host the package on an HTTPS static website for preview and
+testing. Keep every package file together in the same folder. Do not
+open index.html directly from your phone's Downloads folder.
+
+The service worker requires HTTPS (localhost is permitted only for
+development). After the first successful online visit, the app shell
+can be cached for offline reopening. AI features require internet and
 a separately configured AI provider/gateway.
+
+INSTALLATION INSTRUCTIONS WILL BE UPDATED AFTER THE APPROVED EMBLEM
+IS INTEGRATED, THE MANIFEST ICONS ARE VERIFIED, AND THE FINAL PWA
+INSTALLATION TEST PASSES.
 
 PROJECT DATA IS LOCAL TO THE BROWSER/DEVICE. Export backups regularly.
 This package does not include a deployed AI backend or provider API key.
