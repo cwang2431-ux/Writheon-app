@@ -156,8 +156,8 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     const identityDependencies = await page.evaluate(() => project().core.registry.dependencies.filter(item=>['title','author'].includes(item.kind)).map(item=>({kind:item.kind,change:item.detail?.change})));
     assert.deepEqual([...new Set(identityDependencies.map(item=>item.kind))].sort(),['author','title'],'Book Director title and author edits invalidate downstream publishing work');
     assert.ok(identityDependencies.every(item=>item.change==='book-director-title-saved'||item.change==='book-director-author-saved'),'identity invalidation records the source edit');
-    const pdfProof = await page.evaluate(() => {
-      const result = WritheonPrintPdf.create({title:'Browser Proof',author:'Test Author',design:{trim:'6 × 9 in'},sections:{},chapters:[{title:'Chapter One',body:'A browser-generated PDF proof.'}]});
+    const pdfProof = await page.evaluate(async () => {
+      const result = await WritheonPrintPdf.create({title:'Browser Proof',author:'Test Author',design:{trim:'6 × 9 in'},sections:{},chapters:[{title:'Chapter One',body:'A browser-generated PDF proof.'}]});
       return {type:result.blob.type,size:result.blob.size,productionReady:result.report.productionReady,pageCount:result.report.pageCount};
     });
     assert.equal(pdfProof.type,'application/pdf','browser loads the print PDF engine');
