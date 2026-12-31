@@ -32,3 +32,22 @@ test('AI request routes use the matching task model rather than the global model
  assert.match(html,/model:getAIModel\('cover'\)/);
  assert.match(html,/model:getAIModel\('editing'\)/);
 });
+
+
+const endpointHelper=html.match(/function aiEndpoint\(path\)\{[^}]*\}/)?.[0];
+assert.ok(endpointHelper,'the app exposes its gateway URL router');
+function routeAI(url,mode='worker'){
+ const context={db:{integrations:{aiMode:mode,gatewayUrl:url,gatewayToken:'test-token'}}};
+ vm.runInNewContext(endpointHelper,context);
+ return context.aiEndpoint('https://api.groq.com/openai/v1/chat/completions');
+}
+test('worker gateway routing removes every trailing slash before appending the API route',()=>{
+ assert.equal(routeAI('https://gateway.example///'),'https://gateway.example/api/groq/openai/v1/chat/completions');
+ assert.equal(routeAI('https://gateway.example/'),'https://gateway.example/api/groq/openai/v1/chat/completions');
+});
+test('direct mode keeps the provider URL unchanged',()=>{
+ assert.equal(routeAI('https://gateway.example///','direct'),'https://api.groq.com/openai/v1/chat/completions');
+});
+test('saved gateway URL normalization removes repeated trailing slashes',()=>{
+ assert.ok(html.includes(".trim().replace(/\\/+$/,'')"),'gateway URL save path strips all trailing slashes');
+});
