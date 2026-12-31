@@ -116,3 +116,20 @@ test('avoids one-line paragraph orphans at PDF page boundaries',()=>{
   assert.ok(contentPages[i].length>=2,'continued paragraph page '+(i+2)+' must not contain only one line');
  }
 });
+
+
+test('keeps a three-line semantic paragraph together when only two lines remain on a page',()=>{
+ const marker=Array.from({length:25},()=> 'WIDOWTOKEN').join(' ');
+ let exercised=false;
+ for(let count=1;count<=600&&!exercised;count++){
+  const filler=Array.from({length:count},()=> 'filler').join(' ');
+  const candidate={...project,manuscriptHTML:'<p>'+filler+'</p><p>'+marker+'</p>',chapters:[],sections:{}};
+  const layout=engine.makeLayout(candidate);
+  const perPage=layout.pages.map(page=>page.lines.filter(line=>(line.runs||[]).some(run=>run.text.includes('WIDOWTOKEN'))).length).filter(Boolean);
+  if(perPage.length>1){
+   exercised=true;
+   assert.ok(perPage.every(lines=>lines!==1),'a semantic paragraph must not leave a single widow line on a page; distribution was '+perPage.join(','));
+  }
+ }
+ assert.equal(exercised,true,'the fixture must force the marker paragraph across a physical page boundary');
+});
