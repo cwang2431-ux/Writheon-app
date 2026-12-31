@@ -75,3 +75,55 @@ test('corrupt local project storage is preserved, downloadable and never silentl
     await new Promise(resolve=>server.close(resolve));
   }
 });
+
+
+test('storage quota failures never report a save and preserve the last durable project snapshot', async () => {
+  const server = http.createServer((req,res) => {
+    const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
+    const file = path.resolve(root,relative);
+    if (!file.startsWith(root+path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403);res.end('Forbidden');return; }
+    fs.readFile(file,(error,data) => {
+      if(error){res.writeHead(404);res.end('Not found');return;}
+      res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
+      res.end(data);
+    });
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const address=server.address();
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+  const page=await context.newPage();
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  try {
+    await page.goto('http://localhost:'+address.port+'/',{waitUntil:'networkidle'});
+    await page.evaluate(()=>{closeGuide();showPage('home');});
+    await page.getByRole('button',{name:/Create new project/i}).click();
+    await page.waitForFunction(()=>project()?.id);
+    const baseline=await page.evaluate(()=>JSON.parse(localStorage.getItem('writheon_foundation_v01')));
+    await page.evaluate(()=>{
+      const nativeSetItem=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(key,value){
+        if(key==='writheon_foundation_v01')throw new DOMException('Synthetic storage quota exceeded','QuotaExceededError');
+        return nativeSetItem.call(this,key,value);
+      };
+      project().title='Unsaved title after simulated quota failure';
+      persist();
+    });
+    const result=await page.evaluate(()=>({
+      status:document.getElementById('saveStatus')?.textContent||'',
+      durable:JSON.parse(localStorage.getItem('writheon_foundation_v01')),
+      inMemoryTitle:project()?.title||''
+    }));
+    assert.match(result.status,/Save failed/,'the UI clearly reports the failed durable write');
+    assert.doesNotMatch(result.status,/Saved locally/,'the UI must not claim the edit was saved');
+    assert.equal(result.durable.projects[0].title,baseline.projects[0].title,'the prior durable snapshot remains intact');
+    assert.equal(result.inMemoryTitle,'Unsaved title after simulated quota failure','the failed edit remains visible in the current session');
+    assert.deepEqual(errors,[],'the quota failure is handled without an uncaught browser exception');
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});
