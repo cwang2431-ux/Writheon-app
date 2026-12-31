@@ -52,7 +52,10 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.match(installGuide,/INSTALLATION INSTRUCTIONS WILL BE UPDATED AFTER THE APPROVED EMBLEM/);
     assert.doesNotMatch(installGuide,/choose Chrome menu > Install app/i);
     assert.match(installGuide,/HTTPS/);
-    assert.match(await readFile(join(output,'DEPLOYMENT.md'),'utf8'),/Preview Deployment/);
+    const deploymentGuide = await readFile(join(output,'DEPLOYMENT.md'),'utf8');
+    assert.match(deploymentGuide,/Preview Deployment/);
+    assert.match(deploymentGuide,/Do not expect or test home-screen installation in this build/);
+    assert.doesNotMatch(deploymentGuide,/Chrome offers Install app\/Add to Home screen/);
   } finally {
     await rm(destination,{recursive:true,force:true});
   }
