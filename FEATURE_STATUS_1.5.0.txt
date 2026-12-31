@@ -95,3 +95,9 @@ LATEST AUTOMATED VERIFICATION — PROJECT CREATION REGRESSION (31 DECEMBER 2026)
 - Push artifact 18364341463: 2,011,975 bytes; SHA-256 `158a64ed56071982048a981aed9de5e7c8b4a992a308ee70500c3c139e893c92`. Verification artifact only, not final handoff.
 - Pages publishing skipped; PR #3 remains draft/open/unmerged; production main unchanged. Live Groq/Worker, traceable Canva, physical Samsung and production publisher acceptance remain outstanding.
 - AI routing remains Groq-only; Gemini is not integrated.
+
+
+VOICE DICTATION IMPLEMENTATION BOUNDARY
+- Browser dictation uses browser-provided SpeechRecognition / webkitSpeechRecognition after explicit microphone permission checks. It is not Groq Whisper and does not upload audio to the Groq API.
+- The new permission regression tests verify denied/granted behavior, recognition gating and temporary microphone track release. Physical Android microphone acceptance remains outstanding.
+- Groq audio transcription is a separate capability and is not implemented in this branch. Do not label current dictation Groq-powered.
