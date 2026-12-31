@@ -6,7 +6,7 @@ const vendorRoot=new URL('../vendor/',import.meta.url);
 const sourceRoot=new URL('../',import.meta.url);
 
 export async function createPrintEngine(){
-  const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,ArrayBuffer,Blob,Promise,Date,console});
+  const context=vm.createContext({TextEncoder,TextDecoder,Uint8Array,ArrayBuffer,Blob,Promise,Date,console,setTimeout,clearTimeout,setImmediate,clearImmediate});
   for(const file of ['pdf-lib-1.17.1.min.js','pdf-lib-fontkit-1.1.1.umd.min.js']){
     const source=await readFile(new URL(file,vendorRoot),'utf8');
     vm.runInContext(source,context,{filename:file,timeout:30000});
