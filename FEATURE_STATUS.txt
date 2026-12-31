@@ -1,87 +1,9 @@
 
 
-## Latest release-gate audit — 31 December 2026 (run 52984265247)
-- Tested source head: `cc237c2d5f0d50cc3221327090caef2cec6d421844c74ffc688617959f1b3721`.
-- Push workflow run `52984265247`: test job passed and isolated GitHub Pages preview deployment passed. The earlier superseded push run `52984259176` was cancelled; it is not counted as a failure of the tested head.
-- Passed steps include unit/architecture/export/gateway tests, Cloudflare Worker and Durable Object bundle validation, local SQLite Durable Object lifecycle, official EPUBCheck 5.4.0, independent PDF proof inspection, mobile Chromium smoke tests, clean PWA build and artifact upload.
-- Latest artifact `18338032213`: 203,264 bytes; SHA-256 `9b78159983feb9cdb172343f79026b13e1e7cb79d11bf3f08c284451ad6f62f2`; 22 files.
-- Direct ZIP inspection reconfirms `manifest.webmanifest` has `icons: []`, no logo/icon/brand/emblem asset is included, and `INSTALL-ON-ANDROID.txt` explicitly says this build is not ready for home-screen installation. Installation remains disabled.
-- This is a successfully tested preview package, not the final installable PWA. No physical Android acceptance, live AI-provider validation, production print preflight or publisher acceptance is claimed. PR #3 remains open/draft/unmerged; `main` remains unchanged. Production readiness: NOT APPROVED.
+## Current branch-head verification — 31 December 2026
 
-
-## Follow-up release-gate verification — 31 December 2026
-- Current development branch head: `4cb7ff23021c0516d18cdaa7f58258926778422ce119b03f5fd70decd59e8346`.
-- Pull-request test run [52990738785](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52990738785) completed successfully on this exact head. All 21 job steps passed, including unit/architecture/export/gateway checks, local Durable Object lifecycle, official EPUBCheck, independent PDF inspection, mobile Chromium smoke tests, clean PWA packaging and artifact upload. The preview deployment job was skipped because this was a pull-request event; no new preview deployment is claimed.
-- The package test deliberately asserts that `manifest.webmanifest` has an empty `icons` array and that the install prompt remains disabled. Therefore the green CI result confirms the current preview build's safeguards, not PWA install readiness.
-- The exact owner-approved PNG remains verified locally but is not committed to this branch. No substitute or temporary SVG has been promoted as the approved artwork. The logo, manifest icon entries, service-worker icon cache and install gate remain release blockers.
-- Canva preservation check: the user guide records Karl's confirmation that the Canva connection is an existing feature and must be preserved. The current `index.html` and `writheon-core-1.5.0.js` source review did not expose a Canva-specific integration entry point or OAuth/SDK identifier; the guide and architecture documents continue to mark end-to-end traceability/testing as outstanding. Do not replace the claimed connection with the manual cover canvas.
-- Pull request #3 remains draft/open/unmerged. Production `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`. Production readiness: NOT APPROVED.
-
-
-## Latest regression-gate verification — 31 December 2026
-- Current development head at time of test: `aba691cb5737393d5ad399aa02ee3cb7e01ad76f5ff45d3720b784e4a5cab050`.
-- Pull-request CI run [52994763052](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52994763052) passed all 21 test-job steps on this exact head, including the new Prompt-to-Publishing regression case. The test verifies that when no AI provider is configured, the Create book plan button returns to an enabled state, displays the configuration requirement, and retains the user's prompt. Mobile Chromium smoke tests and the clean PWA package build also passed. Preview deployment was skipped for the pull-request event.
-- Artifact [18342382391](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52994763052) was downloaded and inspected: 22 files, 203,264 bytes, SHA-256 `ae885e0584c6144d718ee5ef50baff87b95fde39292d326c05593dd56299e383`. It remains a guarded preview: no logo/emblem asset, manifest `icons: []`, install prompt disabled, and Android guide says not ready for home-screen installation.
-- The approved PNG remains locally checksum-verified but is not committed. Logo/icon integration and install readiness remain blocked. PR #3 remains draft/open/unmerged; production `main` remains unchanged. Production readiness: NOT APPROVED.
-
-
-## Superseding logo and PWA verification — 31 December 2026
-
-This entry supersedes the earlier same-day notes that said the approved artwork had not yet been committed.
-
-- Exact owner-approved master artwork is now committed at `assets/writheon-logo-master.png`, unchanged at 500×500 RGBA, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
-- Proportional icon assets are committed: `icons/writheon-icon-192.png`, `icons/writheon-icon-512.png`, and `icons/writheon-icon-maskable-512.png`. The maskable variant retains the complete artwork within a black safe-area canvas; no crop, redraw or substitution was used.
-- The application header now displays the exact master PNG. The manifest provides 192px, 512px and maskable 512px icons. The service worker caches the master and all three icons, and its cache version is `writheon-shell-1.6.64`.
-- `FINAL_HOME_ICON_APPROVED=true`; the install flow is no longer blocked by missing artwork. The Android guide now gives Chrome install steps and identifies this as an installable preview. Physical Samsung-device acceptance remains outstanding.
-- CI run [52996063284](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284) passed all 21 test-job steps on the application/test commit `fdd1a624fbf79f24dd3c7ad19a5d05c4eb4ad14e976149b45ba84daafa963549`. This includes architecture, package, exact PNG checksum, manifest, offline cache and mobile Chromium checks. Preview deployment was skipped for the pull-request event.
-- Artifact [18342716417](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284) was downloaded and inspected: 26 files, 391,236 bytes, archive SHA-256 `d6c15e52be78ca229a6d352634a6c20687d8ec7c2fa99b01bc51dfdd85826708`. Inspection confirms the master logo checksum, manifest icon entries, header reference, install gate and service-worker cache entries.
-- The one-time transfer workflow was removed after successful transfer. Production `main` remains unchanged. PR #3 remains draft/open/unmerged.
-- This is not final product approval: physical Android acceptance, live AI-provider validation, Canva end-to-end traceability, production print preflight, publisher-specific cover templates and publisher acceptance remain open.
-
-
-## Latest follow-up — 31 December 2026 (tested head 129393d0)
-
-- Development head: `129393d06fcb300525588367164aa614395a20519e28e4b775b08f8f82c2b05b`.
-- Push CI run [52998650238](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52998650238) and PR CI run [52998657190](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52998657190) both passed all 21 test-job steps. The Pages job was skipped in both runs because neither was a manually approved deployment.
-- Latest artifact [18342319593](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52998650238): 26 files, 392,072 bytes, SHA-256 `a6fcd5697bb704269df5aeeed9ae79495fae3426752715ca8d7a8e46a8ebfa72`. Downloaded and inspected. It contains the exact 500×500 approved master logo (SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`), all three icons, the wired install button and the current model-diagnostic parser.
-- Install button fix: the button now invokes `installWritheon()`; the handler handles accepted, dismissed and thrown browser prompts. Mobile Chromium smoke test simulates `beforeinstallprompt`, verifies the button enables, invokes the prompt and handles acceptance. This is automated simulation, not physical Samsung installation.
-- Prompt-to-Publishing now parses normal string and text-block completion content and reports distinct `length`, `tool_calls` and `content_filter` finish reasons. It does not substitute model reasoning for final text. Settings clarifies that the correct Groq-hosted GPT-OSS model ID is `openai/gpt-oss-120b`; the `openai/` prefix is not a direct OpenAI API provider. The current application calls Groq only; direct OpenAI API provider support is not implemented. Groq model pricing and account limits apply.
-- **Pages deployment correction:** push run [52996455410](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996455410) published the development branch to the repository's normal public Pages URL, `https://cwang2431-ux.github.io/Writheon-app/`. Despite the workflow's former “isolated preview” label, this was not a separate preview host. It deployed the older tested branch build at `4554116d`; it does not include the later install-button fix or model diagnostics. The latest artifact above has not been deployed. Production `main` remains unchanged.
-- Pages publishing is now manual-only and requires `workflow_dispatch` with the explicit boolean input `confirm_public_pages_publish=true`. Ordinary pushes skip the Pages job. No further Pages deployment is authorised without Karl's explicit approval.
-- PR #3 remains draft/open/unmerged. Production `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
-- Remaining release blockers: Canva integration entry point and end-to-end acceptance evidence; direct OpenAI API provider if required; live Groq/Worker deployment and account test; physical Samsung acceptance; production print interiors and publisher-specific cover templates/preflight; broader semantic/factual/originality/legal/accessibility review; publisher acceptance.
-
-
-## Publisher print research reference — 31 December 2026
-
-Added `PUBLISHER_PRINT_SPEC_REFERENCE.md` with official-source requirements for KDP paperback and case-laminate hardcover, IngramSpark, and Lulu. The reference distinguishes platform-specific bleed, wrap, hinge, safety, spine, barcode, image, colour, and PDF rules. It explicitly requires a final paginated interior and the publisher's current title-specific template before claiming a cover is ready. This is research documentation only; production print interiors, cover PDF generation, template-based preflight and publisher proof acceptance are still not implemented.
-
-
-## Paperback spine-text guardrails — 31 December 2026
-
-- The paperback measurement planner still requires the final interior page count, explicitly including title/copyright/dedication/contents/acknowledgements and other front/back matter.
-- Added `getCoverSpineTextGuidance()`: KDP paperback estimates now flag that spine text is not permitted below 79 pages and, at 79 pages or more, remind the user to keep spine text at least 0.0625 in from both spine edges and follow the current template.
-- Lulu estimates now show the separate retail-distribution warning: no spine text below 100 pages for that channel. The planner does not overblock other Lulu products/channels; the current title-specific template remains authoritative.
-- Added `tests/cover-spine-policy.test.mjs` for KDP 78/79-page behavior, Lulu's distribution warning, and persistence/display of the guidance.
-- Push CI [52999873617](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617) and PR CI [52999880612](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999880612) passed all 21 test-job steps. Pages deployment was skipped.
-- Artifact [18342839347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52999873617): 26 files, 392,702 bytes, SHA-256 `7ece1639fa1896df063c34363cc911d4b51bf9850460ed37d38fce4e9ce0bf27`. Downloaded and inspected; approved master logo checksum and all three manifest icons remain intact, install button remains wired, and both spine-text policies are included.
-- This remains a planning estimate. It does not generate a publisher-ready cover PDF, validate a publisher template, confirm barcode placement, or replace the external preview/proof process.
-
-
-## Full-wrap spine-text export gate — 31 December 2026
-
-- The full-wrap PDF draft now consumes the saved publisher-specific `spineTextDraftAllowed` flag rather than using one hard-coded 80-page condition for every publisher.
-- KDP paperback: title/author spine text is eligible from 79 pages according to KDP, but Writheon conservatively includes it in its draft only from 80 pages. The 0.0625 in spine-edge clearance reminder remains.
-- Lulu: because the app does not currently distinguish direct-print and retail-distribution channels, the draft suppresses automatic spine text below 100 pages. The template for the selected Lulu product/channel remains authoritative.
-- Older projects without the saved flag safely omit automatic spine text until the user recalculates the cover specifications.
-- Push CI [53000909783](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783) and PR CI [53000916121](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000916121) passed all 21 test-job steps. Pages deployment was skipped.
-- Artifact [18345600128](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53000909783): 26 files, 392,842 bytes, SHA-256 `784ef4126f3d91917d27610812d598f17c66c1e14c837e879fa60a5ef685187d`. Downloaded and inspected; exact master logo, all icons, working install button, and both planner/export spine gates are present.
-- This remains a non-certified paperback draft. It does not replace the exact current printer template, barcode validation, colour/PDF preflight or external proof.
-
-
-## Full-wrap spine decision audit — 31 December 2026
-
-- The full-wrap draft result now returns `spineTextIncluded`; the last-export audit record and project event log record the same decision. The status and notification explicitly state whether automatic spine text was included or suppressed by the saved publisher policy.
-- This prevents the draft from silently applying or omitting spine text without telling the author. The PDF remains an uncertified formula-based draft with a blank barcode reserve.
-- Push CI [53001776587](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587) and PR CI [53001781362](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001781362) passed all 21 test-job steps.
-- Artifact [18344567489](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587): 26 files, 392,930 bytes, SHA-256 `905ba9147112bd8de2788e04c5cbf3a39152825761944d1aa47646ebea079322`. Downloaded and inspected; exact master logo, icons, install action, saved spine gate and full-wrap audit fields are present.
+- Development branch head at the time of this check: `722301f60cafaf66b9f135604b9fee97acf7379fc334799d00b825b79b20fe11`.
+- Push CI run [53002192620](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53002192620) completed successfully on that exact head. All 21 test-job steps passed, including unit/architecture/export/gateway tests, local Durable Object lifecycle, official EPUBCheck 5.4.0, independent PDF inspection, mobile Chromium smoke tests, clean PWA packaging and artifact upload. The public Pages job was skipped by design.
+- Latest artifact [18345251743](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53002192620): 26 files, 392,930 bytes, SHA-256 `384e89a614c667bf4de3025c8211b478a23f0afbdec52f635f781226bc5a8e52`. It is the latest clean package built from the current branch head. The earlier artifact [18344567489](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587) remains the latest artifact independently extracted and inspected file-by-file.
+- This confirms the documentation follow-up did not break the tested application. It does not close the outstanding live-provider, Canva traceability, physical Android, production print, publisher proof or broader semantic-review blockers.
+- PR #3 remains draft/open/unmerged. No deployment was run. Production `main` remains unchanged at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
