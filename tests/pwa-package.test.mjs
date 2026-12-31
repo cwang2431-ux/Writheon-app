@@ -48,9 +48,9 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.match(indexHtml,/const FINAL_HOME_ICON_APPROVED=true/);
     assert.match(indexHtml,/href="icons\/writheon-icon-192\.png"/);
     assert.doesNotMatch(indexHtml,/writheon-emblem\.png/);
-    assert.ok(serviceWorker.includes("url.pathname.endsWith('.ttf')"),'font fetches must be intercepted for offline export');
     const index = await readFile(join(output,'index.html'),'utf8');
     const serviceWorker = await readFile(join(output,'service-worker.js'),'utf8');
+    assert.ok(serviceWorker.includes("url.pathname.endsWith('.ttf')"),'font fetches must be intercepted for offline export');
     const referenced = [
       ...[...index.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(match=>match[1]),
       ...[...serviceWorker.matchAll(/["']\.\/(.*?)["']/g)].map(match=>match[1]).filter(Boolean),
