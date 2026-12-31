@@ -41,3 +41,16 @@ The approved logo transfer is complete and this record supersedes earlier same-d
 - Inspected artifact [18342716417](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996063284): 26 files, 391,236 bytes, SHA-256 `d6c15e52be78ca229a6d352634a6c20687d8ec7c2fa99b01bc51dfdd85826708`. The archive contains the exact master PNG and all icon assets; package checks passed.
 - Temporary logo-transfer workflow removed. PR #3 remains draft/open/unmerged; production `main` remains unchanged at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
 - Remaining gates: physical Android acceptance; live AI-provider deployment/testing; Canva end-to-end traceability; production print interior and publisher-specific cover/preflight work; publisher acceptance.
+
+
+### Latest follow-up — 31 December 2026 (tested head 129393d0)
+
+- Development head: `129393d06fcb300525588367164aa614395a20519e28e4b775b08f8f82c2b05b`.
+- Push run [52998650238](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52998650238) and PR run [52998657190](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52998657190) passed all 21 test-job steps. The Pages job was skipped.
+- Artifact [18342319593](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52998650238) is 26 files, 392,072 bytes, SHA-256 `a6fcd5697bb704269df5aeeed9ae79495fae3426752715ca8d7a8e46a8ebfa72`. It was downloaded and inspected; master artwork checksum and icon manifest are intact.
+- Install control now has a click handler, handles prompt acceptance, cancellation and errors, and is covered by a simulated browser install-event test. Physical device acceptance remains outstanding.
+- Prompt-to-Publishing now handles string/text-block response content and surfaces actionable finish-reason diagnostics without exposing reasoning. The valid Groq-hosted model ID is `openai/gpt-oss-120b`; the prefix does not mean direct OpenAI API routing. Direct OpenAI API support is not implemented in the current code.
+- Correction to Pages deployment record: run [52996455410](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52996455410) published the development build to the normal public Pages URL, not an isolated preview URL. The currently published site is still the earlier `4554116d` build and lacks the latest install-button and AI-diagnostic fixes. The latest artifact is not deployed. `main` remains unchanged.
+- The Pages workflow now requires a manual `workflow_dispatch` and the explicit `confirm_public_pages_publish=true` input; push runs skip publishing. Do not deploy further without Karl's approval.
+- PR #3 remains draft/open/unmerged; `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
+- Remaining blockers: Canva traceability and acceptance, live Groq/Worker validation, physical Android acceptance, production print and publisher-specific covers/preflight, expanded specialist review, and publisher acceptance.
