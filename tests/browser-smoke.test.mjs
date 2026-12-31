@@ -41,8 +41,8 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
     const installReady = await page.evaluate(() => {
       const event = new Event('beforeinstallprompt',{cancelable:true});
-      event.prompt = async () => {};
-      event.userChoice = Promise.resolve({outcome:'accepted'});
+      Object.defineProperty(event,'prompt',{value:async()=>{window.__testPromptCalled=true;}});
+      Object.defineProperty(event,'userChoice',{value:Promise.resolve({outcome:'accepted'})});
       window.dispatchEvent(event);
       const button = document.getElementById('installAppBtn');
       return {prevented:event.defaultPrevented,disabled:button.disabled,label:button.textContent.trim()};
@@ -51,7 +51,9 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     assert.equal(installReady.disabled,false,'the install control enables after the browser reports install readiness');
     assert.equal(installReady.label,'Install Writheon');
     await page.locator('#installAppBtn').click();
-    assert.match(await page.locator('#installStatus').innerText(),/Installation completed/i,'the install button invokes the browser prompt and handles acceptance');
+    await page.waitForFunction(()=>document.getElementById('installStatus').textContent.includes('Installation accepted'));
+    assert.equal(await page.evaluate(()=>window.__testPromptCalled),true,'the install button invokes the browser prompt method');
+    assert.match(await page.locator('#installStatus').innerText(),/Installation accepted/i,'the install button handles the browser acceptance result');
     await page.locator('#writheonThemeToggle').click();
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('theme-dark')),true,'dark mode activates');
     assert.equal(await headerLogo.isVisible(),true,'approved artwork remains visible in dark mode');
