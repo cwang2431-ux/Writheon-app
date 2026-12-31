@@ -118,3 +118,21 @@ test('KDP paperback profile rejects unsupported bleed, trim, ink and reading dir
  assert.throws(()=>engine.resolveKdpPaperbackProfile({...base,ink:'colour'}),/black ink/);
  assert.throws(()=>engine.resolveKdpPaperbackProfile({...base,readingDirection:'rtl'}),/left-to-right/);
 });
+
+test('semantic article boundaries start distinct pages and preserve inline emphasis',async()=>{
+ const {engine}=await createPrintEngine();
+ const base=sampleProject();
+ const manuscriptHTML='<article><h1>Semantic First Chapter</h1><p>First chapter keeps <strong>bold wording</strong> and <em>italic wording</em>.</p></article><article><h1>Semantic Second Chapter</h1><p>Second chapter remains intact.</p></article>';
+ const result=await engine.create({...base,chapters:[],manuscriptHTML});
+ const pageTexts=result.layout.pages.map(page=>page.lines.flatMap(line=>(line.runs||[]).map(run=>run.text)).join(''));
+ const firstPage=pageTexts.findIndex(value=>value.includes('Semantic First Chapter'));
+ const secondPage=pageTexts.findIndex(value=>value.includes('Semantic Second Chapter'));
+ assert.notEqual(firstPage,-1,'first semantic heading must be rendered');
+ assert.notEqual(secondPage,-1,'second semantic heading must be rendered');
+ assert.notEqual(firstPage,secondPage,'each semantic article must begin on a new page');
+ assert.match(pageTexts[firstPage],/First chapter keeps bold wording and italic wording/);
+ assert.match(pageTexts[secondPage],/Second chapter remains intact/);
+ const runs=result.layout.pages[firstPage].lines.flatMap(line=>line.runs||[]);
+ assert.ok(runs.some(run=>run.text==='bold wording'&&run.marks.bold),'semantic bold emphasis is retained');
+ assert.ok(runs.some(run=>run.text==='italic wording'&&run.marks.italic),'semantic italic emphasis is retained');
+});
