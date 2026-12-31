@@ -72,6 +72,26 @@
    page.lines.push({runs:runs.map(r=>({text:r.text,marks:r.marks||{}})),x,y,size,align});
    y-=leading+after;
   };
+  const lineCapacity=()=>page?Math.max(0,Math.floor((y-(outside+leading))/leading)+1):0;
+  const addParagraph=(lines,size,indent,after,align)=>{
+   if(!lines.length){addLine([],size,indent,after,align);return;}
+   let cursor=0;
+   while(cursor<lines.length){
+    if(!page)newPage();
+    let capacity=lineCapacity(),remaining=lines.length-cursor;
+    if(capacity<2&&remaining>1){newPage();capacity=lineCapacity();}
+    let take=Math.min(remaining,capacity);
+    // Keep at least two paragraph lines together across a page boundary.
+    if(remaining>capacity&&remaining-capacity===1)take=Math.max(2,capacity-2);
+    if(take<1){newPage();continue;}
+    for(let i=0;i<take;i++){
+     const isLast=cursor+i===lines.length-1;
+     addLine(lines[cursor+i],size,indent,isLast?after:0,align);
+    }
+    cursor+=take;
+    if(cursor<lines.length)newPage();
+   }
+  };
   parts.forEach((part,index)=>{
    if(part.kind==='section-start'){if(index>0)newPage();return;}
    if(index>0&&part.kind==='title')newPage();
@@ -83,7 +103,9 @@
    }
    if(part.kind==='heading'){
     const size=part.level===1?16:part.level===2?14:part.level===3?12:11;
-    wrapRuns(part.runs,Math.max(12,Math.floor(contentWidth/(size*.52)))).forEach((line,i)=>addLine(line,size,0,i===0?7:2,part.align||'left'));
+    const headingLines=wrapRuns(part.runs,Math.max(12,Math.floor(contentWidth/(size*.52))));
+    if(page&&page.lines.length&&lineCapacity()<headingLines.length+2)newPage();
+    headingLines.forEach((line,i)=>addLine(line,size,0,i===0?7:2,part.align||'left'));
     return;
    }
    const isList=part.kind==='list-item',isQuote=part.kind==='blockquote',indent=isList?fontSize*1.5:isQuote?fontSize*2:0;
@@ -91,8 +113,7 @@
    if(isList)runs=[{text:'- ',marks:{}},...runs];
    const max=Math.max(12,Math.floor((contentWidth-indent)/(fontSize*.52)));
    const lines=wrapRuns(runs,max);
-   lines.forEach((line,i)=>addLine(line,fontSize,indent,i===lines.length-1?fontSize*.35:0,isQuote?'left':part.align||'left'));
-   if(!lines.length)addLine([],fontSize,indent,fontSize*.2);
+   addParagraph(lines,fontSize,indent,fontSize*.35,isQuote?'left':part.align||'left');
   });
   pages.forEach(pg=>{const footer='Page '+pg.number;pg.lines.push({footer,x:(width-footer.length*2.2)/2,y:outside*.45,size:8});});
   return {pages,trimInches:trim,widthPt:width,heightPt:height,fontSize,leading,parts:parts.length,readingDirection:direction,marginsPt:{inside,outside},richText:!!semanticParts(p)};
