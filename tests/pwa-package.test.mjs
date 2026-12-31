@@ -18,9 +18,9 @@ test('release packager creates a directly deployable PWA folder without reposito
     for (const file of [
       'index.html','writheon-premium-layout-1.0.0.css','manifest.webmanifest','service-worker.js',
       'writheon-core-1.5.0.js','writheon-export-1.6.0.js',
-      'writheon-manuscript-normalizer-1.0.0.js','writheon-print-pdf-1.0.0.js',
+      'writheon-manuscript-normalizer-1.0.0.js','writheon-print-pdf-1.0.0.js','writheon-print-pdf-2.0.0.js',
       'writheon-notifications-1.0.0.js','writheon-navigation-1.0.0.js',
-      'assets','icons','INSTALL-ON-ANDROID.txt','DEPLOYMENT.md'
+      'assets','icons','vendor','THIRD_PARTY_NOTICES.md','INSTALL-ON-ANDROID.txt','DEPLOYMENT.md'
     ]) assert.ok(names.includes(file), 'Missing release file: ' + file);
 
     assert.ok(!names.includes('.wrangler'));
@@ -39,6 +39,10 @@ test('release packager creates a directly deployable PWA folder without reposito
     assert.deepEqual([logo.readUInt32BE(16),logo.readUInt32BE(20)],[500,500]);
     const iconNames = await readdir(join(output,'icons'));
     assert.deepEqual(iconNames.sort(),['writheon-icon-192.png','writheon-icon-512.png','writheon-icon-maskable-512.png']);
+    const fonts = await readdir(join(output,'assets/fonts'));
+    for (const file of ['NotoSerif-Regular.ttf','NotoSerif-Bold.ttf','NotoSerif-Italic.ttf','NotoSerif-BoldItalic.ttf','OFL.txt','BUILD-MANIFEST.json']) assert.ok(fonts.includes(file),'Missing offline font asset: '+file);
+    const vendor = await readdir(join(output,'vendor'));
+    assert.deepEqual(vendor.sort(),['pdf-lib-1.17.1.min.js','pdf-lib-fontkit-1.1.1.umd.min.js']);
     const indexHtml = await readFile(join(output,'index.html'),'utf8');
     assert.match(indexHtml,/src="assets\/writheon-logo-master\.png"/);
     assert.match(indexHtml,/const FINAL_HOME_ICON_APPROVED=true/);
