@@ -52,3 +52,12 @@ BRANDING AND INSTALLATION BLOCKER
 
 RELEASE RULE
 Do not merge, deploy publicly, or hand over a release package until all required product features, export gates, WQAC gates, exact branding, security checks and real-device acceptance criteria are satisfied. Do not describe proof-only exports or draft covers as printer-ready.
+
+
+## Current-head verification update — 31 December 2026
+
+- Current development branch head before this documentation update: `8e960385408fde0ce43a9b651ccd7c3a053fbc901d372393b37ae470df9305ac`.
+- Push workflow [53006423099](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53006423099) completed successfully. All 17 main workflow steps passed: unit/architecture/export/gateway tests; Cloudflare Worker and Durable Object bundle validation; local SQLite Durable Object lifecycle; official EPUBCheck fixture validation; independent PDF inspection; mobile Chromium smoke tests; clean PWA packaging and artifact upload. The public Pages deployment job was skipped by the explicit-confirmation guard.
+- The earlier archive-inspection note refers to artifact 18345251743 from run 53002192620, not this latest run. No final PWA handoff is authorized.
+- PR #3 remains draft/open/unmerged. Production `main` is unchanged. Do not deploy publicly or merge without Karl's explicit approval.
+- Remaining external/acceptance blockers include live Groq/Cloudflare account deployment and completion, a traceable Canva integration path and end-to-end test, physical Samsung acceptance, production interior PDF and publisher-template cover pipelines, full semantic WQAC, and live retailer acceptance.
