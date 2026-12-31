@@ -110,3 +110,14 @@ VOICE DICTATION IMPLEMENTATION BOUNDARY
 - Push workflow [53052713425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425) passed all 22 main job stages. Unit/architecture/export/gateway: 212 passed, 0 failed; local SQLite task lifecycle, Worker bundle, EPUBCheck 5.4.0, independent PDF inspection, all 8 mobile-browser tests, clean PWA packaging and artifact upload passed. Browser test specifically exercised recording, authenticated multipart submission, transcript insertion, chapter save and microphone track release.
 - CI artifact [18366765059](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425/artifacts/18366765059): 2,014,537 bytes; SHA-256 `8eb1408995d2a47ffb619f158d5e9a25bc407f70e1aa60de833e34f59d12394f`. This is a CI verification artifact, not final PWA handoff.
 - Live Groq transcription, live Worker deployment and physical Samsung acceptance remain unverified. CI used a mocked Groq response; do not describe this as a live account test. Groq charges/quotas apply.
+
+
+LATEST VERIFIED SOURCE CHECKPOINT — 31 DECEMBER 2026
+- Latest code/test head: `556aeba97eeefc6cfcd688e80473c6d8fa129a767f4a81ba167d851aa54e16bf`.
+- Push [53053518010](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053518010) and PR [53053522363](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053522363) both passed all 22 main workflow stages. Pages publishing was skipped.
+- Unit/architecture/export/gateway suite: 215 passed, 0 failed. Separate local Durable Object lifecycle: 1 passed. Mobile browser suite: 8 passed, including Groq Whisper audio recording, authenticated multipart submission, transcript insertion and save, microphone permission behavior, project creation/persistence, navigation and offline-shell checks.
+- Worker bundle validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload all passed.
+- Service-worker shell cache is now `writheon-shell-1.6.67`; the cache-version regression test is included in the main CI command and passed.
+- CI artifact [18365148965](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053518010/artifacts/18365148965): 2,015,403 bytes; SHA-256 `de55a8f448cf7b6d062a9a64be14b0f06f1c45b5f33abcdfea2885b83e15283a`. This is a verification artifact, not the final PWA handoff.
+- Live Groq account transcription and deployed Worker remain unverified; automated tests use a mocked upstream. Physical Samsung acceptance, Canva traceability, production print interiors/covers and full semantic/specialist QAC remain release blockers.
+- PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched.
