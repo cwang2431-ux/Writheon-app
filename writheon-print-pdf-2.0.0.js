@@ -103,6 +103,7 @@
   const fontSize=Math.max(8,Math.min(14,Number(options.fontSize||12.5))),leading=Number(options.leadingPt||(fontSize===12.5?16.5:fontSize*1.32));
   const outside=Number(options.marginInches??0.7)*PT,inside=Number(options.gutterInches??0.375)*PT,vertical=Number(options.verticalMarginInches??outside/PT)*PT;
   const direction=String(options.readingDirection||project.design?.readingDirection||'ltr').toLowerCase()==='rtl'?'rtl':'ltr';
+  if(direction==='rtl')throw new Error('Right-to-left PDF composition is not supported yet. This proof engine does not perform bidirectional text ordering or script shaping; switch the manuscript to a left-to-right profile only if that matches the manuscript language.');
   const contentWidth=width-inside-outside;
   if(contentWidth<=fontSize*8||height<=vertical*2+leading*4)throw new Error('The selected margins leave insufficient printable area.');
   const pages=[];let page=null,y=0;
