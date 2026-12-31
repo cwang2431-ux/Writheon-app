@@ -33,13 +33,15 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
    Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia:async()=>({getTracks:()=>[{stop:()=>window.__audioTrackStops++}]})}});
    window.MediaRecorder=class{
     static isTypeSupported(type){return type==='audio/webm;codecs=opus';}
-    constructor(stream,options){this.stream=stream;this.mimeType=options.mimeType;this.state='inactive';this.ondataavailable=null;this.onstop=null;}
+    constructor(stream,options){this.stream=stream;this.mimeType=options.mimeType;this.state='inactive';this.ondataavailable=null;this.onstop=null;this.onerror=null;window.__recorders.push(this);}
     start(){this.state='recording';}
     stop(){this.state='inactive';this.ondataavailable?.({data:new Blob(['fake recorded audio'],{type:this.mimeType})});this.onstop?.();}
+    fail(){this.state='inactive';this.onerror?.({error:{message:'synthetic recorder failure'}});this.onstop?.();}
    };
    const realFetch=window.fetch.bind(window);
    window.fetch=async(url,options={})=>{
     if(String(url).endsWith('/api/groq/openai/v1/audio/transcriptions')){
+     window.__transcriptionRequests++;
      const file=options.body.get('file');
      window.__transcriptionRequest={url:String(url),method:options.method,token:options.headers.get('X-Writheon-Token'),model:options.body.get('model'),filename:file.name,type:file.type,size:file.size};
      return new Response(JSON.stringify({text:'A verified Groq speech transcript.'}),{status:200,headers:{'Content-Type':'application/json'}});
