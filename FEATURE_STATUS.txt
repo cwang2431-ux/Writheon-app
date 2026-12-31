@@ -1,9 +1,9 @@
 
 
-## Current branch-head verification — 31 December 2026
+## Current-head PWA archive inspection — 31 December 2026
 
-- Development branch head at the time of this check: `722301f60cafaf66b9f135604b9fee97acf7379fc334799d00b825b79b20fe11`.
-- Push CI run [53002192620](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53002192620) completed successfully on that exact head. All 21 test-job steps passed, including unit/architecture/export/gateway tests, local Durable Object lifecycle, official EPUBCheck 5.4.0, independent PDF inspection, mobile Chromium smoke tests, clean PWA packaging and artifact upload. The public Pages job was skipped by design.
-- Latest artifact [18345251743](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53002192620): 26 files, 392,930 bytes, SHA-256 `384e89a614c667bf4de3025c8211b478a23f0afbdec52f635f781226bc5a8e52`. It is the latest clean package built from the current branch head. The earlier artifact [18344567489](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53001776587) remains the latest artifact independently extracted and inspected file-by-file.
-- This confirms the documentation follow-up did not break the tested application. It does not close the outstanding live-provider, Canva traceability, physical Android, production print, publisher proof or broader semantic-review blockers.
-- PR #3 remains draft/open/unmerged. No deployment was run. Production `main` remains unchanged at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`.
+- Downloaded and extracted the current-head CI artifact [18345251743](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53002192620) into the verification workspace. Archive size: 392,930 bytes; SHA-256: `384e89a614c667bf4de3025c8211b478a23f0afbdec52f635f781226bc5a8e52`; 26 archive entries, with the expected single-level deployable PWA layout.
+- Verified `manifest.webmanifest` contains the 192px, 512px and maskable 512px PNG install icons. Verified `assets/writheon-logo-master.png` is 51,140 bytes and retains the approved master SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- Verified the packaged `index.html` contains the install button's `installWritheon()` click handler and the handler definition. The archive matches the artifact metadata byte-for-byte.
+- Exact whole-word search of packaged source found no Canva integration code or branded entry point; Canva appears only in README/FAQ/user-guide explanatory text. This confirms the traceability gap in the shipped package; it does not prove that no external Canva-side configuration exists. Preserve the owner-confirmed feature and do not substitute a generic link or manual cover canvas.
+- Archive inspection confirms package integrity and expected PWA assets only. It does not establish physical Android acceptance, live AI connectivity, publisher-ready print output or final release approval.
