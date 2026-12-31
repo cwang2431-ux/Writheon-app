@@ -477,3 +477,19 @@ PWA artifacts for this exact source head:
 Audit correction: Writing Studio is already integrated with the personal Durable Object task API. The app persists idempotency/recovery metadata, submits and polls chapter jobs, and restores results only when the original chapter fingerprint still matches. A changed chapter is preserved and the generated result is held for manual review. The Worker has not been deployed or live-tested with Groq; OS notifications and cross-device project sync remain outstanding.
 
 PR #3 remains open/draft/unmerged. GitHub compare currently reports the completion branch 553 commits ahead of main and 0 behind; the PR remains draft and requires full review before any merge. Main and the live site remain unchanged. Production readiness remains NOT APPROVED.
+
+
+LATEST VERIFIED HEAD — 2026-12-30
+Exact head: ce6495b9f1f6f116ff51dceb4cd482dbd475842b34d5670a3502eb0860831857.
+
+- Push CI: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52867237347 — success.
+- Pull-request CI: https://github.com/cwang2431-ux/Writheon-app/actions/runs/52867245115 — test job success; PR preview job skipped by workflow design.
+- Test suite: 179 passed, 0 failed; local SQLite Durable Object lifecycle: 1 passed; additional storage/browser acceptance suite: 5 passed, 0 failed.
+- Official EPUBCheck 5.4.0 controlled fixture: no errors or warnings.
+- Independent PDF proof checks passed, including qpdf structural validation, Poppler page geometry/text checks, and expected 2-page fixture.
+- Chromium mobile-browser smoke tests passed. These are simulated browser checks, not physical Samsung Galaxy A05 / Android 15 acceptance.
+- Clean PWA build and upload passed. Artifact ID 18289860712; 201,040 bytes; SHA-256 44e83773346c69ee1bf8a94a0fb302abe445f81bc6fe87a80a86436f29b28f36. The archive contains 22 files; packaging verified 13 referenced assets.
+- The exact artifact was downloaded and inspected: manifest.webmanifest still contains an empty icons array. The app shell can be cached/reopened, but installation remains deliberately gated until Karl's exact approved emblem is integrated and validated.
+- Push workflow successfully published the isolated GitHub Pages preview from this branch. No production merge/deployment occurred.
+
+The green CI confirms the automated checks above only. It does not close the release blockers: exact emblem integration, traceable Canva connection and regression coverage, physical Android acceptance, live Cloudflare Worker/Groq test, production interior/full-wrap/PDF preflight, current publisher acceptance, complete semantic/factual/originality/legal/specialist QAC, and remaining full-product requirements. PR #3 remains open, draft and unmerged; main is untouched. Production readiness remains NOT APPROVED.

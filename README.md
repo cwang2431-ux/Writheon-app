@@ -37,3 +37,12 @@ Latest full automated workflow: GitHub Actions run `52843764655`, commit `991bb9
 Writheon is not release-ready. Outstanding work includes integration of the exact approved logo and verified PWA icons; production-grade interior typesetting and embedded fonts; complete publisher-template-based paperback, hardcover and IngramSpark wraps; barcode/CMYK/PDF-X and independent print preflight; full semantic/factual/originality/legal/science/math/accessibility WQAC; complete current publisher standards; complete professional cover/design capabilities; live AI backend deployment and real-provider acceptance; real Android install/offline/voice/microphone acceptance; and live retailer/print-shop acceptance. The isolated preview and CI archive are not final deliverables.
 
 See `FEATURE_STATUS_1.5.0.txt`, `RELEASE_TEST_REPORT_1.5.0.txt`, `ARCHITECTURE_1.5.0.md`, `USER_GUIDE.md`, `THIRD_PARTY_SETUP.md` and `PRINT_PDF_PRODUCTION_SPEC.md` for detailed status, instructions and acceptance criteria.
+
+
+## Latest automated verification — 2026-12-30
+
+The current development head is ce6495b9f1f6f116ff51dceb4cd482dbd475842b34d5670a3502eb0860831857. Push run [52867237347](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52867237347) and PR run [52867245115](https://github.com/cwang2431-ux/Writheon-app/actions/runs/52867245115) passed the full test job. The run verified 179 automated tests, a local SQLite Durable Object lifecycle test, official EPUBCheck 5.4.0, independent PDF proof inspection, Chromium mobile-browser checks and PWA packaging. The push run also published the isolated preview. The PR preview job was skipped by design.
+
+The exact CI archive was inspected: 22 files, 201,040-byte ZIP, 13 referenced assets verified. The manifest still has no icons, so installation remains paused pending integration of the exact owner-approved emblem. This is not a final PWA or physical Android acceptance. PR #3 remains draft/unmerged and main remains untouched.
+
+Writheon is still not release-ready. Remaining blockers include exact emblem integration, tracing and testing Karl's existing Canva connection, physical Android acceptance, live Worker/Groq validation, production interior/full-wrap/preflight, publisher acceptance and complete semantic/specialist QAC. See FEATURE_STATUS.txt and RELEASE_TEST_REPORT.txt for the exact evidence and limits.

@@ -538,3 +538,14 @@ CURRENT RELEASE-GATE RECONCILIATION — 2026-12-30
 - The latest PWA packaging and mobile-browser CI run passed on commit 33d8b37475748a844c7d1954fa99a630009b58c69d421a8d69a57dee95ff6cea. This verifies automated browser/package checks only; it does not establish physical Android acceptance on the owner's Samsung device.
 - Canva integration: the owner has stated that the Canva connection is already implemented and it must be preserved. The current tracked source audit has not yet identified a Canva-specific endpoint, SDK, OAuth flow, configuration, or test. This is an unresolved verification item, not a declaration that the owner's integration does not exist. The manual Cover Design Studio is a separate capability and is not by itself proof of a Canva connection. Do not remove or replace any existing Canva integration while investigating.
 - The draft completion branch remains unmerged. Production release remains blocked on approved artwork integration, feature verification, production print pipeline limitations, live-provider deployment checks, and physical Android acceptance.
+
+
+LATEST CI AND PACKAGE AUDIT — 2026-12-30
+- Exact tested head: ce6495b9f1f6f116ff51dceb4cd482dbd475842b34d5670a3502eb0860831857.
+- Push workflow run 52867237347 passed. Pull-request workflow run 52867245115 passed its full test job; the preview-deployment job is skipped for the PR event.
+- Push test job passed 179 Node tests (0 failed), the local SQLite Durable Object lifecycle test (1 passed), official EPUBCheck 5.4.0 fixture validation (no errors or warnings), independent qpdf/Poppler PDF proof checks, Chromium mobile-browser smoke tests, clean PWA packaging and isolated GitHub Pages preview deployment.
+- Latest CI artifact ID: 18289860712; archive size 201,040 bytes; SHA-256 44e83773346c69ee1bf8a94a0fb302abe445f81bc6fe87a80a86436f29b28f36. It contains 22 files (684,757 bytes uncompressed); package script verified 13 referenced assets.
+- Direct inspection of that exact artifact reconfirmed manifest.webmanifest has icons: []. The install prompt remains intentionally paused. This artifact is a CI verification package, not the final installable PWA.
+- The push workflow's isolated GitHub Pages preview deployment succeeded. This does not change main or constitute production release.
+- Canva remains owner-confirmed as an existing integration to preserve, but no concrete code/configuration entry point or automated test has yet been identified in the tracked branch. Treat this as unresolved traceability, not proof of absence.
+- Exact approved emblem remains validated locally but has not been transferred into the repository package. Physical Android acceptance, live Worker/Groq validation, full print production and full semantic/specialist QAC remain open. Production readiness: NOT APPROVED.
