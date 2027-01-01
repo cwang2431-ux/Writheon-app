@@ -98,9 +98,9 @@ LATEST AUTOMATED VERIFICATION — PROJECT CREATION REGRESSION (31 DECEMBER 2026)
 
 
 VOICE DICTATION IMPLEMENTATION BOUNDARY
-- Browser dictation uses browser-provided SpeechRecognition / webkitSpeechRecognition after explicit microphone permission checks. It is not Groq Whisper and does not upload audio to the Groq API.
-- The new permission regression tests verify denied/granted behavior, recognition gating and temporary microphone track release. Physical Android microphone acceptance remains outstanding.
-- Groq audio transcription is a separate capability and is not implemented in this branch. Do not label current dictation Groq-powered.
+- Writing Studio has two distinct dictation paths: a dedicated Groq Whisper recorder (MediaRecorder audio upload through the Groq route) and a browser SpeechRecognition / webkitSpeechRecognition device fallback. Do not conflate the two paths.
+- Groq Whisper returns a transcript to the open chapter and saves it; the user must review the transcript. The device fallback uses browser recognition and does not upload audio to Groq.
+- Automated browser coverage verifies Groq recording, authenticated multipart submission, transcript insertion, chapter save, recorder-failure cleanup, microphone release, and device microphone permission behavior. Live Groq account/Worker acceptance and physical Android microphone acceptance remain outstanding.
 
 
 ## GROQ WHISPER DICTATION — IMPLEMENTED IN DEVELOPMENT BRANCH (31 DECEMBER 2026)
@@ -135,3 +135,10 @@ STORAGE QUOTA FAILURE REGRESSION — VERIFIED 31 DECEMBER 2026
 - Push workflow [53055392291](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291) and PR workflow [53055396660](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055396660) both passed all 22 workflow stages. Unit/architecture/export/gateway suite: 215 passed, 0 failed; local Durable Object lifecycle: 1 passed; mobile browser suite: 9 passed, 0 failed. EPUBCheck, independent PDF validation and clean PWA packaging passed.
 - CI artifact [18367297549](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291/artifacts/18367297549): 2,015,477 bytes; SHA-256 `efc4c112c93c29203c30ce7860c67e34bf21e3fae4a4c02b705ff0bbe1c6ce26`. CI verification artifact only, not final PWA handoff.
 - This test verifies truthful failure reporting and preservation of the last durable snapshot; it does not provide cloud backup or guarantee the unsaved edit survives a browser restart. Storage quota recovery remains a user action.
+
+
+LATEST VERIFIED CI — 1 JANUARY 2027
+- Push workflow [53077875524](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077875524) and PR workflow [53077878531](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077878531) both passed on commit `546e8fed4e1743b5ec712b041680284c157205bca709dd633db005272a282e2e`.
+- Unit/architecture/export/gateway suite: 216 passed, 0 failed. Separate local Durable Object lifecycle: 1 passed. Mobile browser suite: 10 passed, 0 failed, including project backup export/import with provider-secret exclusion and credential preservation, active-project persistence after reload, Groq Whisper dictation, microphone permission, navigation, storage, and undo/redo.
+- EPUBCheck 5.4.0: 0 fatals, 0 errors, 0 warnings, 0 infos. Independent PDF parser checks and clean PWA packaging passed; package script verified 26 asset references. CI artifact [18376243184](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077875524/artifacts/18376243184), SHA-256 `d742445078682c94c7c273a92cbb9d1a95e53159d5966204b9e1d4c80352bb43`. Verification artifact only, not final handoff.
+- Pages publishing skipped; PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched. Live Groq/Worker validation, physical Samsung acceptance, traceable Canva acceptance, production print interiors/covers and specialist semantic QAC remain release blockers.
