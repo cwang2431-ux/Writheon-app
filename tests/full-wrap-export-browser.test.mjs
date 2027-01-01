@@ -56,7 +56,9 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
    pj.core.designStudio={
     orientation:'portrait',width:1600,height:2560,bg:'#17233b',textColor:'#ffffff',
     title:pj.title,subtitle:'',author:pj.author,titleSize:90,fit:'cover',layers:[],
-    sourceImageData,imageData:null,updated:0
+    sourceImageData:overrides.savedCompositionOnly?null:sourceImageData,
+    imageData:overrides.savedCompositionOnly?sourceImageData:null,
+    updated:overrides.savedCompositionOnly?Date.now():0
    };
    persist();
    showPage('designStudio');
@@ -78,6 +80,15 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
   assert.ok(Math.abs(Number(mediaBox[1])-10.52024*72)<0.0051,'PDF width matches the calculated wrap spread');
   assert.ok(Math.abs(Number(mediaBox[2])-8.25*72)<0.0051,'PDF height matches trim plus bleed');
   assert.ok(valid.sourceWidth/5>=300&&valid.sourceHeight/8>=300,'fixture source image meets the app resolution gate');
+
+  await configure({savedCompositionOnly:true});
+  const savedCompositionBefore=await page.evaluate(()=>project().core.designStudio.imageData);
+  const savedCompositionBuild=await page.evaluate(async()=>{
+   const r=await window.w15BuildFullWrapPdf();
+   return {ok:r.ok,message:r.message||'',saved:project().core.designStudio.imageData};
+  });
+  assert.equal(savedCompositionBuild.ok,true,savedCompositionBuild.message||'a saved flattened composition should remain exportable after reopening');
+  assert.equal(savedCompositionBuild.saved,savedCompositionBefore,'export must not overwrite a saved flattened cover with a blank canvas');
 
   const unsupported=await configure({cover:{platform:'IngramSpark'}});
   const unsupportedResult=await page.evaluate(()=>window.w15BuildFullWrapPdf());
