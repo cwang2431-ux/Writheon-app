@@ -258,7 +258,8 @@
    if(layout.pages.length%2)layout.pages.push({lines:[],number:layout.pages.length+1,intentionallyBlank:true});
    layout.profile=profile;
   }else layout=makeLayout(project,options,fonts,parts);
-  const layoutPreflight=validateLayoutGeometry(layout);\n  const pdfBytes=await buildPdf(layout,project,bytes);\n  const writtenPreflight=await validateWrittenPdf(pdfBytes,layout);
+  const layoutPreflight=validateLayoutGeometry(layout);
+  const pdfBytes=await buildPdf(layout,project,bytes);\n  const writtenPreflight=await validateWrittenPdf(pdfBytes,layout);
   const blockers=[
    {code:'TEXT_ONLY_ASSETS',message:'Images, tables, footnotes and complex page composition are not included.'},
    {code:'NO_PDFX_PREFLIGHT',message:'PDF/X, CMYK colour management, bleed and independent print preflight are not implemented.'},
