@@ -566,3 +566,17 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Updated the service-worker shell cache and PWA packaging list to include the exact emblem asset and stop packaging the earlier substitute icon files.
 - Increased header space to accommodate the complete artwork on desktop and mobile.
 - This commit is an implementation checkpoint only. The next gates are fresh CI/package verification, checking the icon inside the built archive, checking light/dark rendering in browser screenshots, and physical Android launcher/install acceptance. No production release is approved by this change alone.
+
+
+## 26. Whisper browser regression correction and full CI checkpoint — 2027-01-01
+
+**Development commit:** `3ad71e85a65a520027d167df8af8976f1587a5b18a19fa75aa6f5151796d4a8e` — corrected the Playwright `waitForFunction` options argument in the Groq Whisper browser test and added timeout diagnostics for voice status, dictation control, request count, transcription-request observation, recorder states and browser errors. The test now supplies the function argument explicitly as `null` and the timeout in the third parameter. This corrects the test's timeout configuration; it does not weaken the transcription assertion.
+
+**CI evidence:**
+- Push run `53071722999`: https://github.com/cwang2431-ux/Writheon-app/actions/runs/53071722999 — completed successfully.
+- Pull-request run `53071728035`: https://github.com/cwang2431-ux/Writheon-app/actions/runs/53071728035 — completed successfully.
+- Both runs passed the main unit/architecture/export/gateway suite (216 passed, 0 failed), Worker and Durable Object bundle validation, local SQLite Durable Object lifecycle (1 passed), official EPUBCheck 5.4.0, independent PDF parser checks, mobile browser smoke tests (9 passed, 0 failed), and clean PWA package construction (38 files uploaded; 26 asset references verified).
+- Both runs skipped the GitHub Pages publish job as intended. No production deployment or merge was performed.
+- PR PWA build artifact from run `53071728035`: artifact ID `18374665345`, archive SHA-256 `bf73e85a4481e01c4dcf2ebfe2e17eae5536c0c54ff452554b75ffd726c8cbd1`. This is a CI verification artifact, not the final user handoff package.
+
+**Verification boundary:** The green workflow establishes automated validation for this commit and reproducible package construction. It does not establish live Groq/Cloudflare credentials, deployed Worker operation, physical Samsung Android installation/acceptance, Canva end-to-end traceability, production-grade print PDF, or full semantic/factual/legal/originality QAC. Keep PR #3 draft/open/unmerged and `main` unchanged pending the remaining gates and Karl's explicit approval.
