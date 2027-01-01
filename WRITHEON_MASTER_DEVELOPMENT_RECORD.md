@@ -597,3 +597,31 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Full run checks passed: unit/architecture/export/gateway tests; Cloudflare Worker and Durable Object validation; local Wrangler SQLite task lifecycle; EPUBCheck 5.4.0; independent PDF parser checks; mobile browser smoke tests; clean PWA package build with 26 asset references verified. Artifact uploaded for CI traceability only: ID `18376243184`, SHA-256 `d742445078682c94c7c273a92cbb9d1a95e53159d5966204b9e1d4c80352bb43`. This is **not** a final user handoff package.
 - GitHub Pages publishing job was skipped. No merge to `main`, no production deployment, and no interim PWA delivery.
 - Remaining release blockers are unchanged: live Groq/Cloudflare service acceptance requires Karl's authorized credentials and approval; physical Samsung Galaxy A05 Android acceptance remains outstanding; Canva integration entry point/evidence still needs traceability without replacing the existing feature; broader end-to-end author journey and 19-workspace/action audit remain to be completed; specialist semantic/legal/print-production checks remain distinct from automated structural tests.
+
+## 28. Workspace handler audit and publishing-cover traceability review — 2027-01-01
+
+**Workspace integrity audit**
+- Corrected the inline-handler audit to recognize a public window alias only when its target function is already registered. This covers the existing window.w15RenderSystem = render export without adding a blanket allow-list exception for the public name.
+- Fix commit: 086333ac726e0fc620f4eb7b36e8ffe8627d98099a47ffa62e5cd22bddb1381b.
+- The audit checks all 19 declared navigation page keys, matching page sections, duplicate HTML IDs and inline click-handler registration.
+- Successful CI: push run [53165522531](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53165522531) and PR run [53165526534](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53165526534). Both passed.
+- Main unit/architecture/export/gateway suite: 219 passed, 0 failed. Local SQLite Durable Object lifecycle: 1 passed. Mobile browser suite: 10 passed, 0 failed. Official EPUBCheck 5.4.0 completed successfully. Independent qpdf/Poppler PDF proof checks passed, including four embedded Unicode Noto Serif faces. Worker/Durable Object validation passed. Clean PWA packaging verified 26 asset references and uploaded 38 files.
+- CI artifact ID: 18410974785; archive SHA-256: e2784989f7b9772e5969f2243bcd5bd75082f0e457fc63df7a1f657a345da309. This is a CI verification artifact only, not the final handoff package.
+- GitHub Pages publishing job was skipped in both runs. PR #3 remains draft/open/unmerged; production main and public Pages remain untouched.
+
+**Canva integration traceability**
+- Karl's owner-confirmed Canva connection remains a feature to preserve; do not remove it or substitute a generic external link/manual canvas.
+- Direct inspection of the current branch's index.html, writheon-core-1.5.0.js, feature-status record, README and repository tree did not locate a Canva-specific control, API/handoff implementation or separately named integration module. Commit-message searches for Canva, canva.com, Canva integration and Canva handoff returned no matching commits.
+- This is an evidence gap, not proof that Karl's connection is absent. The existing Cover Studio and Design Studio must remain intact while the original Canva route is traced from earlier project history or owner-provided entry point. No Canva code was changed in this checkpoint.
+
+**Cover/publishing boundary**
+- Current UI explicitly labels the manual Design Studio as an initial editable canvas, not a full professional layered editor. The Cover Studio supports imported artwork and front-cover PNG/JPG composition; AI image generation is not enabled in this free local build.
+- The paperback full-wrap exporter is a rasterized JPEG image placed into a one-page PDF at nominal 300 PPI. It creates a formula-based draft, not a printer-generated template or certified print file. It supports only KDP/Lulu paperback; it does not implement hardcover board/hinge geometry, IngramSpark template import, CMYK/PDF-X validation, barcode generation/validation, fold/safe-zone checks, or production preflight.
+- The exporter deliberately checks supported platform, edition, page count, trim, paper, bleed, saved calculation freshness, front-artwork presence and back-cover copy. It reserves a blank barcode area and reports certified:false.
+- KDP's current official cover guidance confirms its paperback spine multipliers (white 0.002252 in/page; cream 0.0025; standard colour 0.002252; premium colour 0.002347), 0.125 in outer bleed, one-piece cover PDF, 300 DPI image guidance and spine-text eligibility at 79 pages or more (Cover Studio's own minimum may be 80). Sources: https://kdp.amazon.com/en_US/help/topic/G201953020 and https://kdp.amazon.com/en_US/help/topic/G201857950.
+- Lulu's current public paperback formula remains (page count ÷ 444) + 0.06 in; hardcover spine widths are product/page-count table-driven and must not be inferred from the paperback formula. Sources: https://www.lulu.com/create and https://help.api.lulu.com/en/support/solutions/articles/64000254616.
+- The app correctly refuses to calculate automatic wrap geometry for unsupported printers and directs users to the exact current template. Remaining work is to add template-driven geometry and a real full-wrap browser regression fixture before any production cover claims.
+
+**Release boundary**
+- The green CI run validates the automated suite and clean package build only. Live Groq/Cloudflare acceptance, physical Samsung Galaxy A05 testing, traceable Canva acceptance, exact printer-template cover output, production print interiors and full specialist semantic/legal/originality QAC remain outstanding.
+- No production merge, public Pages deployment or final PWA handoff is authorized by this checkpoint.
