@@ -676,11 +676,11 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     await page.evaluate(() => showPage('designStudio'));
     await page.locator('#w15Title').fill('Writheon Test Book');
     await page.locator('#w15Author').fill('Test Author');
-    await page.evaluate(() => {w15DrawCover();w15SaveDesign();});
+    await page.evaluate(() => {document.getElementById('w15CanvasW').value='1800';document.getElementById('w15CanvasH').value='2700';w15DrawCover();w15SaveDesign();});
     const savedCoverArtwork = await page.evaluate(() => ({image:!!project().cover.imageData,width:project().core.designStudio.width,height:project().core.designStudio.height}));
     assert.equal(savedCoverArtwork.image,true,'saving the manual composition persists a front-cover PNG');
-    assert.equal(savedCoverArtwork.width,1600);
-    assert.equal(savedCoverArtwork.height,2560);
+    assert.equal(savedCoverArtwork.width,1800,'6 × 9 in cover fixture is rendered at 300 PPI');
+    assert.equal(savedCoverArtwork.height,2700,'6 × 9 in cover fixture is rendered at 300 PPI');
     await page.evaluate(() => showPage('cover'));
     await page.locator('#page-cover button').filter({hasText:'Run Cover Design review'}).click();
     await page.waitForFunction(() => w15GetDepartmentEvents(100).some(event=>event.type==='cover-design-review-requested'&&event.deliveries.find(delivery=>delivery.consumer==='cover-design')?.status==='completed'));
