@@ -88,7 +88,7 @@ test('project backup exports, strips provider secrets, restores project data and
   assert.equal(after.mode,'worker','restore keeps the current execution mode');
   assert.match(importAlert,/Backup imported successfully/i,'the UI confirms successful restore');
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>Array.isArray(db?.projects)&&db.projects.length===1);
+  await page.waitForFunction(expectedId=>Array.isArray(db?.projects)&&db.projects.length===1&&db.active===expectedId&&project()?.id===expectedId,before.id,{timeout:10000});
   assert.equal(await page.evaluate(()=>project().title),before.title,'restored project survives a subsequent browser reload');
   assert.deepEqual(errors,[],'backup export and restore produce no uncaught browser errors');
  }finally{
