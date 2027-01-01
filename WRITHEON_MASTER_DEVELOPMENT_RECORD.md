@@ -658,3 +658,26 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - The full-wrap output remains a formula-based raster cover draft, not a printer-generated template or certified production PDF. Only KDP/Lulu paperback profiles are supported. Hardcover board/hinge geometry, IngramSpark template import, barcode generation/validation, CMYK/PDF-X, fold/safe-zone checks and production print preflight remain unsupported.
 - A saved composition must meet 300 PPI at the chosen trim size. For a 6 × 9 in cover, a flattened image smaller than 1800 × 2700 px is correctly rejected. The default 1600 × 2560 px canvas is therefore not sufficient by itself for a 6 × 9 in 300-PPI print cover.
 - Live Groq/Cloudflare acceptance, physical Samsung Galaxy A05 acceptance, traceable Canva handoff acceptance and broader semantic/specialist QAC remain release blockers.
+
+
+## 30. Independent paperback spine-formula verification — 2027-01-01
+
+**Application safeguard**
+- Hardened `w15BuildFullWrapPdf` so it independently recomputes the expected paperback spine width from the selected platform, paper stock and final page count before accepting the saved spread dimensions.
+- Amazon KDP uses its paper-specific page factors: white 0.002252 in/page, cream 0.0025 in/page, standard colour 0.002252 in/page and premium colour 0.002347 in/page. Lulu uses its paperback estimate `(pages / 444) + 0.06 in`.
+- The saved spine must match the six-decimal calculated value within 0.000001 in. The existing spread consistency check remains in place. Invalid/nonpositive trim dimensions now fail closed.
+- This prevents a modified spine value from passing merely because the overall spread width was modified to match it.
+- Application commit: `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`.
+- Browser regression commit: `d39983253767d07a1e6254e219403a4c5c222cdd6631323f63baef7201e7aa12`.
+- The regression deliberately increases the saved spine by 0.03 in and adjusts the spread width to remain internally consistent. Export must still reject it with the printer/page/paper formula mismatch.
+
+**Automated verification**
+- Push workflow [53213627792](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213627792) and PR workflow [53213632367](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213632367) both completed successfully.
+- Unit/architecture/export/gateway: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. Official EPUBCheck 5.4.0, independent PDF inspection, Worker/Durable Object validation, clean PWA packaging and artifact upload passed.
+- Push CI artifact [18430094528](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213627792/artifacts/18430094528), 2,016,622 bytes. PR CI artifact [18430857066](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213632367/artifacts/18430857066), 2,016,617 bytes. These are automated verification artifacts only, not the final PWA handoff.
+- Pages publication was skipped. PR #3 remains draft/open/unmerged. Production `main` and the public Pages deployment were not changed.
+
+**Release boundary**
+- This change strengthens the formula-based paperback draft gate only. It does not add hardcover geometry, IngramSpark template import, printer-certified output, barcode validation, CMYK/PDF-X, or production print preflight.
+- Canva remains an owner-confirmed integration whose runtime entry point and end-to-end handoff are not traceable in the reviewed repository. Preserve it; do not substitute a generic link or manual editor.
+- Live Groq/Cloudflare acceptance, physical Samsung Galaxy A05 acceptance and specialist semantic/factual/originality/legal QAC remain outstanding.
