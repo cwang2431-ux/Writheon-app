@@ -100,6 +100,12 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
   assert.equal(stale.ok,false);
   assert.match(stale.message,/missing or stale/);
 
+  await configure();
+  await page.evaluate(()=>{const calc=project().cover.printSpecCalculation;calc.spineWidthInches+=0.03;calc.spreadWidthInches+=0.03;persist();});
+  const tamperedSpine=await page.evaluate(()=>window.w15BuildFullWrapPdf());
+  assert.equal(tamperedSpine.ok,false,'a self-consistent spread with an altered spine must still be rejected');
+  assert.match(tamperedSpine.message,/does not match the selected printer/);
+
   await configure({cover:{back:'   '}});
   const noBack=await page.evaluate(()=>window.w15BuildFullWrapPdf());
   assert.equal(noBack.ok,false);
