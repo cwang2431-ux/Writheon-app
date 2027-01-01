@@ -810,21 +810,37 @@ window.w15BuildFullWrapPdf=async function(){
  if(Math.abs(calc.spreadWidthInches-expectedWidth)>0.01||Math.abs(calc.spreadHeightInches-expectedHeight)>0.01)return fail('The saved cover measurements do not pass the spread-dimension consistency check. Recalculate them.');
  if(!String(cover.back||'').trim())return fail('Add the back-cover description in Cover Setup before exporting the full wrap.');
  const d=pj.core.designStudio||{},ppi=300,oldWidth=Number($('w15CanvasW')?.value)||Number(d.width)||1600,oldHeight=Number($('w15CanvasH')?.value)||Number(d.height)||2560,oldPrintWidth=Number($('w15PrintWidth')?.value)||6,oldPrintHeight=Number($('w15PrintHeight')?.value)||9;let resized=false;const restoreCanvas=()=>{if(!resized)return;$('w15CanvasW').value=String(oldWidth);$('w15CanvasH').value=String(oldHeight);$('w15PrintWidth').value=String(oldPrintWidth);$('w15PrintHeight').value=String(oldPrintHeight);window.w15DrawCover();resized=false;};
- if(!d.sourceImageData&&!(d.imageData||cover.imageData))return fail('Save a front-cover composition in Design Studio before exporting.');
- if(!coverImg&&d.sourceImageData){
-  try{await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{coverImg=img;resolve()};img.onerror=()=>reject(new Error('The imported front-cover image could not be reopened.'));img.src=d.sourceImageData;});}
+ if(!d.sourceImageData&&!d.imageData&&!cover.imageData)return fail('Save a front-cover composition in Design Studio before exporting.');
+ let savedCompositionImage=null;
+ if(!d.sourceImageData&&d.imageData){
+  try{await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{savedCompositionImage=img;resolve()};img.onerror=()=>reject(new Error('The saved front-cover composition could not be reopened.'));img.src=d.imageData;});}
+  catch(error){return fail(error.message);}
+ }else if(!coverImg&&(d.sourceImageData||cover.imageData)){
+  const sourceImageData=d.sourceImageData||cover.imageData;
+  try{await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{coverImg=img;resolve()};img.onerror=()=>reject(new Error('The imported front-cover image could not be reopened.'));img.src=sourceImageData;});}
   catch(error){return fail(error.message);}
  }
- if(coverImg&&(coverImg.width/trimWidth<300||coverImg.height/trimHeight<300))return fail('The imported artwork is below 300 PPI at this trim size. Use a higher-resolution original or reduce its printed size; Writheon will not upscale and claim missing detail is restored.');
+ const resolutionImage=savedCompositionImage||coverImg;
+ if(resolutionImage&&(resolutionImage.width/trimWidth<300||resolutionImage.height/trimHeight<300))return fail('The saved or imported front-cover artwork is below 300 PPI at this trim size. Use a higher-resolution original or reduce its printed size; Writheon will not upscale and claim missing detail is restored.');
  const widthPx=Math.round(calc.spreadWidthInches*ppi),heightPx=Math.round(calc.spreadHeightInches*ppi);
  if(widthPx>8000||heightPx>8000||widthPx*heightPx>24000000)return fail('This cover would exceed the safe 300-PPI canvas limit on this device. Choose a smaller supported trim size or prepare the cover on a device with more memory.');
  try{
-  window.w15SaveDesign();
-  if(!window.w15VerifyLocalSave())return fail('The front-cover composition could not be verified as saved. Check device storage and retry.');
-  $('w15PrintWidth').value=String(trimWidth);$('w15PrintHeight').value=String(trimHeight);
-  $('w15CanvasW').value=String(Math.round(trimWidth*ppi));$('w15CanvasH').value=String(Math.round(trimHeight*ppi));resized=true;
-  window.w15DrawCover();
-  const front=canvas(),wrap=document.createElement('canvas');wrap.width=widthPx;wrap.height=heightPx;
+  let front;
+  if(savedCompositionImage){
+   if(!window.w15VerifyLocalSave())return fail('The saved front-cover composition could not be verified in browser storage. Check device storage and retry.');
+   front=document.createElement('canvas');front.width=Math.round(trimWidth*ppi);front.height=Math.round(trimHeight*ppi);
+   const frontContext=front.getContext('2d');
+   if(!frontContext)return fail('This browser could not allocate the saved front-cover canvas.');
+   frontContext.drawImage(savedCompositionImage,0,0,front.width,front.height);
+  }else{
+   window.w15SaveDesign();
+   if(!window.w15VerifyLocalSave())return fail('The front-cover composition could not be verified as saved. Check device storage and retry.');
+   $('w15PrintWidth').value=String(trimWidth);$('w15PrintHeight').value=String(trimHeight);
+   $('w15CanvasW').value=String(Math.round(trimWidth*ppi));$('w15CanvasH').value=String(Math.round(trimHeight*ppi));resized=true;
+   window.w15DrawCover();
+   front=canvas();
+  }
+  const wrap=document.createElement('canvas');wrap.width=widthPx;wrap.height=heightPx;
   const ctx=wrap.getContext('2d');if(!ctx){restoreCanvas();return fail('This browser could not allocate the full-wrap canvas. Close other tabs and retry.');}
   const bleed=calc.bleedInches*ppi,backX=bleed,backY=bleed,panelW=trimWidth*ppi,panelH=trimHeight*ppi,spineW=calc.spineWidthInches*ppi,spineX=backX+panelW,frontX=spineX+spineW;
   const background=d.bg||'#17233b',textColor=d.textColor||'#ffffff';
