@@ -65,7 +65,7 @@ test('Groq Whisper dictation records, securely submits audio, inserts transcript
     const button=document.getElementById('groqDictationBtn');
     const status=document.getElementById('voiceDictationStatus')?.textContent||'';
     return button?.textContent==='Stop recording'||/Microphone recording requires|browser does not support audio recording|Connect Groq first|Direct Groq mode needs|Requesting microphone access|Microphone access/i.test(status);
-   },{timeout:90000});
+   },null,{timeout:90000});
    const state=await page.evaluate(()=>({button:document.getElementById('groqDictationBtn')?.textContent,status:document.getElementById('voiceDictationStatus')?.textContent||''}));
    assert.equal(state.button,'Stop recording','Groq recorder did not enter recording state: '+state.status+' · browser errors: '+errors.join(' | '));
   };
