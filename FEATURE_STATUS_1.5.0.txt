@@ -164,3 +164,12 @@ LATEST PAPERBACK SPINE VALIDATION — 1 JANUARY 2027
 - Push [53213627792](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213627792) and PR [53213632367](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213632367) passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test and 11 Chromium browser tests, all with zero failures; EPUBCheck, PDF, Worker and PWA packaging checks passed.
 - CI artifacts 18430094528 and 18430857066 are verification builds, not final PWA handoff. Pages publishing was skipped.
 - Still outstanding: traceable owner-confirmed Canva handoff acceptance, live Groq/Worker acceptance, physical Samsung acceptance, hardcover and IngramSpark template-based cover output, production print preflight, and specialist semantic QAC. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
+
+
+
+LULU PAPERBACK FORMULA ACCEPTANCE — 1 JANUARY 2027
+- Full-wrap browser regression now verifies both valid KDP and valid Lulu paperback spine formulas. It also rejects a modified KDP spine even when the spread width is changed to remain internally consistent.
+- Latest application commit: `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`. Latest test commit: `0ede2dd591806084eb4c1d5b8077d506487630d9d459fcfb53119bbd79260932`.
+- Push [53213990023](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023) and PR [53213994125](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125) both passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test, 11 mobile Chromium browser tests; zero failures. EPUBCheck, independent PDF, Worker and PWA packaging checks passed.
+- Artifacts 18430263480 and 18431920145 are CI verification packages only. Pages publication skipped.
+- The full-wrap exporter remains a formula-based, uncertified paperback draft. Hardcover, IngramSpark template-driven output, barcode validation, CMYK/PDF-X and production print preflight remain unsupported. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
