@@ -88,7 +88,20 @@ test('project backup exports, strips provider secrets, restores project data and
   assert.equal(after.mode,'worker','restore keeps the current execution mode');
   assert.match(importAlert,/Backup imported successfully/i,'the UI confirms successful restore');
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(expectedId=>Array.isArray(db?.projects)&&db.projects.length===1&&db.active===expectedId&&project()?.id===expectedId,before.id,{timeout:10000});
+  try{
+   await page.waitForFunction(expectedId=>Array.isArray(db?.projects)&&db.projects.length===1&&db.active===expectedId&&project()?.id===expectedId,before.id,{timeout:10000});
+  }catch(error){
+   const diagnostics=await page.evaluate(()=>({
+    href:location.href,
+    readyState:document.readyState,
+    database:typeof db==='undefined'?'undefined':{active:db.active,projectIds:db.projects?.map(p=>p.id),titles:db.projects?.map(p=>p.title)},
+    storageKeys:Object.keys(localStorage),
+    storedDatabase:(()=>{try{const x=JSON.parse(localStorage.getItem('writheon_foundation_v01'));return x&&{active:x.active,projectIds:x.projects?.map(p=>p.id),titles:x.projects?.map(p=>p.title)}}catch(e){return String(e)}})(),
+    saveStatus:document.getElementById('saveStatus')?.textContent
+   }));
+   error.message+='\\nReload diagnostics: '+JSON.stringify(diagnostics);
+   throw error;
+  }
   assert.equal(await page.evaluate(()=>project().title),before.title,'restored project survives a subsequent browser reload');
   assert.deepEqual(errors,[],'backup export and restore produce no uncaught browser errors');
  }finally{
