@@ -142,3 +142,15 @@ LATEST VERIFIED CI — 1 JANUARY 2027
 - Unit/architecture/export/gateway suite: 216 passed, 0 failed. Separate local Durable Object lifecycle: 1 passed. Mobile browser suite: 10 passed, 0 failed, including project backup export/import with provider-secret exclusion and credential preservation, active-project persistence after reload, Groq Whisper dictation, microphone permission, navigation, storage, and undo/redo.
 - EPUBCheck 5.4.0: 0 fatals, 0 errors, 0 warnings, 0 infos. Independent PDF parser checks and clean PWA packaging passed; package script verified 26 asset references. CI artifact [18376243184](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077875524/artifacts/18376243184), SHA-256 `d742445078682c94c7c273a92cbb9d1a95e53159d5966204b9e1d4c80352bb43`. Verification artifact only, not final handoff.
 - Pages publishing skipped; PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched. Live Groq/Worker validation, physical Samsung acceptance, traceable Canva acceptance, production print interiors/covers and specialist semantic QAC remain release blockers.
+
+
+
+LATEST VERIFIED COVER EXPORT REGRESSION — 1 JANUARY 2027
+- Tested code/test head: `a8378992e8d5abef8af286b00ee50cb585f765ec109fa2ebad99e6013e88c51e`.
+- Push [53212474269](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269) and PR [53212478740](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212478740) both passed.
+- Unit/architecture/export/gateway suite: 219 passed, 0 failed. Local SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. Worker validation, EPUBCheck 5.4.0, independent PDF checks, clean PWA packaging and artifact upload passed; 26 package asset references verified.
+- Full-wrap regression covers KDP 5 × 8 in / 120 pages / white paper and 6 × 9 in / 240 pages / white paper, expected spine and spread dimensions, 300-PPI pixel dimensions, PDF MediaBox, stale calculations, unsupported printer, missing back copy, missing artwork and low-resolution refusal.
+- Saved flattened composition recovery is fixed and tested: the exporter reopens the persisted composition and does not overwrite it with a blank canvas. The 6 × 9 in browser fixture now uses 1800 × 2700 px, the minimum 300-PPI raster dimensions.
+- CI artifact [18430613548](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269/artifacts/18430613548): 2,016,427 bytes. Verification artifact only, not final PWA handoff.
+- The exporter remains a formula-based, uncertified KDP/Lulu paperback draft. Hardcover, IngramSpark templates, barcode generation/validation, CMYK/PDF-X and production preflight are not implemented. The default 1600 × 2560 px composition is insufficient by itself for a 6 × 9 in 300-PPI print cover.
+- PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched. Live Groq/Worker, physical Samsung, traceable Canva handoff and specialist QAC remain outstanding.
