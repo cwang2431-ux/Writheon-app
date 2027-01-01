@@ -90,6 +90,16 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
   assert.equal(savedCompositionBuild.ok,true,savedCompositionBuild.message||'a saved flattened composition should remain exportable after reopening');
   assert.equal(savedCompositionBuild.saved,savedCompositionBefore,'export must not overwrite a saved flattened cover with a blank canvas');
 
+  const luluSpine=Number((120/444+0.06).toFixed(6));
+  await configure({cover:{platform:'Lulu',printSpecCalculation:{
+   status:'planning-estimate-only',platform:'Lulu',edition:'Paperback',pages:120,trim:'5 × 8 in',paper:'White',
+   spineWidthInches:luluSpine,bleedInches:0.125,spreadWidthInches:10+luluSpine+0.25,spreadHeightInches:8.25,
+   spineTextDraftAllowed:true
+  }}});
+  const luluBuild=await page.evaluate(async()=>{const r=await window.w15BuildFullWrapPdf();return {ok:r.ok,message:r.message||'',spineWidthInches:r.spineWidthInches};});
+  assert.equal(luluBuild.ok,true,luluBuild.message||'valid Lulu paperback spine formula should build');
+  assert.equal(luluBuild.spineWidthInches,luluSpine,'Lulu paperback formula is independently verified');
+
   const unsupported=await configure({cover:{platform:'IngramSpark'}});
   const unsupportedResult=await page.evaluate(()=>window.w15BuildFullWrapPdf());
   assert.equal(unsupportedResult.ok,false);
