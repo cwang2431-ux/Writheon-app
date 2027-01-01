@@ -206,3 +206,15 @@ LATEST PAPERBACK SPINE-FORMULA REGRESSION — 1 JANUARY 2027
 - Unit/architecture/export/gateway suite: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. Worker/Durable Object validation, official EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
 - Push artifact [18430094528](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213627792/artifacts/18430094528), 2,016,622 bytes. PR artifact [18430857066](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213632367/artifacts/18430857066), 2,016,617 bytes. These are verification artifacts, not final PWA handoff packages.
 - Pages publishing skipped. PR #3 remains draft/open/unmerged; production `main` and public Pages unchanged. Live Groq/Worker, physical Samsung, Canva handoff and specialist QAC remain release blockers.
+
+
+
+
+LULU PAPERBACK FORMULA ACCEPTANCE — 1 JANUARY 2027
+- The full-wrap browser regression now checks a valid Lulu paperback calculation using `(120 / 444) + 0.06`, rounded to six decimal places, as well as the KDP geometry fixture.
+- The same browser test confirms refusal of unsupported IngramSpark geometry, stale page count, a deliberately altered KDP spine even when spread width is changed to match it, missing back copy, missing artwork and below-300-PPI artwork; it also confirms saved-composition recovery.
+- Latest application commit: `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`. Latest browser test commit: `0ede2dd591806084eb4c1d5b8077d506487630d9d459fcfb53119bbd79260932`.
+- Push [53213990023](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023) and PR [53213994125](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125) both passed.
+- Unit/architecture/export/gateway suite: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. Worker/Durable Object validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
+- Push artifact [18430263480](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023/artifacts/18430263480), 2,016,617 bytes. PR artifact [18431920145](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125/artifacts/18431920145), 2,016,614 bytes. CI verification only, not final PWA handoff.
+- Pages publishing skipped. PR #3 remains draft/open/unmerged; production `main` and public Pages unchanged. Live Groq/Worker, physical Samsung, Canva handoff and specialist QAC remain outstanding.
