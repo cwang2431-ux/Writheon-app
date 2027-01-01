@@ -625,3 +625,36 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 **Release boundary**
 - The green CI run validates the automated suite and clean package build only. Live Groq/Cloudflare acceptance, physical Samsung Galaxy A05 testing, traceable Canva acceptance, exact printer-template cover output, production print interiors and full specialist semantic/legal/originality QAC remain outstanding.
 - No production merge, public Pages deployment or final PWA handoff is authorized by this checkpoint.
+
+
+## 29. Full-wrap PDF export regression and saved-composition recovery — 2027-01-01
+
+**Application fix**
+- Found a saved-artwork recovery defect in `w15BuildFullWrapPdf`: when a previously saved flattened composition existed in `designStudio.imageData` but no raw `sourceImageData` remained, the exporter accepted the saved image but then saved a blank live canvas over it.
+- The exporter now reloads the saved flattened composition, verifies its persisted state and effective 300-PPI resolution, and uses it directly as the front panel without redrawing or overwriting the stored composition.
+- When raw `sourceImageData` exists, the existing editable-layer composition path remains in use. When only the legacy Cover Studio `cover.imageData` exists, the exporter reloads that artwork before composing text layers.
+- Fix commit: `6084b18c60c4415c94d2b1e635b4f461ff8e45355428012bd055ec13d9fe64d9`.
+
+**Browser regression coverage**
+- Added `tests/full-wrap-export-browser.test.mjs` and included it in the mobile Chromium CI command.
+- Coverage includes KDP 5 × 8 in / 120-page / white-paper geometry (0.27024-in spine; 10.52024 × 8.25-in wrap; 3156 × 2475 px at 300 PPI), exact PDF page-box checks within the renderer's two-decimal-point precision, and explicit refusal for unsupported IngramSpark geometry, stale page-count calculations, missing back-cover copy, missing artwork and artwork below 300 PPI.
+- Added a saved-flattened-composition regression proving that the saved image remains unchanged after full-wrap export. The broader browser-smoke fixture now uses an 1800 × 2700 px 6 × 9 in cover, so it meets the 300-PPI gate rather than relying on a low-resolution 1600 × 2560 px fixture.
+- The 6 × 9 in / 240-page / white-paper fixture verifies 0.54048-in spine, 12.79048 × 9.25-in wrap and 920.91 × 666.00 pt PDF MediaBox. The page-box values are rounded to two decimal points by the PDF writer; the underlying physical calculation remains unrounded.
+
+**Successful automated verification**
+- Tested code/test head: `a8378992e8d5abef8af286b00ee50cb585f765ec109fa2ebad99e6013e88c51e`.
+- Push workflow [53212474269](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269) and PR workflow [53212478740](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212478740) both passed.
+- Unit/architecture/export/gateway suite: 219 passed, 0 failed. Local SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed, including the new full-wrap regression and saved-composition recovery test.
+- Worker/Durable Object validation, official EPUBCheck 5.4.0, independent PDF proof checks, clean PWA packaging and artifact upload passed. PWA package verified 26 asset references.
+- CI artifact [18430613548](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269/artifacts/18430613548), 2,016,427 bytes. Verification artifact only, not the final user handoff package.
+- Pages publication was skipped. PR #3 remains draft/open/unmerged. Production `main` remains at `9ce5f7984acc449d9802aba8d9446a11c12eb8cc42cb95bde6f7501abf6f418b`; no production deployment or final PWA handoff occurred.
+
+**Canva history and evidence boundary**
+- Prior project discussion described the intended `Cover Design Studio` Canva partner flow: Writheon prepares trim, bleed, spine, title, author and design brief; the user edits/exports in Canva; the returned file is checked in Writheon for dimensions, resolution, format and print specifications.
+- Karl's owner-confirmed Canva connection remains a feature to preserve. Whole-word searches of the current branch and older branches' `index.html` files found no Canva-branded runtime entry point, `canva.com` endpoint or API/OAuth/handoff code; the matches previously found in older source were the unrelated word `canvas`.
+- This is still a traceability gap, not proof that no external Canva-side setup exists. Do not replace the existing feature with a generic link or manual editor. The precise app entry point and end-to-end acceptance path remain outstanding.
+
+**Remaining print/release boundary**
+- The full-wrap output remains a formula-based raster cover draft, not a printer-generated template or certified production PDF. Only KDP/Lulu paperback profiles are supported. Hardcover board/hinge geometry, IngramSpark template import, barcode generation/validation, CMYK/PDF-X, fold/safe-zone checks and production print preflight remain unsupported.
+- A saved composition must meet 300 PPI at the chosen trim size. For a 6 × 9 in cover, a flattened image smaller than 1800 × 2700 px is correctly rejected. The default 1600 × 2560 px canvas is therefore not sufficient by itself for a 6 × 9 in 300-PPI print cover.
+- Live Groq/Cloudflare acceptance, physical Samsung Galaxy A05 acceptance, traceable Canva handoff acceptance and broader semantic/specialist QAC remain release blockers.
