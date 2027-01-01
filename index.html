@@ -680,7 +680,7 @@ async function transcribeGroqRecording(blob,mime){
  }catch(error){if(status)status.textContent='Groq dictation did not complete: '+error.message+' Your chapter text was not changed.';return false;}
 }
 async function dictate(){
- let SR=window.SpeechRecognition||window.webkitSpeechRecognition,status=document.getElementById('voiceStatus');
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition,status=document.getElementById('voiceDictationStatus');
  if(!SR){if(status)status.textContent='This browser does not provide native speech recognition. Use Groq voice dictation above or your Android keyboard microphone.';return false;}
  if(activeDictation){try{activeDictation.stop();}catch(e){}activeDictation=null;}
  if(!await requestWritheonMicrophone(status))return false;
