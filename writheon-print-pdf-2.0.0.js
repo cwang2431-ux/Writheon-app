@@ -200,6 +200,34 @@
   }
   return new Uint8Array(await doc.save({useObjectStreams:false}));
  }
+ function validateLayoutGeometry(layout){
+  const failures=[];
+  if(!Array.isArray(layout.pages)||layout.pages.length<1)failures.push('PDF layout contains no pages.');
+  if(!(Number.isFinite(layout.widthPt)&&layout.widthPt>0&&Number.isFinite(layout.heightPt)&&layout.heightPt>0))failures.push('PDF page dimensions are invalid.');
+  (layout.pages||[]).forEach((pg,index)=>{
+   if(pg.number!==index+1)failures.push('Page numbering is not sequential at page '+(index+1)+'.');
+   if(pg.intentionallyBlank&&pg.lines?.length)failures.push('An intentionally blank page contains text at page '+(index+1)+'.');
+   (pg.lines||[]).forEach((line,lineIndex)=>{
+    const label='Page '+(index+1)+', line '+(lineIndex+1)+': ';
+    if(!Number.isFinite(line.x)||!Number.isFinite(line.y)||!Number.isFinite(line.width)||line.width<0){failures.push(label+'non-finite or negative text geometry.');return;}
+    if(line.x< -0.1||line.x+line.width>layout.widthPt+0.1)failures.push(label+'text exceeds the horizontal page bounds.');
+    if(line.y<0||line.y>layout.heightPt)failures.push(label+'text baseline exceeds the vertical page bounds.');
+    if(!Array.isArray(line.runs))failures.push(label+'text runs are missing.');
+   });
+  });
+  if(failures.length)throw new Error('PDF structural preflight blocked export: '+failures.slice(0,8).join(' '));
+  return {passed:true,pageCount:layout.pages.length,pageBoxesChecked:layout.pages.length,textLinesChecked:(layout.pages||[]).reduce((n,p)=>n+(p.lines||[]).length,0),horizontalBoundsChecked:true,verticalBaselineBoundsChecked:true,intentionalBlankPagesChecked:true};
+ }
+ async function validateWrittenPdf(pdfBytes,layout){
+  const reopened=await root.PDFLib.PDFDocument.load(pdfBytes,{updateMetadata:false});
+  const pages=reopened.getPages();
+  if(pages.length!==layout.pages.length)throw new Error('PDF structural preflight blocked export: written page count does not match the composed layout.');
+  for(let i=0;i<pages.length;i++){
+   const size=pages[i].getSize();
+   if(Math.abs(size.width-layout.widthPt)>0.05||Math.abs(size.height-layout.heightPt)>0.05)throw new Error('PDF structural preflight blocked export: page '+(i+1)+' has an unexpected MediaBox.');
+  }
+  return {passed:true,pdfReopened:true,pageCount:pages.length,mediaBoxesChecked:pages.length,mediaBoxPt:[layout.widthPt,layout.heightPt]};
+ }
  async function create(project,options={}){
   if(!project||typeof project!=='object')throw new Error('Open a project before creating a print proof.');
   if(!legacy||typeof legacy._partsFor!=='function'||typeof legacy.resolveKdpPaperbackProfile!=='function')throw new Error('The manuscript normalizer or print profile module has not loaded.');
@@ -230,13 +258,13 @@
    if(layout.pages.length%2)layout.pages.push({lines:[],number:layout.pages.length+1,intentionallyBlank:true});
    layout.profile=profile;
   }else layout=makeLayout(project,options,fonts,parts);
-  const pdfBytes=await buildPdf(layout,project,bytes);
+  const layoutPreflight=validateLayoutGeometry(layout);\n  const pdfBytes=await buildPdf(layout,project,bytes);\n  const writtenPreflight=await validateWrittenPdf(pdfBytes,layout);
   const blockers=[
    {code:'TEXT_ONLY_ASSETS',message:'Images, tables, footnotes and complex page composition are not included.'},
    {code:'NO_PDFX_PREFLIGHT',message:'PDF/X, CMYK colour management, bleed and independent print preflight are not implemented.'},
    {code:'PUBLISHER_PROFILE_UNVERIFIED',message:profile?'A versioned KDP paperback layout profile was applied, but this proof has not passed production preflight or publisher preview.':'The selected trim size is not a verified, current publisher/product profile.'}
   ];
-  return {blob:new Blob([pdfBytes],{type:'application/pdf'}),bytes:pdfBytes,layout,report:{status:'proof-only',productionReady:false,profile:profile?{id:profile.id,version:profile.version,source:profile.source,sourceVerifiedAt:profile.sourceVerifiedAt,pageCountUsedForMargins:profile.pageCount,gutterInches:profile.gutterInches,outsideMarginInches:profile.outsideMarginInches,paper:profile.paper,ink:profile.ink,bleed:profile.bleed}:null,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],font:'Noto Serif (SIL Open Font License 1.1), four static faces embedded',fontEmbedded:true,fontSizePt:layout.fontSize,lineSpacingPt:layout.leading,richTextPreserved:true,blockers}};
+  return {blob:new Blob([pdfBytes],{type:'application/pdf'}),bytes:pdfBytes,layout,report:{status:'proof-only',productionReady:false,profile:profile?{id:profile.id,version:profile.version,source:profile.source,sourceVerifiedAt:profile.sourceVerifiedAt,pageCountUsedForMargins:profile.pageCount,gutterInches:profile.gutterInches,outsideMarginInches:profile.outsideMarginInches,paper:profile.paper,ink:profile.ink,bleed:profile.bleed}:null,pageCount:layout.pages.length,trimInches:layout.trimInches,mediaBoxPt:[layout.widthPt,layout.heightPt],structuralPreflight:{...layoutPreflight,...writtenPreflight},font:'Noto Serif (SIL Open Font License 1.1), four static faces embedded',fontEmbedded:true,fontSizePt:layout.fontSize,lineSpacingPt:layout.leading,richTextPreserved:true,blockers}};
  }
  root.WritheonPrintPdf={create,resolveKdpPaperbackProfile:legacy.resolveKdpPaperbackProfile,rendererVersion:'2.0.0',fontFamily:'Noto Serif'};
 })(typeof globalThis!=='undefined'?globalThis:window);
