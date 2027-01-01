@@ -35,6 +35,13 @@ test('every inline click handler calls a registered application function', () =>
     ...matches(sources, /window\.([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?function\b/g),
     ...matches(sources, /window\.([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/g)
   ]);
+  // Also recognize explicit window aliases to already-declared functions, e.g.
+  // window.w15RenderSystem = render. This verifies the alias target exists
+  // rather than treating every assignment as a valid handler.
+  const aliases = [...sources.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=\s*([A-Za-z_$][\w$]*)\s*;/g)];
+  for (const [, publicName, targetName] of aliases) {
+    if (registered.has(targetName)) registered.add(publicName);
+  }
   const browserBuiltins = new Set([
     'alert','confirm','prompt','setTimeout','clearTimeout','setInterval','clearInterval',
     'requestAnimationFrame','cancelAnimationFrame','parseInt','parseFloat','encodeURIComponent',
