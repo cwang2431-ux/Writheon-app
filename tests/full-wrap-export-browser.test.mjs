@@ -58,7 +58,7 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
     title:pj.title,subtitle:'',author:pj.author,titleSize:90,fit:'cover',layers:[],
     sourceImageData,imageData:null,updated:0
    };
-   persist15();
+   persist();
    showPage('designStudio');
    return {title:pj.title,cover:pj.cover,sourceWidth:source.width,sourceHeight:source.height};
   },overrides);
