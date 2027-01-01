@@ -151,3 +151,16 @@ test('semantic headings keep at least two following paragraph lines on the same 
  const followingBodyLines=page.lines.slice(headingIndex+1).filter(line=>(line.runs||[]).some(run=>run.text.trim()));
  assert.ok(followingBodyLines.length>=2,'heading must retain at least two following paragraph lines on its page');
 });
+
+test('PDF proof reopens successfully and reports page-box and text-geometry preflight evidence',async()=>{
+ const {engine}=await createPrintEngine();
+ const result=await engine.create(sampleProject('A structurally checked proof with measured text geometry.'));
+ const check=result.report.structuralPreflight;
+ assert.equal(check.passed,true);
+ assert.equal(check.pdfReopened,true);
+ assert.equal(check.pageCount,result.report.pageCount);
+ assert.equal(check.pageBoxesChecked,result.report.pageCount);
+ assert.equal(check.mediaBoxesChecked,result.report.pageCount);
+ assert.ok(check.textLinesChecked>0);
+ assert.deepEqual(check.mediaBoxPt,result.report.mediaBoxPt);
+});
