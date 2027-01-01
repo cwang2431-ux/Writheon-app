@@ -681,3 +681,14 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - This change strengthens the formula-based paperback draft gate only. It does not add hardcover geometry, IngramSpark template import, printer-certified output, barcode validation, CMYK/PDF-X, or production print preflight.
 - Canva remains an owner-confirmed integration whose runtime entry point and end-to-end handoff are not traceable in the reviewed repository. Preserve it; do not substitute a generic link or manual editor.
 - Live Groq/Cloudflare acceptance, physical Samsung Galaxy A05 acceptance and specialist semantic/factual/originality/legal QAC remain outstanding.
+
+
+## 31. Lulu paperback formula acceptance added — 2027-01-01
+
+- Extended the full-wrap browser regression to exercise a valid Lulu paperback calculation as well as KDP. The test checks the Lulu estimate `(120 / 444) + 0.06`, rounded to six decimal places, and confirms that the exporter accepts the correctly calculated Lulu profile.
+- The same browser test also verifies KDP geometry, saved-composition recovery, rejection of unsupported IngramSpark geometry, stale page count, altered KDP spine formula despite self-consistent spread dimensions, missing back-cover copy, missing artwork and low-resolution artwork.
+- Latest application commit: `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`. Latest browser test commit: `0ede2dd591806084eb4c1d5b8077d506487630d9d459fcfb53119bbd79260932`.
+- Push workflow [53213990023](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023) and PR workflow [53213994125](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125) both passed.
+- Unit/architecture/export/gateway: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. EPUBCheck 5.4.0, independent PDF checks, Worker/Durable Object validation and clean PWA packaging passed.
+- Push artifact [18430263480](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023/artifacts/18430263480), 2,016,617 bytes. PR artifact [18431920145](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125/artifacts/18431920145), 2,016,614 bytes. Both are verification artifacts, not final PWA handoff packages.
+- Pages publication was skipped. PR #3 remains draft/open/unmerged. Production `main` and public Pages remain unchanged.
