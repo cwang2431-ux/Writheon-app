@@ -154,3 +154,13 @@ LATEST VERIFIED COVER EXPORT REGRESSION — 1 JANUARY 2027
 - CI artifact [18430613548](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269/artifacts/18430613548): 2,016,427 bytes. Verification artifact only, not final PWA handoff.
 - The exporter remains a formula-based, uncertified KDP/Lulu paperback draft. Hardcover, IngramSpark templates, barcode generation/validation, CMYK/PDF-X and production preflight are not implemented. The default 1600 × 2560 px composition is insufficient by itself for a 6 × 9 in 300-PPI print cover.
 - PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched. Live Groq/Worker, physical Samsung, traceable Canva handoff and specialist QAC remain outstanding.
+
+
+
+LATEST PAPERBACK SPINE VALIDATION — 1 JANUARY 2027
+- The full-wrap exporter now independently recomputes the expected KDP paper-specific or Lulu paperback spine formula from the saved platform, paper and final page count. A modified spine is rejected even if the spread width is altered to match it.
+- Invalid/nonpositive trim dimensions fail closed. Regression deliberately alters the spine and spread together and confirms refusal.
+- Application commit `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`; browser test commit `d39983253767d07a1e6254e219403a4c5c222cdd6631323f63baef7201e7aa12`.
+- Push [53213627792](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213627792) and PR [53213632367](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213632367) passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test and 11 Chromium browser tests, all with zero failures; EPUBCheck, PDF, Worker and PWA packaging checks passed.
+- CI artifacts 18430094528 and 18430857066 are verification builds, not final PWA handoff. Pages publishing was skipped.
+- Still outstanding: traceable owner-confirmed Canva handoff acceptance, live Groq/Worker acceptance, physical Samsung acceptance, hardcover and IngramSpark template-based cover output, production print preflight, and specialist semantic QAC. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
