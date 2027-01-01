@@ -65,9 +65,9 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
   const valid=await configure();
   const built=await page.evaluate(async()=>{const r=await window.w15BuildFullWrapPdf();if(!r.ok)return {ok:false,message:r.message};return {ok:true,filename:r.filename,widthInches:r.widthInches,heightInches:r.heightInches,spineWidthInches:r.spineWidthInches,ppi:r.pixelsPerInch,certified:r.certified,bytes:Array.from(new Uint8Array(await r.blob.arrayBuffer()))};});
   assert.equal(built.ok,true,built.message||'valid paperback full-wrap draft should build');
-  assert.equal(built.widthInches,10.52024);
-  assert.equal(built.heightInches,8.25);
-  assert.equal(built.spineWidthInches,0.27024);
+  assert.ok(Math.abs(built.widthInches-10.52024)<1e-9,'full-wrap width matches the KDP formula');
+  assert.ok(Math.abs(built.heightInches-8.25)<1e-9,'full-wrap height matches trim plus bleed');
+  assert.ok(Math.abs(built.spineWidthInches-0.27024)<1e-9,'spine width matches 120 white-paper pages');
   assert.equal(built.ppi,300);
   assert.equal(built.certified,false,'formula-based draft must never claim printer certification');
   const pdf=new TextDecoder('latin1').decode(Uint8Array.from(built.bytes));
