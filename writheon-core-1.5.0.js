@@ -805,7 +805,11 @@ window.w15BuildFullWrapPdf=async function(){
  const pages=Number(cover.printPageCount),trimMatch=String(cover.trim||'').match(/([0-9]+(?:\.[0-9]+)?)\s*×\s*([0-9]+(?:\.[0-9]+)?)/);
  if(!trimMatch||!Number.isInteger(pages)||pages<24)return fail('Enter a valid trim size and final interior page count before exporting.');
  const trimWidth=Number(trimMatch[1]),trimHeight=Number(trimMatch[2]);
+ if(!Number.isFinite(trimWidth)||!Number.isFinite(trimHeight)||trimWidth<=0||trimHeight<=0)return fail('The selected trim dimensions are invalid. Return to Cover Setup and choose a supported trim size.');
  if(!calc||calc.status!=='planning-estimate-only'||calc.platform!==cover.platform||calc.edition!==cover.edition||calc.pages!==pages||calc.trim!==cover.trim||calc.paper!==(cover.printPaper||'White')||!Number.isFinite(calc.spineWidthInches)||!Number.isFinite(calc.bleedInches)||!Number.isFinite(calc.spreadWidthInches)||!Number.isFinite(calc.spreadHeightInches)||Math.abs(calc.bleedInches-0.125)>0.000001||calc.spineWidthInches<=0)return fail('The cover measurements are missing or stale. Return to Cover Setup and recalculate the paperback dimensions.');
+ const kdpSpineFactors={'White':0.002252,'Cream':0.0025,'Standard Color':0.002252,'Premium Color':0.002347};
+ const expectedSpine=cover.platform==='Amazon KDP'?pages*kdpSpineFactors[cover.printPaper||'White']:pages/444+0.06;
+ if(!Number.isFinite(expectedSpine)||Math.abs(calc.spineWidthInches-Number(expectedSpine.toFixed(6)))>0.000001)return fail('The saved spine width does not match the selected printer, paper and final page-count formula. Return to Cover Setup and recalculate the paperback dimensions.');
  const expectedWidth=(2*trimWidth)+calc.spineWidthInches+(2*calc.bleedInches),expectedHeight=trimHeight+(2*calc.bleedInches);
  if(Math.abs(calc.spreadWidthInches-expectedWidth)>0.01||Math.abs(calc.spreadHeightInches-expectedHeight)>0.01)return fail('The saved cover measurements do not pass the spread-dimension consistency check. Recalculate them.');
  if(!String(cover.back||'').trim())return fail('Add the back-cover description in Cover Setup before exporting the full wrap.');
