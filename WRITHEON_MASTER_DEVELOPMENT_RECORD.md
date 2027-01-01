@@ -180,11 +180,16 @@ These are not optional polish items. Track each to implementation, evidence and 
 
 ## 8. Current immediate next actions
 
-1. Check workflow run #1057 for the new 19-destination navigation acceptance test.
-2. Fix any failure, then rerun the full push and pull-request workflows on the exact same head commit.
-3. Once navigation acceptance passes, expand core end-to-end browser acceptance and test every important primary control—not merely the pages.
-4. Build the missing department/Brain execution map against the original blueprint and implement in dependency order.
-5. Proceed through the outstanding release gates above, maintaining verified checkpoints and keeping production readiness **NOT APPROVED** until all mandatory gates pass.
+1. **Broaden real user-path browser acceptance:** the 19-destination navigation test now passes, but it proves page visibility and absence of uncaught runtime errors—not that every control on each page works. Add focused end-to-end tests for the complete author journey: create/open project, edit and save profile, plan, draft, revise, sections, backup/restore, voice, design, QAC and export. Assert persisted state after reload and verify errors are visible.
+2. **Audit and test every primary action:** enumerate visible buttons, forms, links and keyboard/touch actions across all 19 destinations. Classify each as working, intentionally disabled with explanation, external handoff, or defect. No inert control may be presented as functional.
+3. **Trace Canva without replacing it:** preserve the owner-confirmed connection. Locate the real integration entry point and existing handoff/API path in source and history, then add an end-to-end acceptance test for the exact workflow. Do not substitute a generic Canva website link or claim the integration is verified until the path is traceable.
+4. **Complete live-service acceptance only with owner-authorized configuration:** verify Worker deployment, CORS, gateway authentication, live Groq completion and Whisper transcription, quota/error handling and key secrecy. No deployment or billable provider call without Karl's explicit authorization and configured secrets.
+5. **Advance print production separately from the text-only proof:** implement semantic layout, actual pagination, images/tables/footnotes, typography and page-flow rules, profile-specific output, full structural/visual preflight and exact publisher templates. Keep current PDF labelled proof-only.
+6. **Finish physical-device acceptance:** install the candidate over HTTPS on the Samsung Galaxy A05, verify the exact approved emblem and both themes, persistence, update/offline recovery, microphone/voice, exports, orientation and touch behavior. Chromium CI is not a substitute.
+7. **Continue department/Brain gap closure:** map all 15 departments to the blueprint, shared state contracts, handler coverage, manual workspaces, dependency graph, checkpointing, pause/resume and recovery. Do not equate task-queue execution with a complete autonomous Brain.
+8. **Maintain release governance:** PR #3 remains draft/open/unmerged; keep `main` and public Pages unchanged. Audit the full PR divergence and complete every mandatory gate before asking for merge or deployment approval.
+
+**Latest automated checkpoint:** commit `3ad71e85a65a520027d167df8af8976f1587a5b18a19fa75aa6f5151796d4a8e` passed both push run `53071722999` and PR run `53071728035`. The following documentation-only checkpoint records that evidence in section 26. Automated readiness remains distinct from live-service, physical-device and publisher acceptance.
 
 ---
 
