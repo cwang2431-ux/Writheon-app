@@ -585,3 +585,15 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - PR PWA build artifact from run `53071728035`: artifact ID `18374665345`, archive SHA-256 `bf73e85a4481e01c4dcf2ebfe2e17eae5536c0c54ff452554b75ffd726c8cbd1`. This is a CI verification artifact, not the final user handoff package.
 
 **Verification boundary:** The green workflow establishes automated validation for this commit and reproducible package construction. It does not establish live Groq/Cloudflare credentials, deployed Worker operation, physical Samsung Android installation/acceptance, Canva end-to-end traceability, production-grade print PDF, or full semantic/factual/legal/originality QAC. Keep PR #3 draft/open/unmerged and `main` unchanged pending the remaining gates and Karl's explicit approval.
+
+
+## 27. Backup/restore, active-project reload, and voice-status regression verification (2027-01-01)
+
+- CI run **53077875524** (push) and PR run **53077878531** both completed successfully on commit `546e8fed4e1743b5ec712b041680284c157205bca709dd633db005272a282e2e`.
+- Mobile browser smoke tests passed, including backup export/import, secret exclusion, preservation of local AI/gateway settings, restored manuscript content, and active-project persistence after reload.
+- Root cause fixed in `index.html`: startup previously cleared `db.active` unconditionally. Startup now preserves the active project when it remains in the saved project collection, and clears only stale references. Application fix commit: `7656308a41d6d706c827f7307a8712ec3d39082873d3ad85465ef07506f66ff7`.
+- Voice UI regression addressed by separating device narration status from Groq/device dictation status. Dictation feedback no longer shares the narration status element. Application commit: `de5060c560aa44ec0f3107aef0b54ef13d635671142db2a331e3d79870eb4691`.
+- Playwright wait handling corrected to pass timeout in the options argument rather than the function-argument slot. Test commit: `546e8fed4e1743b5ec712b041680284c157205bca709dd633db005272a282e2e`.
+- Full run checks passed: unit/architecture/export/gateway tests; Cloudflare Worker and Durable Object validation; local Wrangler SQLite task lifecycle; EPUBCheck 5.4.0; independent PDF parser checks; mobile browser smoke tests; clean PWA package build with 26 asset references verified. Artifact uploaded for CI traceability only: ID `18376243184`, SHA-256 `d742445078682c94c7c273a92cbb9d1a95e53159d5966204b9e1d4c80352bb43`. This is **not** a final user handoff package.
+- GitHub Pages publishing job was skipped. No merge to `main`, no production deployment, and no interim PWA delivery.
+- Remaining release blockers are unchanged: live Groq/Cloudflare service acceptance requires Karl's authorized credentials and approval; physical Samsung Galaxy A05 Android acceptance remains outstanding; Canva integration entry point/evidence still needs traceability without replacing the existing feature; broader end-to-end author journey and 19-workspace/action audit remain to be completed; specialist semantic/legal/print-production checks remain distinct from automated structural tests.
