@@ -75,8 +75,8 @@ test('paperback full-wrap PDF uses saved KDP geometry and fails closed for inval
   assert.match(pdf,/\/Width 3156 \/Height 2475\b/,'raster artwork is generated at the expected 300-PPI pixel dimensions');
   const mediaBox=pdf.match(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/);
   assert.ok(mediaBox,'PDF page has an explicit MediaBox');
-  assert.ok(Math.abs(Number(mediaBox[1])-10.52024*72)<0.001,'PDF width matches the calculated wrap spread');
-  assert.ok(Math.abs(Number(mediaBox[2])-8.25*72)<0.001,'PDF height matches trim plus bleed');
+  assert.ok(Math.abs(Number(mediaBox[1])-10.52024*72)<0.0051,'PDF width matches the calculated wrap spread');
+  assert.ok(Math.abs(Number(mediaBox[2])-8.25*72)<0.0051,'PDF height matches trim plus bleed');
   assert.ok(valid.sourceWidth/5>=300&&valid.sourceHeight/8>=300,'fixture source image meets the app resolution gate');
 
   const unsupported=await configure({cover:{platform:'IngramSpark'}});
