@@ -45,13 +45,13 @@ test('manual cover layer typography and effects survive save, reload and backup 
    const originalId=selectedCoverLayerId;
    w15DuplicateSelectedLayer();
    const duplicateId=selectedCoverLayerId;
-   w15MoveSelectedLayer(1);
+   w15MoveSelectedLayer(-1);
    const orderAfterMove=project().core.designStudio.layers.map(layer=>layer.id);
    w15DeleteSelectedLayer();
    w15SelectLayer(originalId);
    return {originalId,duplicateId,orderAfterMove,layers:project().core.designStudio.layers.map(layer=>({id:layer.id,text:layer.text}))};
   });
-  assert.ok(operations.orderAfterMove.indexOf(operations.duplicateId)>operations.orderAfterMove.indexOf(operations.originalId),'Move up must change the duplicated layer stacking order.');
+  assert.ok(operations.orderAfterMove.indexOf(operations.duplicateId)<operations.orderAfterMove.indexOf(operations.originalId),'Move down must change the duplicated layer stacking order.');
   assert.ok(operations.layers.some(layer=>layer.id===operations.originalId),'Deleting a duplicate must preserve the original layer.');
   assert.ok(!operations.layers.some(layer=>layer.id===operations.duplicateId),'Deleted duplicate must be removed from the project model.');
   const crudSaved=await page.evaluate(()=>JSON.parse(localStorage.getItem('writheon_foundation_v01')||'{}').projects?.[0]?.core?.designStudio?.layers||[]);
