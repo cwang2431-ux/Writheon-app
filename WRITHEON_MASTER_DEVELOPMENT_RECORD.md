@@ -765,3 +765,13 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - UI commit: `3739540651b4557c4113f4764fb42db0aa4ca4e1aa70ad9d7fa6a7766228c517`; core commit: `ecc94684efc85591f6bda2e0825863614a32d17436942b6d8ddbdfbf48335a69`; regression test: `7615beb2dfb2d70222d36b12fe62ea21a1e7af10ed7f53e180260d69bce5f38d`.
 - Push workflow [53245201212](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245201212) and PR workflow [53245205994](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245205994) both passed.
 - These changes extend the basic text-layer editor; they do not represent a complete professional layered design suite or print certification. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+## 38. Manual cover text-layer opacity — 2027-01-01
+
+- Added a 0–100 percent opacity control for selected manual cover text layers. Selecting a layer restores its saved opacity; edits persist `layer.opacity`; the canvas renderer applies alpha per layer and resets it after each layer so transparency does not leak to subsequent text.
+- Existing projects without an opacity value default to 100 percent. The control clamps values to the supported range.
+- Added `tests/cover-layer-opacity.test.mjs` to verify control bounds, saved-value restoration, backward-compatible default, rendering and alpha reset.
+- UI commit: `820a6aded43e3f0aa6e243330f69f0448d9c9f42900b83da87db712d6b05d8cd`; core commit: `cc2b222835727558c94525bf1ef0940a206d70bad82296a87f233171941fc1ec`; regression test: `28928077136c7a5c571e5df4beef0bef4080b081832458c0c9a628b67fedd1a8`.
+- PR workflow [53245525042](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245525042) completed successfully. Push workflow [53245517789](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245517789) was still running at the time of this record update.
+- This extends the existing manual text-layer controls; it does not certify print output or complete the full professional design suite. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
