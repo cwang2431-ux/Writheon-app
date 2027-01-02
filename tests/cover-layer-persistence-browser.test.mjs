@@ -42,9 +42,9 @@ test('manual cover layer typography and effects survive save, reload and backup 
   await page.locator('#w15LayerColor').evaluate((element,value)=>{element.value=value;element.dispatchEvent(new Event('change',{bubbles:true}));},'#e8c477');
   await page.locator('#w15LayerAlign').selectOption('left');
   const operations=await page.evaluate(()=>{
-   const originalId=selectedCoverLayerId;
+   const originalId=w15GetSelectedLayerId();
    w15DuplicateSelectedLayer();
-   const duplicateId=selectedCoverLayerId;
+   const duplicateId=w15GetSelectedLayerId();
    w15MoveSelectedLayer(-1);
    const orderAfterMove=project().core.designStudio.layers.map(layer=>layer.id);
    w15DeleteSelectedLayer();
