@@ -1,30 +1,27 @@
-WRITHEON 1.5.0 — FEATURE STATUS
 
-IMPLEMENTED IN SOURCE
-- Additive 1.5.0 project-core migration; legacy local project storage key preserved.
-- System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
-- Offline publishing-profile save action and built-in Offline FAQ page.
-- Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
-- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
-- QAC report handoff and local Sheriff consistency audit.
-- Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
-- Final Writheon brand identity: integrated W/open-book emblem, deep-blue book pages, champagne-gold W, wordmark and gold tagline.
-- Scalable app icon and PWA manifest; install pathway enabled for HTTPS Android Chrome.
-- Service-worker cache version 1.5.4 includes the app icon and 1.5.0 orchestration module.
-- User-controlled PWA update notice appears when a newer service worker takes control; refresh applies the downloaded app shell without reinstalling.
-- Automated Chromium smoke test at a 390×844 viewport: app boot, branding, dashboard navigation, manifest/icon retrieval and offline-shell reload.
 
-NOT IMPLEMENTED / NOT CERTIFIED
-- Full semantic/factual/originality/legal/math/science/accessibility QAC.
-- Full publisher-specific standards for every product variation and every supported platform.
-- Full layer-based professional Design Studio and AI artwork.
-- Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
-- Production-grade DOCX/EPUB exports and full interior typesetting.
-- Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
-- Real physical Android acceptance, deployed Worker, live Groq/API security, live KDP/print-shop and publisher acceptance tests.
+## Current-head PWA archive inspection — 31 December 2026
 
-TEST STATUS
-- 30 automated tests passed in the latest verified GitHub Actions run, including the Chromium mobile-sized/offline smoke test.
-- No physical Android device test or live provider test is claimed.
-- The application is not yet certified for production publishing or full blueprint completion.
+- Downloaded and extracted the current-head CI artifact [18345251743](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53002192620) into the verification workspace. Archive size: 392,930 bytes; SHA-256: `384e89a614c667bf4de3025c8211b478a23f0afbdec52f635f781226bc5a8e52`; 26 archive entries, with the expected single-level deployable PWA layout.
+- Verified `manifest.webmanifest` contains the 192px, 512px and maskable 512px PNG install icons. Verified `assets/writheon-logo-master.png` is 51,140 bytes and retains the approved master SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- Verified the packaged `index.html` contains the install button's `installWritheon()` click handler and the handler definition. The archive matches the artifact metadata byte-for-byte.
+- Exact whole-word search of packaged source found no Canva integration code or branded entry point; Canva appears only in README/FAQ/user-guide explanatory text. This confirms the traceability gap in the shipped package; it does not prove that no external Canva-side configuration exists. Preserve the owner-confirmed feature and do not substitute a generic link or manual cover canvas.
+- Archive inspection confirms package integrity and expected PWA assets only. It does not establish physical Android acceptance, live AI connectivity, publisher-ready print output or final release approval.
+
+
+## Follow-up CI confirmation — 31 December 2026
+
+- Documentation and archive-inspection commit `369858dd8f05a4ad1a78fbad03b484eb0007f4236353d8b8f0fd1116ce1188ad` completed push workflow [53004032694](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53004032694) successfully. All 21 test-job steps passed; the Pages publication job was skipped as required.
+- This confirms the latest documentation-only follow-up did not break the build. It does not add new application functionality or close the previously documented Canva, live-provider, print-production, or physical-device acceptance blockers.
+
+## Engineering checkpoint — 31 December 2026, 18:40 Jamaica time
+
+- Active development branch head: `ec73c048dc871b9375030bef34f460d57f6cde052684fee9d4311d702245b557`. Production `main` and the public Pages deployment remain unchanged.
+- Storage-quota regression: `tests/storage-browser.test.mjs` now simulates a quota exception during a project save. It verifies truthful failure reporting, preservation of the last durable snapshot, retention of the unsaved edit in the current session, and no uncaught page error. The preceding push and PR workflows (runs `53055392291` and `53055396660`) passed.
+- Latest branch-head push run `53055654419`, attempt 1, failed only in the Groq Whisper browser test: the test timed out waiting for the recorder button to enter its recording state. Unit/architecture/export/gateway tests, Worker bundle validation, Durable Object lifecycle, EPUBCheck and independent PDF checks passed in that attempt. Failed browser test job `164288272080` was rerun as attempt 2; its result is pending at this checkpoint. Do not describe the latest head as fully green until the rerun passes.
+- Canva: Karl has confirmed that a Canva connection exists and it must be preserved. The current branch's application source and packaged asset evidence still do not expose a traceable Canva integration entry point or acceptance test. This is an evidence/traceability gap, not proof that an external Canva-side configuration is absent. Do not replace it with a generic link or the manual cover canvas.
+- Print output remains proof-only: current PDF 2.0 slice is text-only KDP paperback no-bleed for 5 × 8 and 6 × 9 in, black ink, white/cream paper, left-to-right. Images, tables, footnotes, bleed, CMYK/PDF-X, full production preflight, visual page review and publisher Previewer acceptance remain outstanding.
+- WQAC remains a deterministic structural baseline, not semantic/factual/originality/legal/specialist validation. Its own Integrity Charter correctly blocks release when required controls or evidence are missing.
+- Live Groq/Cloudflare Worker deployment and real API validation remain unverified; credentials and deployment authorization are required. Physical Samsung Galaxy A05 acceptance (install, offline use, persistence and microphone) remains outstanding.
+- The exact approved Writheon master logo is committed and referenced in the app header. CI package verification must continue to check all proportional launcher icon variants and visual appearance; physical Android launcher acceptance is still pending.
+- Release decision: NOT READY. Keep PR #3 draft/open. Do not merge, publish Pages, deploy the Worker or hand over an interim PWA. A final PWA is only appropriate after the agreed release gates pass and Karl explicitly approves production changes.

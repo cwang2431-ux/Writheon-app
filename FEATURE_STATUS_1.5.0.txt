@@ -1,27 +1,198 @@
 WRITHEON 1.5.0 — FEATURE STATUS
+Last reviewed: 2026-12-31
+Repository: cwang2431-ux/Writheon-app
+Working branch: writheon-complete-build
 
-IMPLEMENTED IN SOURCE
+IMPLEMENTED IN SOURCE (NOT A CLAIM OF COMPLETE PRODUCT ACCEPTANCE)
+- Canva connection: Karl confirms an existing integration and it must be preserved. The current packaged runtime has no traceable Canva-specific entry point or end-to-end acceptance evidence; do not replace it with a generic link or manual canvas.
 - Additive 1.5.0 project-core migration; legacy local project storage key preserved.
 - System & Progress screen with workflow stages, stage validation, global save-and-continue, local progress and completion gate.
 - Offline publishing-profile save action and built-in Offline FAQ page.
-- Manual Character Bible and Narrative Architecture screen; saved character/narrative context is included in AI writing prompts.
-- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu print products.
+- Manual Character Bible and Narrative Architecture screens; saved character/narrative context is included in AI writing prompts.
+- Cached source-linked starter rules for KDP Kindle ebook, paperback and hardcover, plus selected IngramSpark and Lulu products.
 - QAC report handoff and local Sheriff consistency audit.
-- Offline manual cover canvas: image import, orientation/dimensions, fit, background, title/subtitle/author, save composition, PNG export.
-- Final brand system: integrated W/open-book emblem, deep-blue book, champagne-gold W, Writheon wordmark and gold tagline; separate scalable app icon.
-- PWA manifest uses the final SVG app icon; installation gate enabled; service-worker cache version 1.5.2.
-- Updated service-worker cache includes 1.5.0 module.
+- Deterministic WQAC checks for the hard 30,000-word combined manuscript/section ceiling, unresolved placeholders including citation-needed/source-needed/verify markers, numbered citation/source-register gaps, duplicate long paragraphs across chapter/section boundaries, duplicate chapter-title detection, ISBN checksums, and basic source URL/source-register structure. Generation preflights and clamps each batch to the remaining word budget; over-limit AI output is rejected without truncating saved text. This remains a structural baseline, not semantic or factual verification.
+- Manual front-cover canvas: image import, dimensions, fit, background, title/subtitle/author, save composition and PNG export.
+- KDP/Lulu paperback planning calculator and formula-based 300-PPI paperback full-wrap PDF draft with blank barcode reserve. This is explicitly not printer-certified.
+- General text-only PDF proof now uses `writheon-print-pdf-2.0.0.js`: four embedded, OFL-licensed Noto Serif faces, actual font-metric wrapping, Unicode ToUnicode maps, and explicit rejection of unsupported glyphs. Tested accented Latin, Greek and Cyrillic. The KDP paperback no-bleed profile supports 5 × 8 in and 6 × 9 in, black ink, white/cream paper and LTR only; it calculates page-count-dependent gutters after pagination, applies 0.25 in outside / 0.7 in top-bottom margins and pads to even pages. Still text-only: no images, tables, footnotes, bleed or full production preflight. Proof-only. Noto Serif is not Georgia.
+- Local-save revision checks, Save versus Save & Continue semantics, prompt-draft persistence/restore, and mode-aware automatic queue recovery.
+- Device/browser speech-synthesis voice enumeration, selection, persistence and playback for narration and User Guide. Speech recognition is separate and permission-dependent.
+- Optional Groq model overrides per task group: planning, chapter writing, manuscript editing, front/back matter and cover copy. Each task uses one model at a time; blank overrides fall back to the saved default model. OpenAI provider integration is not implemented.
+- PWA service-worker shell and offline caching. Latest cache identifier: writheon-shell-1.6.66.
+- Exact owner-approved master logo is committed at `assets/writheon-logo-master.png` and used unchanged in the header; proportional 192 px, 512 px and maskable 512 px icons are included in the manifest, favicon/touch-icon references and service-worker package.
+- DOCX and EPUB manuscript exports use Georgia 12.5 pt with 16.5 pt line spacing by default. Archive verification checks required parts, directory structure, safe entry names and CRC integrity before the browser download is requested. This verifies package structure and bytes, not publisher acceptance or identical rendering across reading apps.
 
+CURRENT AUTOMATED VERIFICATION
+- Latest KDP profile and embedded-font PDF renderer commit `5270268e994edbaf99f133760af67e667f8c6635d4e4254f0c569695b4085dc2` is verified by successful push and pull-request CI; public Pages publishing was skipped.
+- Latest code/test head `5270268e994edbaf99f133760af67e667f8c6635d4e4254f0c569695b4085dc2`: push [53030447484](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53030447484) and PR [53030455395](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53030455395) both passed. Latest docs head `04f29ba5470fa05cf7977372234705d1bbd554db5cf6d475f850564968d51863` was revalidated by push [53032458778](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53032458778) and PR [53032465101](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53032465101), both successful. Unit/architecture/export/gateway: 200 passed, 0 failed; local SQLite Durable Object lifecycle: 1 passed; official EPUBCheck 5.4.0, independent PDF checks, five mobile Chromium tests and clean PWA packaging passed. Pages publishing was skipped.
+- Tests cover every current KDP gutter threshold, minimum/maximum supported page counts, no-bleed/LTR/trim restrictions, profile application and even-page padding. The latest unit/architecture/export/gateway suite passed 200 tests with zero failures.
+- Latest CI artifact [18355958856](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53030970085): 2,011,707 bytes, SHA-256 `2e2475d3a95ea6895cb1d555d63ca665b1f8e26c6199397790b3641925be6237`. It is a CI verification artifact, not the final PWA handoff. Cache `writheon-shell-1.6.66` includes the v2 renderer, both local libraries and four font faces; the PWA package test verifies their presence.
+- Production remains not release-ready: the proof uses Noto Serif rather than Georgia and still lacks image/table/footnote layout, interior bleed, PDF/X/CMYK, full PDF preflight, KDP Previewer acceptance, production-grade cover templates, live gateway validation and physical Samsung acceptance.
 NOT IMPLEMENTED / NOT CERTIFIED
-- Full semantic/factual/originality/legal/math/science/accessibility QAC.
-- Full publisher-specific standards for every product variation and every supported platform.
-- Full layer-based professional Design Studio and AI artwork.
-- Full paperback/hardcover wrap PDF, certified spine calculator, print PDF preflight.
-- Production-grade DOCX/EPUB exports and full interior typesetting.
-- Complete end-to-end automated/hybrid department handoffs.
-- OpenAI provider, secure multi-provider control centre, persistent cloud jobs and sync.
-- Real-device Android, browser, live API, live KDP/print-shop acceptance tests.
+- Full semantic/factual/originality/plagiarism/legal/mathematics/science/accessibility WQAC and independent specialist validation.
+- Complete, continuously refreshed publisher standards for every product variation, locale, trim, binding, paper and ink option.
+- Full professional layer-based Design Studio, advanced object editing, licensed asset provenance and complete AI artwork workflow.
+- Exact printer-template-driven paperback/hardcover/IngramSpark/Lulu wrap generation, barcode, CMYK/PDF-X and independent print preflight.
+- Production-grade print interior PDF: embedded licensed fonts, full pagination, headers/footers, complex images/tables/footnotes, final PDF preflight and publisher acceptance.
+- Direct OpenAI API provider integration and secure multi-provider control centre. Current routing is Groq only.
+- Live Groq/Cloudflare Worker deployment, credential-backed account completion, production CORS/security/rate-limit tests and live service acceptance.
+- Traceable Canva handoff entry point and end-to-end acceptance evidence; preserve Karl's owner-confirmed integration while investigating.
+- Physical Android installation/offline/save/restore/voice/microphone acceptance on Karl's Samsung Galaxy A05.
+- Cross-device cloud sync with conflict-safe merges, durable background behavior after app closure, and publisher/retailer acceptance.
+BRANDING AND INSTALLATION STATUS
+- The exact owner-approved master image is integrated unchanged at `assets/writheon-logo-master.png`: 500 × 500 RGBA, 51,140 bytes, SHA-256 `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- Proportional derivatives are packaged as `icons/writheon-icon-192.png`, `icons/writheon-icon-512.png` and `icons/writheon-icon-maskable-512.png`. The manifest references all three; the header uses the exact master; the favicon/touch icon and service worker reference the approved artwork/derivatives.
+- The package script verifies the original master hash and the icon references. CI and independent archive inspection confirm the master is byte-identical to the approved source.
+- This verifies source/package integrity, not physical-device visual acceptance. Do not redraw, recolour, crop, distort or substitute the master artwork.
+- Current service-worker cache identifier: `writheon-shell-1.6.64`.
+RELEASE RULE
+Do not merge, deploy publicly, or hand over a release package until all required product features, export gates, WQAC gates, exact branding, security checks and real-device acceptance criteria are satisfied. Do not describe proof-only exports or draft covers as printer-ready.
 
-TEST STATUS
-- Source syntax, JSON manifest, service-worker syntax, HTML structure, archive integrity and focused unit tests must be run before release.
-- No live third-party or real-device validation is claimed by this status file.
+
+## Latest verification record — 31 December 2026
+
+- Code/test head `e313c413110d1266764b5a79dc8c787442590bae53abb354ac21ddb4fe031c4a`: push run [53016137721](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016137721) and PR run [53016144225](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016144225) passed all 17 main workflow stages.
+- Documentation head `d502dba52e3fdcab5371157c1966db7ec3a9f8c1af67787d21f3c9af1d730591): push run [53016516936](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016516936) and PR run [53016520535](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53016520535) passed all 17 main workflow stages.
+- Unit/architecture/export/gateway suite: 192 passed, 0 failed; local SQLite Durable Object lifecycle, EPUBCheck 5.4.0 fixture, independent PDF parser checks and five mobile Chromium smoke tests passed.
+- Latest verified CI package artifact: ID `18350559160`, 26 files, 393,613 bytes, SHA-256 `0356a88c4a0bedff181578ffa2b273062af972b9dd198894d2c822018674d8c0`. The archive was independently downloaded and verified; master logo SHA-256 remains `89d08ac0c33398609a3d81d16d7f13e73326870660d07c20fe36fb92fc170b0c`.
+- The public Pages job was skipped. PR #3 remains draft/open/unmerged; production `main` is unchanged. No production deployment or final PWA handoff is authorized.
+- External acceptance blockers remain live Groq/Cloudflare account validation, traceable Canva handoff acceptance, physical Samsung Android testing, production print interiors and publisher-specific covers, full semantic/specialist QAC, and publisher/retailer acceptance.
+
+
+KDP PAPERBACK PROFILE — 31 DECEMBER 2026
+- Added `resolveKdpPaperbackProfile` and the Publishing-screen white-paper / cream-paper proof actions.
+- Supported only: KDP paperback, 5 × 8 in or 6 × 9 in, black ink, white or cream paper, LTR, no interior bleed.
+- Gutter thresholds: 0.375 in (24–150), 0.5 in (151–300), 0.625 in (301–500), 0.75 in (501–700), 0.875 in (701–828); outside 0.25 in; top/bottom 0.7 in.
+- Profile source: https://kdp.amazon.com/en_US/help/topic/G201857950, checked 2026-12-31.
+- The output remains proof-only. Four Noto Serif font faces are embedded and independently verified, but the output remains text-only and lacks images, tables, footnotes, bleed, PDF/X/CMYK, full independent production preflight and publisher preview acceptance. Noto Serif is not Georgia; physical print acceptance remains mandatory.
+
+
+LATEST AUTOMATED VERIFICATION — 31 DECEMBER 2026
+- Tested source head: `5e29ece218bbd215c6c894764b76d2b4c29421a1b55b1c4926ca11c0ade916f0`.
+- Push [53044004019](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044004019) and PR [53044011425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53044011425) both passed all 17 main test/build stages. Pages publishing was skipped.
+- Unit/architecture/export/gateway: 209 passed, 0 failed; local SQLite Durable Object lifecycle: 1 passed; EPUBCheck 5.4.0: 0 fatals/errors/warnings/infos; independent PDF inspection and five mobile Chromium smoke tests passed.
+- Targeted semantic-heading keep-with-next regression passed. Clean PWA packaging verified 26 referenced assets.
+- CI artifact 18362067155: 2,011,978 bytes; SHA-256 `8beb7c6f05aba540a55475d21dc62f119c5cba0d23b49cf4569b4f22bfd9b3fc`. Verification artifact only, not final PWA handoff.
+- PR #3 remains draft/open/unmerged; production main and public Pages remain untouched. Live Groq/Worker, traceable Canva acceptance, physical Samsung acceptance and production publishing requirements remain outstanding.
+- AI routing remains Groq-only. Gemini is not integrated; no provider change was made.
+
+
+LATEST AUTOMATED VERIFICATION — MICROPHONE PERMISSION REGRESSION (31 DECEMBER 2026)
+- Tested source head: `9924f2ebd26423712058270272055d268993cd9a2ca9d7d3649d65324ea6e4ca`.
+- Push [53047916720](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047916720) and PR [53047921996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53047921996) both passed all 17 main workflow stages.
+- 209 unit/architecture/export/gateway tests passed; Worker and local SQLite lifecycle checks passed; EPUBCheck 5.4.0 and independent PDF checks passed; mobile Chromium and clean PWA package checks passed.
+- New browser regression `tests/microphone-permission-browser.test.mjs` covers denied/granted microphone permission in both User Guide dictation and Voice Studio chapter dictation, recognition gating, and release of temporary permission-probe tracks. Browser step passed in both workflows.
+- CI artifact 18363587140: 2,011,975 bytes; SHA-256 `1859ede56bb782f6651884d129f5b4833523be5b0880093adc59420116b3c1e9`. Verification artifact only; not final handoff.
+- Pages publishing skipped; PR #3 remains draft/open/unmerged; production main unchanged. Physical Samsung testing, live Groq/Worker acceptance, traceable Canva acceptance and production publishing checks remain outstanding.
+- AI routing remains Groq-only; Gemini is not integrated.
+
+
+LATEST AUTOMATED VERIFICATION — PROJECT CREATION REGRESSION (31 DECEMBER 2026)
+- Tested source head: `6ad474b87da31f6c301f4ff006dff4bb5a9ef9578520be68f6567dff62b48382`.
+- Push [53048297461](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048297461) and PR [53048302386](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53048302386) both passed all 17 main workflow stages.
+- New browser regression `tests/project-creation-browser.test.mjs` passed: creates from Project Home and My Projects, confirms distinct project IDs and immediate persistence, reloads and verifies both projects survive. No uncaught browser errors.
+- Microphone permission regression also passed for both dictation paths. Unit/architecture/export/gateway suite: 209 passed; Worker and SQLite lifecycle checks, EPUBCheck 5.4.0, independent PDF checks, mobile Chromium suite and PWA packaging passed.
+- Push artifact 18364341463: 2,011,975 bytes; SHA-256 `158a64ed56071982048a981aed9de5e7c8b4a992a308ee70500c3c139e893c92`. Verification artifact only, not final handoff.
+- Pages publishing skipped; PR #3 remains draft/open/unmerged; production main unchanged. Live Groq/Worker, traceable Canva, physical Samsung and production publisher acceptance remain outstanding.
+- AI routing remains Groq-only; Gemini is not integrated.
+
+
+VOICE DICTATION IMPLEMENTATION BOUNDARY
+- Writing Studio has two distinct dictation paths: a dedicated Groq Whisper recorder (MediaRecorder audio upload through the Groq route) and a browser SpeechRecognition / webkitSpeechRecognition device fallback. Do not conflate the two paths.
+- Groq Whisper returns a transcript to the open chapter and saves it; the user must review the transcript. The device fallback uses browser recognition and does not upload audio to Groq.
+- Automated browser coverage verifies Groq recording, authenticated multipart submission, transcript insertion, chapter save, recorder-failure cleanup, microphone release, and device microphone permission behavior. Live Groq account/Worker acceptance and physical Android microphone acceptance remain outstanding.
+
+
+## GROQ WHISPER DICTATION — IMPLEMENTED IN DEVELOPMENT BRANCH (31 DECEMBER 2026)
+- Writing Studio has a dedicated Groq Whisper recorder and a separate device-dictation fallback. Browser MediaRecorder records WebM/Opus audio, caps recording at 60 seconds and client upload at 9 MB, and releases microphone tracks after recording.
+- Authenticated Worker route `/api/groq/openai/v1/audio/transcriptions` validates multipart input, file size/type, allowed Whisper model IDs, optional language and prompt lengths, then forwards audio to Groq with the server-side `GROQ_API_KEY`. Default: `whisper-large-v3-turbo`; `whisper-large-v3` is also permitted. The response is inserted into the open chapter and saved; user review is required.
+- Direct-mode calls use the configured Groq API key in the browser and remain less secure. Worker mode keeps the provider key server-side. The personal gateway token is browser-visible and is not multi-user authentication.
+- Push workflow [53052713425](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425) passed all 22 main job stages. Unit/architecture/export/gateway: 212 passed, 0 failed; local SQLite task lifecycle, Worker bundle, EPUBCheck 5.4.0, independent PDF inspection, all 8 mobile-browser tests, clean PWA packaging and artifact upload passed. Browser test specifically exercised recording, authenticated multipart submission, transcript insertion, chapter save and microphone track release.
+- CI artifact [18366765059](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53052713425/artifacts/18366765059): 2,014,537 bytes; SHA-256 `8eb1408995d2a47ffb619f158d5e9a25bc407f70e1aa60de833e34f59d12394f`. This is a CI verification artifact, not final PWA handoff.
+- Live Groq transcription, live Worker deployment and physical Samsung acceptance remain unverified. CI used a mocked Groq response; do not describe this as a live account test. Groq charges/quotas apply.
+
+
+LATEST VERIFIED SOURCE CHECKPOINT — 31 DECEMBER 2026
+- Latest code/test head: `556aeba97eeefc6cfcd688e80473c6d8fa129a767f4a81ba167d851aa54e16bf`.
+- Push [53053518010](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053518010) and PR [53053522363](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053522363) both passed all 22 main workflow stages. Pages publishing was skipped.
+- Unit/architecture/export/gateway suite: 215 passed, 0 failed. Separate local Durable Object lifecycle: 1 passed. Mobile browser suite: 8 passed, including Groq Whisper audio recording, authenticated multipart submission, transcript insertion and save, microphone permission behavior, project creation/persistence, navigation and offline-shell checks.
+- Worker bundle validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload all passed.
+- Service-worker shell cache is now `writheon-shell-1.6.67`; the cache-version regression test is included in the main CI command and passed.
+- CI artifact [18365148965](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53053518010/artifacts/18365148965): 2,015,403 bytes; SHA-256 `de55a8f448cf7b6d062a9a64be14b0f06f1c45b5f33abcdfea2885b83e15283a`. This is a verification artifact, not the final PWA handoff.
+- Live Groq account transcription and deployed Worker remain unverified; automated tests use a mocked upstream. Physical Samsung acceptance, Canva traceability, production print interiors/covers and full semantic/specialist QAC remain release blockers.
+- PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched.
+
+
+RECORDER FAILURE SAFETY — VERIFIED ON `87ce4a20f73f0008880fa1119c7f9706a005701ef12bba9f5d10aae9de4732ea`
+- MediaRecorder errors now discard incomplete audio, stop/release the microphone stream, reset the recording control and preserve the existing chapter. Incomplete recordings are not sent to Groq.
+- The Groq Whisper browser regression simulates a recorder failure after a successful transcription and verifies no second upload occurs, manuscript text remains unchanged, and microphone tracks are released.
+- Push workflow [53054188345](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53054188345) passed all 22 main stages; 215 unit/architecture/export/gateway tests, one local Durable Object lifecycle test and eight mobile browser tests passed. The PR workflow was still running browser setup at the time of the checkpoint.
+
+
+STORAGE QUOTA FAILURE REGRESSION — VERIFIED 31 DECEMBER 2026
+- Added a real mobile Chromium regression that simulates a `QuotaExceededError` while saving an edited project. It verifies that Writheon reports the failed save (never "Saved locally"), preserves the last successfully persisted project snapshot, keeps the unsaved edit visible in the current session, and raises no uncaught browser exception.
+- Source/test head: `2b85abcaf0e7e3d772d3e63c0b85e8841afd9cd0bd8045705ce65f6cde4b3d60`.
+- Push workflow [53055392291](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291) and PR workflow [53055396660](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055396660) both passed all 22 workflow stages. Unit/architecture/export/gateway suite: 215 passed, 0 failed; local Durable Object lifecycle: 1 passed; mobile browser suite: 9 passed, 0 failed. EPUBCheck, independent PDF validation and clean PWA packaging passed.
+- CI artifact [18367297549](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53055392291/artifacts/18367297549): 2,015,477 bytes; SHA-256 `efc4c112c93c29203c30ce7860c67e34bf21e3fae4a4c02b705ff0bbe1c6ce26`. CI verification artifact only, not final PWA handoff.
+- This test verifies truthful failure reporting and preservation of the last durable snapshot; it does not provide cloud backup or guarantee the unsaved edit survives a browser restart. Storage quota recovery remains a user action.
+
+
+LATEST VERIFIED CI — 1 JANUARY 2027
+- Push workflow [53077875524](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077875524) and PR workflow [53077878531](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077878531) both passed on commit `546e8fed4e1743b5ec712b041680284c157205bca709dd633db005272a282e2e`.
+- Unit/architecture/export/gateway suite: 216 passed, 0 failed. Separate local Durable Object lifecycle: 1 passed. Mobile browser suite: 10 passed, 0 failed, including project backup export/import with provider-secret exclusion and credential preservation, active-project persistence after reload, Groq Whisper dictation, microphone permission, navigation, storage, and undo/redo.
+- EPUBCheck 5.4.0: 0 fatals, 0 errors, 0 warnings, 0 infos. Independent PDF parser checks and clean PWA packaging passed; package script verified 26 asset references. CI artifact [18376243184](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53077875524/artifacts/18376243184), SHA-256 `d742445078682c94c7c273a92cbb9d1a95e53159d5966204b9e1d4c80352bb43`. Verification artifact only, not final handoff.
+- Pages publishing skipped; PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched. Live Groq/Worker validation, physical Samsung acceptance, traceable Canva acceptance, production print interiors/covers and specialist semantic QAC remain release blockers.
+
+
+
+LATEST VERIFIED COVER EXPORT REGRESSION — 1 JANUARY 2027
+- Tested code/test head: `a8378992e8d5abef8af286b00ee50cb585f765ec109fa2ebad99e6013e88c51e`.
+- Push [53212474269](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269) and PR [53212478740](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212478740) both passed.
+- Unit/architecture/export/gateway suite: 219 passed, 0 failed. Local SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. Worker validation, EPUBCheck 5.4.0, independent PDF checks, clean PWA packaging and artifact upload passed; 26 package asset references verified.
+- Full-wrap regression covers KDP 5 × 8 in / 120 pages / white paper and 6 × 9 in / 240 pages / white paper, expected spine and spread dimensions, 300-PPI pixel dimensions, PDF MediaBox, stale calculations, unsupported printer, missing back copy, missing artwork and low-resolution refusal.
+- Saved flattened composition recovery is fixed and tested: the exporter reopens the persisted composition and does not overwrite it with a blank canvas. The 6 × 9 in browser fixture now uses 1800 × 2700 px, the minimum 300-PPI raster dimensions.
+- CI artifact [18430613548](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53212474269/artifacts/18430613548): 2,016,427 bytes. Verification artifact only, not final PWA handoff.
+- The exporter remains a formula-based, uncertified KDP/Lulu paperback draft. Hardcover, IngramSpark templates, barcode generation/validation, CMYK/PDF-X and production preflight are not implemented. The default 1600 × 2560 px composition is insufficient by itself for a 6 × 9 in 300-PPI print cover.
+- PR #3 remains draft/open/unmerged; production `main` and public Pages remain untouched. Live Groq/Worker, physical Samsung, traceable Canva handoff and specialist QAC remain outstanding.
+
+
+
+LATEST PAPERBACK SPINE VALIDATION — 1 JANUARY 2027
+- The full-wrap exporter now independently recomputes the expected KDP paper-specific or Lulu paperback spine formula from the saved platform, paper and final page count. A modified spine is rejected even if the spread width is altered to match it.
+- Invalid/nonpositive trim dimensions fail closed. Regression deliberately alters the spine and spread together and confirms refusal.
+- Application commit `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`; browser test commit `d39983253767d07a1e6254e219403a4c5c222cdd6631323f63baef7201e7aa12`.
+- Push [53213627792](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213627792) and PR [53213632367](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213632367) passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test and 11 Chromium browser tests, all with zero failures; EPUBCheck, PDF, Worker and PWA packaging checks passed.
+- CI artifacts 18430094528 and 18430857066 are verification builds, not final PWA handoff. Pages publishing was skipped.
+- Still outstanding: traceable owner-confirmed Canva handoff acceptance, live Groq/Worker acceptance, physical Samsung acceptance, hardcover and IngramSpark template-based cover output, production print preflight, and specialist semantic QAC. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
+
+
+
+LULU PAPERBACK FORMULA ACCEPTANCE — 1 JANUARY 2027
+- Full-wrap browser regression now verifies both valid KDP and valid Lulu paperback spine formulas. It also rejects a modified KDP spine even when the spread width is changed to remain internally consistent.
+- Latest application commit: `a82efaeab606ed8585c027b1a2b90d1e6394553d336db5d71fe2bd5beabfa88a`. Latest test commit: `0ede2dd591806084eb4c1d5b8077d506487630d9d459fcfb53119bbd79260932`.
+- Push [53213990023](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023) and PR [53213994125](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125) both passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test, 11 mobile Chromium browser tests; zero failures. EPUBCheck, independent PDF, Worker and PWA packaging checks passed.
+- Artifacts 18430263480 and 18431920145 are CI verification packages only. Pages publication skipped.
+- The full-wrap exporter remains a formula-based, uncertified paperback draft. Hardcover, IngramSpark template-driven output, barcode validation, CMYK/PDF-X and production print preflight remain unsupported. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
+
+LATEST VERIFIED COVER-LAYER PERSISTENCE — 2 JANUARY 2027
+- Latest tested branch head: `22aaf98655f35bf235f499cc2cd7e2af3e482427c831cc367446343629d9f58b`.
+- PR workflow [53252220996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53252220996) passed: 219 unit/architecture/export/gateway tests, 1 SQLite Durable Object lifecycle test and 12 mobile Chromium browser tests; zero failures.
+- The new cover-layer browser regression checks add, duplicate, reorder and delete operations; verifies the resulting layer collection in local persisted project data; saves custom text-layer settings; reloads the browser; and checks that the settings are restored and included in the project backup.
+- Worker/Durable Object bundle validation, EPUBCheck 5.4.0, independent PDF checks and clean PWA packaging passed. Pages publishing was skipped.
+- This is automated Chromium evidence, not physical Samsung acceptance or live Groq/Worker account acceptance. The build is not the final PWA handoff. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+LATEST VERIFIED SELECTED COVER-LAYER IMMEDIATE PERSISTENCE — 2 JANUARY 2027
+- Tested branch head: `456ea9b14ae03e32066254422126bc581dbfd9baa31eb81330e046a7a0964bb1`.
+- Selected-layer editor changes now commit through the layer mutation persistence path; text input commits when the field change is completed. Persistence verification is checked and a warning is shown if storage cannot be confirmed.
+- The mobile browser regression now checks project storage before the separate Save editable design action. The legacy smoke test commits the text field before its explicit save call.
+- Push [53325912445](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445) and PR [53325916222](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325916222) both passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test and 12 mobile Chromium browser tests; zero failures. Worker validation, EPUBCheck 5.4.0, independent PDF checks, clean PWA packaging and artifact upload passed.
+- Push CI artifact [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318) is verification only, not final PWA handoff. Pages publication skipped. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
+
+
+LATEST VERIFIED COVER IMAGE IMPORT PERSISTENCE — 2 JANUARY 2027
+- Cover Studio image import now persists the decoded source image to the project immediately after successful load, without requiring the separate Save editable design action. Read/decode and storage failures are surfaced rather than reported as successful saves.
+- Browser regression imports a PNG, verifies the stored `sourceImageData` before manual composition save and verifies it survives reload.
+- Tested head: `97a75f1ffc7192862c9dcd2e7f5a1d3f7caf944700192766258b74c68ff59cfb`.
+- Push [53327405116](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116) and PR [53327410757](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327410757) passed; 12 mobile Chromium browser tests passed, 0 failed. Worker/DO, SQLite, EPUBCheck, independent PDF, PWA packaging and artifact upload checks passed.
+- Artifact [18476768494](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116/artifacts/18476768494) is CI verification only. Pages publication skipped; PR remains draft/open/unmerged; production main and public Pages unchanged.

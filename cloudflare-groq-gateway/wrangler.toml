@@ -1,3 +1,7 @@
+# Server-only secrets configured with `wrangler secret put`:
+# GROQ_API_KEY, WRITHEON_GATEWAY_TOKEN, VAPID_PUBLIC_KEY,
+# VAPID_PRIVATE_KEY (PKCS#8 base64url), and VAPID_SUBJECT.
+# Never put private VAPID material in this file or browser storage.
 name = "writheon-groq-gateway"
 main = "worker.js"
 compatibility_date = "2026-12-23"
@@ -5,4 +9,12 @@ workers_dev = true
 
 [vars]
 # Replace with the exact origin where Writheon is hosted, e.g. https://yourname.github.io
-ALLOWED_ORIGINS = "https://REPLACE-WITH-YOUR-WRITHEON-ORIGIN"
+ALLOWED_ORIGINS = "https://cwang2431-ux.github.io"
+
+[[durable_objects.bindings]]
+name = "TASK_QUEUE"
+class_name = "WritheonTaskQueue"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = [ "WritheonTaskQueue" ]
