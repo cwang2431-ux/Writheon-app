@@ -180,3 +180,11 @@ LATEST VERIFIED COVER-LAYER PERSISTENCE — 2 JANUARY 2027
 - The new cover-layer browser regression checks add, duplicate, reorder and delete operations; verifies the resulting layer collection in local persisted project data; saves custom text-layer settings; reloads the browser; and checks that the settings are restored and included in the project backup.
 - Worker/Durable Object bundle validation, EPUBCheck 5.4.0, independent PDF checks and clean PWA packaging passed. Pages publishing was skipped.
 - This is automated Chromium evidence, not physical Samsung acceptance or live Groq/Worker account acceptance. The build is not the final PWA handoff. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+LATEST VERIFIED SELECTED COVER-LAYER IMMEDIATE PERSISTENCE — 2 JANUARY 2027
+- Tested branch head: `456ea9b14ae03e32066254422126bc581dbfd9baa31eb81330e046a7a0964bb1`.
+- Selected-layer editor changes now commit through the layer mutation persistence path; text input commits when the field change is completed. Persistence verification is checked and a warning is shown if storage cannot be confirmed.
+- The mobile browser regression now checks project storage before the separate Save editable design action. The legacy smoke test commits the text field before its explicit save call.
+- Push [53325912445](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445) and PR [53325916222](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325916222) both passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test and 12 mobile Chromium browser tests; zero failures. Worker validation, EPUBCheck 5.4.0, independent PDF checks, clean PWA packaging and artifact upload passed.
+- Push CI artifact [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318) is verification only, not final PWA handoff. Pages publication skipped. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
