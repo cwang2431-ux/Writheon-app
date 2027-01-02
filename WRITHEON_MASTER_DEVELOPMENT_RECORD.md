@@ -787,3 +787,12 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Regression test commit: `b8c014791a0a7dc86abdc7bf60e83b2cc1b2c5e156d28c7522e17b29a6ea5cb5`.
 - Push workflow [53246227430](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53246227430) and PR workflow [53246231686](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53246231686) both completed successfully.
 - This adds text-shadow presets to the existing manual layer editor; it does not represent a full professional design suite or print certification. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+## 40. Cover-layer CRUD persistence browser regression — 2 January 2027
+
+- Added a real mobile Chromium browser regression for manual Cover Studio layer lifecycle and persistence. It creates and duplicates a custom text layer, changes stacking order, deletes the duplicate, and verifies the remaining layer collection in the persisted project model.
+- The regression then saves edited text-layer settings, reloads the browser, verifies the settings return to the editor controls, and checks that the project backup contains the saved layer properties.
+- Added a small public accessor for the selected layer ID so the browser test can inspect the active selection without reaching into a private lexical variable. The first run exposed this test-harness access issue; the accessor and test were corrected.
+- Final tested head: `22aaf98655f35bf235f499cc2cd7e2af3e482427c831cc367446343629d9f58b`.
+- PR workflow [53252220996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53252220996) passed: 219 unit/architecture/export/gateway tests, 1 SQLite Durable Object lifecycle test and 12 mobile Chromium browser tests, all with zero failures. Worker/Durable Object bundle validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload also passed.
+- GitHub Pages publication was skipped by the workflow. PR #3 remains open/draft/unmerged; production `main` and public Pages remain unchanged. This CI artifact is a verification build, not the final PWA handoff.
