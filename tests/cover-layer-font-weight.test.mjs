@@ -14,6 +14,6 @@ test('manual cover text layers expose and persist regular or bold font weight', 
     'selecting a layer must restore its saved font weight');
   assert.match(core, /layer\.weight=\$\('w15LayerWeight'\)\?\.value==='bold'\?'bold':'normal'/,
     'editing a layer must persist the selected font weight');
-  assert.match(core, /x\.font=\(layer\.weight==='bold'\?'bold ':' '\)\+size\+'px Georgia,serif'/,
+  assert.match(core, /x\.font=\(layer\.weight==='bold'\?'bold ':''\)\+size\+'px Georgia,serif'/,
     'cover renderer must apply the saved font weight');
 });
