@@ -41,6 +41,22 @@ test('manual cover layer typography and effects survive save, reload and backup 
   await page.locator('#w15LayerShadow').selectOption('strong');
   await page.locator('#w15LayerColor').evaluate((element,value)=>{element.value=value;element.dispatchEvent(new Event('change',{bubbles:true}));},'#e8c477');
   await page.locator('#w15LayerAlign').selectOption('left');
+  const operations=await page.evaluate(()=>{
+   const originalId=selectedCoverLayerId;
+   w15DuplicateSelectedLayer();
+   const duplicateId=selectedCoverLayerId;
+   w15MoveSelectedLayer(1);
+   const orderAfterMove=project().core.designStudio.layers.map(layer=>layer.id);
+   w15DeleteSelectedLayer();
+   w15SelectLayer(originalId);
+   return {originalId,duplicateId,orderAfterMove,layers:project().core.designStudio.layers.map(layer=>({id:layer.id,text:layer.text}))};
+  });
+  assert.ok(operations.orderAfterMove.indexOf(operations.duplicateId)>operations.orderAfterMove.indexOf(operations.originalId),'Move up must change the duplicated layer stacking order.');
+  assert.ok(operations.layers.some(layer=>layer.id===operations.originalId),'Deleting a duplicate must preserve the original layer.');
+  assert.ok(!operations.layers.some(layer=>layer.id===operations.duplicateId),'Deleted duplicate must be removed from the project model.');
+  const crudSaved=await page.evaluate(()=>JSON.parse(localStorage.getItem('writheon_foundation_v01')||'{}').projects?.[0]?.core?.designStudio?.layers||[]);
+  assert.ok(crudSaved.some(layer=>layer.id===operations.originalId),'add/duplicate/reorder/delete operations must persist their final state.');
+  assert.ok(!crudSaved.some(layer=>layer.id===operations.duplicateId),'deleted layer must not remain in persisted project state.');
   await page.getByRole('button',{name:'Save editable design'}).click();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('writheon_foundation_v01')||'{}').projects?.[0]?.core?.designStudio?.layers?.some(layer=>layer.text==='Layer round-trip proof'));
   const saved=await page.evaluate(()=>{
