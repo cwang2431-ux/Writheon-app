@@ -226,3 +226,12 @@ LATEST VERIFIED COVER-LAYER CRUD AND PERSISTENCE — 2 JANUARY 2027
 - The cover-layer browser regression exercises custom layer creation, duplication, stacking-order change and deletion; verifies the remaining collection is persisted; saves custom text properties; reloads the browser and verifies restoration; and confirms the project backup contains the layer settings.
 - Worker/Durable Object bundle validation, official EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
 - GitHub Pages publication was skipped. This is a CI verification build, not the final PWA handoff. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+LATEST SELECTED COVER-LAYER IMMEDIATE-PERSISTENCE REGRESSION — 2 JANUARY 2027
+- Tested branch head: `456ea9b14ae03e32066254422126bc581dbfd9baa31eb81330e046a7a0964bb1`.
+- Selected-layer updates now use the layer mutation commit/persistence path; text edits commit on field completion. The browser test checks stored project data before the manual Save editable design action. The existing smoke test was adjusted to commit the change event before its explicit save call.
+- Push workflow [53325912445](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445) and PR workflow [53325916222](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325916222) both passed.
+- Unit/architecture/export/gateway suite: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 12 passed, 0 failed. Worker/Durable Object validation, official EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
+- Push verification artifact [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318), 2,017,993 bytes. Verification build only, not final PWA handoff.
+- Pages publication skipped in both workflows. PR #3 remains draft/open/unmerged; production main and public Pages remain unchanged.
