@@ -40,7 +40,7 @@ No. It is a deterministic structural baseline. It now also checks the combined 3
 The local Sheriff consistency audit compares available QAC evidence and selected workflow claims. It is not tamper-proof against a device owner or browser developer tools, and it is not a separate external audit service.
 
 ## Can I design a cover offline?
-Partly. The Design Studio supports editable text layers, image import, text positioning, reordering, duplication, deletion, local saving and front-cover image export. It is not yet a complete professional Canva-like editor or a certified print-cover workflow.
+Partly. The Design Studio supports editable text layers, image import, text positioning, reordering, duplication, deletion, local saving and front-cover image export. Selected-layer changes are committed to the project when an editor field change is completed; Writheon checks browser-storage persistence and warns if it cannot confirm the save. Text layers also support weight, italic style, line spacing, opacity and shadow presets. A separate formula-based 300-PPI paperback full-wrap PDF draft is available for supported KDP and Lulu paperback configurations, but not hardcover or IngramSpark template output. It is not yet a complete professional Canva-like editor or a certified print-cover workflow.
 
 ## Does the text-only print PDF proof use Georgia?
 
