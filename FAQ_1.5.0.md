@@ -81,3 +81,8 @@ It can create a **limited KDP layout proof**, not a production-ready interior. T
 Yes. Writing Studio now has a **Start Groq voice dictation** control. Allow microphone access, record up to 60 seconds, then stop. Writheon sends the recording through your configured Groq connection using Whisper `whisper-large-v3-turbo`, inserts the returned transcript into the open chapter and saves it. Review the transcript before using it. This requires HTTPS, an internet connection and a configured Groq gateway or direct Groq connection. Groq account limits and charges may apply. The device-dictation fallback remains available; the User Guide's dictation still uses browser speech recognition.
 
 In private Worker mode, the Groq provider key remains in the Worker secret store. The personal gateway token is still visible to the owner of the browser and is not multi-user authentication. Do not expose this personal Worker as a public service.
+
+
+## Does importing a cover image save it automatically?
+
+Yes. After a selected image loads and decodes successfully, Writheon saves its image data to the active project without requiring the separate **Save editable design** action. If the image cannot be read or decoded, or browser storage cannot confirm the save, Writheon reports the problem. The mobile Chromium regression verifies the stored image data is present before manual composition save and survives a reload. This automated test is not physical-device acceptance.
