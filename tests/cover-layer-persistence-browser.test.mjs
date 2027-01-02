@@ -29,6 +29,12 @@ test('manual cover layer typography and effects survive save, reload and backup 
  try{
   await page.goto(`http://localhost:${address.port}/`,{waitUntil:'networkidle'});
   await page.evaluate(()=>{closeGuide();newProject();showPage('designStudio')});
+  const imagePath=path.join(temp,'imported-cover.png');
+  fs.writeFileSync(imagePath,Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==','base64'));
+  await page.locator('#w15CoverImage').setInputFiles(imagePath);
+  await page.waitForFunction(()=>{const state=JSON.parse(localStorage.getItem('writheon_foundation_v01')||'{}');return Boolean(state.projects?.[0]?.core?.designStudio?.sourceImageData?.startsWith('data:image/png'));});
+  const importedImage=await page.evaluate(()=>project().core.designStudio.sourceImageData);
+  assert.ok(importedImage.startsWith('data:image/png'),'imported cover image must persist immediately without Save editable design');
   await page.getByRole('button',{name:'Add text layer'}).click();
   await page.locator('#w15LayerText').fill('Layer round-trip proof');
   await page.locator('#w15LayerX').fill('42');
@@ -77,6 +83,7 @@ test('manual cover layer typography and effects survive save, reload and backup 
   );
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>Array.isArray(db?.projects)&&db.projects.length===1);
+  assert.equal(await page.evaluate(()=>project().core.designStudio.sourceImageData),importedImage,'imported artwork source must survive browser reload');
   await page.evaluate(()=>showPage('designStudio'));
   await page.evaluate(()=>w15SelectLayer(project().core.designStudio.layers.find(layer=>layer.text==='Layer round-trip proof').id));
   const restored=await page.evaluate(()=>({
