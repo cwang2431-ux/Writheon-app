@@ -806,6 +806,7 @@ test("Writheon loads with the exact approved brand artwork and reopens from the 
     await page.evaluate(() => w15AddTextLayer());
     assert.equal(await page.locator('#w15LayerList button').count(),4,'Design Studio adds a custom editable text layer');
     await page.locator('#w15LayerText').fill('Custom subtitle layer');
+    await page.locator('#w15LayerText').press('Tab'); // Commit the text field's change event before the explicit design save.
     await page.evaluate(() => w15SaveDesign());
     const fullWrapPdf = await page.evaluate(async () => {
       const result=await w15BuildFullWrapPdf();
