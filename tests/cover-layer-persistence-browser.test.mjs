@@ -55,6 +55,13 @@ test('manual cover layer typography and effects survive save, reload and backup 
   assert.ok(operations.layers.some(layer=>layer.id===operations.originalId),'Deleting a duplicate must preserve the original layer.');
   assert.ok(!operations.layers.some(layer=>layer.id===operations.duplicateId),'Deleted duplicate must be removed from the project model.');
   const crudSaved=await page.evaluate(()=>JSON.parse(localStorage.getItem('writheon_foundation_v01')||'{}').projects?.[0]?.core?.designStudio?.layers||[]);
+  const autoSaved=crudSaved.find(layer=>layer.id===operations.originalId);
+  assert.ok(autoSaved,'layer property edits must persist before the manual Save editable design action.');
+  assert.deepEqual(
+   {text:autoSaved.text,x:autoSaved.x,y:autoSaved.y,fontSize:autoSaved.fontSize,weight:autoSaved.weight,style:autoSaved.style,lineSpacing:autoSaved.lineSpacing,opacity:autoSaved.opacity,shadow:autoSaved.shadow,color:autoSaved.color,align:autoSaved.align},
+   {text:'Layer round-trip proof',x:42,y:57,fontSize:64,weight:'bold',style:'italic',lineSpacing:138,opacity:63,shadow:'strong',color:'#e8c477',align:'left'},
+   'selected-layer edits must be durable immediately after the control change'
+  );
   assert.ok(crudSaved.some(layer=>layer.id===operations.originalId),'add/duplicate/reorder/delete operations must persist their final state.');
   assert.ok(!crudSaved.some(layer=>layer.id===operations.duplicateId),'deleted layer must not remain in persisted project state.');
   await page.getByRole('button',{name:'Save editable design'}).click();
