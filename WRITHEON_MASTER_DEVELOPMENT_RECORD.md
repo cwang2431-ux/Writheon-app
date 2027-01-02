@@ -722,3 +722,15 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Regression test commit: `822dea497bee0561a7333f07f81660edfcab702936ed5785e7b373932e7462c1`.
 - Push workflow [53243635759](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243635759) and PR workflow [53243639855](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243639855) both completed successfully, including the complete test suite, EPUBCheck, independent PDF inspection, mobile Chromium browser tests, clean PWA packaging and artifact upload.
 - This is a front-cover preview improvement only. It does not implement a professional layered editor, image generation, a complete printer-template workflow or print certification. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+## 35. Manual cover text-layer font-weight control — 2027-01-01
+
+- Added a Regular/Bold font-weight selector to the selected text-layer controls in Manual Design Studio.
+- Selecting an existing layer restores its saved weight; changing the selector updates the layer model, and the existing canvas renderer applies that weight. The default for older layers remains Regular, preserving backwards compatibility.
+- Added `tests/cover-layer-font-weight.test.mjs` to check the UI control, selection restoration, model update and renderer use.
+- HTML/UI commit: `fcd485ba87bea93a13f66018f264f77862bed19fa539b7356352aa46ad2b7431`.
+- Core implementation commit: `a8d9e54caf370a68b3a5316fc35366077c1a00e644d11382769fad770401f374`.
+- Regression test commit: `e1c2b38384d967ec4e294e04162aa2705e86ada23ede3961b7488b98e29f1d15`; assertion correction: `ee3db21d194b4a9f3d2dd4a7211af697b7defda2d0e424220e5cee5ef4a0b7d5`.
+- Push workflow [53244393549](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244393549) and PR workflow [53244398409](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244398409) both completed successfully.
+- This adds a basic typography control to the existing editable text layers; it does not turn the workspace into a full professional design suite or certify print output. PR #3 remains open/draft/unmerged; production `main` and public Pages remain unchanged.
