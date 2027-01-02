@@ -692,3 +692,13 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Unit/architecture/export/gateway: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 11 passed, 0 failed. EPUBCheck 5.4.0, independent PDF checks, Worker/Durable Object validation and clean PWA packaging passed.
 - Push artifact [18430263480](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023/artifacts/18430263480), 2,016,617 bytes. PR artifact [18431920145](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125/artifacts/18431920145), 2,016,614 bytes. Both are verification artifacts, not final PWA handoff packages.
 - Pages publication was skipped. PR #3 remains draft/open/unmerged. Production `main` and public Pages remain unchanged.
+
+
+## 32. Cover capability-disclosure regression — 2027-01-01
+
+- Added `tests/cover-capability-disclosure.test.mjs` to guard against overstating current cover-production capabilities.
+- The regression checks that Cover Studio distinguishes a front-cover image from a complete print wrap, and that Manual Design Studio is not represented as a finished professional layered editor.
+- It also protects the distinction between draft composition and publisher-ready print output. This is a truthful-capability regression; it does not implement missing cover-production features or certify a print file.
+- Test commit: `a019bf1354f071fd95a107578f40c6ba0f3ddf24bdc2e352cfa71f3a98d813e4`.
+- Push workflow [53242222269](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53242222269) completed with conclusion `success` on the completion branch.
+- PR #3 remains open and draft. Production `main` and public Pages remain unchanged; no final PWA handoff was made.
