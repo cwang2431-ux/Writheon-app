@@ -173,3 +173,10 @@ LULU PAPERBACK FORMULA ACCEPTANCE — 1 JANUARY 2027
 - Push [53213990023](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213990023) and PR [53213994125](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53213994125) both passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test, 11 mobile Chromium browser tests; zero failures. EPUBCheck, independent PDF, Worker and PWA packaging checks passed.
 - Artifacts 18430263480 and 18431920145 are CI verification packages only. Pages publication skipped.
 - The full-wrap exporter remains a formula-based, uncertified paperback draft. Hardcover, IngramSpark template-driven output, barcode validation, CMYK/PDF-X and production print preflight remain unsupported. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
+
+LATEST VERIFIED COVER-LAYER PERSISTENCE — 2 JANUARY 2027
+- Latest tested branch head: `22aaf98655f35bf235f499cc2cd7e2af3e482427c831cc367446343629d9f58b`.
+- PR workflow [53252220996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53252220996) passed: 219 unit/architecture/export/gateway tests, 1 SQLite Durable Object lifecycle test and 12 mobile Chromium browser tests; zero failures.
+- The new cover-layer browser regression checks add, duplicate, reorder and delete operations; verifies the resulting layer collection in local persisted project data; saves custom text-layer settings; reloads the browser; and checks that the settings are restored and included in the project backup.
+- Worker/Durable Object bundle validation, EPUBCheck 5.4.0, independent PDF checks and clean PWA packaging passed. Pages publishing was skipped.
+- This is automated Chromium evidence, not physical Samsung acceptance or live Groq/Worker account acceptance. The build is not the final PWA handoff. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
