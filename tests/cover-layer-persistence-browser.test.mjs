@@ -39,7 +39,7 @@ test('manual cover layer typography and effects survive save, reload and backup 
   await page.locator('#w15LayerSpacing').fill('138');
   await page.locator('#w15LayerOpacity').fill('63');
   await page.locator('#w15LayerShadow').selectOption('strong');
-  await page.locator('#w15LayerColor').fill('#e8c477');
+  await page.locator('#w15LayerColor').evaluate((element,value)=>{element.value=value;element.dispatchEvent(new Event('change',{bubbles:true}));},'#e8c477');
   await page.locator('#w15LayerAlign').selectOption('left');
   await page.getByRole('button',{name:'Save editable design'}).click();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('writheon_foundation_v01')||'{}').projects?.[0]?.core?.designStudio?.layers?.some(layer=>layer.text==='Layer round-trip proof'));
