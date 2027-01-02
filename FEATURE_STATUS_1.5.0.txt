@@ -188,3 +188,11 @@ LATEST VERIFIED SELECTED COVER-LAYER IMMEDIATE PERSISTENCE — 2 JANUARY 2027
 - The mobile browser regression now checks project storage before the separate Save editable design action. The legacy smoke test commits the text field before its explicit save call.
 - Push [53325912445](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445) and PR [53325916222](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325916222) both passed: 219 unit/architecture/export/gateway tests, 1 SQLite lifecycle test and 12 mobile Chromium browser tests; zero failures. Worker validation, EPUBCheck 5.4.0, independent PDF checks, clean PWA packaging and artifact upload passed.
 - Push CI artifact [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318) is verification only, not final PWA handoff. Pages publication skipped. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
+
+
+LATEST VERIFIED COVER IMAGE IMPORT PERSISTENCE — 2 JANUARY 2027
+- Cover Studio image import now persists the decoded source image to the project immediately after successful load, without requiring the separate Save editable design action. Read/decode and storage failures are surfaced rather than reported as successful saves.
+- Browser regression imports a PNG, verifies the stored `sourceImageData` before manual composition save and verifies it survives reload.
+- Tested head: `97a75f1ffc7192862c9dcd2e7f5a1d3f7caf944700192766258b74c68ff59cfb`.
+- Push [53327405116](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116) and PR [53327410757](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327410757) passed; 12 mobile Chromium browser tests passed, 0 failed. Worker/DO, SQLite, EPUBCheck, independent PDF, PWA packaging and artifact upload checks passed.
+- Artifact [18476768494](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116/artifacts/18476768494) is CI verification only. Pages publication skipped; PR remains draft/open/unmerged; production main and public Pages unchanged.
