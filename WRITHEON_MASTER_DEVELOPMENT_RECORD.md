@@ -775,3 +775,15 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - UI commit: `820a6aded43e3f0aa6e243330f69f0448d9c9f42900b83da87db712d6b05d8cd`; core commit: `cc2b222835727558c94525bf1ef0940a206d70bad82296a87f233171941fc1ec`; regression test: `28928077136c7a5c571e5df4beef0bef4080b081832458c0c9a628b67fedd1a8`.
 - PR workflow [53245525042](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245525042) completed successfully. Push workflow [53245517789](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245517789) was still running at the time of this record update.
 - This extends the existing manual text-layer controls; it does not certify print output or complete the full professional design suite. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+## 39. Manual cover text-layer shadow presets — 2027-01-01
+
+- Added a per-layer Text shadow selector with None, Soft and Strong presets in Manual Design Studio.
+- Selecting a layer restores its supported preset; editing persists `layer.shadow`; the canvas renderer applies the selected blur and alpha settings independently to each text layer. Existing designs without a value default to Soft to preserve the previous renderer appearance.
+- Added `tests/cover-layer-shadow.test.mjs` to verify the editor control, available presets, restoration, backwards-compatible default, persistence and renderer behavior.
+- UI commit: `eab7932b679b8d7bffcc17f2b05a5e811412eb2e2a9a4efe13682b0ae228fcdf`.
+- Core commit: `e1fcf2be30fae12fa2181b36e937cd83d0294ac4246cb4f580d0a080c62dcc38`.
+- Regression test commit: `b8c014791a0a7dc86abdc7bf60e83b2cc1b2c5e156d28c7522e17b29a6ea5cb5`.
+- Push workflow [53246227430](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53246227430) and PR workflow [53246231686](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53246231686) both completed successfully.
+- This adds text-shadow presets to the existing manual layer editor; it does not represent a full professional design suite or print certification. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
