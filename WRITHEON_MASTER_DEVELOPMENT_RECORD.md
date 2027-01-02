@@ -734,3 +734,15 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Regression test commit: `e1c2b38384d967ec4e294e04162aa2705e86ada23ede3961b7488b98e29f1d15`; assertion correction: `ee3db21d194b4a9f3d2dd4a7211af697b7defda2d0e424220e5cee5ef4a0b7d5`.
 - Push workflow [53244393549](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244393549) and PR workflow [53244398409](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244398409) both completed successfully.
 - This adds a basic typography control to the existing editable text layers; it does not turn the workspace into a full professional design suite or certify print output. PR #3 remains open/draft/unmerged; production `main` and public Pages remain unchanged.
+
+
+## 36. Manual cover text-layer italic style — 2027-01-01
+
+- Added an Upright/Italic selector beside the existing Regular/Bold font-weight control for selected manual cover text layers.
+- Layer selection restores saved style; edits persist `layer.style`; the canvas renderer and pointer hit-testing both use the matching italic/bold font declaration. Older designs without a style value default to Upright.
+- Added `tests/cover-layer-italic-style.test.mjs` to check the editor control, saved-style restoration, model persistence, rendering and hit-testing font metrics.
+- HTML control commit: `bdc7bd237ac7a0d7aae44d25a911118e20326155ddf9e604bea7ba57f3190d57`; markup correction: `9f60840a6ee329904d8a94a62d33ef2995df54306e8fb6adbbe68592b954bc87`.
+- Core implementation commit: `c6cbda80a3055503ec5ddac2ec78d63c868876fd9b1f3e465974b9be288e8dfe`.
+- Regression test commit: `48a4f4c7eef60ea6520b8df601ef56216643a7079c7e8577f2f5d3c352ade477`.
+- Push workflow [53244954188](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244954188) and PR workflow [53244957942](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244957942) both completed successfully.
+- This extends basic text styling only; it does not create a complete professional layered design suite or certify print output. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
