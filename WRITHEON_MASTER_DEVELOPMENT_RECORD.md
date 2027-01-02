@@ -746,3 +746,22 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Regression test commit: `48a4f4c7eef60ea6520b8df601ef56216643a7079c7e8577f2f5d3c352ade477`.
 - Push workflow [53244954188](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244954188) and PR workflow [53244957942](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244957942) both completed successfully.
 - This extends basic text styling only; it does not create a complete professional layered design suite or certify print output. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+## 36. Manual cover text-layer italic style — 2027-01-01
+
+- Added an Upright/Italic selector alongside Regular/Bold for selected manual cover text layers.
+- Layer selection restores saved style; edits persist `layer.style`; the canvas renderer and pointer hit-testing use matching italic/bold font declarations. Older designs without a style value default to Upright.
+- Added `tests/cover-layer-italic-style.test.mjs` to verify editor control, saved-style restoration, model persistence, rendering and hit-testing font metrics.
+- UI commit: `bdc7bd237ac7a0d7aae44d25a911118e20326155ddf9e604bea7ba57f3190d57`; markup correction: `9f60840a6ee329904d8a94a62d33ef2995df54306e8fb6adbbe68592b954bc87`.
+- Core commit: `c6cbda80a3055503ec5ddac2ec78d63c868876fd9b1f3e465974b9be288e8dfe`; regression test: `48a4f4c7eef60ea6520b8df601ef56216643a7079c7e8577f2f5d3c352ade477`.
+- Push workflow [53244954188](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244954188) and PR workflow [53244957942](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53244957942) both passed.
+
+## 37. Manual cover text-layer line spacing — 2027-01-01
+
+- Added an adjustable line-spacing control (80–200 percent) for selected manual cover text layers, defaulting to 112 percent.
+- Selection restores the saved value; edits persist `layer.lineSpacing`; canvas rendering and pointer hit-test bounds both use the same clamped value. Existing projects without this property retain the previous 112 percent default.
+- Added `tests/cover-layer-line-spacing.test.mjs` to verify control bounds, persistence, backward-compatible default, rendering and hit-testing geometry.
+- UI commit: `3739540651b4557c4113f4764fb42db0aa4ca4e1aa70ad9d7fa6a7766228c517`; core commit: `ecc94684efc85591f6bda2e0825863614a32d17436942b6d8ddbdfbf48335a69`; regression test: `7615beb2dfb2d70222d36b12fe62ea21a1e7af10ed7f53e180260d69bce5f38d`.
+- Push workflow [53245201212](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245201212) and PR workflow [53245205994](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53245205994) both passed.
+- These changes extend the basic text-layer editor; they do not represent a complete professional layered design suite or print certification. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
