@@ -796,3 +796,14 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Final tested head: `22aaf98655f35bf235f499cc2cd7e2af3e482427c831cc367446343629d9f58b`.
 - PR workflow [53252220996](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53252220996) passed: 219 unit/architecture/export/gateway tests, 1 SQLite Durable Object lifecycle test and 12 mobile Chromium browser tests, all with zero failures. Worker/Durable Object bundle validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload also passed.
 - GitHub Pages publication was skipped by the workflow. PR #3 remains open/draft/unmerged; production `main` and public Pages remain unchanged. This CI artifact is a verification build, not the final PWA handoff.
+
+
+## 41. Selected cover-layer immediate persistence — 2 January 2027
+
+- Selected manual Cover Studio text-layer edits now commit through the existing layer-mutation persistence path after the editor update. The text field commits on change/field completion rather than on every keystroke; the mutation is logged and storage verification is checked, with a warning if persistence cannot be confirmed.
+- Expanded the mobile Chromium persistence regression to inspect the saved project model before the separate “Save editable design” action, proving the layer properties are persisted immediately after the editor field is committed.
+- Updated the older browser smoke test to blur/commit the text field before invoking the explicit design save, matching the field's change-event contract. This corrected the test sequence; it did not remove the autosave behaviour.
+- Latest branch head: `456ea9b14ae03e32066254422126bc581dbfd9baa31eb81330e046a7a0964bb1`.
+- Push workflow [53325912445](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445) and PR workflow [53325916222](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325916222) both passed. Unit/architecture/export/gateway suite: 219 passed, 0 failed; SQLite Durable Object lifecycle: 1 passed; mobile Chromium browser suite: 12 passed, 0 failed. Worker/Durable Object validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
+- Push verification artifact: [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318), 2,017,993 bytes. This is a CI verification artifact, not the final PWA handoff.
+- Pages publication was skipped in both workflows. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
