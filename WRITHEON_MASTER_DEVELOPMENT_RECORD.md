@@ -807,3 +807,13 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Push workflow [53325912445](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445) and PR workflow [53325916222](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325916222) both passed. Unit/architecture/export/gateway suite: 219 passed, 0 failed; SQLite Durable Object lifecycle: 1 passed; mobile Chromium browser suite: 12 passed, 0 failed. Worker/Durable Object validation, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
 - Push verification artifact: [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318), 2,017,993 bytes. This is a CI verification artifact, not the final PWA handoff.
 - Pages publication was skipped in both workflows. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
+
+
+## 42. Cover image import immediate persistence — 2 January 2027
+
+- Cover Studio now waits for the selected image to load and decode before assigning it to the project, drawing it to the canvas and calling the project persistence path. FileReader and image-decode failures are reported; the UI does not claim a successful save when storage verification fails.
+- Added a mobile Chromium regression that imports a valid PNG fixture, verifies the `sourceImageData` data URL is present in persisted project data before the separate “Save editable design” action, reloads the browser and confirms the imported image data remains available.
+- Latest code/test head: `97a75f1ffc7192862c9dcd2e7f5a1d3f7caf944700192766258b74c68ff59cfb`.
+- Push workflow [53327405116](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116) and PR workflow [53327410757](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327410757) both completed successfully. Mobile Chromium browser suite: 12 passed, 0 failed. Worker/Durable Object validation, SQLite lifecycle, EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
+- Push CI artifact [18476768494](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116/artifacts/18476768494), 2,018,265 bytes; SHA-256 `0b58f6bfd0d282f6a35ed6b830def0c4926038779d662e2b0f8381e5c9b7c63f`. Verification artifact only, not final PWA handoff.
+- Pages publication was skipped. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
