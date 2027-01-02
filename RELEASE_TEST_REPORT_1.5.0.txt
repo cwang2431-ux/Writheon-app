@@ -235,3 +235,11 @@ LATEST SELECTED COVER-LAYER IMMEDIATE-PERSISTENCE REGRESSION — 2 JANUARY 2027
 - Unit/architecture/export/gateway suite: 219 passed, 0 failed. SQLite Durable Object lifecycle: 1 passed. Mobile Chromium browser suite: 12 passed, 0 failed. Worker/Durable Object validation, official EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
 - Push verification artifact [18476303318](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53325912445/artifacts/18476303318), 2,017,993 bytes. Verification build only, not final PWA handoff.
 - Pages publication skipped in both workflows. PR #3 remains draft/open/unmerged; production main and public Pages remain unchanged.
+
+
+LATEST COVER IMAGE IMPORT PERSISTENCE REGRESSION — 2 JANUARY 2027
+- Application and browser regression head: `97a75f1ffc7192862c9dcd2e7f5a1d3f7caf944700192766258b74c68ff59cfb`.
+- The image-import path now persists the decoded image data to the active project after successful load. A mobile Chromium regression confirms the image data is stored before the separate manual composition save and survives reload.
+- Push [53327405116](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116) and PR [53327410757](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327410757) both passed. Mobile Chromium browser suite: 12 passed, 0 failed. Worker/Durable Object validation, SQLite lifecycle, official EPUBCheck 5.4.0, independent PDF inspection, clean PWA packaging and artifact upload passed.
+- Push artifact [18476768494](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53327405116/artifacts/18476768494), 2,018,265 bytes; SHA-256 `0b58f6bfd0d282f6a35ed6b830def0c4926038779d662e2b0f8381e5c9b7c63f`. Verification build only, not final PWA handoff.
+- Pages publishing skipped in both runs. PR #3 remains draft/open/unmerged; production main and public Pages unchanged.
