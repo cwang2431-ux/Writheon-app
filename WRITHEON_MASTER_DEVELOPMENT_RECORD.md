@@ -702,3 +702,13 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Test commit: `a019bf1354f071fd95a107578f40c6ba0f3ddf24bdc2e352cfa71f3a98d813e4`.
 - Push workflow [53242222269](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53242222269) completed with conclusion `success` on the completion branch.
 - PR #3 remains open and draft. Production `main` and public Pages remain unchanged; no final PWA handoff was made.
+
+
+## 33. Print-cover artwork import resolution safeguard — 2027-01-01
+
+- Fixed the Cover Studio image importer: its previous 1,800-pixel longest-edge cap unnecessarily downsampled imported artwork intended for larger print covers. The importer now allows up to 3,300 pixels on the longest edge and still never upscales a smaller source image.
+- 3,300 pixels accommodates the long edge of an 8.5 × 11 in cover at 300 PPI. This preserves more source detail for later composition; it does not guarantee the short-edge resolution, correct aspect ratio/crop, colour profile, safe zones or printer acceptance. The separate cover review and full-wrap preflight remain necessary.
+- Application commit: `fa389b3a3f95ca67e1b982b8d6bcebf515328b9f7f8df03eeb01dd166bafce1e`.
+- Added `tests/cover-image-resolution.test.mjs` to prevent regression to the 1,800-pixel cap and to ensure the importer does not upscale smaller sources. Test commit: `4de80f3fcf458f5c07c165077c77a9a03d5719fc2582db2c57b0bf2d385e5259`.
+- Push workflow [53243042015](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243042015) and PR workflow [53243046534](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243046534) both completed successfully. Unit/architecture/export/gateway tests, Worker/Durable Object validation, SQLite lifecycle, EPUBCheck 5.4.0, independent PDF inspection, mobile Chromium browser tests, clean PWA packaging and artifact upload all passed.
+- GitHub Pages publication was skipped. PR #3 remains open/draft/unmerged. Production `main` and public Pages remain unchanged; the CI artifact is verification-only, not the final PWA handoff.
