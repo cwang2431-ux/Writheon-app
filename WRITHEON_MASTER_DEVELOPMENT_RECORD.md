@@ -712,3 +712,13 @@ Karl supplied and explicitly approved the official Writheon emblem artwork. This
 - Added `tests/cover-image-resolution.test.mjs` to prevent regression to the 1,800-pixel cap and to ensure the importer does not upscale smaller sources. Test commit: `4de80f3fcf458f5c07c165077c77a9a03d5719fc2582db2c57b0bf2d385e5259`.
 - Push workflow [53243042015](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243042015) and PR workflow [53243046534](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243046534) both completed successfully. Unit/architecture/export/gateway tests, Worker/Durable Object validation, SQLite lifecycle, EPUBCheck 5.4.0, independent PDF inspection, mobile Chromium browser tests, clean PWA packaging and artifact upload all passed.
 - GitHub Pages publication was skipped. PR #3 remains open/draft/unmerged. Production `main` and public Pages remain unchanged; the CI artifact is verification-only, not the final PWA handoff.
+
+
+## 34. Responsive front-cover title composition — 2027-01-01
+
+- Improved the Cover Studio front-cover preview so title text is measured against the actual canvas width, wrapped into a bounded number of lines, and rendered with a font size that scales with the selected canvas. Subtitle and author typography also scale with canvas dimensions to reduce clipping on alternate canvas sizes.
+- Added `tests/cover-title-layout.test.mjs` to guard the measured-width wrapping, bounded line count and canvas-relative layout behavior.
+- Application commit: `d819a31a9da899bde8f7ecb6c775ff2712ded9c23923ad690f8d8d4947614674`.
+- Regression test commit: `822dea497bee0561a7333f07f81660edfcab702936ed5785e7b373932e7462c1`.
+- Push workflow [53243635759](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243635759) and PR workflow [53243639855](https://github.com/cwang2431-ux/Writheon-app/actions/runs/53243639855) both completed successfully, including the complete test suite, EPUBCheck, independent PDF inspection, mobile Chromium browser tests, clean PWA packaging and artifact upload.
+- This is a front-cover preview improvement only. It does not implement a professional layered editor, image generation, a complete printer-template workflow or print certification. PR #3 remains draft/open/unmerged; production `main` and public Pages remain unchanged.
